@@ -1,0 +1,148 @@
+<main class="mt-5">
+
+  <!-- header -->
+  <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 mb-lg-5 text-left">
+          <h3>Payroll</h3>
+          <!-- <h4 class="text-muted">Worker Pay Advices & Payslips</h4> -->
+        </div>
+        <div class="col-6 col-sm-6 col-md-6 text-left">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control col-8 border-right-0"
+              placeholder="Search Flexi-Worker"
+              aria-describedby="inputGroupPrepend2"
+              required
+              [(ngModel)] = "query"
+            />
+            <div class="input-group-prepend" (click)="searchAgencyWorkersforPaslip()">
+              <span
+                class="input-group-text bg-transparent border-left-0"
+                id="inputGroupPrepend2"
+              >
+                <i class="fa fa-search"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="'UPDATE_WORKLINK_BILLING'| permission" class="col-6 col-sm-6 col-md-6 text-right">
+          <button class="btn btn-success" routerLink="/agency/payslips/new-payslips">
+            <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create Pay Advice
+          </button>
+        </div>
+      </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-4">
+        <div class="container-fluid mt-4">
+          <table class="table table-striped mb-0 styled-table  text-left">
+            <thead>
+              <tr class="text-left">
+                <th><b>Name</b></th>
+                <th><b>No. of Pay Advices</b></th>
+                <th><b>No. of Payslips</b></th>
+                <th><b>Gross Pay &#163;</b></th>
+                <th><b>Actions</b></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let payAdvice of payAdvices;">
+                <td>{{payAdvice.firstname}} {{payAdvice.lastname}} </td>
+                <td>{{payAdvice.totalPayAdvices}}</td>
+                <td>{{payAdvice.totalPayslips}}</td>
+                <td>{{payAdvice.grossPay}}</td>
+                <td>
+                  <span class=" mr-2 pointer" *ngIf="'UPDATE_WORKLINK_BILLING'| permission" (click)="openModal(upload, payAdvice.id)">
+                    <i class=" text-info-custom fas fa-upload" title="Upload payroll"></i>
+                  </span>
+                  <span class="text-danger-custom mr-2 pointer">
+                    <a routerLink="/agency/payslips/payslip/{{payAdvice.id}}/{{payAdvice.firstname}} {{payAdvice.lastname}}"><i class="text-primary-custom pointer fa fa-eye" title="View Items" ></i></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+           <section class="pagination-container" >
+            <div class="container-fluid">
+              <div class="row m-0">
+                <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 text-right">
+
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+  </section>
+    <!-- <div class="text-right m-3 ml-auto">
+      <button class="btn btn-success" (click)="openModal(items)">
+      </button>
+    </div> -->
+
+</main>
+
+<!-- modals -->
+<ng-template class="modal fade" #items let-modal>
+  <div class="m-auto" style="width: 400px;">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Select Pay Date</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="text-center">
+        <div class="card demo-inline-calendar-card m-auto" style="width: 100%;">
+          <!-- <input type="date"  [(ngModel)]="selected"> -->
+          <mat-calendar [(selected)]="selected"></mat-calendar>
+
+        </div>
+        <!-- <p>Selected date: {{selected}}</p> -->
+
+      </div>
+      <div class=" text-center mt-3">
+        <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE</a>
+
+        <!-- <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE </a> -->
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- modals -->
+<ng-template class="modal fade" #upload let-modal>
+  <div class="m-auto" style="width: 500px;">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Upload Payslip</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="text-center mt-4 mb-2">
+        <span class="mt-1 mb-1">Please Select Payslip file</span>
+      </div>
+      <div class="text-center mt-2 mb-4">
+        <input type="file" name="photo" id="" (change)="onChange($event)"/>
+      </div>
+      <div class=" text-center mt-3">
+        <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-sm btn-success" (click)="uploadPayslip()">
+          Upload Payslip
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

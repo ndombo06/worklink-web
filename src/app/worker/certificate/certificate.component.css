@@ -1,0 +1,40 @@
+.text-code{
+  font: optional;
+}
+
+.text-default{
+  font-size: 22px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.text-faded{
+  color: grey;
+}
+
+
+.text-bold{
+  font-weight: bold;
+}
+
+
+.text-title{
+  font-size: 28px;
+}
+
+
+.text-name{
+  font-size: 100px;
+  line-height: 100px;
+  font-family: 'Playball', cursive;
+
+}
+
+
+
+@media print {
+  div.hideMePrintMargins {
+    margin: 0;
+    padding: 0;
+  }
+
+}

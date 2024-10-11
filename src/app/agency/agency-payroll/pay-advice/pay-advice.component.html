@@ -1,0 +1,306 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 text-left">
+          <h3>Pay Advice</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <section class="content m-4 ">
+        <!-- Container 1 -->
+        <div class="container-fluid border ">
+            <!-- Container 2 -->
+            <div class="row ">
+                <!-- Container 5 -->
+                <div class="col-3  text-left  " style="align-self: center;">
+                    <h3 class="text-muted">
+                        <!-- <img src="/assets/images/rosepetal.png" class="w-100 my-auto " alt=""> -->
+                        <img class="logo-sm my-auto " [src]="agency?.logo" alt="worker pic" >
+                        <!-- <img class="logo-sm my-auto " [src]="agency?.logo" alt="worker pic" onError="this.src='assets/images/new-logo.svg'"> -->
+
+                    </h3>
+                </div>
+                <!-- Container 6 -->
+                <div class="col-5   border">
+                    <div class="row border-bottom">
+                        <div class="col-12">
+                            <p class="text-muted mb-0 ">Employee Name</p>
+                        </div>
+                        <div class="col-12">
+                            <P >{{worker?.firstname}} {{worker?.lastname }}</P>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12">
+                            <p class="text-muted mb-0 ">Employee Id Number</p>
+                        </div>
+                        <div class="col-12">
+                            <p >{{worker?.employmentNumber}}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Container 7 -->
+                <div class="col-4   ">
+                    <div class="row border-bottom">
+                        <div class="col-12">
+                            <p class="text-muted mb-0 ">Job TITLE</p>
+                        </div>
+                        <div class="col-12">
+                            <p >{{worker?.assignmentName}}</p>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12">
+                            <p class="text-muted mb-0 ">PAY Date</p>
+                        </div>
+                        <div class="col-12">
+                            <p >{{payAdvice?.payAdviceDate}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Container 3 -->
+            <div class="row ">
+                <!-- Container 8 -->
+                <div class="col-3  text-left border">
+                    <p class="text-muted mb-0 ">EMPLOYER Name</p>
+                    <p >{{agency?.name}}</p>
+                    <p class="text-muted mb-0 ">AddRESS</p>
+                    <p >{{agency?.address?.firstLine}}, {{agency?.address?.town}}, {{agency?.address?.postcode}}</p>
+                </div>
+                <!-- Container 9 -->
+                <div class="col-9  ">
+                    <div class="row border">
+                        <div class="col-12">
+                            <p class="text-muted mb-0"><br><br><br></p>
+                        </div>
+                        <div class="col-12 ">
+                            <div class="row">
+                                <div class="col-3 border">
+                                    <p class="text-muted mb-0 ">NI Number</p>
+                                    <p >{{application?.insuaranceNum}}</p>
+                                </div>
+                                <div class="col-3 border"></div>
+                                <div class="col-3 border"></div>
+                                <div class="col-3 border"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Container 4 -->
+            <div class="row border">
+                <!-- Container 10 -->
+                <div class="col-7  text-left border">
+                    <div class="row border-bottom ">
+                        <div class="col-5 m-auto">
+                            <p class="text-muted  m-1">Total EARNINGS</p>
+                        </div>
+                    </div>
+                    <table class="table table-striped mb-0 styled-table text-center">
+
+                        <tbody>
+                        <tr class="text-center">
+                            <td class="text-muted"><b>Shift Id</b></td>
+                            <td class="text-muted"><b>Date</b></td>
+                            <td class="text-muted"><b>Total Hrs/Units</b></td>
+                            <td class="text-muted"><b>Total &pound;</b></td>
+                        </tr>
+                          <tr *ngFor="let p of payAdviceShifts" >
+                            <td>{{p.shiftId}}</td>
+                            <td>{{p.startDate}}</td>
+                            <td>{{p.num?.toFixed(2)}}</td>
+                            <td>{{p.tot?.toFixed(2)}}</td>
+                          </tr>
+                          <tr >
+                            <td></td>
+                            <td></td>
+                            <td>Gross Pay &pound;</td>
+                            <td>{{payAdvice?.totalAmount}}</td>
+                          </tr>
+                        </tbody>
+                    </table>
+                    <div class="row border-bottom ">
+                        <div class="col-5 m-auto">
+                            <p class="text-muted  m-1">Expenses Claimed</p>
+                        </div>
+                    </div>
+
+                    <div>
+                      <table class="table table-striped mb-0 styled-table text-center">
+
+                        <tbody>
+                          <tr class="text-center">
+                            <td class="text-muted"><b>Shift Id</b></td>
+                            <td class="text-muted"><b>DESCRIPTION</b></td>
+                            <td class="text-muted"><b>Total Hrs/Units</b></td>
+                            <td class="text-muted"><b>Total &pound;</b></td>
+                        </tr>
+                          <tr *ngFor="let p of payAdvice.shiftExpenseClaims" >
+                            <td>{{p.shiftId}}</td>
+                            <td>{{p.description}}</td>
+                            <td>{{(p.amount/p.rate).toFixed(2)}}</td>
+                            <td>{{p.amount.toFixed(2)}}</td>
+                          </tr>
+                          <tr >
+                            <td></td>
+                            <td></td>
+                            <td>Total &pound;</td>
+                            <td>{{claimsTotal}}</td>
+                          </tr>
+                          <tr >
+                            <td></td>
+                            <td></td>
+                            <td>GROSS Total &pound;</td>
+                            <td>{{payAdvice?.totalAmount+claimsTotal}}</td>
+                          </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                <!-- Container 11 -->
+                <div class="col-5  text-left border">
+                    <div class="row border-bottom">
+                        <p class="text-muted m-1">Year To Date Summary</p>
+                    </div>
+
+                    <table class="my-1">
+                        <!-- <tr>
+                            <td [width]="300">TAX PERIOD</td>
+                            <td class="text-muted">5</td>
+                        </tr> -->
+                        <tr>
+                            <td>Gross Pay &pound;</td>
+                            <td class="text-muted">{{payAdvice?.workerGross}}</td>
+                        </tr>
+                        <!-- <tr>
+                            <td>TAX PAID</td>
+                            <td class="text-muted">580</td>
+                        </tr> -->
+                        <tr>
+                            <td>OTHER PAY &pound;</td>
+                            <td class="text-muted">0</td>
+                        </tr>
+                        <!-- <tr>
+                            <td>PENSION &pound;</td>
+                            <td class="text-muted">5</td>
+                        </tr> -->
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+
+      <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 mt-4 text-left">
+              <h3 class="text-muted">Pay Advice Summary</h3>
+            </div>
+        </div>
+        <table class="table table-striped mb-0 styled-table text-center">
+            <thead>
+              <tr class="text-center">
+                <th><b>Auth. Shift Id</b></th>
+                <th><b>Shift Date</b></th>
+                <th><b>Directorate Name</b></th>
+                <th><b>Total Hrs/Units</b></th>
+                <th><b>Rate &pound;</b></th>
+                <th><b>Total &pound;</b></th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr *ngFor="let p of payAdvice?.payAdviceItemResult" >
+                <td>{{p.shiftId}}</td>
+                <td>{{p.startDate}}</td>
+                <td>{{p.directorate}}</td>
+                <td>{{p.numberOfHoursWorked?.toFixed(2)}}</td>
+                <td>{{p.rate}}</td>
+                <td>{{p.total}}</td>
+              </tr>
+              <tr *ngFor="let p of payAdvice.shiftExpenseClaims" >
+                <td>{{p.shiftId}}</td>
+                <td></td>
+                <td>(Claim) {{p.description}}</td>
+                <td>{{(p.amount/p.rate).toFixed(2)}}</td>
+                <td>{{p.rate}}/{{p.agencyExpenseRate.expenseRate.unit}}</td>
+                <td>{{p.amount.toFixed(2)}}</td>
+              </tr>
+            </tbody>
+        </table>
+        <section class="pagination-container">
+        <div class="container-fluid">
+            <div class="row m-0">
+            </div>
+        </div>
+        </section>
+      </div>
+
+
+      <!-- <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 mt-4 text-left">
+              <h3 class="text-muted">Expenses Claimed Summary</h3>
+            </div>
+        </div>
+        <table class="table table-striped mb-0 styled-table text-center">
+            <thead>
+              <tr class="text-center">
+                <th><b>Auth. Shift Id</b></th>
+                <th><b>Shift Date</b></th>
+                <th><b>DESCRIPTION</b></th>
+                <th><b>Total Units</b></th>
+                <th><b>Rate &pound;</b></th>
+                <th><b>Total &pound;</b></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr >
+                <td>211</td>
+                <td>04/11/2022</td>
+                <td>Overtime</td>
+                <td>9</td>
+                <td>10</td>
+                <td>90</td>
+              </tr>
+              <tr >
+                <td>211</td>
+                <td>04/11/2022</td>
+                <td>Accomodation</td>
+                <td>9</td>
+                <td>10</td>
+                <td>90</td>
+              </tr>
+              <tr >
+                <td>211</td>
+                <td>04/11/2022</td>
+                <td>Milage</td>
+                <td>9</td>
+                <td>10</td>
+                <td>90</td>
+              </tr>
+            </tbody>
+        </table>
+        <section class="pagination-container">
+        <div class="container-fluid">
+            <div class="row m-0">
+            </div>
+        </div>
+        </section>
+      </div> -->
+    </section>
+  </main>
+
+
+
+
+
+
+

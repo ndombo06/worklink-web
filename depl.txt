@@ -1,0 +1,4 @@
+INSERT INTO `worklink_users`.`role` (`id`, `name`) VALUES ('102', 'ROLE_DEPUTY');
+INSERT INTO `worklink_users`.`permission` (`id`, `authority`, `description`) VALUES ('89', 'DEPUTY_USER', 'DEPUTY_USER');
+INSERT INTO `worklink_users`.`permission_role` (`role_id`, `permission_id`) VALUES ('102', '89');
+Make username non null in worker

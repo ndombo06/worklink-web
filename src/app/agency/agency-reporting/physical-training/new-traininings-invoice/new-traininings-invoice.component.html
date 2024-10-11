@@ -1,0 +1,398 @@
+<main class="mt-5">
+
+    <!-- header -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+            <h3>Create Agency Invoices</h3>
+            <h4 class="text-muted">Authorised Trainings</h4>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+            <!-- <button class="btn btn-success" (click)="debitNotesPage()">
+                <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create Debit Note
+            </button> -->
+          </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <section class="content mt-4">
+        <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 col-sm-6 col-md-2 text-right pt-2">
+                <span class="text-black-50">Filters</span>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-left">
+                <select name="" (change)="selectClient($event); clearTicks()" class="form-control">
+                  <option value="" selected disabled>Select Agency</option>
+                  <option *ngFor="let c of agencies;" value="{{c.agencyId}}">{{c.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-left">
+                <select name="" class="form-control" [(ngModel)]="directorateFilter" (click)="clearTicks()">
+                  <option value="" selected >Select Training</option>
+                  <option *ngFor="let d of trainings;" value="{{d.name}}">{{d.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 text-left">
+                <div class="input-group">
+                  <input type="date" class="form-control" [(ngModel)]="startDateFilter">
+                  <input type="date" class="form-control" [(ngModel)]="endDateFilter">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container-fluid mt-4">
+            <table class="table table-striped mb-0 styled-table text-center">
+              <thead class="">
+                  <tr class="text-center">
+                      <th>Ref</th>
+                      <th>Date</th>
+                      <th>Time</th>
+                      <th>Training Name</th>
+                      <th *ngIf="!('IS_TRAINER'| permission)" >Trainer</th>
+                      <th>Location</th>
+                      <th>Actions</th>
+                  </tr>
+              </thead>
+              <tbody>
+
+                  <tr *ngFor="let s of trainings">
+                      <td>{{s.id}}</td>
+                      <td>{{s.startDateTime.split(" ")[0]}}</td>
+                      <td>{{s.startDateTime.split(" ")[1]}} - {{s.endDateTime.split(" ")[1]}}</td>
+                      <td>{{s.trainingName}}</td>
+                      <td *ngIf="!('IS_TRAINER'| permission)">{{s.trainerName}}</td>
+                      <td>{{s.shiftLocationName  }}</td>
+                      <td>
+                          <span class="mr-3 text-primary-custom pointer"  (click)="viewDetails(s, infoNew)">
+                              <i class="fa fa-eye" title="view"></i>
+                          </span>
+
+                          <input type="checkbox" name="" id="shift-{{s.id}}" (change)="selectShift(s.id)">
+                      </td>
+                  </tr>
+              </tbody>
+            </table>
+            <section class="pagination-container" *ngIf="trainings">
+              <div class="container-fluid">
+                <div class="row m-0">
+                  <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                    Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-4 text-right">
+                    <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                      <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                    </button>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                    <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                      Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+
+          </div>
+          <div class="container-fluid mt-4">
+            <div class="text-right w-100">
+                <button class="btn btn-sm btn-success" (click)="openModal(addNew)">
+                    <i class="fa fa-plus-circle"></i> &nbsp; Create Invoices
+                </button>
+            </div>
+          </div>
+    </section>
+
+    <!-- Modals -->
+    <ng-template class="modal fade" #addNew let-modal>
+      <div class="">
+          <div class="modal-header bg-main text-white">
+              <h5 class="modal-title text-center w-100">Create Invoice</h5>
+              <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+                <span aria-hidden="true">&times;</span>
+              </span>
+          </div>
+          <div class="modal-body">
+              <div class="bg-modal card-body">
+                  <div class="">
+                    <form>
+                      <div class="bg-modal card-body">
+                        <div class="container-fluid">
+                          <div class="row">
+                            <div class="col-12">
+                              <i class="bi bi-info-circle"></i>
+                              <span class="ml-2">You selected {{selectedShifts.length}} shifts.</span>
+                              <hr class="bg-black mt-0">
+                            </div>
+                            <div class="col-12">
+                            <p>Due Date</p>
+                              <div class="input-group mb-4">
+                                <input type="date" name="payDate" class="form-control" [(ngModel)]="payDate" required>
+                              </div>
+                            </div>
+                            <div class="col-12">
+                            <p>Notes</p>
+                              <div class="input-group mb-4">
+                                <!-- <input type="text" maxlength="255" name="payDate" class="form-control" [(ngModel)]="payDate" required> -->
+                                <textarea  name="notes" [(ngModel)]="notes" class="w-100"></textarea>
+                              </div>
+                            </div>
+                            <!-- <div class="col-12">
+                              <div class="input-group mb-4">
+                                Send to billing email?
+                                &nbsp;&nbsp; Yes
+                                <input type="checkbox" name="email" [(ngModel)]="email" style="width:50px" required>
+                              </div>
+                            </div> -->
+                            <!-- <div class="col-12">
+                              <div class="form-group">
+                                <input type="date" formControlName="dueDate" class="form-control">
+                              </div>
+                            </div>
+                            <div class="col-12">
+                              <div class="form-group">
+                                <textarea formControlName="notes" placeholder="Type notes here..." cols="30" rows="7" class="form-control"></textarea>
+                              </div>
+                            </div> -->
+                          </div>
+                        </div>
+                      </div>
+                      <div align="right" class="mt-3">
+                        <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                            Cancel
+                        </button>
+                        <button type="button" (click)="createNotes()" class="btn btn-sm btn-success">
+                            Create Invoice<span *ngIf="selectedShifts.length > 1">S</span>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </ng-template>
+
+
+
+            <!-- Modals -->
+            <ng-template class="modal fade" #authorizeModal let-modal>
+              <div class="">
+                  <div class="modal-header bg-main text-white">
+                      <h5 class="modal-title text-center w-100">View BOOKING</h5>
+                      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+                        <span aria-hidden="true">&times;</span>
+                      </span>
+                  </div>
+                  <div class="modal-body">
+                    <app-approve-training
+                    [trainingId]  =    "selectedBooking"
+                    ></app-approve-training>
+                  </div>
+              </div>
+            </ng-template>
+
+
+            <ng-template class="modal fade" #infoNew let-modal>
+              <div class="">
+                  <div class="modal-header bg-main text-white">
+                      <h5 class="modal-title text-center w-100">View Training Session</h5>
+                      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+                        <span aria-hidden="true">&times;</span>
+                      </span>
+                  </div>
+                  <div class="modal-body">
+                      <div class="bg-modal card-body">
+                          <div class="container">
+                            <div class="row">
+
+                              <div class="col-12 col-md-6  ">
+                                <p class="text">
+                                  Training Name<br>
+                                  <input type="text" maxlength="255" value="{{trainingInfo.trainingName}}" class="form-control" disabled>
+                                  <!-- <b class="d-block ">Fire Safety</b> -->
+                                </p>
+                                <p class="text">
+                                  LOCATION<br>
+                                  <input type="text" maxlength="255" value="{{trainingInfo.shiftLocationName}}" class="form-control" disabled>
+                                  <!-- <b class="d-block ">{{trainingInfo.trainingDate}}</b> -->
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+                                <p class="text">
+                                  START Date<br>
+                                  <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.startDateTime.split(' ')[0]}}" class="form-control" disabled>
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+                                <p class="text">
+                                  END Date<br>
+                                  <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.endDateTime.split(' ')[0]}}" class="form-control" disabled>
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+                                <p class="text">
+                                  Break Time<br>
+                                  <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.breakTime}}mins" class="form-control" disabled>
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+
+                              </div>
+
+                              <div class="col-12 col-md-6 mt-3 mt-md-0  ">
+                                <p class="text">
+                                  TRAINER<br>
+                                  <!-- <b class="d-block ">{{trainingInfo.trainingLocation}}</b> -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.trainerName}}" class="form-control" disabled>
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+                                <p class="text">
+                                  Post Code<br>
+                                  <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.postCode}}" class="form-control" disabled>
+                                  <!-- <b class="d-block "></b> -->
+                                </p>
+
+
+
+
+                                  <p class="text">
+                                    Start Time<br>
+                                    <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                    <input type="text" maxlength="255" value="{{trainingInfo.startDateTime.split(' ')[1]}}" class="form-control" disabled>
+                                    <!-- <b class="d-block "></b> -->
+                                  </p>
+                                  <p class="text">
+                                    End Time<br>
+                                    <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                    <input type="text" maxlength="255" value="{{trainingInfo.endDateTime.split(' ')[1]}}" class="form-control" disabled>
+                                    <!-- <b class="d-block "></b> -->
+                                  </p>
+
+
+
+
+                              </div>
+                              <div class="col-12">
+                                <hr>
+                              </div>
+
+                              <section  class="row col-12 mt-md-0  ">
+                                <div class="col-4">
+                                  <p class="text">
+                                    Cost Per Trainee<br>
+                                    <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                    <input type="text" maxlength="255" value="£{{trainingInfo.trainingCost}}" class="form-control" disabled>
+                                    <!-- <b class="d-block "></b> -->
+                                  </p>
+                                </div>
+                                <div class="col-4">
+                                  <p class="text">
+                                    PAYER<br>
+                                    <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                    <input type="text" maxlength="255" value="{{trainingInfo.isAgencyPaying?'Agency':'Trainee'}}" class="form-control" disabled>
+                                    <!-- <b class="d-block "></b> -->
+                                  </p>
+                                </div>
+                                <div class="col-4">
+                                  <p class="text">
+                                    REMAINING VACANCIES<br>
+                                    <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+                                    <input type="text" maxlength="255" value="{{trainingInfo.vacancies}}" disabled class="form-control" disabled>
+                                    <!-- <b class="d-block "></b> -->
+                                  </p>
+                                </div>
+
+                                <div class="col-12">
+                                  Training Notes<br>
+                                  <hr>
+                                </div>
+
+                                <div class="col-12 bg-white">
+                                  <!-- {{trainingInfo.notes}} -->
+                                  <input type="text" maxlength="255" value="{{trainingInfo.notes}}" class="form-control" disabled>
+
+                                </div>
+                              </section>
+
+
+
+
+                              <div class="col-12">
+                                <hr>
+                              </div>
+
+                              <section  class="row col-12 mt-1 ">
+                                <div class="col-12">
+                                  <h3>BOOKINGS</h3>
+                                  <p class="text">
+                                    <!-- Total Vacancies: {{trainingInfo.vacancies+bookings?.length}} -->
+                                  </p>
+                                  <p class="text">
+                                    Remaining Vacancies: {{trainingInfo.vacancies}}
+                                  </p>
+                                </div>
+                                <div class="col-12">
+                                  <hr>
+                                </div>
+
+
+
+                                <table class="table table-striped mb-0 styled-table text-center">
+                                  <thead class="">
+                                      <tr class="text-center">
+                                          <th>Trainee</th>
+                                          <th>Status</th>
+                                          <th *ngIf="userType=='agency'&&('IS_TRAINER'|permission)">Agency</th>
+                                          <th  style="border-radius: 0px;" >Action</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody>
+                                      <tr *ngFor="let s of trainingInfo.bookings">
+                                          <td >{{s.workerName}}</td>
+
+
+                                          <td *ngIf="('IS_TRAINER'| permission)"  >{{s.trainingStatus}}</td>
+
+                                          <td *ngIf="!('IS_TRAINER'| permission)" >
+                                            <p *ngIf="s.trainingStatus!='WAITING_APPROVAL'">
+                                              {{s.trainingStatus}}
+                                            </p>
+
+                                            <div *ngIf="s.trainingStatus=='WAITING_APPROVAL'" class="row">
+                                              <div class="input-group col-6" style="justify-content: right;">
+                                                <button (click)="approveBooking(s.id)" class="btn btn-success" >Accept</button>
+                                              </div>
+                                              <div class="input-group col-6">
+                                                <button (click)="rejectBooking(s.id)" class="btn btn-danger">REJECT</button>
+                                              </div>
+                                            </div>
+                                          </td>
+
+
+
+
+                                          <td *ngIf="userType=='agency'&&('IS_TRAINER'|permission)">{{s.agencyName  }}</td>
+                                          <td  (click)="openAuthorizeModal(authorizeModal,s.id)">
+                                              <span class="mr-3 text-primary-custom pointer"  >
+                                                <i class="fa fa-eye" title="view"></i>
+                                              </span>
+                                          </td>
+                                      </tr>
+                                  </tbody>
+                                </table>
+                              </section>
+
+
+
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              </ng-template>
+
+
+
+</main>

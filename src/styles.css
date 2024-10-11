@@ -1,0 +1,175 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+@font-face {
+    font-family: "roboto_regular";
+    src: url("./assets/fonts/roboto/Roboto-Regular.ttf");
+}
+
+html, body {
+    font-family: roboto_regular !important;
+}
+
+table tr:hover{
+  background-color: #04469c24 !important;
+}
+
+button {
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: .1rem .7rem !important;
+  font-size: 14px !important;
+  border-radius: .25rem !important;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.booked-class {
+  background: #04459C !important;
+  border-radius: 100%;
+}
+.unavailable-class {
+  background: rgb(233, 74, 69) !important;
+  border-radius: 100%;
+}
+.available-class {
+  background: rgb(235, 232, 232) !important;
+  border-radius: 100%;
+}
+
+.tab-content-info {
+  display: flex;
+  overflow: scroll;
+}
+
+.logo-sm{
+    max-width: 100%;
+    max-height: 122px;
+}
+.logo-md{
+  max-width: 100%;
+  max-height: 222px;
+}
+.guest-back{
+  background-image: url("./assets/images/guest_back.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.mat-calendar-body-selected {
+  background-color: #04459C !important;
+  color: #fff;
+}
+
+.modal-body {
+  background-color: #fff;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+a{
+  cursor: pointer;
+}
+
+.modal-header {
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+/*
+.sidebar{
+  width: 14rem !important;
+}
+.sideFixed{
+   position: fixed;
+   z-index: 9999;
+}
+
+
+@media (min-width: 768px){
+.mainMargin {
+    margin-left: 230px
+}
+.toggled{
+  width: 14rem !important;
+}
+.sidebar{
+  width: 14rem !important;
+}
+}
+
+
+
+@media (max-width: 76px){
+  .mainMargin {
+      margin-left: 0px
+  }
+  .toggled{
+    width: 14rem !important;
+  }
+  .sidebar{
+    width: 14rem !important;
+  }
+  } */
+
+
+  .text-primary-custom {
+    color: #04459C !important ;
+  }
+
+  .text-danger-custom {
+    color: #FF008C!important;
+}
+
+
+.bg-danger-custom {
+  background-color: #FF008C!important;
+}
+
+.text-bold{
+  font-weight: bold;
+}
+
+
+@media print {
+  div.hideMePrint {
+    display:none !important;
+  }
+  div.showMePrint {
+    display:flex !important;
+  }
+}
+
+
+
+.mat-slider.mat-accent .mat-slider-track-fill, .mat-slider.mat-accent .mat-slider-thumb, .mat-slider.mat-accent .mat-slider-thumb-label {
+  background-color: #194499 !important;
+}
+
+mat-slider {
+  width: 300px;
+}
+
+
+.rounded-tab{
+  border-radius: 14px !important;
+}
+
+
+.text-primary-custom{
+  color: #04459C !important
+}
+
+.bg-primary-accent{
+  background-color: #e6f0ff;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}

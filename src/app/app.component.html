@@ -1,0 +1,7 @@
+<p class="skipnav"><a [routerLink]="[currentUrl]" [fragment]="'content'" (click)='skipToMainContent()' translate>Skip to main content</a></p>
+<!-- <a class="skip-link"  >Skip to Main Content </a> -->
+
+<router-outlet></router-outlet>
+<ngx-loading-bar color="#d6dded" class="hideMePrint" height="5px" includeSpinner="false"></ngx-loading-bar>
+
+<router-outlet (activate)="GoBackToTop()"></router-outlet>

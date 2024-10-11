@@ -1,0 +1,67 @@
+<main class="mt-5">
+
+    <!-- Header part -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+            <h3>Settings</h3>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- content -->
+      <section class="content mt-4">
+          <div class="container-fluid">
+            <div class="row my-2">
+                <div class="col-4">
+                    <button class="btn w-100 {{selectedTab == 'account' ? 'btn-success' : ''}}" (click)="changeSelection('account')">
+                        Account Details
+                    </button>
+                </div>
+                <div class="col-4">
+                    <button class="btn w-100 {{selectedTab == 'vat' ? 'btn-success' : ''}}" (click)="changeSelection('vat')">
+                       Vat Settings
+                    </button>
+                </div>
+                <div class="col-4">
+                    <button class="btn w-100 {{selectedTab == 'trainings' ? 'btn-success' : ''}}" (click)="changeSelection('trainings')">
+                       Trainings
+                    </button>
+                </div>
+                <!--div class="col-3">
+                    <button class="btn {{selectedTab == 'hmrc' ? 'btn-success' : ''}}" (click)="changeSelection('hmrc')">
+                        HMRC Settings
+                    </button>
+                </div-->
+                <!--div class="col-3">
+                    <button class="btn {{selectedTab == 'policy' ? 'btn-success' : ''}}" (click)="changeSelection('policy')">
+                        Privacy Policy
+                    </button>
+                </div-->
+            </div>
+            <div class="border border-default overflow-auto settings-container bg-custom-beige">
+                <div class="m-2">
+                    <div *ngIf="selectedTab == 'account'">
+                        <app-config-account></app-config-account>
+                    </div>
+                    <div *ngIf="selectedTab == 'vat'">
+                        <app-vat></app-vat>
+                    </div>
+                    <div *ngIf="selectedTab == 'hmrc'">
+                        <app-hmrc-settings></app-hmrc-settings>
+                    </div>
+                    <div *ngIf="selectedTab == 'trainings'">
+                        <app-training-settings></app-training-settings>
+                    </div>
+                    <!--div *ngIf="selectedTab == 'policy'">
+                        <app-privacy-policy></app-privacy-policy>
+                    </div-->
+                </div>
+            </div>
+          </div>
+      </section>
+
+</main>

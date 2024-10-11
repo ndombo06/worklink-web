@@ -1,0 +1,190 @@
+
+
+<div *ngIf="!showDetail">
+    <div class="container-fluid mt-2 mb-2">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-2 text-right pt-2">
+          <span class="text-black-50">Filters</span>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4 text-left mt-2 mt-md-0">
+          <div class="input-group">
+            <input type="date" class="form-control" >
+          </div>
+        </div>
+        <!-- <div class="col-12 col-sm-12 col-md-2 text-left ">
+          <div class="input-group">
+            <p (click)="clearFilters()" class="btn">Clear</p>
+          </div>
+        </div> -->
+      </div>
+    </div>
+
+    <table class="table table-striped mb-0 styled-table text-left">
+      <thead class="">
+          <tr class="text-left">
+            <th>Due Date</th>
+            <!--th>Debit Note No</th-->
+            <!--th>NO OF BILLED SHIFTS</th-->
+            <th>Total Hrs/Units</th>
+            <th>Invoiced Amount $</th>
+            <th></th>
+            <th>Status</th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let s of clientInvoiceCreditNotes ;">
+              <td>{{s.dueDate}}</td>
+              <!--td>{{s.dabitNoteNo}}</td-->
+              <!--td>{{s.noOfBilledShift}}</td-->
+              <td>{{s.totalHrs}}</td>
+              <td>{{s.invoiceAmount}}</td>
+              <td>
+                <span class="mr-3 text-primary-custom pointer" *ngIf="userType != 'client'" (click)="loadInvoice(s.id)">
+                  <i class="fa fa-eye" title="view"></i>
+                </span>
+              </td>
+              <td >
+                <span class="badge badge-success" *ngIf="s.status == 'PAID'">PAID</span>
+                <span class="badge badge-danger font-9" *ngIf="s.status != 'PAID'">Unpaid</span>
+              </td>
+          </tr>
+      </tbody>
+    </table>
+    <section class="pagination-container" *ngIf="clientInvoiceCreditNotes">
+      <div class="container-fluid">
+        <div class="row m-0">
+          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+            Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 text-right">
+            <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+              <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+            </button>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+            <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+              Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="details" *ngIf="showDetail">
+    <!-- <span (click)="togelDetail()" >
+      Back
+    </span> -->
+
+    <button class="btn btn-danger btn-sm mr-3" (click)="togelDetail()">
+       BACK
+    </button>
+
+    <div class="container-fluid mt-2">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 text-left">
+          <h3>Invoice</h3>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-2 mb-2">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-2">
+          <span class="text-black-50">Bill To</span><br>
+          {{invoiceCreditNoteDetail.billTo}}
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4"></div>
+
+        <div class="col-12 col-sm-6 col-md-2">
+          <span class="text-black-50">Bill From</span><br>
+          {{invoiceCreditNoteDetail.billFrom}}
+        </div>
+        <div class="col-12 col-sm-12 col-md-4">
+          Debit Note : {{invoiceCreditNoteDetail.debitNote}}
+          <br>
+          Issue Date : {{invoiceCreditNoteDetail.issueDate}}
+          <br>
+          Due Date : {{invoiceCreditNoteDetail.dueDate}}
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-striped mb-0 styled-table text-center">
+      <thead class="">
+          <tr class="text-center">
+            <th>Shift Id</th>
+            <th>Shift Date</th>
+            <th>Flexi-Worker</th>
+            <th>Directorate</th>
+            <th>Assignment Code</th>
+            <th>Time</th>
+            <th>Shift Type</th>
+            <th>Units</th>
+            <th>Rate</th>
+            <th>Total</th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let s of invoiceCreditNoteDetail.shifts;">
+              <td>{{s.id}}</td>
+              <td>{{s.shiftDate}}</td>
+              <td>{{s.flexiworker}}</td>
+              <td>{{s.directorate}}</td>
+              <td>{{s.assignmentcode}}</td>
+              <td>{{s.time}}</td>
+              <td>{{s.shifttype}}</td>
+              <td>{{s.units}}</td>
+              <td>{{s.rate}}</td>
+              <td>{{s.total}}</td>
+          </tr>
+      </tbody>
+    </table>
+    <section class="pagination-container">
+      <div class="container-fluid">
+        <div class="row m-0">
+          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+           </div>
+          <div class="col-12 col-sm-6 col-md-4 text-right">
+
+          </div>
+          <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+           </div>
+        </div>
+      </div>
+    </section>
+    <div class="text-right hideMePrint">
+        <button class="btn btn-success my-2 ml-auto " onclick="window.print();  ">
+          Download
+        </button>
+      </div>
+
+  </div>
+
+
+
+
+
+
+    <!-- Modals -->
+
+  <ng-template class="modal fade" #infoNew let-modal>
+    <div class="">
+        <div class="modal-header bg-main text-white">
+            <h5 class="modal-title text-center w-100">View Shift</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+              <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="bg-modal card-body">
+                <div class="container">
+                  <div class="row">
+
+
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </ng-template>

@@ -1,0 +1,97 @@
+<main class="mt-5">
+
+    <!-- header -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-5 text-left ">
+            <h3>MyWorklink Billing</h3>
+            <!-- <h4 class="text-muted">Debit Notes Listing</h4> -->
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+            <button class="btn btn-success" (click)="debitNotesPage()">
+                <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create Debit Note
+            </button>
+          </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <section class="content mt-4">
+        <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 col-sm-6 col-md-3 text-left  pt-2">
+                <span class="text-black-50">Filters</span>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 ">
+                <select name="" (change)="handleSelected($event)" class="form-control">
+                  <option value="" selected disabled>Select Service Provider</option>
+                  <option *ngFor="let a of agencies;" value="{{a.agencyId}}">{{a.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-md-6 ">
+                <div class="input-group">
+                  <input type="date" class="form-control">
+                  <input type="date" class="form-control">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container-fluid mt-4">
+            <table class="table table-striped mb-0 styled-table text-left">
+              <thead>
+                <tr class="text-left">
+                  <th>Debit Note<br>No.</th>
+                  <th>Issue Date</th>
+                  <!-- <th>Agency Name</th> -->
+                  <th>Units</th>
+                  <!-- <th>Rate &#163;</th> -->
+                  <th>Charge &#163;</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let d of debitNotes;">
+                  <td>{{d.id}}</td>
+                  <td>{{d.invoiceDate}}</td>
+                  <!-- <td>{{d.agencyName}}</td> -->
+                  <td>{{(d.totalAmount / (d.invoiceItemResult[0].rate))?.toFixed(2) }}</td>
+                  <!-- <td>{{d.invoiceItemResult[0].rate}}</td> -->
+                  <td>{{(d.totalAmount-d?.discount)?.toFixed(2)}}</td>
+                  <td>
+                     {{d.invoiceStatus}}
+                  </td>
+                  <td>
+                    <span class="text-primary-custom mr-2 pointer" (click)="invoicePage(d.id)">
+                        <i class="fa fa-eye" title="view"></i>
+                    </span>
+                    <span class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="deleteAdminInvoice(d.id)">
+                      <i class="fa fa-trash-alt" title="delete"></i>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <section class="pagination-container" *ngIf="debitNotes">
+              <div class="container-fluid">
+                <div class="row m-0">
+                  <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                    Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-4 text-right">
+                    <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                      <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                    </button>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                    <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                      Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+    </section>
+
+</main>

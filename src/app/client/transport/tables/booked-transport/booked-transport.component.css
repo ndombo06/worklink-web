@@ -1,0 +1,5 @@
+.myNotes {
+    height: 20vh;
+    border-radius: 15px;
+    overflow-y: auto;
+}

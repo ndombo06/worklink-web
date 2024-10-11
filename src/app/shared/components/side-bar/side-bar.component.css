@@ -1,0 +1,13 @@
+.sidebar {
+    background-image: linear-gradient(#04459C, #1b60b9);
+}
+
+@media print {
+  ul.hideMePrint {
+    display:none !important;
+  }
+}
+
+.collapse-inner {
+  background: #04459C;
+}

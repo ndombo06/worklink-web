@@ -1,0 +1,778 @@
+<div class="table   text-center">
+  <div class="text-center">
+    <!--th><b>ROLES</b></th-->
+    <div class="tabcontent">
+      <div *ngIf="showing=='agencies'" class="form-group col-12 col-sm-12 col-md-12 my-4 ">
+        <select class="form-control" [(ngModel)]="providerType" (change)="getRoles()">
+            <option value="AGENCY">Agency</option>
+            <option value="TRAINER">Trainer</option>
+            <option value="TRANSPORTER">Transport</option>
+        </select>
+     </div>
+
+
+      <table class="table table-striped mb-0 styled-table text-center">
+          <thead >
+              <tr class="text-center">
+                  <th class="" style="border-radius: 0%;">User Role</th>
+                  <th class="" style="border-radius: 0%;">Actions</th>
+              </tr>
+          </thead>
+          <tbody>
+                <tr  *ngFor="let r of roles;" >
+                    <td><b>{{getName(r.name)}}</b></td>
+                    <td>
+                        <span class="mr-3 text-primary-custom pointer">
+                         <i class="fa fa-eye" title="view" title="View user roles and permissions"(click)="openModal2(view,r)"></i>
+                        </span>
+                        <span class="text-danger-custom pointer ml-2"  >
+                          <i class="fa fa-pencil-alt" title="edit" title="Edit user roles and permissions" (click)="openModal2(newRole, r)" ></i>
+                        </span>
+                    </td>
+                </tr>
+          </tbody>
+      </table>
+      <div align="right" class="mt-2">
+        <button type="button" class="btn btn-sm btn-success btn-sm mr-7" (click)="openModal(newRole)">
+            Add New Role
+        </button>
+      </div>
+</div>
+
+
+    <!--th><b>Actions</b></th-->
+</div>
+<div>
+  <div *ngFor="let p of ">
+    <div>{{p.roles}}</div>
+
+    <div>
+      <a routerLink="/admin/roles&permissions/agencies/" >
+        <!--mat-icon color="blue" class="mat-18 text-primary-custom">visibility</mat-icon-->
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- modals -->
+<ng-template class="modal fade" #newRole let-modal>
+  <div class="">
+      <div class="modal-body">
+
+            <div class="bg-modal card-body">
+              <div class="col-sm-12 col-md-6">
+                <div class="form-group">
+                    <span class="text-muted">User Role Name</span>
+                    <input *ngIf="selectedRole.id==null" type="text" maxlength="255" placeholder="Role Name" class="form-control" [(ngModel)]="newRoleName" >
+                    <input *ngIf="selectedRole.id!=null" type="text" maxlength="255" placeholder="Role Name"disabled class="form-control" value="{{getName(selectedRole.name)}}" >
+                </div>
+            </div>
+              <div class="container-fluid">
+                PERMISIONS
+                <div class="row m-2">
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Shifts</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>Shifts</td>
+
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(26)"  type="checkbox" value="26" > </td>
+                        <td><input (click)="updatePermissions($event,26)"   [checked]="checkRole(27)"  type="checkbox" value="27" > </td>
+                      </tr>
+                      <tr>
+                       <td>Shifts Location</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(18)"  type="checkbox" value="18" > </td>
+                        <td><input (click)="updatePermissions($event,18 )"   [checked]="checkRole(19)"  type="checkbox" value="19" > </td>
+                      </tr>
+                      <tr>
+                      <td>Shifts Directorates</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(14)"  type="checkbox" value="14" > </td>
+                        <td><input (click)="updatePermissions($event,14)"   [checked]="checkRole(15)"  type="checkbox" value="15" > </td>
+                      </tr>
+                      <tr>
+                        <td>Shift Types</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(30)"  type="checkbox" value="30" > </td>
+                        <td><input (click)="updatePermissions($event, 30)"   [checked]="checkRole(31)"  type="checkbox" value="31" > </td>
+                      </tr>
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Reports</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>Agency Reports</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(46)"  type="checkbox" value="46" > </td>
+                        <td><input (click)="updatePermissions($event,46)"   [checked]="checkRole(47)"  type="checkbox" value="47" > </td>
+                      </tr>
+                      <tr>
+                       <td>Client Reports</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(48)"  type="checkbox" value="48" > </td>
+                        <td><input (click)="updatePermissions($event, 48)"   [checked]="checkRole(49)"  type="checkbox" value="49" > </td>
+                      </tr>
+                      <tr>
+                      <td>Flexi-Worker Reports</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(50)"  type="checkbox" value="50" > </td>
+                        <td><input (click)="updatePermissions($event, 50)"   [checked]="checkRole(51)"  type="checkbox" value="51" > </td>
+                      </tr>
+                      <!--tr>
+                        <td>Shift Reports </td>
+                        <td><input (click)="updatePermissions($event, 27)"   [checked]="checkRole(26)"  type="checkbox" value="" > </td>
+                        <td><input (click)="updatePermissions($event, 27)"   [checked]="checkRole(26)"  type="checkbox" value="" > </td>
+                      </tr-->
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Rates & Code</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>Assignment Code & Rate</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(40)"  type="checkbox" value="40" > </td>
+                        <td><input (click)="updatePermissions($event, 40)"   [checked]="checkRole(39)"  type="checkbox" value="39" > </td>
+                      </tr>
+                      <tr>
+                       <td>Charge Rates</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(53)"  type="checkbox" value="53" > </td>
+                        <td><input (click)="updatePermissions($event, 53)"   [checked]="checkRole(54)"  type="checkbox" value="54" > </td>
+                      </tr>
+                      <tr>
+                      <td>Expenses Rates</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(55)"  type="checkbox" value="56" > </td>
+                        <td><input (click)="updatePermissions($event, 56)"   [checked]="checkRole(56)"  type="checkbox" value="55" > </td>
+                      </tr>
+                     </table>
+                  </div>
+                </div>
+                <div class="row m-2">
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Billing</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>Worklink Billing</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(57)"  type="checkbox" value="57" > </td>
+                        <td><input (click)="updatePermissions($event, 57)"   [checked]="checkRole(58)"  type="checkbox" value="58" > </td>
+                      </tr>
+                      <tr>
+                        <td>Client Billing</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(83)"  type="checkbox" value="83" > </td>
+                        <td><input (click)="updatePermissions($event, 83)"   [checked]="checkRole(84)"  type="checkbox" value="84" > </td>
+                      </tr>
+                      <tr>
+                        <td>Training Billing</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(87)"  type="checkbox" value="87" > </td>
+                        <td><input (click)="updatePermissions($event, 87)"   [checked]="checkRole(88)"  type="checkbox" value="88" > </td>
+                      </tr>
+                      <tr>
+                        <td>Transport Billing</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(85)"  type="checkbox" value="85" > </td>
+                        <td><input (click)="updatePermissions($event, 85)"   [checked]="checkRole(86)"  type="checkbox" value="86" > </td>
+                      </tr>
+                      <tr>
+                       <td>VAT Rate </td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(59)"  type="checkbox" value="59" > </td>
+                        <td><input (click)="updatePermissions($event, 59)"   [checked]="checkRole(60)"  type="checkbox" value="60" > </td>
+                      </tr>
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Agencies</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>List Agencies</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(2 )"  type="checkbox" value="2" > </td>
+                        <td><input (click)="updatePermissions($event, 2)"   [checked]="checkRole(3)"  type="checkbox" value="3" > </td>
+                      </tr>
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Staff Management</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>System Users</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(62)"  type="checkbox" value="62" > </td>
+                        <td><input (click)="updatePermissions($event, 62)"   [checked]="checkRole(61)"  type="checkbox" value="61" > </td>
+                      </tr>
+                      <tr>
+                       <td>Roles & Permissions</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(64)"  type="checkbox" value="64" > </td>
+                        <td><input (click)="updatePermissions($event, 64)"   [checked]="checkRole(63)"  type="checkbox" value="63" > </td>
+                      </tr>
+
+                     </table>
+                  </div>
+                </div>
+                <div class="row m-2">
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Flexi-Workers</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>List Flexi-Workers</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(34)"  type="checkbox" value="34" > </td>
+                        <td><input (click)="updatePermissions($event, 34)"   [checked]="checkRole(35)"  type="checkbox" value="35" > </td>
+                      </tr>
+                      <tr >
+                        <td>Training & Qualifications</td>
+                        <td><input (click)="updatePermissions($event)"   [checked]="checkRole(66)"  type="checkbox" value="66" > </td>
+                        <td><input (click)="updatePermissions($event, 66)"   [checked]="checkRole(65)"  type="checkbox" value="65" > </td>
+                      </tr>
+
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Clients</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>List Clients</td>
+                       <td><input (click)="updatePermissions($event )"   [checked]="checkRole(10)"  type="checkbox" value="10" > </td>
+                        <td><input (click)="updatePermissions($event, 10)"   [checked]="checkRole(11)"  type="checkbox" value="11" > </td>
+                      </tr>
+                      <tr>
+                        <td>Client Users </td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(67)"  type="checkbox" value="67" > </td>
+                        <td><input (click)="updatePermissions($event, 67)"   [checked]="checkRole(68)"  type="checkbox" value="68" > </td>
+                      </tr>
+                      <tr>
+                        <td> Client Services</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(69)"  type="checkbox" value="69" > </td>
+                      <td><input (click)="updatePermissions($event, 69)"   [checked]="checkRole(70)"  type="checkbox" value="70" > </td>
+                      </tr>
+
+                     </table>
+                  </div>
+                  <div class="col-md-4">
+                      <table style="width:100%" align="left">
+                         <tr>
+                          <th>Communications</th>
+                          <th>View</th>
+                          <th>Edit</th>
+                      </tr>
+                      <tr>
+                        <td>Broadcast</td>
+                        <td><input (click)="updatePermissions($event )"   [checked]="checkRole(72)"  type="checkbox" value="72" > </td>
+                        <td><input (click)="updatePermissions($event,72)"   [checked]="checkRole(71)"  type="checkbox" value="71" > </td>
+                      </tr>
+                     </table>
+                  </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Trainings</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Trainings</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(76)"  type="checkbox" value="76" > </td>
+                      <td><input (click)="updatePermissions($event, 76)"   [checked]="checkRole(75)"  type="checkbox" value="75" > </td>
+                    </tr>
+                   </table>
+                  </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Settings</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Settings</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(74)"  type="checkbox" value="74" > </td>
+                      <td><input (click)="updatePermissions($event, 74)"   [checked]="checkRole(73)"  type="checkbox" value="73" > </td>
+                    </tr>
+                   </table>
+                  </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Transport</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Settings</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(80)"  type="checkbox" value="80" > </td>
+                      <td><input (click)="updatePermissions($event, 80)"   [checked]="checkRole(81)"  type="checkbox" value="81" > </td>
+                    </tr>
+                   </table>
+                  </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Payroll</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Payroll</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(78)"  type="checkbox" value="78" > </td>
+                      <td><input (click)="updatePermissions($event, 78)"   [checked]="checkRole(79)"  type="checkbox" value="79" > </td>
+                    </tr>
+                   </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div align="right" class="mt-3">
+              <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                  Cancel
+              </button>
+              <button *ngIf="selectedRole.id==null && 'UPDATE_SYSTEM_USERS' | permission"  type="button" class="btn btn-sm btn-success" (click)="createRole()">
+                  Add User Role
+              </button>
+              <button *ngIf="selectedRole.id!=null && 'UPDATE_SYSTEM_USERS' | permission" type="button" class="btn btn-sm btn-success" (click)="updateRole();">
+                  Update User Role
+              </button>
+            </div>
+      </div>
+  </div>
+</ng-template>
+
+
+<ng-template class="modal fade" #view let-modal>
+  <div class="">
+      <div class="modal-body">
+        <div class="form-group">
+          <span class="text-muted">User Role Name</span>
+          <h3>{{getName(selectedRole?.name)}}</h3>
+      </div>
+      PERMISSIONS
+      <div class="row my-3">
+        <div class="col-md-4">
+            <table style="width:100%" align="left" >
+            <tr>
+                <th>Shifts</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>Shifts</td>
+              <td  class="text-center">
+                <i *ngIf="checkRole(26)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(26)" class="fa fa-ban text-danger-custom" title="Allowed"></i>
+              </td >
+              <td  class="text-center">
+                <i *ngIf="checkRole(27)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(27)" class="fa fa-ban text-danger-custom" title="Allowed"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Shifts Location</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(18)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(18)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(19)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(19)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+            <td>Shifts Directorates</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(14)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(14)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(15)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(15)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Shift Types</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(30)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(30)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(31)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(31)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Reports</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>Agency Reports</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(46)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(46)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(47)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(47)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Client Reports</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(48)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(48)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(49)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(49)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+            <td>Flexi-Worker Reports</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(50)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(50)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(51)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(51)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <!--tr>
+              <td>Shift Reports </td>
+              <td class="text-center">
+                <i *ngIf="checkRole()" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole()" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole()" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole()" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr-->
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Rates & Code</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>Assignment Code & Rate</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(40)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(40)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(39)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(39)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Charge Rates</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(53)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(53)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(54)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(54)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+            <td>Expense Rates</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(56)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(56)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(55)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(55)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            </table>
+        </div>
+      </div>
+      <hr class="bg-black mt-0">
+
+      <div class="row my-3">
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Billing</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>Worklink Billing</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(57)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(57)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(58)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(58)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Client Billing</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(83)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(83)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(84)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(84)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Training Billing</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(87)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(87)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(88)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(88)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Transport Billing</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(85)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(85)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(86)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(86)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>VAT Rate</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(59)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(59)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(60)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(60)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Service Providers</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>List Service Providers</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(2)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(2)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(3)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(3)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Staff Management</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>System Users</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(62)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(62)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(61)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(61)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Roles & Permissions</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(64)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(64)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(63)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(63)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+
+            </table>
+        </div>
+      </div>
+      <hr class="bg-black mt-0">
+
+      <div class="row my-3">
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Flexi-Workers</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>List Flexi-Workers</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(34)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(34)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(35)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(35)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Trainings & Qualifications</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(66)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(66)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(65)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(65)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Clients</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>List Clients</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(10)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(10)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(11)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(11)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Client Users </td>
+              <td class="text-center">
+                <i *ngIf="checkRole(67)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(67)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(68)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(68)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            <tr>
+              <td>Client Services</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(69)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(69)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(70)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(70)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+
+            </table>
+        </div>
+        <div class="col-md-4">
+            <table style="width:100%" align="left">
+                <tr>
+                <th>Communications</th>
+                <th>View</th>
+                <th>Edit</th>
+            </tr>
+            <tr>
+              <td>Broadcast</td>
+              <td class="text-center">
+                <i *ngIf="checkRole(72)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(72)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+              <td class="text-center">
+                <i *ngIf="checkRole(71)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+                <i *ngIf="!checkRole(71)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            </tr>
+            </table>
+        </div>
+      </div>
+
+
+      <hr class="bg-black mt-0">
+      <div class="row my-3">
+        <div class="col-md-4">
+          <table style="width:100%" align="left">
+              <tr>
+              <th>Trainings</th>
+              <th>View</th>
+              <th>Edit</th>
+          </tr>
+          <tr>
+            <td>Trainings</td>
+            <td class="text-center">
+              <i *ngIf="checkRole(76)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(76)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            <td class="text-center">
+              <i *ngIf="checkRole(75)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(75)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          </tr>
+          </table>
+        </div>
+        <div class="col-md-4">
+          <table style="width:100%" align="left">
+              <tr>
+              <th>Transport</th>
+              <th>View</th>
+              <th>Edit</th>
+          </tr>
+          <tr>
+            <td>Transport</td>
+            <td class="text-center">
+              <i *ngIf="checkRole(80)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(80)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            <td class="text-center">
+              <i *ngIf="checkRole(81)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(81)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          </tr>
+          </table>
+        </div>
+        <div class="col-md-4">
+          <table style="width:100%" align="left">
+              <tr>
+              <th>Payroll</th>
+              <th>View</th>
+              <th>Edit</th>
+          </tr>
+          <tr>
+            <td>Payroll</td>
+            <td class="text-center">
+              <i *ngIf="checkRole(78)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(78)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            <td class="text-center">
+              <i *ngIf="checkRole(79)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(79)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          </tr>
+          </table>
+        </div>
+      </div>
+
+      <hr class="bg-black mt-0">
+      <div class="row my-3">
+        <div class="col-md-4">
+          <table style="width:100%" align="left">
+              <tr>
+              <th>Settings</th>
+              <th>View</th>
+              <th>Edit</th>
+          </tr>
+          <tr>
+            <td>Settings</td>
+            <td class="text-center">
+              <i *ngIf="checkRole(74)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(74)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            <td class="text-center">
+              <i *ngIf="checkRole(73)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(73)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          </tr>
+          </table>
+        </div>
+      </div>
+
+      </div>
+  </div>
+  </ng-template>

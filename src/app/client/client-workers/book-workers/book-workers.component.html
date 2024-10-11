@@ -1,0 +1,127 @@
+<main class="mt-5">
+
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 text-left">
+          <h3>Select Workers TO BOOK</h3>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 text-center">
+          <div class="input-group">
+            <input type="text" maxlength="255" class="form-control col-10 border-right-0" placeholder="Search Flexi-Worker"
+              aria-describedby="inputGroupPrepend2" required />
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                <i class="fa fa-search"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 text-md-right text-sm-left mt-2 mt-md-0">
+
+        </div>
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mt-4">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-6 col-md-2 text-right pt-2">
+            <span class="text-black-50">Filters</span>
+          </div>
+          <div class="col-12 col-sm-6 col-md-2 text-left">
+            <select name="" class="form-control">
+              <option value="" selected disabled>Select Agency</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6 col-md-5 text-right pt-2">
+            <span class="text-black-50">Shift Gender Filter Applied: </span>&nbsp;
+            <span>{{shiftGender}} </span>
+          </div>
+        </div>
+      </div>
+      <div class="container-fluid mt-4">
+        <table class="table table-striped mb-0 styled-table text-center">
+          <thead>
+            <tr class="text-center">
+              <th>Name</th>
+              <!-- <th>Username</th> -->
+              <th>Assignment<br>Code</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>
+                <!-- <span class="font-smaller">select all</span> <br>
+                <input id="sellectAll" class="pointer" (click)="selectAll()" type="checkbox" > -->
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let w of workers;">
+              <td>{{w.firstname}} {{w.lastname}}</td>
+              <!-- <td>{{w.username}}</td> -->
+              <td>{{w.assignmentCode}}</td>
+              <td>{{w.phoneNumber}}</td>
+              <td>{{w.email}}</td>
+              <td>
+                <span class="text-gray-500 mr-2 pointer">
+                    <i class="fa fa-heart"></i>
+                </span>
+                <input type="checkbox" id="worker-{{w.id}}" [checked]="selectedWorker == w.id" (change)="selectWorker(w.id)">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <section class="pagination-container" *ngIf="workers">
+          <div class="">
+            <div class="row m-0">
+              <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                <!-- Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }} -->
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 text-right">
+                <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                  <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                </button>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                  Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="container-fluid mt-5" align="right">
+            <button class="btn btn-danger mr-3" (click)="shiftsPage()">Cancel</button>
+            <button class="btn btn-success" (click)="openModal(add)" [disabled]="!selectedWorker">BOOK SELECTED Worker</button>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals -->
+  <ng-template class="modal fade" #add let-modal>
+    <div class="">
+        <div class="modal-header bg-main text-white">
+            <h5 class="modal-title text-center w-100">DIRECTLY BOOK Worker</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+              <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <section class="p-5">
+                <h4>You are about to book a worker!</h4>
+                <div align="right" class="mt-5">
+                    <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-sm btn-success" (click)="bookWorkers()">
+                        BOOKWorker
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+  </ng-template>

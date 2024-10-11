@@ -1,0 +1,204 @@
+<main class="mt-5">
+
+  <!-- header -->
+  <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12  text-left">
+          <h3>Pay Advices</h3>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 text-left">
+          <button class="btn m-1 btn-success" (click)="openModal(items)">
+            <i class="fas fa-file-export"></i>&nbsp;&nbsp;Export For BACS Payment
+          </button>
+          <button class="btn m-1 btn-success" *ngIf="'UPDATE_WORKLINK_BILLING'| permission" (click)="openModal(summary)">
+            <!-- <i class="fas fa-file-export"></i>&nbsp;&nbsp;EXPORT CSV FOR BACS Payment -->
+            <i class="fa fa-upload"></i>&nbsp;&nbsp;Upload BACS Payment Summary
+          </button>
+          <button type="button" class="btn m-1 btn-success" *ngIf="'UPDATE_WORKLINK_BILLING'| permission" routerLink="/agency/payslips/new-payslips">
+            <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create Pay Advice
+          </button>
+        </div>
+      </div>
+
+      <div class="row mt-3 aitems-center">
+
+        <div class="col-12 col-sm-6 col-md-2 ">
+          <span class="text-black-50 text-left" >Filters</span>
+        </div>
+        <div class="col-12 col-sm-6 col-md-5 ">
+          <div class="input-group">
+            <input type="date" class="form-control" [(ngModel)]="startDate" (change)="onChange()" >
+            <input type="date" class="form-control" [(ngModel)]="endDate" (change)="onChange()" >
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-1 ">
+        </div>
+      </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-1">
+        <div class="container-fluid">
+          <table class="table table-striped mb-0 styled-table  text-left">
+            <thead>
+              <tr class="text-left">
+                <th><b>Id</b></th>
+                <th><b>Worker</b></th>
+                <th><b>PAY Date</b></th>
+                <th><b>Total Hrs/Units</b></th>
+                <th><b>Total &#163;</b></th>
+                <th><b>UNPAID &#163;</b></th>
+                <th><b>Actions</b></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let payAdvice of payAdvices;">
+                <td>{{payAdvice.id}} </td>
+                <td>{{payAdvice.workerName}} </td>
+                <td>{{payAdvice.payAdviceDate}}</td>
+                <td>{{payAdvice.totalHrs.toFixed(1)}}</td>
+                <td>{{payAdvice.totalAmount.toFixed(2)}}</td>
+                <td>{{payAdvice.payAdviceStatus}}</td>
+                <td>
+                  <!-- <span class=" mr-2 pointer" (click)="openModal(upload, payAdvice.id)">
+                    <i class=" text-info-custom fas fa-upload" title="Upload payroll"></i>
+                  </span> -->
+
+                  <span class="text-danger-custom mr-2 pointer">
+                    <a  routerLink="/agency/payslips/pay-advice/{{payAdvice.id}}/{{payAdvice.workerId}}"><i class="text-default pointer fa fa-eye" title="View Items" ></i></a>
+                  </span>
+                  <span class="text-danger-custom pointer ml-2" title="Delete pay advice" (click)="selectAdvice(payAdvice);openModal(deleteModal)">
+                    <i class="fa fa-trash-alt" title="delete"></i>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <section class="pagination-container" *ngIf="payAdvices">
+            <div class="container-fluid">
+              <div class="row m-0">
+                <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                  Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                  <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                    <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                  </button>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                  <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                    Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+  </section>
+
+
+</main>
+
+<!-- modals -->
+<ng-template class="modal fade" #items let-modal>
+  <div class="m-auto" style="width: 400px;">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Select Pay Date</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="text-center">
+        <div class="card demo-inline-calendar-card m-auto" style="width: 100%;">
+          <!-- <input type="date"  [(ngModel)]="selected"> -->
+          <mat-calendar  (click)="download=false" [(selected)]="selected"></mat-calendar>
+
+        </div>
+        <!-- <p>Selected date: {{selected}}</p> -->
+
+      </div>
+      <div class=" text-center mt-3">
+        <a *ngIf="download" class="btn mx-auto order"  href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-csv/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" >DOWNLOAD CSV FILE</a>
+        <a class="btn btn-success mx-auto" *ngIf="!loading && !download"   (click)="getCSV()" >PREPARE DOCUMENT</a>
+        <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem;height: 1rem;">
+          <span class="sr-only">Preparing File</span>
+        </div>
+
+        <!-- <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE </a> -->
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+
+
+    <!-- Add Compliance & Qualifications Modal -->
+    <ng-template class="modal fade" #summary let-modal>
+      <div class="" *ngIf="'UPDATE_WORKLINK_BILLING'| permission">
+        <div class="modal-header bg-main text-white">
+          <h5 class="modal-title text-center mx-4 w-100">Upload BACS Payment Summary</h5>
+          <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+            (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+          </span>
+        </div>
+        <div class="modal-body">
+          <form >
+            <div class="bg-modal card-body">
+              <div class="container-fluid">
+                <div class="">
+                  <div class="">
+                    <i class="bi bi-info-circle"></i>
+                    <span class="ml-2">Upload CSV file with BACS payment summary</span>
+                    <hr class="bg-black mt-0">
+                  </div>
+                  <div class="">
+                    <div class="form-group">
+                      <!-- <label for="" class="modal-label">CSV File</label><br> -->
+                        <input    type="file" id="file" (change)="onFileSelect($event)" accept=".csv">
+                        <!-- <input  formControlName="workerId" type="hidden" [ngModel]="workerId"> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div align="right" class="mt-3">
+              <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-sm btn-success" (click)="uploadBacsSummary()">
+                Upload
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </ng-template>
+
+
+      <!-- Add Training & Qualifications Modal -->
+  <ng-template class="modal fade" #deleteModal let-modal>
+    <div class="">
+      <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center mx-4 w-100">Delete Training</h5>
+        <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+          (click)="modal.dismiss()">
+          <span aria-hidden="true">&times;</span>
+        </span>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this payadvice?
+        <div align="right" class="mt-3">
+          <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            Cancel
+          </button>
+          <button type="button" (click)="deletePayadvice(activeAdvice.id)" class="btn btn-sm btn-success">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>

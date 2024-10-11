@@ -1,0 +1,203 @@
+<main class="mt-5">
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-8 text-left">
+        <h3>Training Ratings</h3>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 text-left ">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- content -->
+  <section class="content mt-4">
+    <form  >
+      <div class="container-fluid">
+        <div class="col-10 row">
+          <h5 class=" bg-main border radius-3  col-12 text-white   py-2 px-4 w-100" style="border-radius: 5px;">
+            Summary
+          </h5>
+            <div class="row m-0 p-1 border" style="width:48%; border-radius: 4px; background-color: #ebebeb;">
+              <div class="col-5">Training</div>
+              <div class="col-7 text-bold">{{feedback?.trainingSession.training.name}}</div>
+
+              <div class="col-5">Date</div>
+              <div class="col-7 text-bold">{{feedback?.trainingSession?.startDateTime?.split(" ")[0]}} - {{feedback?.trainingSession?.endDateTime?.split(" ")[0]}}</div>
+
+              <div class="col-5">Time</div>
+              <div class="col-7 text-bold">{{feedback?.trainingSession?.startDateTime?.split(" ")[1]}} - {{feedback?.trainingSession?.endDateTime?.split(" ")[1]}}</div>
+
+              <div class="col-5">Location</div>
+              <div class="col-7 text-bold">{{feedback?.trainingSession.shiftLocation.name}}</div>
+
+              <div class="col-5">Payer</div>
+              <div *ngIf="feedback?.trainingSession.isAgencyPaying==true" class="col-7 text-bold">Agency</div>
+              <div *ngIf="feedback?.trainingSession.isAgencyPaying==false" class="col-7 text-bold">Self</div>
+              <div *ngIf="feedback?.trainingSession.isAgencyPaying==null" class="col-7 text-bold"></div>
+              <div class="col-12 text-bold"></div>
+
+              <div class="col-5">Attendance</div>
+              <div class="col-7 text-bold">{{feedback?.attendance}}</div>
+
+            </div>
+            <div class="row  border" style="width:48%;   margin-left:1%; border-radius: 4px; background-color: #ebebeb">
+              <div class="col-3">Content</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +contentOverall?.toFixed(0)+'%'" aria-valuenow="50" aria-valuemin="0" aria-valuemax="50"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{contentOverall?.toFixed(0)}}%
+              </div>
+
+              <div class="col-3">Facility</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +facilityOverall?.toFixed(0)+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{facilityOverall?.toFixed(0)}}%
+              </div>
+
+              <div class="col-3">Trainer</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +trainerOverall?.toFixed(0)+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{trainerOverall?.toFixed(0)}}%
+              </div>
+
+              <div class="col-3">Method</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +methodOverall?.toFixed(0)+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{methodOverall?.toFixed(0)}}%
+              </div>
+
+              <div class="col-3">Relevance</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +relevanceOverall?.toFixed(0)+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{relevanceOverall?.toFixed(0)}}%
+              </div>
+
+              <div class="col-3">Skills Dev</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +skillsOverall?.toFixed(0)+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{skillsOverall?.toFixed(0)}}%
+              </div>
+            </div>
+        </div>
+
+
+          <h5 class=" bg-main border radius-3 my-2  col-12 text-white   py-2 px-4 w-100" style="border-radius: 5px;">
+            DETAILED FEEDBACK
+          </h5>
+
+          <div *ngFor="let f of feedback?.feedbackList" class="row mb-2 col-12 mr-0  pr-0 ">
+            <div class="col-3 row m-0 pt-3 border" style="border-radius: 4px; background-color: #ebebeb;">
+
+
+              <img src="{{f.booking.worker.profilePic??'https://via.placeholder.com/400x200'}}" class="user placeholder image" style="">
+
+              <span class="text-bold ml-2">{{f.booking.worker.firstname}} <br> {{f.booking.worker.lastname}}
+                <!-- <div  *ngIf="f.booking.showCertificate==true">
+                  <a href="/agency/certificate/{{f.booking.workerTraining.id}}" class="text-primary-custom" >
+                      <p><small><i class="fa fa-eye" title="view"></i> Certificates</small></p>
+                  </a>
+                </div> -->
+                </span>
+
+            </div>
+            <div class="col-4 row pt-3 border" style="border-radius: 4px; background-color: #ebebeb">
+              <div class="col-3">Content</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +f.content*20+'%'" aria-valuenow="50" aria-valuemin="0" aria-valuemax="50"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{f.content}}
+              </div>
+
+              <div class="col-3">Facility</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +f.facility*20+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{f.facility}}
+              </div>
+
+              <div class="col-3">Trainer</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +f.trainer*20+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{f.trainer}}
+              </div>
+
+              <div class="col-3">Method</div>
+              <div class="col-7">
+                <div class="progress">
+                  <div class="progress-bar bg-danger-custom" role="progressbar" [style]="'width:' +f.method*20+'%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <div class="col-sm-1 " >
+                {{f.method}}
+              </div>
+
+            </div>
+            <div class="col-5 row pt-3 border" style="border-radius: 4px; background-color: #ebebeb">
+              <P>
+                {{f.comment}}
+              </P>
+              <hr class="col-12">
+              <p>
+                Do you feel the training helped to develop your skills?
+                  <span *ngIf="f.skillsDev" class="btn-circle text-center btn-success text-white"  >
+                    Yes
+                  </span>
+                  <span *ngIf="!f.skillsDev" class="btn-circle text-center text-white"  >
+                    No
+                  </span>
+
+
+              </p>
+              <p>
+                Was the training relevant to your work?
+                <span *ngIf="f.isRelevant" class="btn-circle text-center btn-success text-white"  >
+                  Yes
+                </span>
+                <span *ngIf="!f.isRelevant" class="btn-circle text-center text-white"  >
+                  No
+                </span>
+              </p>
+            </div>
+          </div>
+
+
+      </div>
+    </form>
+  </section>
+</main>
+

@@ -1,0 +1,72 @@
+<form >
+  <h5>Vehicle Check & Defect Report</h5>
+
+  <div class="card p-2 bg-grey">
+    Driver Vehicle Check - items to be checked by driver before and during driving <br>
+    Function | Damage | Cleanliness | Serviceable | Defect
+  </div>
+
+
+  <div class="row mt-3">
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Condition</th>
+        </tr>
+      </thead>
+    </table>
+    
+    <div class="btn-group col-12" >
+      <label style="align-self: center;">Vehicle check and defect item</label>
+      <input type="checkbox"    placeholder=""  class="form-control ml-auto" style="width: 20px;" placeholder="Mental Health Status" >
+    </div>
+    <div class="col-12">
+      <hr class="w-100">
+    </div>
+
+
+    <div class="btn-group col-12" >
+      <label style="align-self: center;">Vehicle check and defect item</label>
+      <input type="checkbox"    placeholder=""  class="form-control ml-auto" style="width: 20px;" placeholder="Mental Health Status" >
+    </div>
+    <div class="col-12">
+      <hr class="w-100">
+    </div>
+
+
+    <div class="btn-group col-12" >
+      <label style="align-self: center;">Vehicle check and defect item</label>
+      <input type="checkbox"    placeholder=""  class="form-control ml-auto" style="width: 20px;" placeholder="Mental Health Status" >
+    </div>
+    <div class="col-12">
+      <hr class="w-100">
+    </div>
+
+
+    <div class="btn-group col-12" >
+      <label style="align-self: center;">Vehicle check and defect item</label>
+      <input type="checkbox"    placeholder=""  class="form-control ml-auto" style="width: 20px;" placeholder="Mental Health Status" >
+    </div>
+    <div class="col-12">
+      <hr class="w-100">
+    </div>
+
+
+
+    <div class="col-12 mt-4 btn-group">
+      <h5 style="align-self: center;">Damage Report</h5>
+      <input type="checkbox"  class="form-control ml-auto"     placeholder=""   style="width: 20px;" placeholder="Mental Health Status" >
+    </div>
+    <div class="col-12">
+      <textarea name="form-control w-100" style="width:100%" placeholder="Enter damage description"></textarea>
+    </div>
+
+
+    <div class="col-sm-12 text-right" >
+      <button class="btn-danger text-right mr-1" (click)="prevTab()" >Back</button>
+      <button class="btn-primary text-right" (click)="nextTab()">Start log</button>
+    </div>
+
+  </div>
+</form>

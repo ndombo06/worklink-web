@@ -1,0 +1,46 @@
+<table class="table table-striped mb-0 styled-table text-center">
+    <thead>
+      <tr class="text-center">
+        <th><b>Id</b></th>
+        <th><b>PAY Date</b></th>
+        <th><b>Actions</b></th>
+      </tr>
+    </thead>
+    <tbody>
+
+
+      <tr *ngFor="let p of paySlips;">
+        <td>{{p.id}}</td>
+        <td>{{p.date}}</td>
+        <td>
+          <a href="{{p.payslipPDF}}" target="_blank">
+            <mat-icon color="blue" class="mat-18 text-primary-custom">visibility</mat-icon>
+          </a>
+        </td>
+      </tr>
+
+
+
+    </tbody>
+  </table>
+  <section class="pagination-container">
+    <div class="container-fluid">
+      <div class="row m-0">
+        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+          <small>Showing 1 - 10 of 20</small>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 text-right">
+          <button class="btn text-white" >
+            <small><i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+          </small>
+      </button>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+          <button class="btn text-white" >
+            <small>Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+          </small>
+      </button>
+        </div>
+      </div>
+    </div>
+  </section>

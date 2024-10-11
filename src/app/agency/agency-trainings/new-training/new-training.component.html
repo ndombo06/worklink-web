@@ -1,0 +1,392 @@
+<main class="mt-5">
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-8 text-left">
+        <h3>Create Training</h3>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 text-left ">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- content -->
+  <section class="content mt-4">
+    <form [formGroup]="addForm" (change)="checkForm()" (ngSubmit)="(false)">
+      <div class="container-fluid">
+        <div class="row">
+
+          <div class="col-12 mx-0 px-0 mb-1 row">
+
+            <div *ngIf="userType=='agency'&&!(trainingsManager=='self')" class="col-12 col-sm-12 col-md-4 col-lg-4 text-left mt-2 mt-md-0">
+              Select TRAINER
+              <select formControlName="trainerId" (change)="getAgencyTrainigs()" id="myClient" class="form-control" >
+                <option value="" selected disabled>select trainer</option>
+                <option *ngFor="let c of trainers;" value="{{c.agencyId}}">{{c.name}}</option>
+              </select>
+            </div>
+
+
+
+            <div  *ngIf="userType=='agency'&&trainingsManager=='self'" class="col-12 col-sm-12 col-md-4 col-lg-4 text-left mt-2 mt-md-0">
+              Training Name
+              <select  formControlName="trainingId" id="myClient" class="form-control"  >
+                <option value="" selected disabled>select training</option>
+                <option *ngFor="let c of trainings;" value="{{c?.id}}">{{c?.name}}</option>
+              </select>
+            </div>
+
+            <div  *ngIf="userType=='agency'&&!(trainingsManager=='self')" class="col-12 col-sm-12 col-md-4 col-lg-4 text-left mt-2 mt-md-0">
+              Training Name
+              <div *ngIf="addForm.value.trainerId=='' ">Select trainer</div>
+              <select *ngIf="agencyTrainings!=null"  formControlName="trainingId" id="myClient" class="form-control"  >
+                <option value="" selected disabled>select training</option>
+                <option *ngFor="let c of agencyTrainings;" value="{{c?.id}}">{{c?.name}}</option>
+              </select>
+            </div>
+
+
+            <div *ngIf="userType=='agency'&& (trainingsManager=='self')" class="col-12 col-sm-12 col-md-4 col-lg-4 text-center mt-2 mt-md-0">
+               Publish To All
+              <input type="checkbox" formControlName="publishToAllAgencies" class="form-control" >
+            </div>
+
+            <div *ngIf="userType=='agency'&&trainingsManager=='self'&&!addForm.value.publishToAllAgencies" class=" col-sm-12 col-md-4 col-lg-4 text-left mt-2 mt-md-0">
+              Select Agency(s)
+              <div class="form-group">
+                <ng-select
+                [items]="agencies"
+                [virtualScroll]="true"
+                bindLabel="name"
+                bindValue="agencyId"
+                placeholder="choose agency"
+                [multiple]="true"
+                formControlName="agencyIds"
+            ></ng-select>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+            <div class="form-group">
+              LOCATION
+              <select formControlName="shiftLocationId" class="form-control" required>
+                <option value="" selected  >
+                  select location
+                </option>
+                <option *ngFor="let a of locations" value="{{ a.id }}">
+                  {{ a.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+            <div class="form-group">
+              Post Code
+              <input type="text" maxlength="255"  formControlName="postCode" placeholder="post code" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              First Line Of Address
+              <input type="text" maxlength="255"  formControlName="address" placeholder="address"   class="form-control" required>
+
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3">
+            <div class="form-group">
+              START Date
+              <input type="date"   formControlName="startDate"   class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3">
+            <div class="form-group">
+              END Date
+              <input type="date" formControlName="endDate"   class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-2">
+            <div class="form-group">
+              Start Time
+              <input type="time"  formControlName="startTime"  id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-2">
+            <div class="form-group">
+              End Time
+              <input type="time" formControlName="endTime"   id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-2">
+            <div class="form-group">
+              Break Time (minutes)
+              <input type="number"  formControlName="breakTime"  id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+
+
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3">
+            <div class="form-group">
+              Cost Per Trainee (£)
+              <input type="number"  formControlName="trainingCost" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3">
+            <div class="form-group">
+              VACANCIES
+              <input type="number"   formControlName="vacancies" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3">
+            <div class="form-group">
+              SUPERVISOR
+              <input type="text" maxlength="255"   formControlName="supervisor" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-12 col-md-6 col-lg-3 text-center">
+            <div class="form-group">
+              GET FEEDBACK
+              <input type="checkbox" formControlName="getFeedback" class="form-control" value="true" >
+            </div>
+          </div>
+
+
+
+
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              NOTES
+              <input type="text" maxlength="255"   formControlName="notes"  class="form-control" required>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container-fluid text-center mt-5">
+        <button type="reset" class="btn btn-danger">
+          <i class="bi bi-x-lg"></i>&nbsp;&nbsp;CLEAR
+        </button>
+        <button
+          type="button"
+          (click)="openModal(whoPaysModal)"
+          class="ml-4 btn btn-success"
+        >
+          <i class="bi bi-plus-lg"></i>&nbsp;&nbsp;Create Training
+        </button>
+
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Modals -->
+
+
+<!-- Select type of training to publish -->
+<ng-template class="modal fade"  #confirm let-modal>
+  <div class="border-0" id="createtrainingmodal">
+    <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">Create Training</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="bg-white card-body p-5" id="addContainer">
+        <div class="container-fluid" id="12proceed" *ngIf="!quest" >
+          <div class="row text-center">
+            <div class="col-12">
+              <button
+              type="button"
+              (click)="createTraining(addForm, true);"
+              class="btn py-2 btn-success m-2 w-75">
+
+                Publish To All Workers
+              </button>
+            </div>
+            <div class="col-12" *ngIf="!(trainingsManager=='self')" >
+              <button
+              type="button"
+              (click)="createTraining(addForm, false, directbook)"
+              class=" btn py-2 btn-success m-2 w-75"
+              >
+                Directly Book A Worker
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Select type of training to publish -->
+<ng-template class="modal fade"  #whoPaysModal let-modal>
+  <div class="border-0" id="createtrainingmodal">
+    <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">Select PAYER</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="bg-white card-body p-1" id="addContainer">
+        <div class="container-fluid" id="12proceed" *ngIf="!quest" >
+          <p>Who is paying for the training?</p>
+          <div *ngIf="!addForm.value.publishToAllAgencies" class=" text-left  ml-2 ">
+            <input
+            type="radio" [value]="true" [(ngModel)]="isAgencyPaying"
+            >
+              Agency
+          </div>
+          <div class=" text-left  ml-2 mt-2 ">
+            <input
+            type="radio"
+            [value]="false"
+            [(ngModel)]="isAgencyPaying"
+            >
+              Flexi-Worker
+
+          </div>
+          <div class="row text-center mt-1 ">
+
+            <div class="col-6">
+              <button
+              type="button"
+              (click)="modal.close()"
+              class=" btn py-2 btn-success"
+              >
+                Cancel
+              </button>
+
+
+            </div>
+            <div class="col-6">
+              <button
+              type="button"
+              (click)="openModal(confirm)"
+              class=" btn py-2 btn-success "
+              >
+                CONTINUE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+
+<!-- Directly book a worker -->
+<ng-template class="modal fade" #directbook let-modal>
+  <div class=" border-0"  >
+    <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">Directly Book Workers</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="closeModals()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="m-3" >
+      <div class="" id="addContainer">
+        <div class="" id="13proceed" >
+          <div class="">
+            <div class="">
+
+                <table class="table table-striped mb-0 styled-table text-center">
+
+                  <tbody *ngFor="let _ of [].constructor(vacanciesOnCreate);  index as i">
+                      <tr >
+                        <td>
+                          <select class="form-control" (change)="updateBookings()" id="worker{{i}}"   required>
+                            <option *ngFor="let w of workers"  value="{{w.id}}">
+                              {{ w.firstname}} {{ w.lastname }}
+                            </option>
+                          </select>
+                          <small *ngIf="duplicatedParticipant==i" class="text-danger-custom" style="color: red;">Duplicate</small>
+
+                        </td>
+                      </tr>
+                  </tbody>
+                </table>
+
+            </div>
+
+
+            <div class="col-12 mt-1">
+              <button class="btn btn-success btn-block text-white"  (click)="bookWorkers()" style="background-color: #7A0159;">
+                Book
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+
+<!-- Availability -->
+<ng-template class="modal fade" #availability let-modal>
+  <div class=" border-0">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Flexi-Worker Availability</h5>
+    <span
+      type="button"
+      class="btn close text-white"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="m-4">
+      <div class="m-4">
+    <button type="button" class="ml-4 btn">
+      <i class="bi bi-circle-fill " style="color: rgb(49, 120, 252); font-size: 40px;"></i>&nbsp;&nbsp;
+      <br>Booked
+    </button>
+
+    <button type="button" class="ml-4 btn">
+      <i class="bi bi-circle-fill " style="color: rgb(233, 74, 69); font-size: 40px;"></i>&nbsp;&nbsp;
+      <br>UNAVAILABLE
+    </button>
+
+    <button type="button" class="ml-4 btn">
+      <i class="bi bi-circle-fill " style="color: rgb(235, 232, 232); font-size: 40px;"></i>&nbsp;&nbsp;
+      <br>AVAILABLE
+    </button>
+
+    <!-- <p class="text-primary-custom m-4">
+      <i class="bi bi-info-circle"></i>&nbsp;&nbsp;
+      Tap on a date to view details for a booked training
+    </p> -->
+  </div>
+  <!-- <mat-calendar [dateClass]="dateClass()"  #dp3 disabled="false" ></mat-calendar> -->
+
+  </div>
+
+
+  </div>
+</ng-template>

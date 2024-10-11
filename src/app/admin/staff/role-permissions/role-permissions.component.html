@@ -1,0 +1,48 @@
+<main class="mt-5">
+    <!-- Header part -->
+
+
+    <!-- content -->
+    <!--div class="container-fluid">
+            <div class="text-align: right">
+              <button class="btn btn-success text-align: left;"title="View user roles and permissions"(click)="openModal(view2)">
+                Add New User Role &nbsp;&nbsp; <i class="bi bi-plus-circle"></i>
+              </button>
+            </div>
+          </div-->
+          <!--div class="col-6 ml-3 pointer col-sm-4 col-md-1 text-center" (click)="selectTab('new')"
+          [ngClass]="{'bg-custom-danger': selectedTab == 'new'}" style="border-top-left-radius: 5px;">New</div-->
+
+    <section class="content mt-8">
+      <div class="container-fluid mt-4">
+        <div class="row">
+          <div class="col-4 ml-3 pointer col-sm-4 col-md-3 text-center" (click)="selectTab('worklink')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'worklink','bg-custom-unselected': selectedTab != 'worklink'}" style="border-top-left-radius: 20px;">
+           <b>WORKLINK</b>
+          </div>
+          <div class="col-4  pointer text-center" (click)="selectTab('client')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'client','bg-custom-unselected': selectedTab != 'client'}">
+           <b>Service<br>PROVIDERS</b>
+          </div>
+          <div class="col-4  pointer text-center" (click)="selectTab('agencies')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'agencies','bg-custom-unselected': selectedTab != 'agencies'}" style="border-top-right-radius: 20px;">
+           <b>Clients</b>
+          </div>
+        </div>
+        <div class=" mt-1">
+            <div *ngIf="selectedTab == 'agencies'">
+               <app-client></app-client>
+            </div>
+            <div *ngIf="selectedTab == 'worklink'">
+              <app-agencies></app-agencies>
+            </div>
+            <div *ngIf="selectedTab == 'client'">
+              <app-worklink></app-worklink>
+            </div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>

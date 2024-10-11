@@ -1,0 +1,61 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 text-left">
+          <h3>Training Invoice Reports</h3>
+        </div>
+        <!-- <div class="col-12 col-sm-12 col-md-4 text-left">
+          <div class="input-group">
+            <input type="text" maxlength="255" class="form-control border-right-0" placeholder="Search"
+              aria-describedby="inputGroupPrepend2" required />
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                <i class="fa fa-search"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 text-md-right text-sm-left mt-2 mt-md-0">
+          <button *ngIf="userType=='agency'&&'UPDATE_TRAINING'|permission" class="btn btn-success" (click)="newPage()"  >
+              <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Add Training
+          </button>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mt-2">
+
+      <div class="container-fluid mt-4  mx-3 ">
+        <div class="row border-bottom border-dark w-100">
+          <div class="col-6  pointer col-sm-4 col-md-4 text-center" (click)="selectTab('agency')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'agency','bg-custom-unselected': selectedTab != 'agency'}" style="border-top-left-radius: 5px;">Agency</div>
+
+          <div class="col-6 col-sm-4 col-md-4 pointer text-center" (click)="selectTab('individual')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'individual','bg-custom-unselected': selectedTab != 'individual'}" style="border-top-right-radius: 5px;">Individual</div>
+        </div>
+      </div>
+      <div class="container-fluid mt-1">
+          <div *ngIf="selectedTab == 'agency'">
+              <app-agency-training-bill
+              [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-agency-training-bill>
+          </div>
+          <div *ngIf="selectedTab == 'individual'">
+              <app-individual-training-bill            [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-individual-training-bill>
+          </div>
+      </div>
+    </section>
+
+
+  </main>

@@ -1,0 +1,17 @@
+.bg-client-card {
+    background-image: linear-gradient(to right, #B53BA3, #8849F6);
+    background-repeat: no-repeat;
+    padding: 3rem 1rem;
+}
+
+.bg-agency-card {
+    background-image: linear-gradient(to right, #3EACF2, #7057F3);
+    padding: 3rem 1rem;
+    background-repeat: no-repeat;
+}
+
+.bg-worker-card {
+    background-image: linear-gradient(to right, #FB5618, #F01963);
+    padding: 3rem 1rem;
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,413 @@
+<div class="">
+  <div class="modal-body">
+    <div class="form-group">
+      <span class="text-muted">Role Name</span>
+      <h3>{{getName(selectedRole?.name)}}</h3>
+  </div>
+  PERMISSIONS
+  <div class="row my-3">
+    <div class="col-md-4">
+        <table style="width:100%" align="left" >
+        <tr>
+            <th>Shifts</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>Shifts</td>
+          <td  class="text-center">
+            <i *ngIf="checkRole(26)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(26)" class="fa fa-ban text-danger-custom" title="Allowed"></i>
+          </td >
+          <td  class="text-center">
+            <i *ngIf="checkRole(27)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(27)" class="fa fa-ban text-danger-custom" title="Allowed"></i>
+          </td>
+        </tr>
+        <tr>
+          <td>Shifts Location</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(18)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(18)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(19)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(19)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+        <td>Shifts Directorates</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(14)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(14)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(15)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(15)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Shift Types</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(30)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(30)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(31)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(31)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Reports</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>Agency Reports</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(46)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(46)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(47)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(47)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Client Reports</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(48)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(48)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(49)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(49)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+        <td>Flexi-Worker Reports</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(50)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(50)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(51)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(51)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <!--tr>
+          <td>Shift Reports </td>
+          <td class="text-center">
+            <i *ngIf="checkRole()" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole()" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole()" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole()" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr-->
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Rates & Code</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>Assignment Code & Rate</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(40)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(40)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(39)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(39)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Charge Rates</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(53)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(53)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(54)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(54)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+        <td>Expense Rates</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(56)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(56)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(55)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(55)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        </table>
+    </div>
+  </div>
+  <hr class="bg-black mt-0">
+
+  <div class="row my-3">
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Billing</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>Worklink Billing</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(57)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(57)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(58)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(58)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Client Billing</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(83)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(83)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(84)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(84)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Training Billing</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(87)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(87)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(88)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(88)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Transport Billing</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(85)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(85)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(86)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(86)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>VAT Rate</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(59)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(59)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(60)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(60)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Service Providers</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>List Service Providers</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(2)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(2)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(3)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(3)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Staff Management</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>System Users</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(62)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(62)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(61)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(61)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Roles & Permissions</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(64)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(64)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(63)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(63)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+
+        </table>
+    </div>
+  </div>
+  <hr class="bg-black mt-0">
+
+  <div class="row my-3">
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Flexi-Workers</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>List Flexi-Workers</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(34)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(34)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(35)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(35)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Trainings & Qualifications</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(66)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(66)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(65)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(65)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Clients</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>List Clients</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(10)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(10)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(11)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(11)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Client Users </td>
+          <td class="text-center">
+            <i *ngIf="checkRole(67)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(67)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(68)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(68)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        <tr>
+          <td>Client Services</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(69)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(69)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(70)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(70)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+
+        </table>
+    </div>
+    <div class="col-md-4">
+        <table style="width:100%" align="left">
+            <tr>
+            <th>Communications</th>
+            <th>View</th>
+            <th>Edit</th>
+        </tr>
+        <tr>
+          <td>Broadcast</td>
+          <td class="text-center">
+            <i *ngIf="checkRole(72)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(72)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          <td class="text-center">
+            <i *ngIf="checkRole(71)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+            <i *ngIf="!checkRole(71)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        </tr>
+        </table>
+    </div>
+  </div>
+
+
+  <hr class="bg-black mt-0">
+  <div class="row my-3">
+    <div class="col-md-4">
+      <table style="width:100%" align="left">
+          <tr>
+          <th>Trainings</th>
+          <th>View</th>
+          <th>Edit</th>
+      </tr>
+      <tr>
+        <td>Trainings</td>
+        <td class="text-center">
+          <i *ngIf="checkRole(76)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(76)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        <td class="text-center">
+          <i *ngIf="checkRole(75)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(75)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+      </tr>
+      </table>
+    </div>
+    <div class="col-md-4">
+      <table style="width:100%" align="left">
+          <tr>
+          <th>Transport</th>
+          <th>View</th>
+          <th>Edit</th>
+      </tr>
+      <tr>
+        <td>Transport</td>
+        <td class="text-center">
+          <i *ngIf="checkRole(80)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(80)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        <td class="text-center">
+          <i *ngIf="checkRole(81)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(81)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+      </tr>
+      </table>
+    </div>
+    <div class="col-md-4">
+      <table style="width:100%" align="left">
+          <tr>
+          <th>Payroll</th>
+          <th>View</th>
+          <th>Edit</th>
+      </tr>
+      <tr>
+        <td>Payroll</td>
+        <td class="text-center">
+          <i *ngIf="checkRole(78)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(78)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        <td class="text-center">
+          <i *ngIf="checkRole(79)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(79)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+      </tr>
+      </table>
+    </div>
+  </div>
+
+  <hr class="bg-black mt-0">
+  <div class="row my-3">
+    <div class="col-md-4">
+      <table style="width:100%" align="left">
+          <tr>
+          <th>Settings</th>
+          <th>View</th>
+          <th>Edit</th>
+      </tr>
+      <tr>
+        <td>Settings</td>
+        <td class="text-center">
+          <i *ngIf="checkRole(74)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(74)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+        <td class="text-center">
+          <i *ngIf="checkRole(73)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+          <i *ngIf="!checkRole(73)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+      </tr>
+      </table>
+    </div>
+  </div>
+
+  </div>
+</div>

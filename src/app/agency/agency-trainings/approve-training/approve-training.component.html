@@ -1,0 +1,211 @@
+<main class="mt-5">
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-8 text-left">
+        <h3 *ngIf="booking?.trainingStatus=='WAITING_AUTHORIZATION'" >Approve Training Booking</h3>
+        <h3 *ngIf="booking?.trainingStatus!='WAITING_AUTHORIZATION'" > Training Booking</h3>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 text-left ">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- content -->
+  <section class="content mt-4">
+
+      <div class="container-fluid">
+        <div class="row">
+
+
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <div class="form-group">
+              Trainee
+              <input type="text" maxlength="255"  disabled  value="{{booking?.workerName}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <div class="form-group">
+              Training Name
+              <input type="text" maxlength="255" disabled  value="{{booking?.trainingName}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <div class="form-group">
+              TRAINER
+              <input type="text" maxlength="255" disabled  value="{{booking?.trainerName}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+
+
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+            <div class="form-group">
+              LOCATION
+              <input type="text" maxlength="255"  disabled  value="{{booking?.shiftLocationName}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+            <div class="form-group">
+              Post Code
+              <input type="text" maxlength="255" disabled  value="{{booking?.postCode}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              First Line Of Address
+              <input type="text" maxlength="255" disabled  value="{{booking?.address}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+
+
+
+
+
+
+          <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group">
+              START Date
+              <input type="text" maxlength="255"  disabled  value="{{booking?.startDateTime.split(' ')[0]}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group">
+              END Date
+              <input type="text" maxlength="255" disabled  value="{{booking?.endDateTime.split(' ')[0]}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group">
+              Start Time
+              <input type="time" disabled  value="{{booking?.startDateTime.split(' ')[1]}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group">
+              End Time
+              <input type="time" disabled  value="{{booking?.endDateTime.split(' ')[1]}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group">
+              Break Time
+              <input type="time" disabled  value="{{booking?.breakTime}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+
+
+
+          <div class="col-12"></div>
+          <div class="col-6">
+            <div class="form-group">
+              Cost Per Trainee
+              <input type="text" maxlength="255"   value="£{{booking?.costPerTrainee}}" id="locationId" disabled class="form-control" required>
+
+            </div>
+          </div>
+          <div class="col-6">
+            <p class="text">
+              PAYER<br>
+              <!-- <b class="d-block ">{{trainingInfo.directorate}}</b> -->
+              <input type="text" maxlength="255" value="{{booking?.isAgencyPaying?'Agency':'Trainee'}}" class="form-control" disabled>
+              <!-- <b class="d-block "></b> -->
+            </p>
+          </div>
+
+
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              NOTES
+              <input type="text" maxlength="255"  disabled value="{{booking?.notes}}" id="locationId" class="form-control" required>
+            </div>
+          </div>
+
+
+
+
+
+          <form *ngIf="booking?.trainingStatus=='WAITING_AUTHORIZATION'&&agencyId==booking.trainerId"  [formGroup]="addForm" class="container-fluid" (ngSubmit)="authorizeBooking(addForm)">
+
+            <div class="row">
+              <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="mt-1  text-left">
+                  <label for="">DID NOT ATTEND</label>
+                  <input type="checkbox" formControlName="skippedTraining" class="form-control" >
+                </div>
+              </div>
+
+              <div *ngIf="!addForm.value.skippedTraining" class="col-12 col-sm-12 col-md-2 col-lg-2  text-left">
+                <div class="mt-1">
+                      <label for="score">MARK %</label>
+                      <input type="number"   formControlName="score" class="form-control"  >
+                </div>
+              </div>
+              <div *ngIf="!addForm.value.skippedTraining"  class="col-12 col-sm-12 col-md-2 col-lg-2">
+                <div class="mt-1">
+                  <label  >PASS</label>
+                  <input type="radio" formControlName="passedTraining" class="form-control" [value]="true"   >
+                </div>
+              </div>
+              <div *ngIf="!addForm.value.skippedTraining"  class="col-12 col-sm-12 col-md-2 col-lg-2">
+                <div class="mt-1">
+                  <label  >FAIL</label>
+                  <input type="radio" formControlName="passedTraining" class="form-control" [value]="false"    >
+                </div>
+              </div>
+              <div *ngIf="!addForm.value.skippedTraining" class="col-12 col-sm-12 col-md-3 col-lg-3 text-left">
+                <div class="mt-1 text-left">
+                  <label for="">ExpiryDate</label>
+                  <input type="date" formControlName="trainingExpiryDate" class="form-control">
+                </div>
+              </div>
+              <div *ngIf="!addForm.value.skippedTraining"  class="col-12 col-sm-12 col-md-12 col-lg-12 mt-1 ">
+                <div class="form-group">
+                  COMMENT
+                  <textarea type="text" formControlName="comment" placeholder="Comment" id="locationId" class="form-control" required>
+                    </textarea>
+                </div>
+              </div>
+              <div *ngIf="!addForm.value.skippedTraining" class="col-12 col-sm-12 col-md-12  text-left">
+                <div class="mt-1  text-left row ">
+                  <label class="col-6">Tick if trainee should receive a certificate.</label>
+                  <input type="checkbox" formControlName="generateCertificate" class="form-control col-2 text-left mr-auto " >
+
+                </div>
+              </div>
+            </div>
+
+
+
+
+            <!-- <button type="reset" class="btn btn-danger mt-2">
+              <i class="bi bi-x-lg"></i>&nbsp;&nbsp;Cancel
+            </button> -->
+            <button
+              type="submit"
+              class="btn btn-success mt-2"
+            >
+               Submit
+            </button>
+          </form>
+
+
+
+
+
+
+
+        </div>
+      </div>
+
+  </section>
+</main>
+
+<!-- Modals -->
+
+
+
+

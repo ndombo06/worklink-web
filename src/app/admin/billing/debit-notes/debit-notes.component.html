@@ -1,0 +1,194 @@
+<main class="mt-5">
+
+  <!-- header -->
+  <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-5 text-left ">
+          <h3>Debit Notes</h3>
+          <h4 class="text-muted">MyWorklink-Agency Billing</h4>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+        </div>
+      </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-4">
+      <div class="container-fluid">
+          <div class="row">
+            <div class="col-12 col-sm-6 col-md-3 text-center pt-2">
+              <span class="text-black-50">Filters</span>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+              <select name="" (change)="handleSelected($event)" class="form-control">
+                <option value="" selected disabled>Select Agency</option>
+                <option *ngFor="let a of agencies;" value="{{a.agencyId}}">{{a.name}}</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 ">
+              <div class="input-group">
+                <input type="date" class="form-control" [(ngModel)] = "startDate" (change)="dateFilterChanged()">
+                <input type="date" class="form-control" [(ngModel)] = "endDate"   (change)="dateFilterChanged()">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-fluid mt-4">
+          <table class="table table-striped mb-0 styled-table text-center">
+            <thead>
+              <tr class="text-center">
+                <th>Number<br>OF SHIFTS</th>
+                <th>Shift Type</th>
+                <th>Assignment Code</th>
+                <th>Client Name</th>
+                <th>Hrs/Units</th>
+                <th>Rate £</th>
+                <th>Charge £</th>
+                <th>Select</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of shifts;">
+                 <td (click)="openModal(viewShifts,s)" class="text-primary-custom" >{{s.shiftCount}}</td>
+                  <td>{{s.shiftType}}</td>
+                  <td >{{s.assignmentCode}}</td>
+                  <td >{{s.clientName}}</td>
+                  <td>{{s.hrs}}</td>
+                  <td>{{s.rate}}</td>
+                  <td>{{((s.rate??0)*(s.hrs??0))?.toFixed(2)}}</td>
+                  <td>
+                      <input type="checkbox" name="" id="shift-{{s.id}}" (change)="selectShift(s)">
+                  </td>
+              </tr>
+            </tbody>
+          </table>
+          <section class="pagination-container" *ngIf="shifts">
+            <div class="container-fluid">
+              <div class="row m-0">
+                <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                  Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 text-right">
+                  <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                    <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                  </button>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                  <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                    Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="container-fluid mt-4">
+          <div class="text-right w-100">
+              <button class="btn btn-sm btn-success" (click)="openModal2(addNew)">
+                  Create Debit Note &nbsp; <i class="fa fa-check-circle"></i>
+              </button>
+          </div>
+        </div>
+        <div class="container-fluid mt-4">
+          <div class="text-right w-100">
+              <button class="btn btn-sm btn-success" (click)="forceGenerateBills()">
+                  Force Generate Debit Notes For Agency &nbsp; <i class="fa fa-check-circle"></i>
+              </button>
+          </div>
+        </div>
+  </section>
+
+  <!-- Modals -->
+  <ng-template class="modal fade" #addNew let-modal>
+    <div class="">
+        <div class="modal-header bg-main text-white">
+            <h5 class="modal-title text-center w-100">Create MyWorklink Debit Note</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+              <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="bg-modal card-body">
+                <div class="">
+                  <form [formGroup]="addForm" (ngSubmit)="createNote(addForm)">
+                    <div class="bg-modal card-body">
+                      <div class="container-fluid">
+                        <div class="row">
+                          <!-- <div class="col-12">
+                            <i class="bi bi-info-circle"></i>
+                            <span class="ml-2">You selected {{selectedShifts.length}} shifts.</span>
+                            <hr class="bg-black mt-0">
+                          </div> -->
+                          <div class="col-12">
+                            <div class="form-group">
+                              <label for="">Due Date</label>
+                              <input type="date" formControlName="dueDate" class="form-control">
+                            </div>
+                          </div>
+                          <div class="col-12">
+                            <div class="form-group">
+                              <textarea formControlName="notes" placeholder="Type notes here..." cols="30" rows="7" class="form-control"></textarea>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div align="right" class="mt-3">
+                      <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                          Cancel
+                      </button>
+                      <button type="submit" class="btn btn-sm btn-success">
+                          Create NOTE
+                      </button>
+                    </div>
+                  </form>
+                </div>
+            </div>
+        </div>
+    </div>
+  </ng-template>
+
+  <ng-template class="modal fade" #viewShifts let-modal>
+    <div class="">
+        <div class="modal-header bg-main text-white">
+            <h5 class="modal-title text-center w-100">Shifts</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+              <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="bg-modal card-body">
+              <div class="container-fluid ">
+                <table class="table table-striped mb-0 styled-table text-center">
+                  <thead>
+                    <tr class="text-center">
+                      <th>Shift Id</th>
+                      <th>Total Hrs</th>
+                      <th>Worker</th>
+                      <th>Start Time</th>
+                      <th>End Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let s of groupedShifts;">
+                        <td>{{s.id}}</td>
+                        <td>{{s.unit}}</td>
+                        <td >{{s.worker}}</td>
+                        <td >{{s.shiftStartTime?.split(':')[0]}}:{{s.shiftStartTime?.split(':')[1]}} {{s.shiftDate}} </td>
+                        <td >{{s.shiftEndTime?.split(':')[0]}}:{{s.shiftEndTime?.split(':')[1]}} {{s.shiftEndDate}} </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <section class="pagination-container" *ngIf="shifts">
+                  <div class="container-fluid">
+                    <div class="row m-0">
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+        </div>
+    </div>
+  </ng-template>
+
+</main>

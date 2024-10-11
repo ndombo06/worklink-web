@@ -1,0 +1,11 @@
+.myNotes {
+    height: 20vh;
+    border-radius: 15px;
+    overflow-y: auto;
+}
+
+
+.mat-slider.mat-accent .mat-slider-track-fill, .mat-slider.mat-accent .mat-slider-thumb, .mat-slider.mat-accent .mat-slider-thumb-label {
+  background-color: #194499 !important;
+}
+

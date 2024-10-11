@@ -1,0 +1,375 @@
+<main class="mt-5">
+
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-12 text-left">
+        <h3>Assignment Rates</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- content -->
+  <section class="content mt-4">
+      <form *ngIf="'UPDATE_ASSIGNMENT_CODE_RATE'|permission" [formGroup]="addForm" (ngsubmit)="addRate(addForm)">
+        <div class="container-fluid">
+          <h6 class="text-muted">Add Rates</h6>
+          <hr>
+          <div class="row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-3 text-left mt-2 mt-md-0">
+              <select formControlName="clientId" id="myClient" (change)="handleClientSelection()" class="form-control">
+                <option value="" selected disabled>Select Client</option>
+                <option *ngFor="let c of clients;" value="{{c.id}}">{{c.name}}</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3 text-left">
+              <select formControlName="directorateId" (change)="handleDirectorateSelection($event)" class="form-control">
+               <option value="" selected disabled>Directorates</option>
+               <option *ngFor="let a of directorates;" value="{{a.id}}">{{a.name}}</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-3 text-left mt-2 mt-lg-0">
+              <!-- <select formControlName="locationId" class="form-control">
+               <option value="" selected disabled>Agency</option>
+               <option *ngFor="let a of agencies;" value="{{a.agencyId}}">{{a.name}}</option>
+             </select>  -->
+             <input type="text" maxlength="255" readonly placeholder="Location" id="locationId" class="form-control">
+           </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-3 text-left mt-2 mt-lg-0">
+                <select formControlName="assignmentCodeId" class="form-control">
+                  <option value="" selected disabled>Assignment Code</option>
+                  <option *ngFor="let a of assCodes;" value="{{a.id}}">{{a.name}}</option>
+                </select>
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 text-left mt-2">
+              <div class="border border-gray w-100 container-fluid" style="border-radius: 5px;">
+
+                    <div class="row" style="min-height: 35px;">
+                        <div class="col-4 bg-gray-400 p-1">Select Days</div>
+                        <div class="col-1">
+                            <span class="text-xs">Sun</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Sunday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Mon</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Monday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Tue</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Tuesday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Wed</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Wednesday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Thu</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Thursday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Fri</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Friday">
+                        </div>
+                        <div class="col-1">
+                            <span class="text-xs">Sat</span> <br>
+                            <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Saturday">
+                        </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+          <table class="table mb-0 text-center">
+            <thead class="">
+                <tr class="text-center">
+                    <th class="text-left">
+                      Shift Type
+                    </th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Client Charge<br>Rate &pound;</th>
+                    <th>Pvt Ltd<br>Rate &pound;</th>
+                    <th>Umbrella<br>Rate &pound;</th>
+                    <th>Paye Rate &pound;</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody >
+                <tr *ngIf="addMode">
+                  <td>
+                    <select formControlName="shiftTypeId" class="form-control">
+                      <option value="" selected disabled>type</option>
+                      <option *ngFor="let t of types;" value="{{t.id}}">{{t.name}}</option>
+                    </select>note
+                  </td>
+                  <td>
+                    <input formControlName="startTime" type="time" class="form-control">
+                  </td>
+                  <td>
+                    <input formControlName="endTime" type="time" class="form-control">
+                  </td>
+                  <td>
+                    <input formControlName="clientRate" type="number" placeholder="0" class="form-control">
+                  </td>
+                  <td>
+                    <input formControlName="privateRate" type="number" placeholder="0" class="form-control">
+                  </td>
+                  <td>
+                    <input formControlName="umbrellaRate" type="number" placeholder="0" class="form-control">
+                  </td>
+                  <td>
+                    <input formControlName="payeRate" type="number" placeholder="0" class="form-control">
+                  </td>
+                  <td>
+                    <span class="btn badge badge-success" (click)="addRate(addForm)">Add</span>
+                    <span class="btn badge badge-danger">Cancel</span>
+                  </td>
+                </tr>
+            </tbody>
+          </table>
+          <hr>
+        </div>
+      </form>
+
+      <div class="container-fluid mt-5">
+        <h6 class="text-muted">View Rates</h6>
+        Filters
+        <form [formGroup]="addForm1">
+            <div class="row">
+              <div class="col-12 col-sm-12 col-md-6 col-lg-3 text-left mt-2 mt-md-0">
+                <select formControlName="clientId1" id="myClient1" (change)="handleClientSelection1()" class="form-control" [(ngModel)]="filterc">
+                  <option value="" selected >Select Client</option>
+                  <option *ngFor="let c1 of clients;"  value="{{c1.id}}" >{{c1.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3 text-left">
+                <select formControlName="directorateId1" (change)="handleDirectorateSelection1($event)" class="form-control" [(ngModel)]="filterd">
+                <option value="" selected="selected" >Directorates</option>
+                <option *ngFor="let a1 of directorates" value="{{a1.name}}"  >{{a1.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3 text-left">
+                <select formControlName="asscode1" class="form-control" [(ngModel)]="filtere">
+                <option value="" selected="selected" >Assignment Code</option>
+                <option *ngFor="let d1 of assCodes" value="{{d1.code}}"  >{{d1.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3 text-left">
+                <select formControlName="asscode1" class="form-control" [(ngModel)]="filtert">
+                    <option value="" selected >Shift Type</option>
+                    <option *ngFor="let t of types;" value="{{t.name}}">{{t.name}}</option>
+                </select>
+              </div>
+            </div>
+        </form>
+
+        <hr>
+        <table class="table table-striped mb-0 styled-table text-center">
+          <thead class="">
+              <tr class="text-center">
+                  <th>Client Name</th>
+                  <th>Weekday</th>
+                  <th class="text-left">
+                    Shift Type
+                  </th>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Directorate</th>
+                  <th>Assignment<br>Code</th>
+                  <th>Client Charge<br>Rate &pound;</th>
+                  <th>Pvt Ltd<br>Rate &pound;</th>
+                  <th>Umbrella<br>Rate &pound;</th>
+                  <th>Paye Rate &pound;</th>
+                  <th *ngIf="'UPDATE_ASSIGNMENT_CODE_RATE'|permission">Actions</th>
+              </tr>
+          </thead>
+          <tbody id="ratesTable">
+              <tr *ngFor="let a of assRates | ratesFilter:filterd :filterc :filtere :filtert " >
+                <td *ngIf="a.conflict!=true">{{a?.clientName}}</td>
+                <td *ngIf="a.conflict==true" style="background-color: red;" title="This rate conflicts with other rates.">{{a?.clientName}}</td>
+                <td>{{a?.dayOfWeek}}</td>
+                <td>{{a?.shiftType}}</td>
+                <td>{{a?.startTime}}</td>
+                <td>{{a?.endTime}}</td>
+                <td>{{a?.directorate}}</td>
+                <td>{{a?.assignmentCode}}</td>
+                <td>{{a?.clientRate}}</td>
+                <td>{{a?.privateRate}}</td>
+                <td>{{a?.umbrellaRate}}</td>
+                <td>{{a?.payeRate}}</td>
+                <td *ngIf="'UPDATE_ASSIGNMENT_CODE_RATE'|permission" >
+                  <span class="text-success pointer" title="Edit Assignment Rates" (click)="loadRate(a?.id, edit)">
+                    <i class="fa fa-edit"></i>
+                  </span>
+                  <span class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="handleSelectedRate(a?.id, delet)">
+                    <i class="fa fa-trash-alt" title="delete"></i>
+                  </span>
+                </td>
+
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+  </section>
+
+</main>
+
+<!-- Modals -->
+<ng-template class="modal fade" #edit let-modal>
+<div class="">
+    <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">Update Assignment Rate</h5>
+        <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+          <span aria-hidden="true">&times;</span>
+        </span>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="editForm" (ngSubmit)="updateRate(editForm)">
+          <div class="bg-modal card-body">
+            <div class="container-fluid">
+              <fieldset disabled="disabled">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      Client Name
+                      <input type="text" maxlength="255" value="{{ selectedRate.clientName }}" class="form-control" placeholder="Client">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      Directorate
+                      <input type="text" maxlength="255" value="{{ selectedRate?.directorate }}" class="form-control" placeholder="Directorate">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      Location
+                      <input type="text" maxlength="255" value="{{ selectedRate?.location }}" class="form-control" placeholder="Location">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      Assignment Code
+                      <input type="text" maxlength="255" value="{{ selectedRate.assignmentCode }}" class="form-control" placeholder="Assignment">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      Shift Type
+                      <input type="text" maxlength="255" value="{{ selectedRate.shiftType }}" class="form-control" placeholder="Type">
+                    </div>
+                  </div>
+                  <!-- <div class="col-12 mb-2">
+                    <div class="row" style="min-height: 35px;">
+                      <div class="col-3 p-1 text-right">Days</div>
+                      <div class="col-1">
+                          <span class="text-xs">Sun</span>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Sunday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Mon</span>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Monday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Tue</span>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Tuesday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Wed</span>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Wednesday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Thu</span>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Thursday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Fri</span> <br>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Friday">
+                      </div>
+                      <div class="col-1">
+                          <span class="text-xs">Sat</span> <br>
+                          <input type="radio" formControlName="dayOfWeek" (change)="selectedDay($event)" value="Saturday">
+                      </div>
+                    </div>
+                  </div> -->
+
+                </div>
+              </fieldset>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    Start Time
+                    <input type="time" formControlName="startTime" class="form-control">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    End Time
+                    <input type="time" formControlName="endTime" class="form-control">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    Client Rate
+                    <input type="number" formControlName="clientRate" class="form-control" placeholder="0">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    Private Rate
+                    <input type="number" formControlName="privateRate" class="form-control" placeholder="0">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    Paye Rate
+                    <input type="number" formControlName="payeRate" class="form-control" placeholder="0">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    Umbrella Rate
+                    <input type="number" formControlName="umbrellaRate" class="form-control" placeholder="0">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div align="right" class="mt-3">
+            <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                Cancel
+            </button>
+            <button type="submit" class="btn btn-sm btn-success">
+                Update Rates
+            </button>
+          </div>
+        </form>
+    </div>
+</div>
+</ng-template>
+
+<ng-template class="modal fade" #delet let-modal>
+<div class="">
+    <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title text-center w-100">Delete Rates</h5>
+        <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+          <span aria-hidden="true">&times;</span>
+        </span>
+    </div>
+    <div class="modal-body">
+        <div class="bg-modal card-body">
+            <div class="text-center">
+                <h3>You are about to delete these Rates?</h3>
+            </div>
+        </div>
+        <div align="right" class="mt-3">
+          <button class="btn btn-info btn-sm mr-3" (click)="modal.dismiss()">
+              Cancel
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="deleteRate()">
+              Delte Rates
+          </button>
+        </div>
+    </div>
+</div>
+</ng-template>

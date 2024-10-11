@@ -1,0 +1,9 @@
+.font-9 {
+    font-size: 9px;
+}
+.details {
+    background-color: white;
+    top: -115px;
+    position: relative;
+    min-height: 600px;
+}

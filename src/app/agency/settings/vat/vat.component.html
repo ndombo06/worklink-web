@@ -1,0 +1,31 @@
+<div>
+
+  <form [formGroup]="vatForm" (ngSubmit)="sendSettings(vatForm)" class="example-form">
+
+    <div class="card text-left">
+      <!-- <img class="card-img-top" src="holder.js/100px180/" alt=""> -->
+      <div class="card-body">
+        <div class="mt-4">
+          <mat-slide-toggle [formControl]="toogle" [checked]="newToogleValue" >Apply VAT?</mat-slide-toggle>
+        </div>
+        <div class="mt-4">
+          <mat-form-field class="example-full-width" appearance="fill">
+            <mat-label>VAT Charge % </mat-label>
+            <input matInput formControlName="vatPercentage"  placeholder="VAT %" step='0.01' min="0" type="number" [value]="currentRate">
+          </mat-form-field>
+          <input  formControlName="agencyId" type="hidden" [ngModel]="agencyId">
+          <input  formControlName="chargeVat" type="hidden" [ngModel]="newToogleValue">
+
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" *ngIf="!loading" class="btn btn-success mt-4">Save Settings</button>
+
+    <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem;height: 1rem;">
+      <span class="sr-only">Loading...</span>
+    </div>
+
+  </form>
+
+</div>

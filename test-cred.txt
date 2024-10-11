@@ -1,0 +1,13 @@
+ADMIN
+    username:  chrissd
+    password:  2C8E850E
+
+AGENT
+    
+
+CLIENT
+
+
+WORKER
+    username: test@jugaad.co.zw
+    password: 6079E455

@@ -1,0 +1,62 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12   text-left">
+          <h3>Payroll : {{workerName}}</h3>
+        </div>
+        <!-- <div class="col-12 col-sm-12 col-md-8 text-left">
+          <div class="input-group">
+            <input type="text" maxlength="255" class="form-control col-5 border-right-0" placeholder="Search"
+              aria-describedby="inputGroupPrepend2" required />
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                <i class="fa fa-search"></i>
+              </span>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mt-2">
+      <div class="container-fluid ">
+        <div class="row mt-1  mx-1">
+          <div class="col-3   pointer text-center" (click)="selectTab('advices')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'advices','bg-custom-unselected': selectedTab != 'advices'}" style="border-top-left-radius: 5px;">
+            Pay Advices
+          </div>
+          <div class="col-3  pointer text-center" (click)="selectTab('slips')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'slips','bg-custom-unselected': selectedTab != 'slips'}">
+            Payslips
+          </div>
+          <div class="col-2  pointer text-center" (click)="selectTab('expenses')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'expenses','bg-custom-unselected': selectedTab != 'expenses'}">
+            Expenses
+          </div>
+          <div class="col-4  pointer text-center" (click)="selectTab('payroll')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'payroll','bg-custom-unselected': selectedTab != 'payroll'}" style="border-top-right-radius: 5px;" >
+            Payroll Details
+          </div>
+
+        </div>
+        <div class=" mt-1">
+            <div *ngIf="selectedTab == 'expenses'">
+              <app-expenses></app-expenses>
+            </div>
+            <div *ngIf="selectedTab == 'advices'">
+              <app-pay-advices></app-pay-advices>
+            </div>
+            <div *ngIf="selectedTab == 'slips'">
+              <app-pay-slips></app-pay-slips>
+            </div>
+            <div *ngIf="selectedTab == 'payroll'">
+              <app-payroll-details></app-payroll-details>
+            </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>

@@ -1,0 +1,48 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+          <h3>Training Reports</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mx-3 mt-2">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-3 pl-0">
+            <select name="" class="form-control" [(ngModel)]="trainingFilter">
+              <option value="" selected disabled>Select Training</option>
+              <option *ngFor="let c of trainings" [value]="c.id" selected >{{ c.name }}</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-12 col-md-5">
+            <div class="input-group">
+              <input type="date" class="form-control" [(ngModel)]="startDateFilter">
+              <input type="date" class="form-control" [(ngModel)]="endDateFilter">
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-2 mt-2 mt-md-0 btn-group ">
+            <button type="button" (click)="reloadTab()" class="btn btn-sm"><i class="fa fa-search"></i></button>
+            <button type="button" (click)="clearFilters()" class="btn btn-success" >Clear  </button>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-1">
+          <div *ngIf="selectedTab == 'new'">
+            <app-training-reports
+            [agencyFilter]  =    "agencyFilter"
+            [directorateFilter]  =    "directorateFilter"
+            [trainingFilter]  =    "trainingFilter"
+            [startDateFilter]  = "startDateFilter"
+            [endDateFilter]  = "endDateFilter"
+            ></app-training-reports>
+          </div>
+      </div>
+    </section>
+
+
+  </main>

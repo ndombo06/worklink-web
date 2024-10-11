@@ -1,0 +1,9 @@
+
+@media print {
+  div.hideMePrint {
+    display:none !important;
+  }
+  div.showMePrint {
+    display:flex !important;
+  }
+}

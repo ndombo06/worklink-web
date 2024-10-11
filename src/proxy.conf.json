@@ -1,0 +1,7 @@
+{
+    "/api/*": {
+        "target": "https://test-api.myworklink.uk:8204",
+        "secure": true,
+        "logLevel": "debug"
+    }
+}

@@ -1,0 +1,18 @@
+
+  <div class=" container-fluid">
+      <div class="modal-body">
+
+
+              <div>
+                <h3>
+                  Trainings I can offer
+                </h3>
+
+                <tr *ngFor="let t of trainings">
+                  <td><input (click)="updatePermissions(t.id)"   [checked]="checkRole(t.id)"  type="checkbox" value="26" > </td>
+                  <td>&nbsp;&nbsp;{{t.name}}</td>
+                </tr>
+
+              </div>
+      </div>
+  </div>

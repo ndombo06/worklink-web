@@ -1,0 +1,52 @@
+<main class="mt-5">
+
+    <!-- Header part -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-5">
+            <h3>Settings</h3>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- content -->
+      <section class="content mt-4">
+          <div class="container-fluid">
+            <div class="row">
+                <div class="col-3"></div>
+                <div class="col-3">
+                    <button class="btn {{selectedTab == 'account' ? 'btn-primary' : ''}}" (click)="changeSelection('account')">
+                        Account Details
+                    </button>
+                </div>
+                <div class="col-3">
+                    <button class="btn {{selectedTab == 'conditions' ? 'btn-primary' : ''}}" (click)="changeSelection('conditions')">
+                        Terms & Conditions
+                    </button>
+                </div>
+                <div class="col-3">
+                    <button class="btn {{selectedTab == 'policy' ? 'btn-primary' : ''}}" (click)="changeSelection('policy')">
+                        Privacy Policy
+                    </button>
+                </div>
+            </div>
+            <div class="border border-primary overflow-auto settings-container bg-custom-beige">
+                <div class="m-2">
+                    <div *ngIf="selectedTab == 'account'">
+                        <app-config-account></app-config-account>
+                    </div>
+                    <div *ngIf="selectedTab == 'conditions'">
+                        <app-terms-conditions></app-terms-conditions>
+                    </div>
+                    <div *ngIf="selectedTab == 'policy'">
+                        <app-privacy-policy></app-privacy-policy>
+                    </div>
+                </div>
+            </div>
+          </div>
+      </section>
+
+</main>

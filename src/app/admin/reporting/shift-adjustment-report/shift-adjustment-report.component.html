@@ -1,0 +1,95 @@
+<main>
+
+    <!-- header part -->
+    <div class="container-fluid">
+        <h3>Shift Adjustment Reports</h3>
+        <!--h4 class="text-muted">Clients</h4-->
+    </div>
+
+    <!-- content -->
+    <section class="content mt-4">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="input-group ml-3 mb-3">
+            <input type="text" maxlength="255" class="form-control col-2 border-right-0" placeholder="Shift Id"
+              aria-describedby="inputGroupPrepend2" required />
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                <i class="fa fa-search"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-12 col-sm-12 col-md-2 text-left mt-2 mt-md-0">
+            <select name="" class="form-control">
+              <option value="" selected disabled>Select Client</option>
+              <!--option *ngFor="let c of clients" [value]="c.name" selected >{{ c.name }}</option-->
+            </select>
+          </div>
+          <div class="col-12 col-sm-12 col-md-4 text-left mt-2 mt-md-0">
+            <div class="input-group">
+              <input type="date" class="form-control">
+              <input type="date" class="form-control">
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-2 text-left ">
+            <div class="input-group">
+              <!-- <p (click)="clearFilters()" class="btn">Clear</p> -->
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="container-fluid mt-5">
+            <table class="table table-striped mb-0 styled-table text-center">
+              <thead>
+                  <tr class="text-center">
+                      <th>Shift Id</th>
+                      <th> Shift Date</th>
+                      <th>Flexi-Worker</th>
+                      <th>Client Name </th>
+                      <th>ADJUSTMENT</th>
+
+                  </tr>
+              </thead>
+              <!--tbody>
+                  <tr>
+                      <td>879</td>
+                      <td>06/05/2023</td>
+                      <td>John Billard</td>
+                      <td>Pick n Pay </td>
+                      <td> Millage</td>
+                      <td>
+                          1
+                      </td>
+                      <td>0.65</td>
+                      <td>800
+                        <span class="pointer">
+                          <i class="fa fa-eye text-primary-custom"></i>
+                        </span>
+                      </td>
+                  </tr>
+              </tbody-->
+            </table>
+            <section class="pagination-container">
+              <div class="container-fluid">
+                <div class="row m-0">
+                  <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                    Showing 10 of 10
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-4 text-right">
+                    <span class="pointer">
+                      <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                    </span>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                    <span class="pointer">
+                      Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+    </section>
+</main>

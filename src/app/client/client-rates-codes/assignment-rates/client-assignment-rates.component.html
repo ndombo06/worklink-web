@@ -1,0 +1,68 @@
+<main class="mt-5">
+
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-12 text-left">
+        <h3>Assignment Rates</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- content -->
+  <section class="content mt-4">
+      <div class="container-fluid mt-5">
+        <div class="row">
+          <div class="col-4 p-1 px-4 text-left">
+            <form [formGroup]="addForm1">
+              <select formControlName="agency" id="myClient1" (change)="updateFilters()" class="form-control" [(ngModel)]="agencyId">
+                <option selected value='' disabled>Agency</option>
+                <option *ngFor="let a1 of agencies;" value="{{a1.id}}" >{{a1.name}}</option>
+              </select>
+            </form>
+          </div>
+          <div class="col-4 p-1 px-4 text-left">
+            <select  id="myClient1"  class="form-control" [(ngModel)]="assignmentCodeId">
+              <option value=''>Assignment Code</option>
+              <option *ngFor="let c1 of assCodes"  value="{{c1.id}}" >{{c1.name}}</option>
+            </select>
+          </div>
+          <div class="col-4 p-1 px-4 text-left">
+            <select  id="myClient1"  class="form-control" [(ngModel)]="directorate">
+              <option value=''>All Directorates</option>
+              <option *ngFor="let c1 of directorates"  value="{{c1.name}}" >{{c1.name}}</option>
+            </select>
+          </div>
+        </div>
+
+
+        <hr>
+        <table class="table table-striped mb-0 styled-table text-left">
+          <thead class="">
+              <tr class="text-left">
+                  <th>Weekday</th>
+                  <th class="text-left">Shift Type </th>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Assignment Code</th>
+                  <th>Directorate</th>
+                  <th>Charge Rate &pound;</th>
+              </tr>
+          </thead>
+          <tbody id="ratesTable">
+              <tr *ngFor="let a of assRates | ratesFilter :agencyId :assignmentCodeId :directorate  ">
+                <td>{{a.dayOfWeek}}</td>
+                <td>{{a.shiftType}}</td>
+                <td>{{a.startTime}}</td>
+                <td>{{a.endTime}}</td>
+                <td>{{a.assignmentCode}}</td>
+                <td>{{a.directorate}}</td>
+                <td>{{a.clientRate}}</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+  </section>
+
+</main>

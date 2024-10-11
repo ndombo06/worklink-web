@@ -1,0 +1,125 @@
+import { AgencyService } from 'src/app/shared/services/agency.service';
+import { StorageService } from './../../../shared/services/storage.service';
+import { VatRateService } from './../../../shared/services/vat-rate.service';
+import { ToastrService } from 'ngx-toastr';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
+
+@Component({
+  selector: 'app-vat',
+  templateUrl: './vat.component.html',
+  styleUrls: ['./vat.component.css']
+})
+export class VatComponent implements OnInit {
+
+  vatForm: FormGroup;
+  currentRate:any;
+  agencyId: string;
+  toogle = new FormControl('', []);
+  newToogleValue:any;
+  settings:any;
+  loading:boolean= true;
+
+  constructor(
+    private agencyService: AgencyService,
+    private toast: ToastrService,
+    private fb: FormBuilder,
+    private storageService: StorageService
+
+  ) { }
+
+  ngOnInit(): void {
+
+    this.getAgencySettings();
+
+    this.toogle.valueChanges.subscribe(newToogleValue=> {
+      console.log("toogleValue", newToogleValue);
+      this.newToogleValue = newToogleValue
+    });
+
+    this.vatForm = this.fb.group({
+      agencyId: ['', Validators.required],
+      chargeVat: ['' , Validators.required],
+      vatPercentage: ['', Validators.required]
+    });
+    // this.getVatRate();
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'))
+
+  }
+
+  sendSettings(form:FormGroup){
+      this.createAgencySettings(form);
+    // if(typeof this.settings == undefined){
+    //   this.createAgencySettings(form);
+    // }else{
+    //   this.updateAgencySettings(form);
+    // }
+
+  }
+
+  createAgencySettings(form:FormGroup){
+    console.log(form.value)
+    this.agencyService.createAgencySettings(form.value).subscribe(
+      data => {
+        console.table(data);
+
+        this.toast.success('VAT Rate Added Successfully');
+
+      },
+      err => {
+        
+
+
+
+      }
+    );
+
+
+  }
+
+  updateAgencySettings(form:FormGroup){
+    console.log(form.value)
+    this.agencyService.updateAgencySettings(form.value, this.settings.id).subscribe(
+      data => {
+        console.table(data);
+
+        this.toast.success('VAT Rate Added Successfully');
+
+      },
+      err => {
+        
+
+
+
+      }
+    );
+
+
+  }
+
+  getAgencySettings(){
+    this.agencyService.getAgencySettings(this.storageService.decrypt(localStorage.getItem('agentId')) ).subscribe(
+      data => {
+        // console.table(data);
+        if(data){
+          this.settings = data;
+          this.newToogleValue = this.settings.chargeVat;
+          this.currentRate= this.settings.vatPercentage;
+          this.loading = false;
+        }else{
+          this.currentRate= 0;
+          this.loading = false;
+        }
+      },
+      err => {
+        
+
+
+
+      }
+    );
+
+
+  }
+
+}

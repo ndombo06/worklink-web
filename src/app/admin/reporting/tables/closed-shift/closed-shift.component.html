@@ -1,0 +1,199 @@
+<div>
+  <div class="container-fluid mt-2 mb-2">
+
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="input-group ml-3 mb-3">
+        <input type="text" maxlength="255" class="form-control col-2 border-right-0" placeholder="Shift Id"
+          aria-describedby="inputGroupPrepend2" required />
+        <div class="input-group-prepend">
+          <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+            <i class="fa fa-search"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-12 col-sm-12 col-md-4 text-left mt-2 mt-md-0">
+        <select name="" class="form-control">
+          <option value="" selected disabled>Select Client</option>
+          <option *ngFor="let c of clients" [value]="c.name" selected >{{ c.name }}</option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 text-left mt-2 mt-md-0">
+        <div class="input-group">
+          <input type="date" class="form-control">
+          <input type="date" class="form-control">
+        </div>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 text-left ">
+        <div class="input-group">
+          <!-- <p (click)="clearFilters()" class="btn">Clear</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-striped mb-0 styled-table text-left">
+    <thead class="">
+        <tr class="text-center">
+          <th style="border-radius: 0">Shift Id</th>
+          <th>Shift Date</th>
+          <th>Time</th>
+          <th>Flexi-Worker</th>
+          <th>Client Name</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let s of closedShifts ;">
+            <td>{{s.id}}</td>
+            <td>{{s.shiftDate}}</td>
+            <td>{{s.shiftStartTime}} - {{s.shiftEndTime}}</td>
+            <td>{{s.worker}}</td>
+            <td>{{s.client}}</td>
+            <td>{{s.shiftStatus}}</td>
+            <td >
+              <span class="mr-3 text-primary-custom pointer" *ngIf="userType != 'client'" (click)="viewDetails(s.id, infoNew)" >
+                <i class="fa fa-eye" title="view"  ></i>
+              </span>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+  <section class="pagination-container" *ngIf="closedShifts">
+    <div class="container-fluid">
+      <div class="row m-0">
+        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+          Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 text-right">
+          <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+            <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+          </button>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+          <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+            Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+
+<ng-template class="modal fade" #infoNew let-modal>
+  <div class="">
+      <div class="modal-header bg-main text-white">
+          <h5 class="modal-title text-center w-100">View Closed Shift</h5>
+          <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+          </span>
+      </div>
+      <div class="modal-body">
+          <div class="bg-modal card-body">
+              <div class="container">
+                <div class="row">
+
+                  <div class="col-12 col-md-6 p-5">
+                    <p class="text">
+                      Id
+                      <b class="d-block float-right">{{shiftInfo.id}}</b>
+                    </p>
+                    <p class="text">
+                      Date
+                      <b class="d-block float-right">{{shiftInfo.shiftDate}}</b>
+                    </p>
+                    <p class="text">
+                      Date
+                      <b class="d-block float-right">{{shiftInfo.shiftEndDate}}</b>
+                    </p>
+                    <p class="text">
+                      Start Time
+                      <b class="d-block float-right">{{shiftInfo.shiftStartTime}}</b>
+                    </p>
+                    <p class="text">
+                      End Time
+                      <b class="d-block float-right">{{shiftInfo.shiftEndTime}}</b>
+                    </p>
+                    <p class="text">
+                      Break Time
+                      <b class="d-block float-right">{{shiftInfo.breakTime}}</b>
+                    </p>
+                    <p class="text">
+                      Shift Type
+                      <b class="d-block float-right">{{shiftInfo.shiftType}}</b>
+                    </p>
+                    <!-- <p class="text">
+                      Hours Before Broadcast
+                      <b class="d-block float-right">{{shiftInfo.hoursBeforeBroadcasting}}</b>
+                    </p> -->
+                    <!-- <p class="text">
+                      Status
+                      <b class="d-block float-right">{{shiftInfo.shiftStatus}}</b>
+                    </p> -->
+                  </div>
+
+                  <div class="col-12 col-md-6 mt-3 mt-md-0 p-5">
+                    <p class="text">
+                      Location
+                      <b class="d-block float-right">{{shiftInfo.shiftLocation}}</b>
+                    </p>
+                    <p class="text">
+                      Directorate
+                      <b class="d-block float-right">{{shiftInfo.directorate}}</b>
+                    </p>
+                    <p class="text">
+                      Gender
+                      <b class="d-block float-right">{{shiftInfo.gender}}</b>
+                    </p>
+                    <p class="text">
+                      Assignment Code
+                      <b class="d-block float-right">{{shiftInfo.assignmentCode}}</b>
+                    </p>
+                    <p class="text">
+                      Client
+                      <b class="d-block float-right">{{shiftInfo.client}}</b>
+                    </p>
+                    <p class="text" *ngIf="userType != 'agency'">
+                      Agency
+                      <b class="d-block float-right">{{shiftInfo.agency}}</b>
+                    </p>
+                    <!-- <p class="text">
+                      Show Notes to Workers
+                      <b class="d-block float-right">{{shiftInfo.showNoteToFw}}</b>
+                    </p>
+                    <p class="text">
+                      Show Notes to Agencies
+                      <b class="d-block float-right">{{shiftInfo.showNoteToAgency}}</b>
+                    </p> -->
+                    <p class="text" *ngIf="userType == 'agency'">
+                      Phone Number
+                      <b class="d-block float-right">{{shiftInfo.phoneNumber}}</b>
+                    </p>
+                    <p class="text" *ngIf="userType == 'agency'">
+                      Post Code
+                      <b class="d-block float-right">{{shiftInfo.postCode}}</b>
+                    </p>
+                  </div>
+
+                  <div class="col-12 mt-3">
+                    Shift Notes
+                    <hr>
+                  </div>
+
+                  <div class="col-12 bg-white pt-3 myNotes">
+                    {{shiftInfo.notes}}
+                  </div>
+                </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  </ng-template>

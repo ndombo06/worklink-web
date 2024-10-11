@@ -1,0 +1,172 @@
+<main class="mt-5">
+
+    <!-- header -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-5">
+            <h3>Client Billing</h3>
+            <!-- <h4 class="text-muted ">Invoice Listing</h4> -->
+          </div>
+          <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+            <button class="btn btn-success" (click)="debitNotesPage()">
+                <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create new Invoice
+            </button>
+          </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <section class="content mt-4">
+        <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 col-sm-6 col-md-2 text-left pt-2">
+                <span class="text-black-50">Filters</span>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-left">
+                <select name="" (change)="handleClientSelected($event);" class="form-control"  [(ngModel)]="clientFilter">
+                  <option value="" selected disabled>Select Client</option>
+                  <option *ngFor="let c of clients;" value="{{c.id}}">{{c.name}}</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 text-left">
+                <div class="input-group">
+                  <label class="p-2 text-black-50" for="">StartDATE</label>
+                  <input type="date" class="form-control rounded-3" [(ngModel)]="startFilter">
+                  <input type="hidden" class="form-control rounded-3"[(ngModel)]="endFilter">
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                <div class="spinner-grow mr-3" *ngIf="loading2" role="status" style="width: 1rem;height: 1rem;">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container-fluid mt-4">
+            <table class="table table-striped mb-0 styled-table text-center">
+              <thead>
+                <tr class="text-center">
+                  <th>Debit Number</th>
+                  <th>Charge &#163;</th>
+                  <th>Status</th>
+                  <th>Payment Reference</th>
+                  <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th>
+                  <th>Actions</th>
+                  <th>View</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of debitNotes | billingFilter :clientFilter :startFilter :endFilter;">
+                  <td (click)="debitNote( r.id, selectedClient)">{{r.id}}</td>
+                  <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
+                  <td>{{r.totalAmount}}</td>
+                  <td>
+                      <span class="badge badge-primary">{{r.invoiceStatus}}</span>
+                  </td>
+                  <td  *ngIf="refEdit!=r.id" title="Click to edit">{{r.paymentRef ? r.paymentRef : 'none'}}</td>
+                  <td  *ngIf="refEdit==r.id">
+                    <div class="input-group">
+                      <input type="text" maxlength="255" [(ngModel)]="paymentRefNo" class="form-control col-6 border-right-0 border-primary" placeholder="Enter Ref"
+                        aria-describedby="inputGroupPrepend2" required />
+                      <div class="input-group-prepend" >
+                      <!-- <div class="input-group-prepend" (click)="addRefNumber(r.id)"> -->
+                        <span class="input-group-text  bg-white border-primary border-left-0" id="inputGroupPrepend2">
+                          <button class="badge badge-primary border-0">Save</button>
+                        </span>
+                      </div>
+                    </div>
+                  </td>
+                  <td *ngIf="r.invoiceStatus!='paid'&&'UPDATE_WORKLINK_BILLING'| permission">
+                    <span class="badge btn badge-primary" (click)="debitNote( r.id, selectedClient)">Publish</span>
+                  </td>
+                  <td *ngIf="r.invoiceStatus=='unpaid'&&'UPDATE_WORKLINK_BILLING'| permission">
+                    <span class="badge badge- text-black-50">PUBLISHED</span>
+                  </td>
+                  <!-- <td>
+                    <div class="dropdown">
+                      <a class="btn dropdown-toggle text-info-custom" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="bi bi-file-arrow-down"></i>
+                      </a>
+                      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <span class="dropdown-item pointer" (click)="downloadInvoice(r.id, 'CSV')">CSV</span>
+                        <span class="dropdown-item pointer" (click)="downloadInvoice(r.id, 'DOCX')">DOCX</span>
+                        <span class="dropdown-item pointer" (click)="downloadInvoice(r.id, 'PDF')">PDF</span>
+                        <span class="dropdown-item pointer" (click)="downloadInvoice(r.id, 'XLSX')">XLSX</span>
+                      </div>
+                    </div>
+                  </td> -->
+                  <td >
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" type="checkbox" (change)="markAsPaid(r.id)" value="" id="">
+                      <label class="form-check-label" for="">
+                        <small>Mark as paid</small>
+                      </label>
+                    </div>
+                  </td>
+                  <td><i class="text-primary-custom pointer fa fa-eye" title="View Items" (click)="debitNote( r.id, selectedClient)"></i></td>
+
+                </tr>
+              </tbody>
+            </table>
+            <section class="pagination-container" *ngIf="debitNotes">
+              <div class="container-fluid">
+                <div class="row m-0">
+                  <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                    Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-4 text-right">
+                    <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                      <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                    </button>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                    <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                      Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+    </section>
+
+</main>
+
+<!-- modals -->
+<ng-template class="modal fade" #items let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">View DEBIT ITEMS</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <table class="table table-striped mb-0 styled-table text-center">
+        <thead>
+            <tr class="text-center">
+                <th>Shift Id</th>
+                <th>Start<br>Date</th>
+                <th>End<br>Date</th>
+                <th>Start/END<br>Time</th>
+                <th>Total HOURS</th>
+                <th>Rate (£)</th>
+                <th>Charge (£)</th>
+            </tr>
+        </thead>
+        <tbody *ngIf="invoiceItems">
+            <tr *ngFor="let u of invoiceItems;">
+                <td class="p-2">{{u.shiftId}}</td>
+                <td class="p-2">{{u.startDate}}</td>
+                <td class="p-2">{{u.endDate}}</td>
+                <td class="p-2">{{u.startTime +" - "+u.endTime}}</td>
+                <td>{{u.numberOfHoursWorked}}</td>
+                <td>{{u.rate}}</td>
+                <td>{{u.total}}</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-template>

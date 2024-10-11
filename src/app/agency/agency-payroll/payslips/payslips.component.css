@@ -1,0 +1,22 @@
+.mat-calendar-body-selected {
+  background-color: #1f1f5d;
+  color: #fff;
+}
+
+
+.order {
+  /* position: absolute;
+  top: 50px;
+  left: 50px;
+  width: 75px;
+  line-height: 75px;
+  text-align:center;
+  opacity: 1; */
+  background: green;
+  color:#fff;
+  /* border-radius:50%; */
+  animation: bounce .5s infinite alternate;
+}
+@keyframes bounce {
+  to { transform: scale(1.2); }
+}

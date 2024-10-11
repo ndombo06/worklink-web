@@ -1,0 +1,120 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row aitems-center">
+        <div class="col-12 col-sm-12 col-md-6 text-left acontent-center">
+          <h3>Training Sessions</h3>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left text-right mt-2 mt-md-0">
+          <button *ngIf="userType=='agency'&&('UPDATE_TRAINING'|permission)" class="btn btn-success" (click)="newPage()"  >
+              <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Add Training
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mx-3 mt-2">
+      <div class="container-fluid">
+        <div class="row aitems-center">
+          <div class="col-12 col-sm-12 col-md-3 pl-0">
+                <select name="" class="form-control" [(ngModel)]="trainingFilter">
+                  <option value="" selected disabled>Select Training</option>
+                  <option *ngFor="let c of trainings" [value]="c.id" selected >{{ c.name }}</option>
+                </select>
+          </div>
+          <div class="col-12 col-sm-12 col-md-5">
+            <div class="input-group">
+              <input type="date" class="form-control" [(ngModel)]="startDateFilter">
+              <input type="date" class="form-control" [(ngModel)]="endDateFilter">
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-12 col-md-2 mt-2 mt-md-0 btn-group ">
+
+              <button type="button" (click)="reloadTab()" class="btn btn-sm"><i class="fa fa-search"></i></button>
+
+              <button type="button" (click)="clearFilters()" class="btn btn-success" >Clear  </button>
+
+          </div>
+        </div>
+      </div>
+
+
+      <div class="container-fluid mt-1">
+        <div class="row">
+          <div class=" pointer col-sm-4 col-md-4 text-center" (click)="selectTab('new')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'new','bg-custom-unselected': selectedTab != 'new'}" style="border-top-left-radius: 5px;">Training Sessions
+            <span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'new'}" >{{sessionCount?.newTrainingSession!=0?sessionCount?.newTrainingSession:null}}</span>
+
+          </div>
+          <div class=" col-sm-4 col-md-4 pointer text-center" (click)="selectTab('awaiting')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'awaiting','bg-custom-unselected': selectedTab != 'awaiting'}">Awaiting Authorization
+            <span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'awaiting'}" >{{sessionCount?.awaitingBookings!=0?sessionCount?.awaitingBookings:null}}</span>
+          </div>
+
+          <div class="  col-sm-4 col-md-4 pointer text-center" (click)="selectTab('closed')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'closed','bg-custom-unselected': selectedTab != 'closed'}" style="border-top-right-radius: 5px;">Closed
+            <span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'closed'}" >{{sessionCount?.closedBookings!=0?sessionCount?.closedBookings:null}}</span>
+          </div> 
+        </div>   
+      </div>
+      <div class="mt-1">
+          <div *ngIf="selectedTab == 'new'">
+            <app-new-trainings
+            [agencyFilter]  =    "agencyFilter"
+            [directorateFilter]  =    "directorateFilter"
+            [trainingFilter]  =    "trainingFilter"
+            [startDateFilter]  = "startDateFilter"
+            [endDateFilter]  = "endDateFilter"
+            ></app-new-trainings>
+          </div>
+          <!-- <div *ngIf="selectedTab == 'applied'">
+              <app-applied-trainings
+              [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-applied-trainings>
+          </div>
+          <div *ngIf="selectedTab == 'booked'">
+              <app-booked-trainings
+              [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-booked-trainings>
+          </div> -->
+          <div *ngIf="selectedTab == 'awaiting'">
+              <app-awaiting-trainings
+              [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-awaiting-trainings>
+          </div>
+          <!-- <div *ngIf="selectedTab == 'authorized'">
+              <app-authorized-trainings
+              [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-authorized-trainings>
+          </div> -->
+          <div *ngIf="selectedTab == 'closed'">
+              <app-closed-trainings            [agencyFilter]  =    "agencyFilter"
+              [directorateFilter]  =    "directorateFilter"
+              [trainingFilter]  =    "trainingFilter"
+              [startDateFilter]  = "startDateFilter"
+              [endDateFilter]  = "endDateFilter"
+              ></app-closed-trainings>
+          </div>
+      </div>
+    </section>
+
+
+  </main>

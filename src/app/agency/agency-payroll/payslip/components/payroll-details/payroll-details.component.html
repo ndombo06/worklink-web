@@ -1,0 +1,161 @@
+<section>
+  <div class="col-12">
+
+    <div class="  text-white  ">
+      <h5 class=" bg-main border radius-2  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
+        Personal Details</h5>
+
+    </div>
+    <div class="row">
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>First Name: </Label>
+        {{ worker?.firstname}}
+        </div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Address:</Label>
+        {{worker?.address}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Last Name:</Label>
+        {{worker?.lastname}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Phone Number:</Label>
+        {{worker?.phoneNumber}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>NI Number:</Label>
+      </div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Email: </Label>
+        {{worker?.email}}
+      </div>
+      <div class="mt-1 col-sm-12 col-md-5">
+        <Label>Date of Birth: </Label>
+        {{worker?.dob}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-3">
+        <Label>Gender: </Label>
+        {{worker?.gender}}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="col-12">
+
+    <div class="  text-white  ">
+      <h5 class=" bg-main border radius-2  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
+        BANKING Details</h5>
+
+    </div>
+    <div class="row">
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Bank: </Label>
+        {{ bankingDetails?.bank}}
+        </div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Name On Account: </Label>
+        {{bankingDetails?.name}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Sort Code: </Label>
+        {{bankingDetails?.code}}</div>
+      <div class="form-group col-6 col-sm-12 col-md-5">
+        <Label>Account Number:</Label>
+        {{bankingDetails?.account}}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<form [formGroup]="editInfoForm" (ngSubmit)="updateAgencyWorkerInfo(editInfoForm)">
+  <section>
+    <div class="col-12">
+     <div class="  text-white  ">
+     <h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
+       EMPLOYMENT Details</h5>
+
+    </div>
+
+    <div class="row pb-4">
+     <div class="form-group col-6 col-sm-12 col-md-5">
+      <label>Pay Cycle</label>
+       <select class="form-control" formControlName="paymentCycle">
+         <option value=""> Select Pay Cycle </option>
+         <option value="">Weekly</option>
+         <option value="">Monthly</option>
+         <OPTION VALUE="">2-Weekly</OPTION>
+
+       </select>
+
+     </div>
+     <div class="form-group col-6 col-sm-12 col-md-5">
+
+      <label>Payment Method</label>
+        <select class="form-control" formControlName="paymentMethod" >
+          <option value="" selected disabled>Select</option>
+          <option >Paye</option>
+          <option >Umbrella</option>
+          <option value="PVT" >PVT Ltd</option>
+        </select>
+      </div>
+     <div class="form-group col-6 col-sm-12 col-md-5">
+       <Label>Contracted Weekly Hours</Label>
+       <select class="form-control" formControlName="weekHrs">
+         <option value=""> Select Hours  </option>
+         <option value="0">0hrs</option>
+         <option value="15.99">up to 15.99hrs</option>
+         <OPTION VALUE="23.99">16-23.99hrs</OPTION>
+         <option value="29.99">24-29.99hrs</option>
+         <option value="30">30 hrs or more</option>
+         <option value="other">Other</option>
+
+       </select>
+
+     </div>
+     <div class="mt-1 col-sm-12 col-md-5">
+       <Label>RTI Pay I.D</Label>
+       <input  formControlName="rtiId"   placeholder="" class="form-control Id " >
+     </div>
+     <div class="mt-1 col-sm-12 col-md-5">
+       <Label>Contract Start Date</Label>
+        <input formControlName="employmentStartDate"  type="date">
+     </div>
+     <div class="mt-1 col-sm-12 col-md-5">
+       <Label>Contract End Date</Label>
+       <input formControlName="contractEndDate"  type="date">
+      </div>
+   </div>
+   </div>
+ </section>
+
+ <section>
+   <div class="col-12">
+    <div class="  text-white  ">
+    <h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
+      PREVIOUS TAX Details</h5>
+    </div>
+  </div>
+
+  <div class="row">
+   <div class="form-group   col-sm-8   mx-3">
+     <Label>Starting Basis</Label>
+     <select class="form-control" formControlName="startBasis">
+       <option value=""> Select Pay Cycle </option>
+       <option value="existing">This is an existing employee</option>
+       <option value="P45">Employee declaration: P45-Select category below</option>
+       <OPTION VALUE="P46">Employee declaration: P46-Select category below</OPTION>
+     </select>
+
+     </div>
+
+  </div>
+  <div class="mt-3" align="right" >
+    <button type="submit" class="btn btn-success" >Save </button>
+  </div>
+
+ </section>
+</form>
+
+

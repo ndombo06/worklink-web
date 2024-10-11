@@ -1,0 +1,161 @@
+<!-- 
+
+<div class="modal-header ">
+    <div class="modal-header bg-main text-white">
+    </div>
+    <div *ngIf="requestSent==false" class="modal-body">
+        <form (keydown.enter)="$event.preventDefault()" [formGroup]="deepCleaningLogForm" (ngSubmit)="createJob(deepCleaningLogForm)" class="example-form">
+          <div class="bg-modal card-body">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="form-group">
+                  <div class="text-white">
+                    <h5 class="bg-main border radius-2  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
+                      New Deep Cleaning Log</h5> 
+                  </div>
+                    <div class="row">
+                      <div class="col-11">
+                        <label>Vehicle</label>
+                        <select class="form-control" formControlName="vehicle">
+                          <option selected  value="">Select Vehicle</option>
+                          <option>Ambulance Med</option>
+                          <option>Basic Life Support Ambulance</option>
+                          <option>First Responder</option>
+                          <option >Mobile Hospital</option>
+                          <option >Ambulance Transportation</option>
+                          <option >Farber speciality Vehicles</option>
+
+                        </select>
+                      </div>
+
+                      <div class="form-group col-6 col-sm-12 col-md-6">
+                        <br>
+                        <label>Assignee</label>
+                        <select class="form-control" formControlName="assignee">
+                          <option selected value="">Search or Select Assignee </option>
+                          <option>Driver1</option>
+                          <option>Driver2</option>
+                          <option>Driver3</option>
+                        </select>
+                      </div>
+
+                      <div class="col-3">
+                        <br>
+                        <Label>Date </Label>
+                        <input type="date" formControlName="date" class="form-control">
+                      </div>
+                      <div class="col-2">
+                        <br>
+                        <Label>Time</Label>
+                        <input type="time" formControlName="time" class="form-control">
+                      </div>
+                    </div>
+                    <br>
+                    <h5>Deep Cleaning Checklist for an Ambulance</h5>
+                    <div class="selector">
+                      <section class="example-section">
+                      <div>
+                        <h6>1.Preperation:</h6>
+                        <p><mat-checkbox  name="preperation1">Gather all necessary cleaning supplies and personal protective equipment</mat-checkbox></p>
+                        <p><mat-checkbox name="preperation2">Remove all non-essential items from the ambulance</mat-checkbox></p>
+
+                        <h6>2.Personal Protective Equipment (PPE):</h6>
+                        <p><mat-checkbox  name="protective">Wear disposable gloves, masks, gowns, and eye protection</mat-checkbox></p>
+                        
+                        <h6>3.Surface Cleaning and Disinfection</h6>
+                        <h6>Cabin Area:</h6>
+                        <p><mat-checkbox  name="cabinArea1">Clean and disinfect stretcher and mattress</mat-checkbox></p>
+                        <p><mat-checkbox name="cabinArea2 ">Wipe down seats, seat belts, and armrests.</mat-checkbox></p>
+                        <p><mat-checkbox name="cabinArea3">Clean and disinfect all control buttons, switches, and communication devices</mat-checkbox></p>
+
+                        <h6>Patient Area:</h6>
+                        <p><mat-checkbox  name="patientArea1">Clean and disinfect stretcher and mattress </mat-checkbox></p>
+                        <p><mat-checkbox name="patientArea2">Wipe down seats, seat belts, and armrests.</mat-checkbox></p>
+                        <p><mat-checkbox name="patientArea3">Clean and disinfect medical equipment and devices.</mat-checkbox></p>
+                        <p><mat-checkbox  name="patientArea4">Clean and disinfect oxygen tanks and holders.</mat-checkbox></p>
+                        <p><mat-checkbox name="patientArea5">Wipe down wals, ceiling, and any fixtures</mat-checkbox></p>
+                        <p><mat-checkbox name="patientArea6">Clean and disinfect patient monitors, defibrillators, and other electronics.</mat-checkbox></p>
+
+ 
+                        <h6>4. Floors</h6>
+                        <p><mat-checkbox  name="floors1">Sweep and mop floors using an appropriate disinfectant</mat-checkbox></p>
+                        <p><mat-checkbox name="floors1">Pay special attention to corners and edges.</mat-checkbox></p>
+
+                        <h6>5. Storage Areas</h6>
+                        <p><mat-checkbox  name="storageAreas1"> Empty all storage compartments and bins.</mat-checkbox></p>
+                        <p><mat-checkbox name="storageAreas2">Clean and disinfect inside surfaces.</mat-checkbox></p>
+                        <p><mat-checkbox name="storageAreas3">Check and restock supplies as needed.</mat-checkbox></p>
+
+                        <h6>6. Waste Disposal</h6>
+                        <p><mat-checkbox  name="wasteDisposal1"> Safely dispose of all waste materials, including disposable PPE.</mat-checkbox></p>
+                        <p><mat-checkbox name="wasteDisposal2">Clean and disinfect waste containers.</mat-checkbox></p>
+
+
+                        <h6>7. Air Vents and Filters</h6>
+                        <p><mat-checkbox  name="airVents"> Clean air vents and replace filters if necessary.</mat-checkbox></p>
+
+                        <h6>8. Additional High-Touch Areas</h6>
+                        <p><mat-checkbox  name="highTouch1">Clean and disinfect all handles, grab bars, and railings.</mat-checkbox></p>
+                        <p><mat-checkbox name="highTouch1">Wipe down all light switches and communication devices.</mat-checkbox></p>
+
+                        <h6>9. Equipment Cleaning (if applicable)</h6>
+                        <label>Stretcher and Backboard:</label>
+                        <p><mat-checkbox  name="stretcherBackboard1">Disinfect stretcher frame, mattress, and straps.</mat-checkbox></p>
+                        <p><mat-checkbox name="stretcherBackboard2">Clean and disinfect the backboard and straps.</mat-checkbox></p>
+
+                        <label>Monitors and Defibrillators:</label>
+                        <p><mat-checkbox  name="monitorsDefibrillators1">Clean and disinfect monitors, cables, and defibrillators </mat-checkbox></p>
+                        <p><mat-checkbox name="monitorsDefibrillators2">Ensure electrodes and pads are replaced if used</mat-checkbox></p>
+
+                        <label>Suction Units::</label>
+                        <p><mat-checkbox  name="suction1">Clean and disinfect external surfaces </mat-checkbox></p>
+                        <p><mat-checkbox name="suction1">Replace or disinfect internal components as per manufacturer's instructions</mat-checkbox></p>
+
+                        <label>Ventilators and Oxygen Equipment:</label>
+                        <p><mat-checkbox  name="ventilators1">Clean and disinfect external surfaces </mat-checkbox></p>
+                        <p><mat-checkbox name="ventilators2">Replace or disinfect tubing and masks</mat-checkbox></p>
+
+                        <label>IV Poles and Pumps:</label>
+                        <p><mat-checkbox  name="poles1">Clean and disinfect IV poles and pumps</mat-checkbox></p>
+                        <p><mat-checkbox name="poles2">Check for any residual medication spills and clean accordingly</mat-checkbox></p>
+
+                        <label>Splints and Immobilization Devices:</label>
+                        <p><mat-checkbox  name="splints">Clean and disinfect splints, braces, and immobilization devices.</mat-checkbox></p>
+
+                        
+                        <label>Portable Equipment (e.g., AED, diagnostic tools):</label>
+                        <p><mat-checkbox  name="portable ">Wipe down and disinfect all portable</mat-checkbox></p>
+
+                        <h6>10. Final Inspection</h6>
+                        <p><mat-checkbox  name="finalInspection1">Conduct a thorough inspection to ensure all areas have been cleaned and disinfected.</mat-checkbox></p>
+                        <p><mat-checkbox name="finalInspection2">Ensure all equipment is in proper working order and correctly positioned.</mat-checkbox></p>
+
+                        <h6>11. Post-Cleaning Procedures </h6>
+                        <p><mat-checkbox  name="postCleaning1">Wash hands thoroughly after removing PPE</mat-checkbox></p>
+                        <p><mat-checkbox name="postCleaning2">Re-equip the ambulance with all necessary suppies and equipment.</mat-checkbox></p>
+
+
+                      </div>
+                      </section>
+                    </div>
+                    
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+                      <button type="submit" class="btn btn-primary">Publish</button>
+                    </div>
+                Sampling ends here 
+    
+             DIv for table ends here 
+                      
+                  </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+    </div>
+  
+   
+  
+  </div>
+   -->

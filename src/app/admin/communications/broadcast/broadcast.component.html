@@ -1,0 +1,487 @@
+<main class="mt-5">
+
+    <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-5">
+        <h3>Broadcast</h3>
+      </div>
+      <div class="col-12 col-sm-6 col-md-2 text-center">
+
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 text-md-right text-sm-left mt-2 mt-md-0">
+
+      </div>
+    </div>
+  </div>
+
+  <!-- content -->
+  <section class="content mt-4">
+      <div class="container-fluid">
+        <div *ngIf="'UPDATE_BROADCAST' | permission" class="border   bg-custom-beige">
+
+            <form [formGroup]="broadcastForm" (ngSubmit)="broadcast(broadcastForm)">
+
+            <div class="m-5 border   p-3 bg-whitzzze">
+              <div class="form-group row">
+                <div class="col-md-12">
+                  <input type="text" maxlength="255"  formControlName="title" class="form-control" placeholder="Message Title">
+                </div>
+              </div>
+                <textarea name="" class="form-control border-0" formControlName="body" placeholder="type message..." id="" cols="30" rows="5"></textarea>
+                <div class="row mt-3">
+                    <div class="col-10"></div>
+                    <div class="col-4 ml-auto">
+                        <div class="input-group justify-right">
+                            <input type="text" maxlength="255" id="file-name2" style="font-size: 12px;height: 35px;" class="form-control file-upload-info" disabled hidden placeholder="Attch File">
+                            <span class="input-group-append">
+                                <label for="upload-photo2" class="btn btn-sm btn-main rounded-1  d-flex" >
+                                    <i class="mt-1 fa fa-link"></i>&nbsp;&nbsp;Attach File
+                                </label>
+                                <input type="file" name="photo" id="upload-photo2" (change)="onChange($event);"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </form>
+
+          <div class="m-5    ">
+
+            <div class=" row">
+              <div class="col-4 ">
+                <!-- <label for="">Send To:&nbsp;&nbsp; </label> -->
+                <select [(ngModel)]="sendTo" class="form-control mb-2" (change)="reset()" >
+                  <option selected value="" >Select Broadcast Group</option>
+                  <option *ngIf="userType!='client'" value="CLIENT">Client</option>
+                  <option value="WORKER">Worker</option>
+                  <option *ngIf="userType!='agency'" value="AGENCY">Agency</option>
+                </select>
+              </div>
+              <div class="col-1"></div>
+
+              <form  [formGroup]="broadcastForm" (ngSubmit)="broadcast(broadcastForm)">
+
+                <div class="col-12" *ngIf="sendTo == 'WORKER'">
+                    <span >Broadcast To All Workers</span>&nbsp;&nbsp;
+                    <input type="checkbox" formControlName="sendToAllWorker" [value]="true">
+                    <a class="nav-link dropdown-toggle" id="notyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-success btn-broadcast select-agencies" *ngIf="userType == 'admin'|| 'agency'" (click)="openModalClearPublishToAll(addAssignment); resetSendToAssCodes()">Assignment Code
+                        &nbsp;&nbsp;<i class="fa fa-arrow-down"></i>
+                        <div>
+
+                    </div>   </button>
+
+                    </a>
+                </div>
+
+
+                <div class="col-12" *ngIf="(userType == 'admin' || userType == 'agency')&&sendTo == 'CLIENT'">
+                    <span *ngIf="userType == 'admin'" >Broadcast To All Clients
+                      <input type="checkbox" formControlName="sendToAllClient" [value]="true">
+                    </span>&nbsp;&nbsp;
+
+                    <a class="nav-link dropdown-toggle" id="notyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-success btn-broadcast select-clients" *ngIf="userType =='admin' " (click)="openModalClearPublishToAll(addClients)" >Select Clients
+                        &nbsp;&nbsp;<i class="fa fa-arrow-down"></i>
+                      </button>
+                    </a>
+                </div>
+
+
+                <div class="col-12" *ngIf="sendTo == 'CLIENT'">
+
+                  <div >
+                    <span *ngIf="userType == 'agency'" >Broadcast To All Clients
+                      <input type="checkbox" formControlName="sendToAllClient" [value]="true">
+                    </span>&nbsp;&nbsp;
+
+                    <a class="nav-link dropdown-toggle" id="notyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-success btn-broadcast select-clients" *ngIf="userType =='agency' " (click)="openModalClearPublishToAll(addClients)" >Select Clients
+                        &nbsp;&nbsp;<i class="fa fa-arrow-down"></i>
+                      </button>
+                    </a>
+                  </div>
+                </div>
+
+
+                <div class="col-12"  *ngIf="sendTo == 'AGENCY'">
+                  <span *ngIf="userType == 'admin'"> Broadcast To All AGENCIES
+                    <input type="checkbox" formControlName="sendToAllAgency" [value]="true">
+                  </span>&nbsp;&nbsp;
+
+
+                  <span *ngIf="userType == 'client'"> Broadcast To All AGENCIES
+                    <input type="checkbox" formControlName="sendToAllAgency" [value]="true">
+                  </span>&nbsp;&nbsp;
+
+                      <a class="nav-link dropdown-toggle" id="notyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <button class="btn btn-success btn-broadcast select-agencies" *ngIf="userType == 'admin'" (click)="openModalClearPublishToAll(addAgency)">Select Agencies
+                    <mat-icon >keyboard_arrow_down</mat-icon>  </button>
+                    <a class="nav-link dropdown-toggle" id="notyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-success btn-broadcast select-agencies" *ngIf="userType == 'client'" (click)="openModalClearPublishToAll(addAgency)">Select Agencies
+                        <mat-icon >keyboard_arrow_down</mat-icon>  <div>
+
+                      </div>   </button>
+
+                    </a>
+
+                  </a>
+                </div>
+
+              </form>
+
+
+
+
+          </div>
+          <div class="text-left">
+            <button class="btn btn-success" (click)="openModal(confirmSend); patchBroadcastForm()">
+                <b>Broadcast</b>&nbsp;&nbsp;<i class="bi bi-cursor-fill"></i>
+                <!-- <b>Broadcast</b>&nbsp;&nbsp;<i class="fa fa-broadcast-tower"></i> -->
+            </button>
+          </div>
+          </div>
+
+        </div>
+          <h3 class="mt-4">History</h3>
+          <section class="mt-3">
+              <table class="table table-striped">
+                  <tbody>
+                      <tr *ngFor="let n of notifications">
+                          <td *ngIf="n?.sentTime!=null" class="font-weight-bold text-muted">{{n?.sentTime[2]}}/{{n?.sentTime[1]}}/{{n?.sentTime[0]}}</td>
+                          <td *ngIf="n?.sentTime==null" class="font-weight-bold text-muted">  </td>
+                          <td class=" ">
+                              To: {{n.recipientType}}S
+                          </td>
+                          <td class=" ">
+                             {{n.title}}
+                          </td>
+                          <td class=" ">
+                             {{n.body}}
+                          </td>
+                          <td>
+                            <span class="mr-3 text-danger-custom pointer" (click)="openDeleteModal(n,delNew)" >
+                              <i class="fa fa-trash-alt" title="delete"></i>
+                            </span>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+              <p *ngIf="notifications?.length==0 || notifications ==null" >No previous notifications.</p>
+          </section>
+      </div>
+  </section>
+
+</main>
+<ng-template class="modal fade" #addAssignment let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Assignment Code</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <form >
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <section>
+                <!--div class="col-12">
+                  <i class="bi bi-info-circle"></i>
+                  <span class="ml-2">About Agency</span>
+                  <hr class="bg-black mt-0">
+                </div-->
+                <table class="table table-striped mb-0 styled-table text-center">
+                  <thead>
+                    <tr class="text-center">
+                      <th>Assignment Code</th>
+                      <th>
+                        <div class="form-check">
+                          <label class="form-check-label mr-5">
+                            Select
+                          </label>
+                          <!-- <input type="checkbox" class="form-check-input" name="" id="" value="checkedValue" > -->
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!--tr>
+                      <option *ngFor="let a of assCodes" value="{{ a.id }}" >
+                      {{ a.name}}
+                      </option>
+                      <td></td>
+
+                    </tr-->
+                    <!--select>
+                        <option value = "" selected disabled>
+                          Assignment Code
+                        </option>
+                        <option *ngFor="let a of assCodes" value="{{ a.id }}"  >
+                          {{ a.name }}
+                        </option>
+
+
+
+                      </select-->
+                    <tr *ngFor="let s of assCodes;">
+                      <td class="text-primary-custom" style="width: 300px;">{{s.name}}</td>
+                      <td>
+                        <!-- <input type="checkbox" class="form-check-input" name="" id="" value="{{ a.id }}" > -->
+                        <input type="checkbox" name="" id="code-{{s.id}}" class="form-check-input"
+                        [checked]="isAgencySelected(s?.id)"
+                          (change)="selectAssCodes(s.id)">
+
+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+            </section>
+          </div>
+        </div>
+        <div align="right" class="mt-3">
+          <!-- <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            Cancel
+          </button> -->
+          <button type="submit" class="btn btn-sm btn-success" (click)="modal.dismiss()">
+            DONE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>
+
+
+
+<ng-template class="modal fade" #confirmSend let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Confirm</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <form >
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <section *ngIf="sendTo=='WORKER'">
+              <div class="col-12">
+                <i class="bi bi-info-circle"></i>
+                <span class="ml-2">Sending Message To: {{sendTo}}(S)</span>
+                <hr class="bg-black mt-0">
+              </div>
+              <p>Broadcast to all: {{broadcastForm.value.sendToAll}}</p>
+              <p *ngIf="broadcastForm.value.sendToAll!=true" >Selected assignment codes: {{sendToAssCodes.length}}</p>
+
+
+            </section>
+            <section *ngIf="sendTo=='AGENCY'">
+              <div class="col-12">
+                <i class="bi bi-info-circle"></i>
+                <span class="ml-2">Sending Message To: {{sendTo}}(S)</span>
+                <hr class="bg-black mt-0">
+              </div>
+              <p>Broadcast to all: {{broadcastForm.value.sendToAll}}</p>
+              <p *ngIf="broadcastForm.value.sendToAll!=true">Selected receipients: {{sendToAgencies.length}}</p>
+
+            </section>
+            <section *ngIf="sendTo=='CLIENT'">
+                <div class="col-12">
+                  <i class="bi bi-info-circle"></i>
+                  <span class="ml-2">Sending Message To: {{sendTo}}(S)</span>
+                  <hr class="bg-black mt-0">
+                </div>
+                <p>Broadcast to all: {{broadcastForm.value.sendToAll}}</p>
+                <p *ngIf="broadcastForm.value.sendToAll!=true">Selected receipients: {{sendToClients.length}}</p>
+
+            </section>
+            <section *ngIf="sendTo==''">
+                <div class="col-12">
+                  <i class="bi bi-info-circle"></i>
+                  <span class="ml-2">No recepients selected</span>
+                  <hr class="bg-black mt-0">
+                </div>
+
+            </section>
+          </div>
+        </div>
+        <div align="right" class="mt-3">
+          <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-sm btn-success" (click)="broadcast(broadcastForm)">
+            Broadcast
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>
+
+
+<ng-template class="modal fade" #addAgency let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Select Agency</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <form >
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <section>
+                <!--div class="col-12">
+                  <i class="bi bi-info-circle"></i>
+                  <span class="ml-2">About Agency</span>
+                  <hr class="bg-black mt-0">
+                </div-->
+                <table class="table table-striped mb-0 styled-table text-center">
+                  <thead>
+                    <tr class="text-center">
+                      <th>Agency Name</th>
+                      <th>
+                        <div class="form-check">
+                          <label class="form-check-label mr-5">
+                            Select
+                          </label>
+                          <!-- <input type="checkbox" class="form-check-input" name="" id="" value="checkedValue" > -->
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let a of agencies;">
+                      <td   style="width: 300px;">{{a.name}}</td>
+                      <td>
+                        <input type="checkbox" name="" id="agency-{{a?.agencyId}}" class="form-check-input" (change)="selectAgencies(a?.agencyId)"
+                        [checked]="isAgencySelected(a?.agencyId)"
+                        >
+
+                        <!-- <input type="checkbox" class="form-check-input" name="" id="" value="{{ a.id }}" > -->
+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+            </section>
+          </div>
+        </div>
+        <div align="right" class="mt-3">
+          <!-- <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            Cancel
+          </button> -->
+          <button type="submit" class="btn btn-sm btn-success" (click)="modal.dismiss()">
+            DONE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>
+
+
+
+<ng-template class="modal fade" #addClients let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Select Clients</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <form >
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <section>
+                <!--div class="col-12">
+                  <i class="bi bi-info-circle"></i>
+                  <span class="ml-2">About Agency</span>
+                  <hr class="bg-black mt-0">
+                </div-->
+                <table class="table table-striped mb-0 styled-table text-center">
+                  <thead>
+                    <tr class="text-center">
+                      <th>Client Name</th>
+                      <th>
+                        <div class="form-check">
+                          <label class="form-check-label mr-5">
+                            Select
+                          </label>
+                          <!-- <input type="checkbox" class="form-check-input" name="" id="" value="checkedValue" > -->
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let a of clients;">
+                      <td class="text-primary-custom" style="width: 300px;">{{a.name}}</td>
+                      <td>
+                        <input type="checkbox" name="" id="client-{{a.id}}" class="form-check-input"
+                        [checked]="isClientSelected(a?.id)"
+                        (change)="selectClients(a.id)">
+
+                        <!-- <input type="checkbox" class="form-check-input" name="" id="" value="{{ a.id }}" > -->
+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+            </section>
+          </div>
+        </div>
+        <div align="right" class="mt-3">
+          <!-- <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            Cancel
+          </button> -->
+          <button type="submit" class="btn btn-sm btn-success" (click)="modal.dismiss()">
+            DONE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>
+
+
+
+<ng-template class="modal fade" #delNew let-modal>
+  <div class="">
+      <div class="modal-header bg-main text-white">
+          <h5 class="modal-title text-center w-100">Delete</h5>
+          <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+          </span>
+      </div>
+      <div class="modal-body">
+          <div class="bg-modal card-body">
+              <div class="text-center">
+                  <h3>You are about to delete this broadcast message?</h3>
+                  Id: {{selectedMessage.id}}
+              </div>
+          </div>
+          <div align="right" class="mt-3">
+            <button class="btn btn-sm btn-danger mr-3" (click)="deleteBroadcast(selectedMessage.id)">
+              Delete
+            </button>
+            <button class="btn btn-success btn-sm mr-3" (click)="modal.dismiss()">
+              Close
+            </button>
+          </div>
+      </div>
+  </div>
+</ng-template>
+

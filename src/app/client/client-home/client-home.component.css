@@ -1,0 +1,22 @@
+.bg-client-card {
+  background-image: linear-gradient(to left, #B53BA3, #8849F6);
+  background-repeat: no-repeat;
+  padding: 3rem 1rem;
+}
+
+.bg-worker-card {
+  background-image: linear-gradient(to left, #FB5618, #F01963);
+  padding: 3rem 1rem;
+  background-repeat: no-repeat;
+}
+
+.bg-link-card {
+  background-color: #04459C !important;
+  padding: 3rem 1rem;
+  background-repeat: no-repeat;
+  height: 100%;
+}
+
+a{
+text-decoration: none;
+}
