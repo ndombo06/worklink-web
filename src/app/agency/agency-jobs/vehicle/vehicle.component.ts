@@ -73,7 +73,6 @@ export class VehicleComponent implements OnInit {
       stock:[''],
       description:['', Validators.required],
       regno:[''],
-      type:['VEHICLE', Validators.required],
       version:[''],
       color: [''],
     });
