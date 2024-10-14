@@ -10,8 +10,8 @@ export const environment = {
 
   // API_url: 'http://localhost:8765', // dev server
   // baseUrl:'http://localhost:4200', // dev server
-  API_url: 'https://test-api.myworklink.uk', // dev server
-  baseUrl:'https://test.myworklink.uk', // dev server
+  API_url: 'https://qa-api.myworklink.uk', // dev server
+  baseUrl:'https://qa.myworklink.uk', // dev server
   // API_url: 'https://api.myworklink.uk', // dev server
   // baseUrl:'https://online.myworklink.uk', // dev server
 
