@@ -114,7 +114,7 @@ export class UsersService {
   }
 
   updateUser(data): Observable<any> {
-    return this.http.put(`${this.base_url}/user/update`, data);
+    return this.http.put(`${this.base_url}/user`, data);
   }
 
 }
