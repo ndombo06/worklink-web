@@ -406,6 +406,7 @@ commitJob() {
     bphone:[],
     bemail:[],
     authority:[],
+    sfNeglecsceltDe:[],
     });
 
     this.formFromJson();

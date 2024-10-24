@@ -22,7 +22,7 @@ export class CreateTransportJobComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;
   @Output() updated = new EventEmitter<boolean>();
 
-  extremeRag: Array<String> = ['S','H','M'];
+  extremeRag: Array<String> = ['S','H','M',''];
   agencyFilter  : string= "";
   requestSent: boolean = false;
   clientFilter  : string= "";
@@ -125,7 +125,7 @@ export class CreateTransportJobComponent implements OnInit {
       physicalAggression : ["U"],
       verballyAggressive : ["U"],
       selfNeglect : ["U"],
-      selfNeglectDesc : ["U"],
+      selfNeglectDesc : [""],
       assaultStaffDesc : [""],
       selfHarmDesc : [""],
       physicalAggressionDesc : [""],
