@@ -1,6 +1,6 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -71,14 +71,110 @@ export class VehicleComponent implements OnInit {
       notes:[''],
       status:['AVAILABLE'],
       stock:[''],
-      description:['', Validators.required],
+      model:['', Validators.required],
       regno:[''],
-      type:['DEFAULT', Validators.required],
       version:[''],
       color: [''],
     });
 
     this.openModal(modal);
+  }
+
+  formInitRental(modal){
+    this.addForm = this.fb.group({
+      agency: this.fb.group({
+        id:[ this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required]
+      }),
+      name:['', Validators.required],
+      notes:[''],
+      status:['AVAILABLE'],
+      stock:[''],
+      model:[''],
+      regno:[''],
+      version:[''],
+      color: [''],
+      capacity:[''],
+
+      carType:[''],
+      doors:[''],
+      engineNumber:[''],
+      engineSize:[''],
+      forRental:[true],
+      fuelType:[''],
+      mainPhoto:[''],
+      maxAge:[''],
+      depositAmt:[''],
+      airConditioning:[false],
+      maxDailyMileage:[''],
+      minAge:[''],
+      seats:[''],
+      trackerId:[''],
+      transmissionType:['', Validators.required],
+      type:[''],
+      vehicleRates: this.fb.array([
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["MTF"],
+          desc : ["Mon - Fri"],
+       }),
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["SUN"],
+          desc : ["Sun"],
+       }),
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["SAT"],
+          desc : ["Sat"],
+       }),
+
+     ]),
+
+    });
+
+
+    let y = {
+
+      "capacity:[''],": 0,
+      "carType:[''],": "string",
+      "color:[''],": "string",
+      "doors:[''],": 0,
+      "engineNumber:[''],": "string",
+      "engineSize:[''],": "string",
+      "forRental:[''],": true,
+      "fuelType:[''],": "PETROL",
+      "mainPhoto:[''],": "string",
+      "maxAge:[''],": 0,
+      "maxDailyMileage:[''],": 0,
+      "minAge:[''],": 0,
+      "seats:[''],": 0,
+      "trackerId:[''],": "string",
+      "transmissionType:[''],": "AUTO",
+      "type:[''],": "SUV",
+      "vehicleRates:[''],": [
+        {
+          "createdDate": "yyyy-MM-dd",
+          "id": 0,
+          "lastModifiedDate": "yyyy-MM-dd",
+          "rate": 0,
+          "version": 0,
+          "weekDay": "MONDAY"
+        }
+      ]
+    }
+
+
+
+
+    this.openModal(modal);
+  }
+
+  track(item: any, index: number) {
+    return index;
+  }
+
+  get ratesArray() {
+    return <FormArray>this.addForm.get('vehicleRates');
   }
 
   handlePageChange(event) {

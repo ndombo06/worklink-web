@@ -298,6 +298,11 @@
                       <td><input (click)="updatePermissions($event )"   [checked]="checkRole(76)"  type="checkbox" value="76" > </td>
                       <td><input (click)="updatePermissions($event, 76)"   [checked]="checkRole(75)"  type="checkbox" value="75" > </td>
                     </tr>
+                    <tr>
+                      <td>Training Sessions</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(82)"  type="checkbox" value="82" > </td>
+                      <td><input (click)="updatePermissions($event, 82)"   [checked]="checkRole(90)"  type="checkbox" value="90" > </td>
+                    </tr>
                    </table>
                   </div>
                   <div class="col-md-4 mt-1">
@@ -710,6 +715,15 @@
             <td class="text-center">
               <i *ngIf="checkRole(75)" class="fa fa-check text-primary-custom" title="Allowed"></i>
               <i *ngIf="!checkRole(75)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+          </tr>
+          <tr>
+            <td>Training Sessions</td>
+            <td class="text-center">
+              <i *ngIf="checkRole(82)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(82)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
+            <td class="text-center">
+              <i *ngIf="checkRole(90)" class="fa fa-check text-primary-custom" title="Allowed"></i>
+              <i *ngIf="!checkRole(90)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>
           </tr>
           </table>
         </div>

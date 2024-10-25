@@ -59,7 +59,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="container-fluid">
         <div class="row text-center mx-0 my-1">
           <div class="col-6  pointer col-sm-4 col-md-2 " (click)="selectTab('NEW')"
@@ -74,9 +74,9 @@
             [ngClass]="{'bg-custom-danger': selectedTab == 'PENDING','bg-custom-unselected': selectedTab != 'PENDING'}">Pending
             <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'PENDING'}" >{{shiftsSummary?.pending!=0?shiftsSummary?.pending:null}}</span>
           </div>
-          <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('AWAITING_AUTHORIZATION')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'AWAITING_AUTHORIZATION','bg-custom-unselected': selectedTab != 'AWAITING_AUTHORIZATION'}">Waiting Auth
-            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'AWAITING_AUTHORIZATION'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span>
+          <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('WAITING')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'WAITING','bg-custom-unselected': selectedTab != 'WAITING'}">Waiting Auth
+            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span>
           </div>
           <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('AUTHORIZED')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'AUTHORIZED','bg-custom-unselected': selectedTab != 'AUTHORIZED'}">Authorized

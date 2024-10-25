@@ -447,7 +447,6 @@ splitStringOnCapitalLetters(input: string): string {
 
 
   createJob(form){
-    debugger;
     console.log(form.value);
     this.markAllControlsAsTouched(form);
     if(form.valid){

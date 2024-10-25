@@ -19,7 +19,7 @@ export class UsersListComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;
   @Output() updated = new EventEmitter<boolean>();
 
-  
+
   users: any[] = [];
   selectedUser: any;
   selected = false;
@@ -85,10 +85,12 @@ export class UsersListComponent implements OnInit {
 
 
   viewUser(user,modal){
+    // debugger;
     this.addForm = this.fb.group({
       agentId: [parseInt(this.agencyId)],
       firstName: [user.firstname],
       lastName: [user.lastname],
+      id: [user.id],
       email: [user.email],
       username: [user.firstname],
       roleId: [user.roles[0].id],
@@ -110,7 +112,7 @@ refreshPage(changes): void {
   /* updateUser() {
     if (this.addForm.valid) {
       const updatedUserData = this.addForm.value;
-      
+
       this.usersService.updateUser(updatedUserData).subscribe(
         data => {
           this.toast.success('User details updated successfully.');
@@ -149,12 +151,12 @@ refreshPage(changes): void {
       } else {
         this.toast.warning('Please fill out the form correctly.');
       }
-   
+
 
     }
-  
-    
-   
+
+
+
 
 
   handlePageChange(event) {
@@ -188,7 +190,7 @@ refreshPage(changes): void {
 
         this.users = data.content || [];
       }
-      
+
     );
   }
 
@@ -255,16 +257,16 @@ refreshPage(changes): void {
       this.toast.success(" User Updated successfully");
       this.updated.emit(true);
         this.addForm.reset();
-      
+
       }
     );
-  
+
     }
-  
-   
+
+
   }
 
- 
+
 
   openModal(modal){
     this.modalService.open(modal, {centered: true, size: 'lg'});
@@ -334,7 +336,7 @@ if(this.selectedRole!=null){
 
     this.usersService.enableUser(formData.value).subscribe(
       resp => {
-        // console.log(resp); 
+        // console.log(resp);
         this.toast.success('User Status Changed.')
         this.getUsers();
       }
