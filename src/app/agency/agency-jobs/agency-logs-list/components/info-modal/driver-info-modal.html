@@ -303,7 +303,7 @@
                     <span *ngIf="!log.seats" class="text-danger-custom material-symbols-outlined">disabled_by_default</span>
                     <span>Clean all seats including base & rails</span>
 
-                  </div> 
+                  </div>
 
                   <div class="info-box">
                     <span *ngIf="log.equipment" class="text-primary-custom material-symbols-outlined">priority</span>
@@ -330,11 +330,11 @@
 
             <div align= "left" class="col-10">
               <button type="button" class="btn btn-primary btn-sm mr-3" (click)="downloadModalAsPDF()">
-                Download Modal as PDF
-            </button>  
-            <!--  <button  type="button" class="btn btn-sm btn-primary mr-4">
-               Print
-            </button>  -->
+                Download as pdf
+            </button>
+             <button *ngIf="log.status=='WAITING_APPROVAL' && userType=='agency'"  type="button" class="btn btn-sm btn-primary mr-4"(click)="authorize()" >
+                Authorise
+            </button>
             </div>
 
         </div>

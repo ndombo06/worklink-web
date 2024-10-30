@@ -16,11 +16,11 @@
             </div>
             <div class="col-6 col-sm-4 col-md-4 pointer text" (click)="selectTab('WAITING_APPROVAL')"
               [ngClass]="{'bg-custom-danger': selectedTab == 'WAITING_APPROVAL','bg-custom-unselected': selectedTab != 'WAITING_APPROVAL'}">Awaiting Authorisation
-              <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING_APPROVAL'}" >{{shiftsSummary?.booked!=0?shiftsSummary?.booked:null}}</span>
+              <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING_APPROVAL'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span>
             </div>
             <div class="col-6 col-sm-4 col-md-3 pointer " (click)="selectTab('APPROVED')"
               [ngClass]="{'bg-custom-danger': selectedTab == 'APPROVED','bg-custom-unselected': selectedTab != 'APPROVED'}" style="border-top-right-radius: 5px;">Closed
-              <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'APPROVED'}" >{{shiftsSummary?.pending!=0?shiftsSummary?.pending:null}}</span>
+              <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'APPROVED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span>
             </div>
 
           </div>

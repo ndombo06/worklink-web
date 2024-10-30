@@ -48,7 +48,12 @@ export class LogTransportJob1Component implements OnInit {
 
   updateMileage() {
     this.transporService.updateMileage(this.form.value).subscribe(
-      data => { this.toast.success("Info updated")}
+      data => {
+        this.form.patchValue({
+          id:data.id
+        });
+        this.toast.success("Info updated");
+      }
     );
    }
 

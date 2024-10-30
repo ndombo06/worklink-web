@@ -16,7 +16,7 @@
           <td>{{log.createdDate | date:'dd/MM/yyyy'}}</td>
           <td>{{ log.type }}</td>
           <td>{{ log.worker }}</td>
-          <td>{{ log.approvedByName }}</td>
+          <td *ngIf="transportStatus=='APPROVED'" >{{ log.approvedByName }}</td>
           <td>
                 <span class="m-1 text-primary-custom pointer" (click)="viewDriverInfo(log, jobInfo)">
                     <i class="fa fa-eye" title="view"></i>

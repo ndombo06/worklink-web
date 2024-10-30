@@ -51,6 +51,10 @@ export class StatisticsService {
     return this.http.get(`${this.base_url}/transport/agency/dashboard/${ref}`);
   }
 
+  getAgencyTransportLogsShiftsDashboard(ref): Observable<any> {
+    return this.http.get(`${this.base_url}/transport/logs/agency/dashboard/${ref}`);
+  }
+
   getClientTransportShiftsDashboard(ref): Observable<any> {
     return this.http.get(`${this.base_url}/transport/client/dashboard/${ref}`);
   }

@@ -104,7 +104,7 @@
                 <span class="mr-3 text-success pointer" title="Activate User" (click)="activateUser(w.id, true)" *ngIf="w.agencyStatus == 'INACTIVE' && userType == 'agency'">
                   <i class="fa fa-lock-open"></i>
                 </span>
-                <img *ngIf="w.agencyStatus!= 'APPROVED' && userType!='client'" alt="alert danger icon" style="width:15px"  title="Worker Inactive" src="/assets/images/alert_danger.png">
+                <img *ngIf="w.agencyStatus!= 'APPROVED' && userType=='agency'" alt="alert danger icon" style="width:15px"  title="Worker Inactive" src="/assets/images/alert_danger.png">
 
               </td>
             </tr>

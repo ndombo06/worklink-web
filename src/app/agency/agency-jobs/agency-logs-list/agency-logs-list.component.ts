@@ -49,7 +49,7 @@ export class AgencyLogsListComponent implements OnInit {
 
   ngOnInit(): void {
     // this.getClients();
-    // this.getStats();
+    this.getStats();
   }
 
 
@@ -98,7 +98,7 @@ export class AgencyLogsListComponent implements OnInit {
 
 
   getStats(){
-     this.statisticsService.getAgencyTransportShiftsDashboard( this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+     this.statisticsService.getAgencyTransportLogsShiftsDashboard( this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
       data => {
          this.shiftsSummary = data;
           console.log(this.shiftsSummary)
