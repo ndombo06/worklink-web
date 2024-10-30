@@ -730,27 +730,6 @@
                 </div>
 
 
-                <!-- 
-                <div *ngIf="selectedJob.transportStatus=='BOOKED'||'PENDING'||'AWAITING_AUTHORIZATION'" class="form-group col-12 col-sm-12 col-md-12">
-                  <div class="mt-4" align="right" >
-                    <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
-                    <button type="button" (click)="commitJob()" class="btn btn-success  mx-2" >Submit & Notify Workers</button>
-                    <button *ngIf="selectedJob.transportStatus=='AWAITING_AUTHORIZATION'" type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
-
-                  </div>
-                </div>
-
-                <div *ngIf="selectedJob.transportStatus=='AUTHORIZED'" class="form-group col-12 col-sm-12 col-md-12">
-                  <div class="mt-4" align="right" >
-                    <button class="btn btn-danger btn-sm mr-3"> BACK</button>
-                    <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
-                    <button *ngIf="selectedJob.transportStatus=='AWAITING_AUTHORIZATION'" type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
-
-                  </div>
-                </div>
-                
-                
-                -->
 
                 <div *ngIf="selectedJob.transportStatus=='BOOKED'" class="form-group col-12 col-sm-12 col-md-12">
                   <div class="mt-4" align="right" >
@@ -758,6 +737,14 @@
                     <button type="button" (click)="commitJob()" class="btn btn-success  mx-2" >Submit & Notify Workers</button>
                     <button *ngIf="selectedJob.transportStatus=='AWAITING_AUTHORIZATION'" type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
 
+                  </div>
+                </div>
+
+
+                <div *ngIf="selectedJob.transportStatus=='WAITING'" class="form-group col-12 col-sm-12 col-md-12">
+                  <div class="mt-4" align="right" >
+                    <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
+                    <button type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
                   </div>
                 </div>
 
@@ -874,22 +861,13 @@
                 </div>
 
 
-                <div *ngIf="selectedJob.transportStatus=='BOOKED'" class="form-group col-12 col-sm-12 col-md-12">
-                  <div class="mt-4" align="right" >
-                    <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
 
-                    <button type="button" (click)="commitJob()" class="btn btn-success  mx-2" >Submit & Notify Workers</button>
-                  </div>
-                </div>
 
-                <div *ngIf="selectedJob.transportStatus=='AWAITING_AUTHORIZATION'" class="form-group col-12 col-sm-12 col-md-12">
-                  <div class="mt-4" align="right" >
-                    <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
-                    <button type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
-                  </div>
-                </div>
+
 
               </section>
+
+
 
               <!-- View Full Job Details -->
               <a *ngIf="(selectedJob.transportStatus!='NEW')&&!teamLeaderView" class=" m-1" (click)="toggleView()">
