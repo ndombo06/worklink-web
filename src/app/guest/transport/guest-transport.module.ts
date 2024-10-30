@@ -21,8 +21,10 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { PipesModule } from "../../shared/pipes.module";
 import { WorkerTransportsModule } from 'src/app/worker/transport/worker-transport.module';
+import { JobPlanTabComponent } from 'src/app/agency/agency-jobs/agency-jobs-list/components/job-plan-tab/job-plan-tab';
+
 @NgModule({
-  declarations: [TeamLeaderViewJobComponent,TeamLeaderLogin, LeaderEntryComponent, LeaderEntry1Component, LeaderEntry2Component, LeaderEntry3Component,ViewTransportTabComponent],
+  declarations: [JobPlanTabComponent, TeamLeaderViewJobComponent,TeamLeaderLogin, LeaderEntryComponent, LeaderEntry1Component, LeaderEntry2Component, LeaderEntry3Component,ViewTransportTabComponent],
   imports: [
     CommonModule,
     AgencyJobsModule,

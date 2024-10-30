@@ -78,6 +78,11 @@ export class TransportService {
   }
 
 
+  uploadWorkerTimes(ref): Observable<any> {
+    return this.http.put(`${this.base_url}/transport/worker-times`, ref);
+  }
+
+
   findVehicleById(ref): Observable<any> {
     return this.http.get(`${this.base_url}/asset/${ref}`);
   }
