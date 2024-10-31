@@ -9,21 +9,27 @@
             <div *ngFor="let r of selectedJob?.transportWorkerSpecList" class="">
 
               <div *ngIf="r.bookings?.length>=1" class="row mb-4">
-                <div class="col-7">
+                <div class="col-md-5">
                   <h5 >{{r.assignmentCodeName}}</h5>
                 </div>
-                <div class="col-5">
-                  <h5 >Start time</h5>
+                <div class="col-md-7 row">
+                  <div class="col-6"><h5 >Start time</h5></div>
+                  <div class="col-6"><h5 >End time</h5></div>
                 </div>
 
 
-                <div *ngFor="let b of r.bookings;  index as i" class="col-12 ">
-                  <div *ngIf="b.shiftStatus!='APPLIED'&&b.shiftStatus !='CANCELLED'" class=" text-left  w-100 row">
-                    <div class="col-7 ">
+                <div *ngFor="let b of r.bookings;  index as i" class="col-12">
+                  <div *ngIf="b.shiftStatus!='APPLIED'&&b.shiftStatus !='CANCELLED'" class=" text-left  row">
+                    <div class="col-md-5 ">
                       <p>{{b.worker}}</p>
                     </div>
-                    <div class="col-5 ">
-                      <input type="time" (change)="setTime($event, b.workerId)" class="form-control">
+                    <div class="col-md-7 row">
+                      <div class="col-6">
+                        <input type="datetime-local" (change)="setTime($event, b.id)" class="form-control" value="{{b.shiftDate}}">
+                      </div>
+                      <div class="col-6">
+                        <input type="datetime-local" (change)="setEndTime($event, b.id)" class="form-control" value="{{b.shiftEndDate}}">
+                      </div>
                     </div>
                   </div>
 

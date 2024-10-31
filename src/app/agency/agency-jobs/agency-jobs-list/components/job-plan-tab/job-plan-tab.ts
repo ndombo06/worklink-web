@@ -75,9 +75,13 @@ viewFullDetails: boolean = false;
 
 
   uploadWorkerTimes(){
-    this.transportService.uploadWorkerTimes(this.workerTimes).subscribe(
+    let data = {
+      id: this.selectedJob.id,
+      times: this.workerTimes
+    };
+    this.transportService.uploadWorkerTimes(data).subscribe(
       data => {
-        this.toast.success("Log successfull")
+        this.toast.success("Shift times updated")
       }
     );
   }
@@ -95,16 +99,19 @@ viewFullDetails: boolean = false;
 
 
   setTime($event: any,arg1: any) {
+    let time = this.workerTimes.filter(w=> w.bookingId == arg1);
+    if(time.length==1)
+      this.workerTimes  = this.workerTimes.map(item => item.bookingId === arg1 ?  { ...item, start: $event.target.value }: item );
+    else
+      this.workerTimes.push({bookingId: arg1,start: $event.target.value });
+  }
 
-    this.workerTimes = this.workerTimes.filter(w=> w.workerId != arg1);
-
-    this.workerTimes.push({
-      workerId: arg1,
-      time: $event.target.value
-    });
-
-    console.log(this.workerTimes);
-
+  setEndTime($event: any,arg1: any) {
+    let time = this.workerTimes.filter(w=> w.bookingId == arg1);
+    if(time.length==1)
+      this.workerTimes  = this.workerTimes.map(item => item.bookingId === arg1 ?  { ...item, end: $event.target.value }: item );
+    else
+      this.workerTimes.push({bookingId: arg1,end: $event.target.value });
   }
 
 

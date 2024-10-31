@@ -14,7 +14,8 @@ declare var $: any;
 
 @Component({
   selector: 'app-leader-entry',
-  templateUrl: './leader-entry.component.html'
+  templateUrl: './leader-entry.component.html',
+  styleUrls: ['./leader-entry.css']
 })
 export class LeaderEntryComponent implements OnInit {
 

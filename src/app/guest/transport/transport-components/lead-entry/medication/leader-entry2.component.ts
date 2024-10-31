@@ -9,7 +9,8 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
   selector: 'app-leader-entry3',
-  templateUrl: './leader-entry2.component.html'
+  templateUrl: './leader-entry2.component.html',
+  styleUrls: ['../leader-entry.css']
 })
 export class LeaderEntry2Component implements OnChanges {
   @Input('form') form:FormGroup;

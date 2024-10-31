@@ -31,11 +31,11 @@
 -->
 
         <div class="row my-4 text-center"  style="align-items: end;">
-          <div class="col-1">
+          <div class="col-2">
             <i *ngIf="tabindex==0" class="fa fa-map-pin text-primary-custom"></i><br>
             <button [className]="tabindex>=0?'btn-primary w-103 rounded-tab':'rounded-tab w-100'" (click)="tabindex = 0">Cleaning</button>
           </div>
-          <div class="col-3">
+          <div class="col-2">
             <i *ngIf="tabindex==1" class="fa fa-map-pin text-primary-custom"></i><br>
             <button [className]="tabindex>=1?'btn-primary w-100 rounded-tab':'rounded-tab w-100'" (click)="tabindex = 1">View Patient's Information</button>
           </div>
