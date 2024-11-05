@@ -52,8 +52,8 @@
             <th>Service</th>
             <th>Phone</th>
             <th>Email</th>
-            <th>Status</th>
-            
+            <!-- <th>Status</th> -->
+
             <!-- <th *ngIf="userType != 'agency'">Actions</th> -->
             <th> Purchase Order #</th>
             <th>SBS Code</th>
@@ -67,17 +67,17 @@
             <td>{{c.service}}</td>
             <td>{{c.telephone}}</td>
             <td>{{c.email}}</td>
-            <td>
+            <!-- <td>
               <span *ngIf="c.status == 'ACTIVE'" title="Active">
                 <i class="fa fa-square text-success"></i>
               </span>
               <span *ngIf="c.status == 'INACTIVE'">
                 <i class="fa fa-square text-danger-custom" title="Inactive"></i>
               </span>
-            </td>
+            </td> -->
 
-            <td>{{c.purchaseCode}}</td>
-            
+            <td>{{c.purchaseOrder}}</td>
+
             <td>{{c.sbsCode}}</td>
 
             <td *ngIf="userType != 'agency'" >
@@ -303,12 +303,12 @@
               <hr class="bg-black mt-0" />
             </div>
 
-            
+
             <div class="row">
               <div class="form-group col-12 col-sm-12 col-md-12">
                 <input
                   type="email"
-                  formControlName="purchaseCode"
+                  formControlName="purchaseOrder"
                   (keyup)="checkEmail($event)"
                   placeholder="Purchase order number"
                   class="form-control"
@@ -405,14 +405,14 @@
                 </div> -->
               </div>
               <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-6">
+                <!-- <div class="form-group col-12 col-sm-12 col-md-6">
                   <select formControlName="status" class="form-control">
                     <option value="" selected disabled>Select Status</option>
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">INACTIVE</option>
                   </select>
-                </div>
-                <div class="form-group col-12 col-sm-12 col-md-6">
+                </div> -->
+                <div class="form-group col-12 col-sm-12 col-md-12">
                   <select formControlName="serviceId" class="form-control">
                     <option value="" selected disabled>Select Services</option>
                     <option *ngFor="let s of services;" value="{{s.id}}">{{s.name}}</option>
@@ -424,9 +424,8 @@
                 <span class="ml-2">Contacts and Addresses</span>
                 <hr class="bg-black mt-0" />
               </div>
-              <div formGroupName="address">
-                <div class="row">
-                  <div class="form-group col-12 col-sm-12 col-md-12">
+              <div formGroupName="address" class="row">
+                  <div class="form-group col-12 col-sm-12 col-md-6">
                     <input
                       type="text"
                       formControlName="firstLine"
@@ -434,9 +433,7 @@
                       class="form-control"
                     />
                   </div>
-                </div>
-                <div class="row">
-                  <div class="form-group col-12 col-sm-12 col-md-12">
+                  <div class="form-group col-12 col-sm-12 col-md-6">
                     <input
                       type="text"
                       formControlName="town"
@@ -444,9 +441,7 @@
                       class="form-control"
                     />
                   </div>
-                </div>
-                <div class="row">
-                  <div class="form-group col-12 col-sm-12 col-md-12">
+                  <div class="form-group col-12 col-sm-12 col-md-6">
                     <input
                       type="text"
                       formControlName="postcode"
@@ -455,28 +450,27 @@
                     />
                   </div>
                 </div>
-              </div>
-              <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-12">
-                  <input
-                    type="text"
-                    formControlName="telephone"
-                    placeholder="Telephone"
-                    class="form-control"
-                  />
+                <div class="row">
+                  <div class="form-group col-12 col-sm-12 col-md-6">
+                    <input
+                      type="text"
+                      formControlName="telephone"
+                      placeholder="Telephone"
+                      class="form-control"
+                    />
+                  </div>
+                  <div class="form-group col-12 col-sm-12 col-md-6">
+                    <input
+                      type="email" (keyup)="checkEmail($event)"
+                      formControlName="email"
+                      placeholder="Email"
+                      class="form-control"
+                      disabled
+                    />
+                  </div>
                 </div>
-              </div>
-              <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-12">
-                  <input
-                    type="email" (keyup)="checkEmail($event)"
-                    formControlName="email"
-                    placeholder="Email"
-                    class="form-control"
-                    disabled
-                  />
-                </div>
-              </div>
+
+
 
                <div class="col-12 mt-4">
                 <i class="bi bi-info-circle"></i>
@@ -484,7 +478,7 @@
                 <hr class="bg-black mt-0" />
               </div>
               <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-6">
+                <div class="form-group col-12 col-sm-12 col-md-12">
                   <input
                     type="email"
                     formControlName="billingEmail"
@@ -503,10 +497,10 @@
               </div>
 
               <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-6">
+                <div class="form-group col-12 col-sm-12 col-md-12">
                   <input
                     type="email"
-                    formControlName="purchaseCode"
+                    formControlName="purchaseOrder"
                     placeholder="Purchase order Number"
                     class="form-control"
                   />
@@ -522,7 +516,7 @@
               </div>
 
               <div class="row">
-                <div class="form-group col-12 col-sm-12 col-md-6">
+                <div class="form-group col-12 col-sm-12 col-md-12">
                   <input
                     type="email"
                     formControlName="sbsCode"

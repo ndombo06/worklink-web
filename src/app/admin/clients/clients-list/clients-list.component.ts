@@ -89,7 +89,7 @@ export class ClientsListComponent implements OnInit {
         lastname: ['', Validators.required],
       }),
       billingEmail: ['', Validators.required],
-      purchaseCode: ['', Validators.required],
+      purchaseOrder: ['', Validators.required],
       sbsCode: ['', Validators.required]
 
 
@@ -258,7 +258,7 @@ export class ClientsListComponent implements OnInit {
 
 
   updateClient(form: FormGroup){
-    // console.table(form.value);
+    console.table(form.value);
 
     if(form.valid){
       this.clientService.updateClient(form.value).subscribe(
@@ -288,12 +288,11 @@ export class ClientsListComponent implements OnInit {
         this.editForm = this.fb.group({
           id: [this.selectedClient.id],
           name: [this.selectedClient.name, Validators.required],
-          logo: [this.selectedClient.logo, Validators.required],
           email: [this.selectedClient.email, Validators.required],
           billingEmail: [this.selectedClient.billingEmail, Validators.required],
-          purchaseCode: [this.selectedClient.purchaseCode, Validators.required],
-          sbsCode: [this.selectedClient.sbsCode, Validators.required],
-          status: [this.selectedClient.status, Validators.required],
+          purchaseOrder: [this.selectedClient.purchaseOrder ],
+          sbsCode: [this.selectedClient.sbsCode ],
+          // status: [this.selectedClient.status, Validators.required],
           serviceId: [this.getServiceId(this.selectedClient.service), Validators.required],
           address: this.fb.group({
             firstLine: [this.selectedClient.firstLine],
@@ -302,6 +301,10 @@ export class ClientsListComponent implements OnInit {
           }),
           telephone: [this.selectedClient.telephone, Validators.required],
         });
+
+        this.editForm.patchValue(this.selectedClient);
+
+
       }
 
       this.openModal(modal);
