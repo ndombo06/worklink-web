@@ -239,9 +239,11 @@ export class CreateTransportJobComponent implements OnInit {
     client = this.clients.filter(v=> v.id==client.target.value)[0];
     this.addForm.patchValue({
       bname: client.name,
-      baddress: client.firstLine+', '+ client.town,
+      baddress: client.address.firstLine+', '+ client.address.town,
       bphone: client.telephone,
-      bpostCode: client.postCode,
+      sbsCode: client.sbsCode,
+      bpostCode: client.address.postcode,
+      porderNum: client.purchaseOrder,
       bemail: client.billingEmail
     })
   }

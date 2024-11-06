@@ -68,13 +68,13 @@
                   <div class="col-6">
                     Pick up date
                     <div class="info-box">
-                      {{log.start | date: 'dd/MM/yyyy'}}
+                      {{log.transport.start | date: 'dd/MM/yyyy'}}
                     </div>
                   </div>
                   <div class="col-6">
                     Pick up time
                     <div class="info-box">
-                      {{log.end | date: 'hh:mm'}}
+                      {{log.transport.start | date: 'hh:mm'}}
                     </div>
                   </div>
 
@@ -86,21 +86,21 @@
                   <div class="col-4">
                     Pick up Location:
                     <div class="info-box">
-                       {{log.pcaddress}}
+                       {{log.transport.pcaddress}}
                     </div>
                   </div>
 
                   <div class="col-4">
                     Post Code:
                     <div class="info-box">
-                      {{log.pickupPostCode}}
+                      {{log.transport.pickupPostCode}}
                     </div>
                   </div>
 
                   <div class="col-4">
                     Phone:
                     <div class="info-box">
-                       {{log.pickupLocationContactNumber }}
+                       {{log.transport.pickupLocationContactNumber }}
                     </div>
                   </div>
                 </div>
@@ -111,20 +111,20 @@
                   <div class="col-4">
                     Destination:
                     <div class="info-box">
-                       {{log.destination}}
+                       {{log.transport.destination}}
                     </div>
                   </div>
                   <div class="col-4">
                     Post Code:
                     <div class="info-box">
-                       {{log.destinationPostCode}}
+                       {{log.transport.destinationPostCode}}
                     </div>
                   </div>
 
                   <div class="col-4">
                     Phone:
                     <div class="info-box">
-                       {{log.destinationContactNumber}}
+                       {{log.transport.destinationContactNumber}}
                     </div>
                   </div>
                 </div>
