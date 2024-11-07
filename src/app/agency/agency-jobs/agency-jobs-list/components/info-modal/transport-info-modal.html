@@ -916,8 +916,11 @@
               <button class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
                   Cancel
               </button>
-              <button class="btn btn-sm btn-success" (click)="acceptJob()">
-                  Accept Job
+              <button class="btn btn-sm btn-success mr-3" (click)="acceptJob(false)">
+                  Accept Joba
+              </button>
+              <button class="btn btn-sm btn-success" (click)="acceptJob(true)">
+                  Accept Job & Save New Client
               </button>
             </div>
         </div>
@@ -925,7 +928,7 @@
   </ng-template>
 
 
-  <ng-template class="modal fade" #acceptAndSave let-modal>
+  <!-- <ng-template class="modal fade" #acceptAndSave let-modal>
     <div class="">
         <div class="modal-header bg-main text-white">
             <h5 class="modal-title text-center w-100">Accept Job</h5>
@@ -943,13 +946,13 @@
               <button class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
                   Just the job
               </button>
-              <button class="btn btn-sm btn-success" (click)="onSubmit();toggleView()">
+              <button *ngIf="selectedJob.clientId==null" class="btn btn-sm btn-success" (click)="onSubmit();toggleView()">
                   Accept and Save client details
               </button>
             </div>
         </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
 
 

@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { ClientService } from 'src/app/shared/services/client.service';
 import { JobService } from 'src/app/shared/services/job.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
@@ -29,6 +30,7 @@ export class TransportInfoModalComponent implements OnInit {
   userType: any;
   riskDoc: any;
   addForm: FormGroup;
+  clientform: FormGroup;
   extremeRag: Array<String> = ['S','H','M'];
   uploadDoc: boolean = false;
   agencyId: any;
@@ -43,6 +45,7 @@ viewFullDetails: boolean = false;
     private modalService: NgbModal,
     private fb: FormBuilder,
     private authService: AuthService,
+    private clientService: ClientService,
     private workerService: WorkerService,
     private jobsService: JobService
    ) {
@@ -200,8 +203,8 @@ commitJob() {
     );
   }
 
-  
-  
+
+
 
   pickVehicle( ele: any) {
     console.log(ele.target.value);
@@ -387,8 +390,25 @@ commitJob() {
     authority:[],
     });
 
+
+
     this.formFromJson();
   }
+
+
+
+
+
+  newClient( ){
+    if(this.clientform.valid)
+      this.clientService.createClient(this.clientform.value).subscribe(
+        resp => { this.toast.success('Client Added Successfully');}
+      );
+    else
+      this.toast.warning('Missing Required Info.');
+  }
+
+
 
 
   formFromJson(){
@@ -397,20 +417,57 @@ commitJob() {
    }
   }
 
-  acceptJob(){
+  acceptJob(saveClient){
+    if(saveClient){
+      this.initClientForm();
+
+      if(!this.clientform.valid)
+        return this.toast.error("Enter all client business name and email.")
+
+      this.newClient();
+
+    }
+
 
     if(this.selectedJob){
-      this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
-        resp => {
-          this.updated.emit(true);
-          this.modalService.dismissAll();
-          this.toast.success('Job Accepted Successfully');
-        }
-      );
+      // this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
+      //   resp => {
+      //     this.updated.emit(true);
+      //     this.modalService.dismissAll();
+      //     this.toast.success('Job Accepted Successfully');
+      //   }
+      // );
     }
     else{
       this.toast.warning('Missing Required Info');
     }
+
+
+  }
+
+  initClientForm(){
+
+
+
+    this.clientform = this.fb.group({
+      name: [this.addForm.value.bname, Validators.required],
+      email: [this.addForm.value.bemail, Validators.required],
+      agencyId: [this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required],
+      address: this.fb.group({
+        firstLine: [this.addForm.value.baddress],
+        postcode: [this.addForm.value.bpostCode],
+        town: ['' ],
+      }),
+      telephone: [this.addForm.value.bphone],
+      administratorCreateDto: this.fb.group({
+        adminEmail: [this.addForm.value.bemail, Validators.required],
+        firstname: [this.addForm.value.bname, Validators.required],
+        lastname: [" ", Validators.required],
+      }),
+      billingEmail: [this.addForm.value.bemail, Validators.required],
+      purchaseOrder: [this.addForm.value.porderNum],
+      sbsCode: [this.addForm.value.sbsCode]
+    });
   }
 
   onSubmit() {

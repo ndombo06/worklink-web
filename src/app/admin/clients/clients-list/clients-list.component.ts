@@ -237,16 +237,11 @@ export class ClientsListComponent implements OnInit {
   }
 
   newClient(form: FormGroup){
-    // console.table(form.value);
-
     if(form.valid){
       this.clientService.createClient(form.value).subscribe(
         resp => {
-          // console.table(resp);
           this.modalService.dismissAll();
           this.getClients();
-          // this.addForm.reset();
-          // this.addForm.value.agencyId = localStorage.getItem('agentId');
           this.toast.success('Client Added Successfully');
         }
       );
