@@ -93,27 +93,27 @@
             <div class="row">
               <div class="row col-md-8 col-lg-8">
                 <hr class="w-100 my-1">
-               
+
                 <div class="col-6">
                   <label class="ml-1" for=""> Assault Staff</label><br>
                   <textarea *ngIf="extremeRag.includes(addForm.value.assaultStaff)" formControlName="assaultStaffDesc" placeholder="Explanation" class="form-control">
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                    <div title="High" class="col-sm-2 px-1">
-                      <button class="badge rounded-pill bg-primary">Signi</button>
+                    <div *ngIf="addForm.value.assaultStaff=='S'" class="col-10 px-1">
+                      Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                     </div>
-                    <div title="High" class="col-sm-2 px-1">
-                      <button class="badge badge-danger border-0">High</button>
+                    <div *ngIf="addForm.value.assaultStaff=='H'" class="col-10 px-1">
+                      High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                     </div>
-                    <div title="High" class="col-sm-2 px-1">
-                      <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                    <div *ngIf="addForm.value.assaultStaff=='M'" class="col-10 px-1">
+                      Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                     </div>
-                    <div title="High" class="col-sm-2 px-1">
-                      <button class="badge rounded-pill bg-success">Low</button>
+                    <div *ngIf="addForm.value.assaultStaff=='L'" class="col-10 px-1">
+                      Low<button class="badge rounded-pill text-white bg-success">L</button>
                     </div>
-                    <div title="High" class="col-sm-2 px-1">
-                      <button class="badge rounded-pill bg-secondary">Unknown</button>
+                    <div *ngIf="addForm.value.assaultStaff=='U'" class="col-10 px-1">
+                      Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                     </div>
                 </div>
 
@@ -123,22 +123,22 @@
                   <textarea *ngIf="extremeRag.includes(addForm.value.physicalAggression)" formControlName="physicalAggressionDesc" placeholder="Explanation" class="form-control">
                   </textarea>
                 </div>
-                
+
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.physicalAggression=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.physicalAggression=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.physicalAggression=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.physicalAggression=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.physicalAggression=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
                 <hr class="w-100 my-1">
@@ -148,20 +148,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.verballyAggressive=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.verballyAggressive=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.verballyAggressive=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.verballyAggressive=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.verballyAggressive=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -174,20 +174,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.selfHarm=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.selfHarm=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.selfHarm=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.selfHarm=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.selfHarm=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -196,24 +196,24 @@
                 <hr class="w-100 my-1">
                 <div class="col-6">
                   <label class="ml-1" for=""> Self Neglect</label>
-                  <textarea *ngIf="extremeRag.includes(addForm.value.sfNeglecsceltDe)" formControlName="verballyAggressiveDesc" placeholder="Explanation" class="form-control">
+                  <textarea *ngIf="extremeRag.includes(addForm.value.selfNeglect)" formControlName="selfNeglectDesc" placeholder="Explanation" class="form-control">
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.selfNeglect=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.selfNeglect=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.selfNeglect=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.selfNeglect=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.selfNeglect=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -226,20 +226,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.absconsionRisk=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.absconsionRisk=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.absconsionRisk=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.absconsionRisk=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.absconsionRisk=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -251,20 +251,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.genderIssues=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.genderIssues=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.genderIssues=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.genderIssues=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.genderIssues=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -276,20 +276,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.racialIssues=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.racialIssues=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.racialIssues=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.racialIssues=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.racialIssues=='U'" class="col-10 px-1">
+                    Unknown<button class="badge rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 
@@ -301,20 +301,20 @@
                   </textarea>
                 </div>
                 <div class="col-6 row">
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-primary">Signi</button>
+                  <div *ngIf="addForm.value.sexuallyInappropriate=='S'" class="col-10 px-1">
+                    Significant<button class="badge rounded-pill text-white bg-primary">S</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge badge-danger border-0">High</button>
+                  <div *ngIf="addForm.value.sexuallyInappropriate=='H'" class="col-10 px-1">
+                   High<button class="badge rounded-pill text-white badge-danger border-0">H</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-warning text-dark">Med</button>
+                  <div *ngIf="addForm.value.sexuallyInappropriate=='M'" class="col-10 px-1">
+                    Medium<button class="badge rounded-pill text-white bg-warning">M</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-success">Low</button>
+                  <div *ngIf="addForm.value.sexuallyInappropriate=='L'" class="col-10 px-1">
+                    Low<button class="badge rounded-pill text-white bg-success">L</button>
                   </div>
-                  <div title="High" class="col-sm-2 px-1">
-                    <button class="badge rounded-pill bg-secondary">Unknown</button>
+                  <div *ngIf="addForm.value.sexuallyInappropriate=='U'" class="col-10 px-1">
+                    Unknown<button class="badge  rounded-pill text-white bg-secondary">U</button>
                   </div>
               </div>
 

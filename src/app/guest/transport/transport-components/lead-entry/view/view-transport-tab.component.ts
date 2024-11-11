@@ -15,7 +15,8 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
   selector: 'app-view-transport-tab',
-  templateUrl: './view-transport-tab.component.html'
+  templateUrl: './view-transport-tab.component.html',
+  styleUrls: ['./view-transport-tab.component.css']
 
 })
 export class ViewTransportTabComponent implements OnChanges {
@@ -30,7 +31,7 @@ export class ViewTransportTabComponent implements OnChanges {
   bookedWorkers=[];
   authorizeForm: FormGroup;
   userType: any;
-  riskDoc: any; 
+  riskDoc: any;
   addForm: FormGroup;
   extremeRag: Array<String> = ['S','H','M'];
   uploadDoc: boolean = false;
