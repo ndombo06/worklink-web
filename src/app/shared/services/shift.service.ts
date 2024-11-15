@@ -172,43 +172,43 @@ export class ShiftService {
 
 
   getPaginatedClientShiftLocations(clientId, page, size): Observable<any> {
-       return this.http.get(`${this.base_url}/shift-location-client/${clientId}`);
+       return this.http.get(`${this.base_url}/location-client/${clientId}`);
 
 
   }
   getPaginatedShiftLocations(page, size): Observable<any> {
     if(this.userType == "client"){
-      return this.http.get(`${this.base_url}/shift-locations/${page}/${1000}`);
-      // return this.http.get(`${this.base_url}/shift-location-client/${this.storageService.decrypt(localStorage.getItem('clientId'))}`);
+      return this.http.get(`${this.base_url}/locations/${page}/${1000}`);
+      // return this.http.get(`${this.base_url}/location-client/${this.storageService.decrypt(localStorage.getItem('clientId'))}`);
     }
     else if(this.userType == "agency"){
-      // return this.http.get(`${this.base_url}/shift-location-agency/${this.storageService.decrypt(localStorage.getItem('agentId'))}/${page}/${size}`);
-      return this.http.get(`${this.base_url}/shift-locations/${page}/${1000}`);
+      // return this.http.get(`${this.base_url}/location-agency/${this.storageService.decrypt(localStorage.getItem('agentId'))}/${page}/${size}`);
+      return this.http.get(`${this.base_url}/locations/${page}/${1000}`);
     }
     else{
-      return this.http.get(`${this.base_url}/shift-locations/${page}/${1000}`);
+      return this.http.get(`${this.base_url}/locations/${page}/${1000}`);
     }
 
   }
 
   createShiftLocation(data): Observable<any> {
-    return this.http.post(`${this.base_url}/shift-location`, data);
+    return this.http.post(`${this.base_url}/location`, data);
   }
 
   updateShiftLocation(data): Observable<any> {
-    return this.http.put(`${this.base_url}/shift-location`, data);
+    return this.http.put(`${this.base_url}/location`, data);
   }
 
   getShiftLocationById(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/shift-location/${ref}`);
+    return this.http.get(`${this.base_url}/location/${ref}`);
   }
 
   getShiftLocationByClient(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/shift-location-client/${ref}`);
+    return this.http.get(`${this.base_url}/location-client/${ref}`);
   }
 
   deleteShiftLocation(ref): Observable<any> {
-    return this.http.delete(`${this.base_url}/shift-location/${ref}`);
+    return this.http.delete(`${this.base_url}/location/${ref}`);
   }
 
 

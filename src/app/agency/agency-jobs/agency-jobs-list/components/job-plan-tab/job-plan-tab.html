@@ -5,18 +5,17 @@
         <div>          <h4>Job Planner</h4>   </div>
           <div class="card p-1 bg-primary-custom"> Enter actual shift start and end times for each worker below</div>
 
-          <div   class="mt-2">
-            <div *ngFor="let r of selectedJob?.transportWorkerSpecList" class="">
+          <div   class="mt-4 row">
+            <div *ngFor="let r of selectedJob?.transportWorkerSpecList" class="col-lg-6">
 
               <div *ngIf="r.bookings?.length>=1" class="row mb-4">
                 <div class="col-md-5">
                   <h5 >{{r.assignmentCodeName}}</h5>
                 </div>
                 <div class="col-md-7 row">
-                  <div class="col-6"><h5 >Start time</h5></div>
-                  <div class="col-6"><h5 >End time</h5></div>
+                  <div class="col-6"><h6 >Start time</h6></div>
+                  <div class="col-6"><h6 >End time</h6></div>
                 </div>
-
 
                 <div *ngFor="let b of r.bookings;  index as i" class="col-12">
                   <div *ngIf="b.shiftStatus!='APPLIED'&&b.shiftStatus !='CANCELLED'" class=" text-left  row">
@@ -36,11 +35,16 @@
                   <hr class="w-100 col-12"/>
 
                 </div>
-                <button type="submit" class="btn mx-2 btn-primary" (click)="uploadWorkerTimes(); ">Complete</button>
 
               </div>
 
+
             </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary" (click)="uploadWorkerTimes()">Complete</button>
+            </div>
+
           </div>
 
       </section>
