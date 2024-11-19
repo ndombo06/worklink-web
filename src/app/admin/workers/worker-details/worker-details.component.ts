@@ -308,6 +308,7 @@ export class WorkerDetailsComponent implements OnInit {
       window.open(fileURL, '_blank');
     });
   }
+  
 
   getWorkerJobCount(){
     this.workerService.getWorkerJobCount(this.workerId).subscribe(
