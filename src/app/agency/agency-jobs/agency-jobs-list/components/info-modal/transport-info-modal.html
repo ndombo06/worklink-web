@@ -735,8 +735,6 @@
                   <div class="mt-4" align="right" >
                     <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
                     <button type="button" (click)="commitJob()" class="btn btn-success  mx-2" >Submit & Notify Workers</button>
-                    <button *ngIf="selectedJob.transportStatus=='AWAITING_AUTHORIZATION'" type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
-
                   </div>
                 </div>
 
@@ -774,8 +772,6 @@
                       BACK
                     </button>
                     <button type="button" (click)="openModal(editJobModal)" class="btn btn-success  mx-2" >Edit</button>
-                    <button  type="button" (click)="openModal(authModal)" class="btn btn-success  mx-2" >Authorize Job</button>
-
                   </div>
                 </div>
 

@@ -28,12 +28,13 @@ import { VehicleTab4Component } from './vehicle/view-vehicle/logs-tab/view-vehic
 import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab.component';
 import { MatCheckboxModule } from '@angular/material/checkbox'; // Import MatCheckboxModule
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
+import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 
 
 
 @NgModule({
-  declarations: [AgencyJobsListComponent, AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
-     JobsTableComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, CreateTransportJobComponent, ViewVehicleComponent, AboutVehicleTabComponent,
+  declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
+     JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, CreateTransportJobComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
        JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent],
   imports: [
@@ -52,6 +53,7 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
     DeleteTransportModalComponent,
     PhotosTabComponent,
     AboutVehicleTabComponent,
+    RatesTabComponent,
     DriverInfoModalComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component,
     JobsTableComponent,
