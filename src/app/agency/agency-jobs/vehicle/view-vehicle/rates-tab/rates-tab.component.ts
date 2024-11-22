@@ -14,7 +14,8 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 
   @Component({
     selector: 'app-rates-tab',
-    templateUrl: './rates-tab.component.html'
+    templateUrl: './rates-tab.component.html',
+    styleUrls: ['./rates-tab.component.css']
   })
 
 
@@ -33,7 +34,6 @@ import { AuthService } from 'src/app/shared/services/auth.service';
     locationFilter:number = null;
 
 
-    addForm: FormGroup;
     editForm: FormGroup;
 
     page = 1;
@@ -46,6 +46,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
     userType: string;
     clients: any;
     searchCriteria: string = null;
+rateType = "D";
 
     constructor(
       private shiftsService: ShiftService,
@@ -53,6 +54,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
       private modalService: NgbModal,
       private assetService: AssetService,
       private agencyService: AgencyService,
+      private transportService: TransportService,
       private storageService: StorageService,
       private fb: FormBuilder,
       private authService: AuthService
@@ -70,119 +72,21 @@ import { AuthService } from 'src/app/shared/services/auth.service';
     }
 
 
-    formInit(modal){
-      this.addForm = this.fb.group({
-        agency: this.fb.group({
-          id:[ this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required]
-        }),
-        name:['', Validators.required],
-        notes:[''],
-        status:['AVAILABLE'],
-        stock:[''],
-        model:['', Validators.required],
-        regno:[''],
-        version:[''],
-        color: [''],
-      });
-
-      this.openModal(modal);
+    enableEdit() {
+      this.form.enable();
     }
 
-    formInitRental(modal){
-      this.addForm = this.fb.group({
-        agency: this.fb.group({
-          id:[ this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required]
-        }),
-        name:['', Validators.required],
-        notes:[''],
-        status:['AVAILABLE'],
-        stock:[''],
-        model:[''],
-        regno:[''],
-        version:[''],
-        color: [''],
-        capacity:[''],
-
-        carType:[''],
-        doors:[''],
-        engineNumber:[''],
-        engineSize:[''],
-        forRental:[true],
-        fuelType:[''],
-        mainPhoto:[''],
-        maxAge:[''],
-        depositAmt:[''],
-        airConditioning:[false],
-        maxDailyMileage:[''],
-        minAge:[''],
-        seats:[''],
-        trackerId:[''],
-        transmissionType:['', Validators.required],
-        type:[''],
-        vehicleRates: this.fb.array([
-          this.fb.group({
-            rate : ["", Validators.required],
-            weekDay : ["MTF"],
-            desc : ["Mon - Fri"],
-         }),
-          this.fb.group({
-            rate : ["", Validators.required],
-            weekDay : ["SUN"],
-            desc : ["Sun"],
-         }),
-          this.fb.group({
-            rate : ["", Validators.required],
-            weekDay : ["SAT"],
-            desc : ["Sat"],
-         }),
-
-       ]),
-
-      });
-
-
-      let y = {
-
-        "capacity:[''],": 0,
-        "carType:[''],": "string",
-        "color:[''],": "string",
-        "doors:[''],": 0,
-        "engineNumber:[''],": "string",
-        "engineSize:[''],": "string",
-        "forRental:[''],": true,
-        "fuelType:[''],": "PETROL",
-        "mainPhoto:[''],": "string",
-        "maxAge:[''],": 0,
-        "maxDailyMileage:[''],": 0,
-        "minAge:[''],": 0,
-        "seats:[''],": 0,
-        "trackerId:[''],": "string",
-        "transmissionType:[''],": "AUTO",
-        "type:[''],": "SUV",
-        "vehicleRates:[''],": [
-          {
-            "createdDate": "yyyy-MM-dd",
-            "id": 0,
-            "lastModifiedDate": "yyyy-MM-dd",
-            "rate": 0,
-            "version": 0,
-            "weekDay": "MONDAY"
-          }
-        ]
-      }
-
-
-
-
-      this.openModal(modal);
+    disableForm() {
+      this.form.disable();
     }
+
 
     track(item: any, index: number) {
       return index;
     }
 
     get ratesArray() {
-      return <FormArray>this.addForm.get('vehicleRates');
+      return <FormArray>this.form.get('vehicleRates');
     }
 
     handlePageChange(event) {
@@ -253,20 +157,15 @@ import { AuthService } from 'src/app/shared/services/auth.service';
       }
     }
 
-    createVehicle(form: FormGroup){
-      console.table(form.value);
-      if(form.valid){
-        this.assetService.createAsset(form.value).subscribe(
-          resp => {
-            this.modalService.dismissAll();
-            this.getVehicles();
-            this.toast.success('Vehicle Added Successfully');
-          }
-        );
-      }
-      else{
-        this.toast.warning('Missing Required Info');
-      }
+    updateVehicle() {
+      this.form.patchValue({
+        agency: {id: this.form.value.agency.id }
+      })
+      this.transportService.updateVehicleRates(this.form.value).subscribe(
+        data => { this.toast.success("Info updated");
+          this.disableForm();
+        }
+      );
     }
 
     updateDirectorate(form: FormGroup){

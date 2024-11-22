@@ -128,7 +128,7 @@
       <tbody>
           <tr *ngFor="let s of invoiceCreditNoteDetail.shifts;">
               <td>{{s.id}}</td>
-              <td>{{s.shiftDate}}</td>
+              <td>{{s.start | date:'dd/MM/yyy'}}</td>
               <td>{{s.flexiworker}}</td>
               <td>{{s.directorate}}</td>
               <td>{{s.assignmentcode}}</td>

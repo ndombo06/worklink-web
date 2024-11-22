@@ -23,7 +23,7 @@ export class AppliedShiftComponent implements OnInit {
   shiftId: number;
   currentBookings: any= [];
   Bookings: any = [];
-  shiftDate: any;
+  start: any;
 
   constructor(
     private toast: ToastrService,
@@ -48,27 +48,16 @@ export class AppliedShiftComponent implements OnInit {
   getShift(){
     this.shiftsService.getShiftById(this.shiftId).subscribe(
       data => {
-        // console.log(data);
         if(data.shiftStatus != 'NEW'){
           this.toast.warning('This shift is not NEW.');
           this.router.navigate([`/${this.storageService.decrypt(localStorage.getItem('userType'))}/shifts/list`]);
         }
-
         this.shiftInfo = data;
-        // console.log(this.shiftInfo);
-
-        let date = new Date(this.formatDate(this.shiftInfo.shiftDate))
+        let date = new Date(this.shiftInfo.start)
         date.setHours(0);
-        this.shiftDate = date.toString();
-
-        console.log('Booked date', this.shiftDate);
+        this.start = date.toString();
+        console.log('Booked date', this.start);
         this.getApplicants();
-      },
-      err => {
-        
-
-
-
       }
     );
   }
@@ -77,7 +66,7 @@ export class AppliedShiftComponent implements OnInit {
     this.workerService.getWorkerShifts(0, 1000000, workerId, "BOOKED").subscribe(
       data => {
         data.forEach(shift => {
-              let bookDate = new Date(this.formatDate(shift.shiftDate))
+              let bookDate = new Date(shift.start)
               bookDate.setHours(0);
               let strDate = bookDate.toString();
               // console.log('WorkerId', workerId);
@@ -89,7 +78,7 @@ export class AppliedShiftComponent implements OnInit {
             this.Bookings[workerId] = this.currentBookings;
               console.log('this.Bookings',this.Bookings);
 
-              if(this.currentBookings.includes(this.shiftDate)){
+              if(this.currentBookings.includes(this.start)){
                 this.availability[workerId] = false;
                 console.log("############################################")
                 console.log(this.availability);
@@ -106,7 +95,7 @@ export class AppliedShiftComponent implements OnInit {
 
       },
       err => {
-        
+
 
 
 
@@ -114,24 +103,22 @@ export class AppliedShiftComponent implements OnInit {
     );
   }
 
-  formatDate(date){
-    const myArray = date.split("/");
-    if(myArray.length>=2){
-      let formateddate =myArray[2] + "-" +myArray[1] +"-"+myArray[0] ;
-      return formateddate;
-    }else{
-      return date;
-    }
+  // formatDate(date){
+  //   const myArray = date.split("/");
+  //   if(myArray.length>=2){
+  //     let formateddate =myArray[2] + "-" +myArray[1] +"-"+myArray[0] ;
+  //     return formateddate;
+  //   }else{
+  //     return date;
+  //   }
 
-  }
+  // }
 
   getApplicants(){
     if(this.storageService.decrypt(localStorage.getItem('agentId'))){
 
       this.shiftsService.getAgencyShiftApplicants(this.shiftInfo.id, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
         data => {
-          // console.log(data);
-
           this.applicants = data;
           this.applicants.forEach(r => {
             this.getWorkerShifts(r.id);
@@ -140,7 +127,7 @@ export class AppliedShiftComponent implements OnInit {
 
         },
         err => {
-          
+
           if(err.status == 0){
             this.toast.error('Network Connection Failure');
           }
@@ -166,7 +153,7 @@ export class AppliedShiftComponent implements OnInit {
 
         },
         err => {
-          
+
           if(err.status == 0){
             this.toast.error('Network Connection Failure');
           }
@@ -190,7 +177,7 @@ export class AppliedShiftComponent implements OnInit {
           this.router.navigate([`/${this.storageService.decrypt(localStorage.getItem('userType'))}/shifts/list`]);
         },
         err => {
-          
+
           if(err.status == 0){
             this.toast.error('Network Connection Failure');
           }

@@ -59,7 +59,7 @@
             <tbody>
               <tr *ngFor="let s of shifts | payAdviceFilter :directorateFilter :startDateFilter :endDateFilter">
                   <td>{{s.id}}</td>
-                  <td>{{s.shiftDate}}</td>
+                  <td>{{s.start | date:'dd/MM/yyy'}}</td>
                   <td >{{s.client}}</td>
                   <td>{{s.directorate}}</td>
                   <td>{{s.shiftType}}</td>
