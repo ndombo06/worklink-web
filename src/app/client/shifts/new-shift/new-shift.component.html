@@ -227,11 +227,9 @@
                 <table class="table table-striped mb-0 styled-table text-center">
                   <thead class="rounded-top">
                       <tr class="text-center">
-                          <th>Start Date</th>
-                          <th>Start Time</th>
-                          <th>End Date</th>
-                          <th>End Time</th>
-                          <th>BREAK Time</th>
+                          <th>Start</th>
+                          <th>End </th>
+                          <th>Break Time (mins)</th>
                           <th style="border-radius: 0; width: 80px;">Number OF SHIFTS</th>
                           <th style="border-radius: 0; width: 80px;">Add Row</th>
                       </tr>
@@ -242,24 +240,11 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
+                                  type="datetime-local"
                                   id="shiftStartDate{{ i }}"
                                   min ="{{ this.date1 }}"
                                   class="form-control"
-                                  value="{{ shift.startdate }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i, 'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftStartTime{{ i }}"
-
-                                  class="form-control"
-                                  value="{{ shift.starttime }}"
+                                  value="{{ shift.start }}"
                                 />
                               </div>
                             </div>
@@ -268,60 +253,25 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
-                                  id="shiftEndDate{{ i }}"
+                                  type="datetime-local"
+                                  id="end{{ i }}"
                                   min ="{{ shift.minend}}"
                                   class="form-control"
-                                  value="{{ shift.enddate }}"
+                                  value="{{ shift.end }}"
                                 />
                               </div>
                             </div>
                           </td>
-                          <td (mouseleave)="updateShifts(i,'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftEndTime{{ i }}"
-
-                                  class="form-control"
-                                  value="{{ shift.endtime }}"
-
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td  (mouseleave)="updateShifts(i)">
+                          <td (mouseleave)="updateShifts(i)">
                             <div class="">
                               <div class="form-group">
                                 <div class="input-group">
-                                  <select class="form-control" id="myHrs{{ i }}" value="{{ shift.breaktimehr }}" required>
-
-                                    <option value="0" selected>0 hr</option>
-                                    <option value="1">1 hr</option>
-                                    <option value="2">2 hr</option>
-                                    <option value="3">3 hr</option>
-                                    <option value="4">4 hr</option>
-                                    <option value="5">5 hr</option>
-                                    <option value="6">6 hr</option>
-                                    <option value="7">7 hr</option>
-                                    <option value="8">8 hr</option>
-                                    <option value="9">9 hr</option>
-                                  </select>
-                                <select class="form-control" id="myMins{{ i }}" value="{{ shift.breaktimemins }}" required>
-                                  <option value="0" selected>0 min</option>
-                                  <option value="5">5 min</option>
-                                  <option value="10">10 min</option>
-                                  <option value="15">15 min</option>
-                                  <option value="20">20 min</option>
-                                  <option value="25">25 min</option>
-                                  <option value="30">30 min</option>
-                                  <option value="35">35 min</option>
-                                  <option value="40">40 min</option>
-                                  <option value="45">45 min</option>
-                                  <option value="50">50 min</option>
-                                  <option value="55">55 min</option>
-                                </select>
+                                  <input
+                                  type="number"
+                                  id="breaktime{{ i }}"
+                                  class="form-control"
+                                  value="{{ shift.breaktime}}"
+                                />
                                 </div>
                               </div>
                             </div>
@@ -418,11 +368,9 @@
                 <table class="table table-striped mb-0 styled-table text-center">
                   <thead class="rounded-top">
                       <tr class="text-center">
-                          <th>Start Date</th>
-                          <th>Start Time</th>
-                          <th>End Date</th>
-                          <th>End Time</th>
-                          <th>BREAK Time</th>
+                          <th>Start</th>
+                          <th>End </th>
+                          <th>Break Time (mins)</th>
                           <th style="border-radius: 0; width: 80px;">Number OF SHIFTS</th>
                           <th style="border-radius: 0; width: 80px;">Add Row</th>
                       </tr>
@@ -433,23 +381,11 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
+                                  type="datetime-local"
                                   id="shiftStartDate{{ i }}"
                                   min ="{{ this.date1 }}"
                                   class="form-control"
-                                  value="{{ shift.startdate }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i, 'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftStartTime{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.starttime }}"
+                                  value="{{ shift.start }}"
                                 />
                               </div>
                             </div>
@@ -458,26 +394,11 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
-                                  id="shiftEndDate{{ i }}"
+                                  type="datetime-local"
+                                  id="end{{ i }}"
                                   min ="{{ shift.minend}}"
                                   class="form-control"
-                                  value="{{ shift.enddate }}"
-
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i, 'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftEndTime{{ i }}"
-
-                                  class="form-control"
-                                  value="{{ shift.endtime }}"
-
+                                  value="{{ shift.end }}"
                                 />
                               </div>
                             </div>
@@ -486,34 +407,12 @@
                             <div class="">
                               <div class="form-group">
                                 <div class="input-group">
-                                  <select class="form-control" id="myHrs{{ i }}"  value="{{ shift.breaktimehr }}" required>
-                                    <option value="" selected disabled>hr</option>
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                  </select>
-                                <select class="form-control" id="myMins{{ i }}"  value="{{ shift.breaktimemins }}" required>
-                                  <option value="" selected disabled>min</option>
-                                  <option value="0">0</option>
-                                  <option value="5">5</option>
-                                  <option value="10">10</option>
-                                  <option value="15">15</option>
-                                  <option value="20">20</option>
-                                  <option value="25">25</option>
-                                  <option value="30">30</option>
-                                  <option value="35">35</option>
-                                  <option value="40">40</option>
-                                  <option value="45">45</option>
-                                  <option value="50">50</option>
-                                  <option value="55">55</option>
-                                </select>
+                                  <input
+                                  type="number"
+                                  id="breaktime{{ i }}"
+                                  class="form-control"
+                                  value="{{ shift.breaktime}}"
+                                />
                                 </div>
                               </div>
                             </div>
@@ -531,9 +430,8 @@
                                     <option value="7">7</option>
                                     <option value="8">8</option>
                                     <option value="9">9</option>
-                                    <option value="9">10</option>
+                                    <option value="10">10</option>
                                   </select>
-
                               </div>
                             </div>
                           </td>
@@ -611,11 +509,9 @@
                 <table class="table table-striped mb-0 styled-table text-center">
                   <thead class="rounded-top">
                       <tr class="text-center">
-                          <th>Start Date</th>
-                          <th>Start Time</th>
-                          <th>End Date</th>
-                          <th>End Time</th>
-                          <th style="min-width: 150px;">BREAK Time</th>
+                          <th>Start</th>
+                          <th>End</th>
+                          <th style="min-width: 150px;">Break Time</th>
                           <th style="border-radius: 0; width: 80px;">Add Row</th>
                       </tr>
                   </thead>
@@ -625,22 +521,10 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
+                                  type="datetime-local"
                                   id="shiftStartDate{{ i }}"
                                   class="form-control"
-                                  value="{{ shift.startdate }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i, 'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftStartTime{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.starttime }}"
+                                  value="{{ shift.start }}"
                                 />
                               </div>
                             </div>
@@ -649,60 +533,26 @@
                             <div class="">
                               <div class="form-group">
                                 <input
-                                  type="date"
-                                  id="shiftEndDate{{ i }}"
+                                  type="datetime-local"
+                                  id="end{{ i }}"
                                   min=" {{ shift.minend }}"
                                   class="form-control"
-                                  value="{{ shift.enddate }}"
+                                  value="{{ shift.end }}"
                                 />
                               </div>
                             </div>
                           </td>
-                          <td (mouseleave)="updateShifts(i, 'time')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="time"
-                                  id="shiftEndTime{{ i }}"
 
-                                  class="form-control"
-                                  value="{{ shift.endtime }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
                           <td (mouseleave)="updateShifts(i)">
                             <div class="">
                               <div class="form-group">
                                 <div class="input-group">
-                                  <select class="form-control" id="myHrs{{ i }}"  value="{{ shift.breaktimehr }}" required>
-                                    <option value="" selected disabled>hr</option>
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                  </select>
-                                <select class="form-control" id="myMins{{ i }}"  value="{{ shift.breaktimemins }}" required>
-                                  <option value="" selected disabled>min</option>
-                                  <option value="0">0</option>
-                                  <option value="5">5</option>
-                                  <option value="10">10</option>
-                                  <option value="15">15</option>
-                                  <option value="20">20</option>
-                                  <option value="25">25</option>
-                                  <option value="30">30</option>
-                                  <option value="35">35</option>
-                                  <option value="40">40</option>
-                                  <option value="45">45</option>
-                                  <option value="50">50</option>
-                                  <option value="55">55</option>
-                                </select>
+                                  <input
+                                  type="number"
+                                  id="breaktime{{ i }}"
+                                  class="form-control"
+                                  value="{{ shift.breaktime}}"
+                                />
                                 </div>
                               </div>
                             </div>

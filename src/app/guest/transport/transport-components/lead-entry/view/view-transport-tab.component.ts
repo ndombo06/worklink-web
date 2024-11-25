@@ -249,15 +249,7 @@ commitJob() {
     );
   }
 
-  pickTeamLeader(ele: any) {
-    this.transportService.pickTeamLeader(ele.target.value, this.selectedJob?.id ).subscribe(
-      data => {
-        this.toast.info("Team leader selected");
-        this.selectedJob = data;
-        this.pushBookedWorkers();
-      }
-    );
-  }
+
 
 
   authorizeJob(form: FormGroup){

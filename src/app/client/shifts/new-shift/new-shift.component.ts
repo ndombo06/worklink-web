@@ -39,27 +39,21 @@ export class NewShiftComponent implements OnInit {
   date1 = ( this.date.getFullYear() +"-"+ String(this.date.getMonth()+1).padStart(2, '0') +"-"+ String(this.date.getDate()).padStart(2, '0')  );
   shifts:any = [
      {
-      'startdate': this.date1 ,
-      'starttime':'00:00' ,
-      'enddate':this.date1 ,
-      'endtime':'00:00' ,
-      'breaktime': '0hr 0mins',
+      'start': this.date1 ,
+      'end':this.date1 ,
+      'breaktime': '0',
       'numberofshifts':'1',
       'minend':this.date1,
       'worker':"",
       'agency':"",
-      'breaktimehr': '0',
-      'breaktimemins': '0'
   }
   ];
   row: any = {
-    'startdate':this.date1 ,
+    'start':this.date1 ,
     'starttime':'00:00' ,
-    'enddate':this.date1  ,
+    'end':this.date1  ,
     'endtime':'00:00' ,
-    'breaktimehr': '0',
     'breaktime': '0',
-    'breaktimemins': '0',
     'worker':"",
     'agency':"",
     'numberofshifts':'1',
@@ -113,8 +107,8 @@ export class NewShiftComponent implements OnInit {
       hoursBeforeBroadcasting: ['1', Validators.required],
       publishToAllWorkers: [false],
       requireApplicationByWorkers: [false],
-      shiftDate: [''],
-      shiftEndDate: [''],
+      start: [''],
+      end: [''],
       shiftDirectorateId: ['', Validators.required],
       shiftEndTime: [''],
       shiftLocationId: ['', Validators.required],
@@ -194,9 +188,9 @@ export class NewShiftComponent implements OnInit {
   updateShifts(i, property?){
 
       // Initializations
-      var enddate;
-      var startDate = $('#shiftStartDate'.concat(i.toString())).val();
-      let prevStartDate = this.shifts[i].startdate;
+      var end;
+      var start = $('#shiftStartDate'.concat(i.toString())).val();
+      let prevStartDate = this.shifts[i].start;
       var endTime;
       var oldRequiredDates;
       let str = $('#worker'.concat(i.toString())).val();
@@ -215,11 +209,11 @@ export class NewShiftComponent implements OnInit {
       let selectedDay = $('#shiftStartDate'.concat(i.toString())).val();
 
       if(property == 'shiftStartDate'  ){
-        if(startDate != this.shifts[i].startdate){
-          enddate = startDate;
+        if(start != this.shifts[i].start){
+          end = start;
           this.toast.info('End date automatically adjusted');
         }else{
-          enddate = $('#shiftEndDate'.concat(i.toString())).val();
+          end = $('#end'.concat(i.toString())).val();
         }
         if(workerId){
           oldRequiredDates = this.workers.find(i => i.id == workerId).requiredDates ?? [];
@@ -227,7 +221,7 @@ export class NewShiftComponent implements OnInit {
           this.workers.find(i => i.id == workerId).requiredDates = oldRequiredDates;
 
           let array: Array<string> = this.workers.find(i => i.id == workerId).requiredDates || [];
-          array.push( startDate);
+          array.push( start);
           this.workers.find(i => i.id == workerId).requiredDates = array;
         };
       }
@@ -235,18 +229,18 @@ export class NewShiftComponent implements OnInit {
         if( requiredDates.includes( selectedDay)){
 
         }else{
-          if($('#shiftEndDate'.concat(i.toString())).val() < $('#shiftStartDate'.concat(i.toString())).val()){
-            enddate = $('#shiftStartDate'.concat(i.toString())).val();
+          if($('#end'.concat(i.toString())).val() < $('#shiftStartDate'.concat(i.toString())).val()){
+            end = $('#shiftStartDate'.concat(i.toString())).val();
             this.toast.info('End date adjusted. End date cannot be less than start date');
           }
           else{
-            enddate = $('#shiftEndDate'.concat(i.toString())).val();
+            end = $('#end'.concat(i.toString())).val();
           }
         }
       }
 
       if(property == 'time'){
-        if($('#shiftEndDate'.concat(i.toString())).val() == $('#shiftStartDate'.concat(i.toString())).val()){
+        if($('#end'.concat(i.toString())).val() == $('#shiftStartDate'.concat(i.toString())).val()){
           if($('#shiftEndTime'.concat(i.toString())).val() < $('#shiftStartTime'.concat(i.toString())).val()){
             endTime = $('#shiftStartTime'.concat(i.toString())).val() ;
             this.toast.info('End time adjusted. End time cannot be less than start time on the same date.');
@@ -259,17 +253,15 @@ export class NewShiftComponent implements OnInit {
       }else {endTime = $('#shiftEndTime'.concat(i.toString())).val();}
 
       this.shifts[i]      = {
-        'startdate':$('#shiftStartDate'.concat(i.toString())).val(),
-        'minend':startDate,
+        'start':$('#shiftStartDate'.concat(i.toString())).val(),
+        'minend':start,
         'starttime':$('#shiftStartTime'.concat(i.toString())).val() ,
-        'enddate':enddate ,
+        'end':end ,
         'endtime':endTime ,
-        'breaktimehr': $('#myHrs'.concat(i.toString())).val(),
-        'breaktimemins': $('#myMins'.concat(i.toString())).val(),
+        'breaktime': $('#breaktime'.concat(i.toString())).val(),
         'numberofshifts': $('#numberOfShifts'.concat(i.toString())).val(),
         'worker': workerId ,
         'agency': agencyId1,
-        'breaktime' : `${$('#myHrs'.concat((i).toString())).val()}hr ${$('#myMins'.concat(i.toString())).val()}mins`
       };
 
 
@@ -292,18 +284,14 @@ export class NewShiftComponent implements OnInit {
         if('shifts' in this.shifts[i].selectedWorker){
           this.shifts[i].selectedWorker.shifts.forEach(shift => {
 
-            let shiftStartDate = new Date(this.formatDate(shift.shiftDate));
+            let shiftStartDate = new Date(shift.start);
             var startTime = shift.shiftStartTime.split(":");
             shiftStartDate.setHours(parseInt(startTime[0]),parseInt(startTime[1]));
 
-            let shiftEndDate = new Date(this.formatDate(shift.shiftEndDate))
-            var endTime = shift.shiftEndTime.split(":");
-            shiftEndDate.setHours(parseInt(endTime[0]),parseInt(endTime[1]));
+            let end = new Date(shift.end)
+            let start = shiftStartDate ;
 
-            let endDate = shiftEndDate ;
-            let startDate = shiftStartDate ;
-
-            this.shifts[i].workerShiftDateTime.push({startDate,endDate});
+            this.shifts[i].workerShiftDateTime.push({start,end});
 
             this.shifts[i].unavailableDates = (this.shifts[i].selectedWorker.unavailableDates);
 
@@ -314,13 +302,11 @@ export class NewShiftComponent implements OnInit {
 
       //Check for conflicting shift dates
       //Get date time from form
-      var d  = new Date(this.formatDate($('#shiftStartDate'.concat(i.toString())).val()));
-      var sTime =this.formatDate($('#shiftStartTime'.concat(i.toString())).val()).split(":");
-      d.setHours(sTime[0], sTime[1]);
+      var d  = new Date($('#shiftStartDate'.concat(i.toString())).val());
 
-      var d2  =    new Date(this.formatDate($('#shiftEndDate'.concat(i.toString())).val()));;
-      var eTime =this.formatDate($('#shiftEndTime'.concat(i.toString())).val()).split(":");
-      d2.setHours(eTime[0], eTime[1]);
+
+      var d2  =    new Date($('#end'.concat(i.toString())).val());;
+
       console.log("Conflicts", this.conflicts);
 
       // Check conflicting date time with booked date times
@@ -328,17 +314,17 @@ export class NewShiftComponent implements OnInit {
 
       console.log(this.shifts[i].workerShiftDateTime);
       this.shifts[i].workerShiftDateTime.forEach(async r => {
-        console.log("Compared start time:", r.startDate.getTime(), r.endDate.getTime() , " vs ", d.getTime());
-        console.log("Compared end time:", r.startDate.getTime(), r.endDate.getTime() , " vs ", d.getTime());
+        console.log("Compared start time:", r.start.getTime(), r.end.getTime() , " vs ", d.getTime());
+        console.log("Compared end time:", r.start.getTime(), r.end.getTime() , " vs ", d.getTime());
         // console.log("Looping through booked dates", r , " vs ", d);
-        if(r.startDate.getTime()<=d.getTime()&&d.getTime()<=r.endDate.getTime()){
+        if(r.start.getTime()<=d.getTime()&&d.getTime()<=r.end.getTime()){
           console.log("conflict in start");
           this.conflicts.push(i)
           console.log("Conflicts", this.conflicts);
           this.toast.clear();
           // await this.delay(500);
           return this.toast.warning('Shift start time conflicts with an existing shift for the worker. Select a different worker');
-        }else if(r.startDate.getTime()<=d2.getTime()&&d2.getTime()<=r.endDate.getTime()){
+        }else if(r.start.getTime()<=d2.getTime()&&d2.getTime()<=r.end.getTime()){
           this.conflicts.push(i);
           this.toast.clear();
           // await this.delay(500);
@@ -365,13 +351,13 @@ export class NewShiftComponent implements OnInit {
 
     shiftCheck.forEach((shift,i) => {
 
-      let shiftDate = shift.startdate;
+      let start = shift.start;
       let shiftWorker = shift.worker;
 
       if(shiftWorker){
         let shiftCompare = shiftCheck.filter(s => s.worker == shiftWorker)
 
-        let result = shiftCompare.filter(s => s.startdate == shiftDate)
+        let result = shiftCompare.filter(s => s.start == start)
 
         result = result.filter(s => s != shift)
 
@@ -407,19 +393,9 @@ export class NewShiftComponent implements OnInit {
 
   setActiveShift(i){
     this.activeShift = this.shifts[i];
-    // console.log(this.activeShift);
   }
 
-  formatDate(date){
-    const myArray = date.split("/");
-    if(myArray.length>=2){
-      let formateddate =myArray[2] + "-" +myArray[1] +"-"+myArray[0] ;
-      return formateddate;
-    }else{
-      return date;
-    }
 
-  }
 
 
 
@@ -546,18 +522,20 @@ export class NewShiftComponent implements OnInit {
       }
     }
 
+    let shiftsListForm = [];
+
     for ( var shift of this.shifts ){
 
       let setAgency;
       if(shift.agency=="" || !shift.agency){
-        setAgency = "1";
+        setAgency = this.storageService.decrypt(localStorage.getItem('agentId'));
       }else{
         setAgency = shift.agency;
       }
 
       form.patchValue({
-        shiftDate: shift.startdate,
-        shiftEndDate: shift.enddate,
+        start: shift.start,
+        end: shift.end,
         agency: setAgency,
         shiftEndTime: shift.endtime,
         shiftStartTime: shift.starttime,
@@ -566,37 +544,32 @@ export class NewShiftComponent implements OnInit {
       });
 
       console.table(form.value);
-      var i = shift.numberofshifts;
 
       this.workerids.push(shift.worker);
       idtracker +=1;
       console.log(this.workerids);
 
-      if(form.valid){
-        for(var c=i; c>0; c-- ){
-          this.shiftService.createShift(form.value).subscribe(
-            resp => {
-              // console.table(resp);
+      var i = shift.numberofshifts;
 
-              this.toast.success('New Shift Created');
+      for(var c =i ; i>0; i--)
+        shiftsListForm.push(form.value);
 
-              // if(directBook){
-              //   this.newBooking(resp.id, 0, this.workerids[idtracker], true);
-              //   // idtracker-=1;
 
-              // }
-            }
-          );
-          $('#newContainer').show();
-          $('#addContainer').hide();
+    }
 
-          console.log(c)
-        }
-      }
-      else{
-        this.toast.warning('Missing Required Info.');
-      }
 
+    if(form.valid){
+        this.shiftService.createShift(shiftsListForm).subscribe(
+          resp => {
+            this.toast.success('New Shift Created');
+          }
+        );
+        $('#newContainer').show();
+        $('#addContainer').hide();
+
+    }
+    else{
+      this.toast.warning('Missing Required Info.');
     }
   }
 
@@ -640,14 +613,13 @@ export class NewShiftComponent implements OnInit {
 
     this.shifts = [
       {
-       'startdate': this.date1 ,
+       'start': this.date1 ,
        'starttime':'00:00' ,
-       'enddate':this.date1 ,
+       'end':this.date1 ,
        'endtime':'00:00' ,
-       'breaktime': '0hr 0mins',
+       'breaktime': '',
        'numberofshifts':'1',
        'minend':this.date1,
-       'breaktimehr': '0',
        'breaktimemins': '0'
    }
    ];
@@ -684,12 +656,12 @@ export class NewShiftComponent implements OnInit {
       data => {
         data.forEach(shift => {
 
-              let bookDate = new Date(this.formatDate(shift.shiftDate));
+              let bookDate = new Date(shift.start);
               bookDate.setHours(0);
-              let endDate = new Date(this.formatDate(shift.shiftEndDate));
-              endDate.setHours(0);
+              let end = new Date(shift.end);
+              end.setHours(0);
 
-              var dates = getDatesInRange(bookDate, endDate);
+              var dates = getDatesInRange(bookDate, end);
 
               dates?.forEach( e => {
                 e.setHours(0);
@@ -744,12 +716,12 @@ export class NewShiftComponent implements OnInit {
 
         data.forEach(shift => {
 
-          let bookDate = new Date(this.formatDate(shift.shiftDate));
+          let bookDate = new Date(shift.start);
           bookDate.setHours(0);
-          let endDate = new Date(this.formatDate(shift.shiftEndDate));
-          endDate.setHours(0);
+          let end = new Date(shift.end);
+          end.setHours(0);
 
-          var dates = getDatesInRange(bookDate, endDate);
+          var dates = getDatesInRange(bookDate, end);
 
           dates?.forEach( e => {
             e.setHours(0);
@@ -834,7 +806,7 @@ export class NewShiftComponent implements OnInit {
   // setDates(){
   //   this.currentBookings = [];
   //   this.bookedShifts.forEach(shift => {
-  //     let bookDate = new Date(this.formatDate(shift.shiftDate))
+  //     let bookDate = new Date(this.formatDate(shift.start))
   //     bookDate.setHours(0);
   //     let strDate = bookDate.toString();
   //     this.currentBookings.push(strDate);
@@ -867,12 +839,12 @@ export class NewShiftComponent implements OnInit {
 }
 
 
-function getDatesInRange(startDate, endDate) {
-  const date = new Date(startDate.getTime());
+function getDatesInRange(start, end) {
+  const date = new Date(start.getTime());
 
   const dates = [];
 
-  while (date <= endDate) {
+  while (date <= end) {
     dates.push(new Date(date));
     date.setDate(date.getDate() + 1);
   }

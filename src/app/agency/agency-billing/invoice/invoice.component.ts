@@ -157,7 +157,7 @@ export class InvoiceComponent implements OnInit {
           for(var i =0; i< shifts.length; i++){
             var shift = shifts[i];
 
-            if(shift.trainingId!=null){
+            if(shift.shiftId==null){
               this.invoiceShifts.push(shift)
             }else{
               if(!arr.includes(shifts[i].shiftId)){

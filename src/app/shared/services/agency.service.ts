@@ -216,7 +216,7 @@ export class AgencyService {
 
   //Assignment Code Rates
   getAgencyAssRates( agencyId): Observable<any>{
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/${agencyId}`)
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/${agencyId}`)
   }
 
   getClientAssRates( clientId): Observable<any>{
@@ -229,17 +229,17 @@ export class AgencyService {
 
 
   getPaginatedInvoiceCreditNotes(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/1`) // delete this devip
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`) // delete this devip
     //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
   }
 
   getInvoiceCreditNoteDetail(id): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/1`) // delete this devip
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`) // delete this devip
     //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?id=${id}`);
   }
 
   getPaginatedClosedShifts(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/1`) // delete this devip
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`) // delete this devip
     //return this.http.get(`${this.base_url}/invoice/agency/closed-shifts?agencyId=${agencyId}&page=${page}&size=${size}`);
   }
 
@@ -274,7 +274,7 @@ export class AgencyService {
   }
 
   getGetDebitNotes(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/1`) // delete this devip
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`) // delete this devip
     //return this.http.get(`${this.base_url}/agency/debit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
   }
 

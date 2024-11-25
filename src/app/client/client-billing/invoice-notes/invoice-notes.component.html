@@ -59,11 +59,11 @@
               <tbody>
                 <tr *ngFor="let s of shifts | invoiceFilter :directorateFilter :startDateFilter :endDateFilter">
                     <td>{{s.id}}</td>
-                    <td>{{s.shiftDate}}</td>
+                    <td>{{s.start | date:'dd/MM/yyy'}}</td>
                     <td>{{s.client}}</td>
                     <td>{{s.assignmentCode}}</td>
                     <td>{{s.directorate}}</td>
-                    <td>{{s.shiftStartTime}} - {{s.shiftEndTime}}</td>
+                    <td>{{s.start | date:'HH:mm'}} - {{s.end | date:'HH:mm'}}</td>
                     <td>{{s.unit?.toFixed(2)}}</td>
                     <td>
                         <input type="checkbox" name="" id="shift-{{s.id}}" (change)="selectShift(s.id)">

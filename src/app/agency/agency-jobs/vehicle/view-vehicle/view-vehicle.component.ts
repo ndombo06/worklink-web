@@ -42,7 +42,7 @@ constructor(
       status: [''],
       type: [''],
       agency: [''],
-      
+
 
       model: [''],
       color: [''],
@@ -53,6 +53,27 @@ constructor(
       contactPerson: [''],
       contactPhone: [''],
       contactAddress: [''],
+      depositAmt: [''],
+      maxDailyMileage: [''],
+      mileageRate: [''],
+      hourlyRate: [''],
+      vehicleRates: this.fb.array([
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["MTF"],
+          desc : ["Mon - Fri"],
+       }),
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["SUN"],
+          desc : ["Sun"],
+       }),
+        this.fb.group({
+          rate : ["", Validators.required],
+          weekDay : ["SAT"],
+          desc : ["Sat"],
+       }),
+      ]),
 
     });
   });
@@ -69,6 +90,7 @@ constructor(
       data => {
         this.job = data;
         this.logForm.patchValue(data);
+
         console.log(this.logForm);
       }
     );

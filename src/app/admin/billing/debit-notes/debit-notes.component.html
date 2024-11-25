@@ -174,7 +174,7 @@
                         <td>{{s.id}}</td>
                         <td>{{s.unit}}</td>
                         <td >{{s.worker}}</td>
-                        <td >{{s.shiftStartTime?.split(':')[0]}}:{{s.shiftStartTime?.split(':')[1]}} {{s.shiftDate}} </td>
+                        <td >{{s.shiftStartTime?.split(':')[0]}}:{{s.shiftStartTime?.split(':')[1]}} {{s.start | date:'dd/MM/yyy'}} </td>
                         <td >{{s.shiftEndTime?.split(':')[0]}}:{{s.shiftEndTime?.split(':')[1]}} {{s.shiftEndDate}} </td>
                     </tr>
                   </tbody>

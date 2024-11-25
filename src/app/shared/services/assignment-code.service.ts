@@ -83,10 +83,10 @@ export class AssignmentCodeService {
 
   getAgencyAssignmentCodesRate(ref, day): Observable<any> {
     if(day){
-      return this.http.get(`${this.base_url}/assignment-code-rates-agent/${ref}?day=${day}`);
+      return this.http.get(`${this.base_url}/assignment-code-rates-agency/${ref}?day=${day}`);
     }
 
-    return this.http.get(`${this.base_url}/assignment-code-rates-agent/${ref}`);
+    return this.http.get(`${this.base_url}/assignment-code-rates-agency/${ref}`);
   }
 
 }

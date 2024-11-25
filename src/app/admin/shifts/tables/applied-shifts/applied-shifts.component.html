@@ -14,8 +14,8 @@
   <tbody>
       <tr *ngFor="let s of shifts | shiftsFilter: agencyFilter :clientFilter :startDateFilter :endDateFilter :directorateFilter;">
           <td>{{s.id}}</td>
-          <td>{{s.shiftDate}}</td>
-          <td>{{s.shiftStartTime}} - {{s.shiftEndTime}}</td>
+          <td>{{s.start | date:'dd/MM/yyy'}}</td>
+          <td>{{s.start | date:'HH:mm'}} - {{s.end | date:'HH:mm'}}</td>
           <td>{{s.assignmentCode}}</td>
           <th *ngIf="userType == 'admin'">{{s.directorate}}</th>
           <td *ngIf="userType == 'client'">{{s.directorate}}</td>

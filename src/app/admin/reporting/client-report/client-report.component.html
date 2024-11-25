@@ -43,7 +43,7 @@
               <tr *ngFor="let r of debitNotes | billingFilter :clientFilter :startFilter :endFilter;">
                 <td (click)="debitNote( r.id, selectedClient)">{{r.id}}</td>
                 <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
-                <td>{{r.invoiceItemResult[0]?.client}}</td>
+                <td>{{r.clientName}}</td>
                 <td class="text-right" >{{r.totalAmount?.toFixed(2)}}</td>
 
                 <td>
