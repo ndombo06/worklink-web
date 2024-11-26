@@ -24,14 +24,7 @@
                 class="form-control"
 
               />
-                <!-- <select  disabled class="form-control">
-                  <option value="" disabled>
-                    Select Assignment Code
-                  </option>
-                  <option *ngFor="let a of assCodes" value="{{ a.name }}" [selected]="shift?.assignmentCode==a.name" >
-                    {{ a.name }}
-                  </option>
-                </select> -->
+
               </div>
             </div>
             <div class="col-12 col-sm-12 col-md-6 col-lg-4">
@@ -54,48 +47,24 @@
             </div>
             <div class="col-12 col-sm-12 col-md-6 col-lg-3">
               <div class="form-group">
-                Start Date
+                Start
                 <input
-                type="date"
+                type="datetime-local"
                 placeholder="Date"
-                formControlName="shiftDate"
+                formControlName="start"
                 class="form-control"
 
               />
               </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-3">
-              <div class="form-group">
-                Start Time
-                <input
-                  type="time"
-                  formControlName="shiftStartTime"
-                  placeholder="Date"
-                  [value]="shift.shiftStartTime"
-                  class="form-control"
-                />
-              </div>
-            </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-3">
-              <div class="form-group">
-                End Date
-                <input
-                  type="date"
-                  placeholder="Date"
-                  formControlName="shiftEndDate"
-                  class="form-control"
 
-                />
-              </div>
-            </div>
             <div class="col-12 col-sm-12 col-md-6 col-lg-3">
               <div class="form-group">
-                End Time
+                End
                 <input
-                  type="time"
-                  formControlName="shiftEndTime"
+                  type="datetime-local"
                   placeholder="Date"
-                  [value]="shift.shiftEndTime"
+                  formControlName="end"
                   class="form-control"
                 />
               </div>
@@ -104,33 +73,12 @@
               <div class="form-group">
                 <label> Break Time</label>
                 <div class="input-group">
-                  <select class="form-control"  formControlName="breakHr" id="myHrs"  value="0" required>
-
-                    <option value="0" >0 hr</option>
-                    <option value="1">1 hr</option>
-                    <option value="2">2 hr</option>
-                    <option value="3">3 hr</option>
-                    <option value="4">4 hr</option>
-                    <option value="5">5 hr</option>
-                    <option value="6">6 hr</option>
-                    <option value="7">7 hr</option>
-                    <option value="8">8 hr</option>
-                    <option value="9">9 hr</option>
-                  </select>
-                <select class="form-control"  formControlName="breakMin"  id="myMins"  value="1" required>
-                  <option value="0" >0 min</option>
-                  <option value="5">5 min</option>
-                  <option value="10">10 min</option>
-                  <option value="15">15 min</option>
-                  <option value="20">20 min</option>
-                  <option value="25">25 min</option>
-                  <option value="30">30 min</option>
-                  <option value="35">35 min</option>
-                  <option value="40">40 min</option>
-                  <option value="45">45 min</option>
-                  <option value="50">50 min</option>
-                  <option value="55">55 min</option>
-                </select>
+                  <input
+                  type="number"
+                  placeholder="Minutes"
+                  formControlName="breakTime"
+                  class="form-control"
+                />
                 </div>
               </div>
             </div>

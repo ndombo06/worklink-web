@@ -38,7 +38,19 @@ export class EditShiftComponent implements OnInit {
     private router: Router,
     private assignmentService: AssignmentCodeService,
     public datepipe: DatePipe
-  ) { }
+  ) {
+    this.editForm = this.fb.group({
+      id:                       '',
+      reply:                      '',
+      start:                  '',
+      end:               '',
+      assignmentCode:               '',
+      breakTime:               '',
+      showNoteToAgency:           '',
+      showNoteToFw:               '',
+      noneAttendance: ''
+    });
+   }
 
   ngOnInit(): void {
 
@@ -56,22 +68,7 @@ export class EditShiftComponent implements OnInit {
 
 
 
-    this.editForm = this.fb.group({
-      id:                         String,
-      reply:                      String,
-      shiftDate:                  String,
-      shiftEndDate:               String,
-      assignmentCode:               String,
-      // shiftDirectorateId:String,
-      shiftEndTime:               String,
-      // shiftLocationId:            String,
-      shiftStartTime:             String,
-      // shiftStatus:                String,
-      // shiftType:                  String,
-      showNoteToAgency:           String,
-      showNoteToFw:               String,
-      noneAttendance: Boolean
-    });
+
   }
 
   getTypes(){
@@ -96,20 +93,13 @@ export class EditShiftComponent implements OnInit {
   getShift(){
     this.shiftService.getShiftById(this.shiftId).subscribe(
       resp => {
-        console.log(resp);
-
         this.shift = resp;
-        console.log(this.shift);
-        this.loadForm();
+        this.loadForm(resp);
       }
     );
   }
 
   updateShift(form: FormGroup){
-    console.log(form.value);
-    form.patchValue({
-      breakTime : form.value.breakHr+"hr "+form.value.breakMin+"mins"
-    });
 
     if(form.valid){
       this.shiftService.updateShift(form.value).subscribe(
@@ -117,7 +107,6 @@ export class EditShiftComponent implements OnInit {
           console.table(resp);
 
           this.toast.success('Shift Updated Successfully');
-          // this.router.navigate(['/client/shifts/list']);
         }
       );
     }
@@ -126,46 +115,19 @@ export class EditShiftComponent implements OnInit {
     }
   }
 
-  loadForm(){
-    var d = this.shift.breakTime.split(' ');
-    let hr = d[0].replace('hr', '');
-    let mins = d[1].replace('mins', '');
+  loadForm(shift){
 
-
-    const myArray = this.shift.shiftDate.split("/");
-    let latest_date =myArray[2] + "-" +myArray[1] +"-"+myArray[0] ;
-    this.startDate=latest_date;
-
-    const myArray1 = this.shift.shiftEndDate.split("/");
-    let end_date = myArray1[2] + "-" +myArray1[1] +"-"+myArray1[0] ;
-    this.endDate=end_date;
-    console.log(this.endDate);
-
-
-
-    if(this.shift){
       this.editForm = this.fb.group({
-        id: [this.shift.id, Validators.required],
-        // assignmentCode: [this.getAssCode(this.shift.assignmentCode), Validators.required],
-        breakTime: [this.shift.breakTime, Validators.required],
-        breakHr: [hr, Validators.required],
-        breakMin: [mins, Validators.required],
-        // gender: [this.shift.gender, Validators.required],
-        // hoursBeforeBroadcasting: [this.shift.hoursBeforeBroadcasting, Validators.required],
-        reply: [this.shift.reply],
-        shiftDate: [this.startDate, Validators.required],
-        shiftEndDate: [this.endDate, Validators.required],
-        // shiftDirectorateId: [this.getDirectorateId(this.shift.directorate), Validators.required],
-        shiftEndTime: [this.shift.shiftEndTime, Validators.required],
-        // shiftLocationId: [this.getLocationId(this.shift.shiftLocation), Validators.required],
-        shiftStartTime: [this.shift.shiftStartTime, Validators.required],
-        // shiftStatus: [this.shift.shiftStatus, Validators.required],
-        // shiftType: [this.shift.shiftType, Validators.required],
-        showNoteToAgency: [this.shift.showNoteToAgency, Validators.required],
-        showNoteToFw: [this.shift.showNoteToFw, Validators.required],
+        id: [shift.id, Validators.required],
+        breakTime: [shift.breakTime, Validators.required],
+        reply: [shift.reply,],
+        start: [shift.start, Validators.required],
+        end: [shift.end, Validators.required],
+        showNoteToAgency: [shift.showNoteToAgency??false, Validators.required],
+        showNoteToFw: [shift.showNoteToFw??false, Validators.required],
         noneAttendance: [false, Validators.required]
       });
-    }
+
   }
 
   getTypeId(ref){

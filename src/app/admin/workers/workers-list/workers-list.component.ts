@@ -567,27 +567,19 @@ export class WorkersListComponent implements OnInit {
         console.table(data);
 
         this.bookedShifts = data;
-        // data.forEach( e => {
-        //   console.log(e);
-        //   this.bookedShifts.push(e.shiftDate);
-        // });
-
-        // console.log(this.bookedShifts);
 
         this.currentBookings = [];
         this.bookedShifts.forEach(shift => {
-          let bookDate = new Date(this.formatDate(shift.shiftDate))
-          bookDate.setHours(0);
+          let bookDate = new Date(shift.start)
 
-          let endDate = new Date(this.formatDate(shift.shiftEndDate));
-          endDate.setHours(0);
+
+          let endDate = new Date(shift.end);
+
 
           var dates = getDatesInRange(bookDate, endDate);
 
           dates?.forEach( e => {
-            e.setHours(0);
             this.currentBookings.push(e.toString());
-            console.log(' dates array', e)
           });
 
 
@@ -605,49 +597,8 @@ export class WorkersListComponent implements OnInit {
     );
   };
 
-  // getWorkerAvailableDate(modal,workerId){
-  //   console.log(workerId);
-  //   this.workerService.getWorkerAvailableDate(workerId).subscribe(
-  //     data => {
-  //       console.log(data)
-  //       let unavailableDates = [];
-  //       data.content.map(item => {
-  //         const [day, month, year] = item.date.split('-');
-  //         unavailableDates.push(["20"+year, month, day].join('-'));
 
-  //       })
-  //       console.log(unavailableDates);
-  //       this.unavailableDates = unavailableDates ;//
 
-  //       this.openModal(modal, workerId);
-  //     },
-  //     err => {
-  //
-  //       if(err.status == 0){
-  //         this.toast.error('Network Connection Failure');
-  //       }
-  //        else if(err.error?.message){
-  //         this.toast.error(err.error.message);
-  //       }else if(err.status == 500){
-  //         this.toast.error('Internal Server Error')
-  //       }
-  //       else{
-  //         this.toast.error('Request Failed: ' + err.status);
-  //       }
-  //     }
-  //   );
-  // };
-
-  formatDate(date){
-    const myArray = date.split("/");
-    if(myArray.length>=2){
-      let formateddate =myArray[2] + "-" +myArray[1] +"-"+myArray[0] ;
-      return formateddate;
-    }else{
-      return date;
-    }
-
-  };
 
 
   getWorkerAvailableDate(workerId){

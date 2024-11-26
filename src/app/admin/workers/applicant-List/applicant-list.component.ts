@@ -562,7 +562,7 @@ export class ApplicantListComponent implements OnInit {
   setDates(){
     this.currentBookings = [];
     this.bookedShifts.forEach(shift => {
-      let bookDate = new Date(this.formatDate(shift.shiftDate))
+      let bookDate = new Date(this.formatDate(shift.start))
       bookDate.setHours(0);
       let strDate = bookDate.toString();
       this.currentBookings.push(strDate);
