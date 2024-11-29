@@ -90,7 +90,7 @@ export class ShiftService {
   }
 
   authorizeShift(shift, client): Observable<any> {
-    return this.http.put(`${this.base_url}/authorize-shift/${shift}/${client}`, null);
+    return this.http.put(`${this.base_url}/authorize-shift/${shift}`, null);
   }
 
   bookShift(shift, worker, agency): Observable<any> {
