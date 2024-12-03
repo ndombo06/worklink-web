@@ -382,11 +382,11 @@ commitJob() {
     sphone:[],
     porderNum:[],
     sbsCode:[],
-    bname:[],
+    bname:["",Validators.required],
     baddress:[],
     binvoice:[],
     bphone:[],
-    bemail:[],
+    bemail:["",Validators.required, Validators.email],
     authority:[],
     });
 
@@ -399,14 +399,14 @@ commitJob() {
 
 
 
-  newClient( ){
-    if(this.clientform.valid)
-      this.clientService.createClient(this.clientform.value).subscribe(
-        resp => { this.toast.success('Client Added Successfully');}
-      );
-    else
-      this.toast.warning('Missing Required Info.');
-  }
+  // newClient( ){
+  //   if(this.clientform.valid)
+  //     this.clientService.createClient(this.clientform.value).subscribe(
+  //       resp => { this.toast.success('Client Added Successfully');}
+  //     );
+  //   else
+  //     this.toast.warning('Missing Required Info.');
+  // }
 
 
 
@@ -418,25 +418,16 @@ commitJob() {
   }
 
   acceptJob(saveClient){
-    if(saveClient){
-      this.initClientForm();
-
-      if(!this.clientform.valid)
-        return this.toast.error("Enter all client business name and email.")
-
-      this.newClient();
-
-    }
 
 
     if(this.selectedJob){
-      // this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
-      //   resp => {
-      //     this.updated.emit(true);
-      //     this.modalService.dismissAll();
-      //     this.toast.success('Job Accepted Successfully');
-      //   }
-      // );
+      this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
+        resp => {
+          this.updated.emit(true);
+          this.modalService.dismissAll();
+          this.toast.success('Job Accepted Successfully');
+        }
+      );
     }
     else{
       this.toast.warning('Missing Required Info');
@@ -445,30 +436,7 @@ commitJob() {
 
   }
 
-  initClientForm(){
 
-
-
-    this.clientform = this.fb.group({
-      name: [this.addForm.value.bname, Validators.required],
-      email: [this.addForm.value.bemail, Validators.required],
-      agencyId: [this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required],
-      address: this.fb.group({
-        firstLine: [this.addForm.value.baddress],
-        postcode: [this.addForm.value.bpostCode],
-        town: ['' ],
-      }),
-      telephone: [this.addForm.value.bphone],
-      administratorCreateDto: this.fb.group({
-        adminEmail: [this.addForm.value.bemail, Validators.required],
-        firstname: [this.addForm.value.bname, Validators.required],
-        lastname: [" ", Validators.required],
-      }),
-      billingEmail: [this.addForm.value.bemail, Validators.required],
-      purchaseOrder: [this.addForm.value.porderNum],
-      sbsCode: [this.addForm.value.sbsCode]
-    });
-  }
 
   onSubmit() {
     if (this.addForm.valid) {
