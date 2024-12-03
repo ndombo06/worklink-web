@@ -1,12 +1,12 @@
 version: "3.3"
 services:
 
-  worklink-frontend:
+  karlink-frontend:
       build:
         context: .
         dockerfile: Dockerfile
-      image: tinashemk/myrepository:worklink-frontend
-      container_name: worklink-frontend
+      image: tinashemk/myrepository:karlink-frontend
+      container_name: karlink-frontend
       ports:
         - 4200:80
 
