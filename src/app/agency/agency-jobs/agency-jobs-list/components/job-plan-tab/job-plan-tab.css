@@ -4,78 +4,23 @@ input:disabled {
   color: light-dark(rgb(11, 11, 11), rgb(70, 70, 70));
 }
 
-
 .eventClass a {
   background-color: #dda919 !important;
   color: #FFF !important;
-};
+}
 
-.bg-default{
+.bg-default {
   background-color: rgb(229, 229, 229);
   margin: 10px;
   padding: 10px;
   border-radius: 10px;
 }
 
-.badge-danger{
-  background-color: red !important;
-}
-.badge-success{
-  background-color: green !important;
-}
-
-.low-rag:checked:after {
-  background-color: green !important;
-}
-
-.med-rag:checked:after {
-  background-color: orange !important;
-}
-
-.high-rag:checked:after {
+.badge-danger {
   background-color: red !important;
 }
 
-input[type='radio'] {
-  visibility: hidden;
-
-}
-
-input[type='radio']:after {
-  width: 15px;
-  height: 15px;
-  border-radius: 15px;
-  position: relative;
-  background-color: #f5f3f3; /* Disabled color */
-  content: '';
-  margin-right: 2px;
-  top: 2px;
-  display: inline-block;
-  visibility: visible;
-  border: 1px solid rgb(149, 149, 149);
-}
-
-input[type='radio']:checked:after {
-  background-color: #4b4b4b;
-}
-
-
-.eventClass a {
-  background-color: #dda919 !important;
-  color: #FFF !important;
-};
-
-.bg-default{
-  background-color: rgb(229, 229, 229);
-  margin: 10px;
-  padding: 10px;
-  border-radius: 10px;
-}
-
-.badge-danger{
-  background-color: red !important;
-}
-.badge-success{
+.badge-success {
   background-color: green !important;
 }
 
@@ -99,15 +44,11 @@ input[type='radio']:checked:after {
   background-color: #8a0002 !important;
 }
 
-input[type='radio'] {
+input[type='radio'], input[type='checkbox'] {
   visibility: hidden;
 }
 
-input[type='checkbox'] {
-  visibility: hidden;
-}
-
-input[type='radio']:after {
+input[type='radio']:after, input[type='checkbox']:after {
   width: 15px;
   height: 15px;
   border-radius: 15px;
@@ -129,47 +70,33 @@ input[type='checkbox']:checked:after {
   background-color: rgb(6, 126, 6);
 }
 
-
-input[type='radio'].ng-invalid:after {
+input[type='radio'].ng-invalid:after, input[type='checkbox'].ng-invalid:after, input.ng-invalid, select.ng-invalid {
   border: 1px solid red !important;
 }
-
-input[type=checkbox].ng-invalid:after {
-  border: 1px solid red !important;
-}
-
-input.ng-invalid {
-  border: 1px solid red !important;
-}
-select.ng-invalid {
-  border: 1px solid red !important;
-}
-
-
-
-input[type='checkbox']:after{
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  position: relative;
-  background-color: #f5f3f3;
-  content: '';
-  margin-right: 2px;
-  top: 2px;
-  display: inline-block;
-  visibility: visible;
-  border: 1px solid rgb(149, 149, 149);
-}
-
-
 
 .badge-default {
   color: white;
   background-color: #3c6bb3 !important;
 }
 
-
 .badge-sig {
   color: white;
   background-color: #8a0002 !important;
+}
+
+.datetime-wrapper {
+  position: relative;
+}
+
+.datetime-wrapper input[type="datetime-local"] {
+  padding-right: 40px; /* Add extra padding to accommodate the icon */
+}
+
+.datetime-wrapper::after {
+  content: "\1F4C5"; /* Unicode for the calendar icon */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
