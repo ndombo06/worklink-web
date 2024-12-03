@@ -1,5 +1,5 @@
 .sidebar {
-    background-image: linear-gradient(#04459C, #1b60b9);
+    background-image: linear-gradient(var(--primarycustom), var(--primarycustom));
 }
 
 @media print {
@@ -9,5 +9,5 @@
 }
 
 .collapse-inner {
-  background: #04459C;
+  background: var(--primarycustom);
 }

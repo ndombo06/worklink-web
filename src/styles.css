@@ -11,8 +11,16 @@ html, body {
     font-family: roboto_regular !important;
 }
 
+
+
+
 table tr:hover{
   background-color: #04469c24 !important;
+}
+
+.table thead th {
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--primaryaccentcustom) !important;
 }
 
 button {
@@ -36,7 +44,7 @@ button {
 }
 
 .booked-class {
-  background: #04459C !important;
+  background: var(--primarycustom) !important;
   border-radius: 100%;
 }
 .unavailable-class {
@@ -68,7 +76,7 @@ button {
 }
 
 .mat-calendar-body-selected {
-  background-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
   color: #fff;
 }
 
@@ -122,16 +130,16 @@ a{
 
 
   .text-primary-custom {
-    color: #04459C !important ;
+    color: var(--primarycustom) !important ;
   }
 
   .text-danger-custom {
-    color: #FF008C!important;
+    color: var(--dangercustom)!important;
 }
 
 
 .bg-danger-custom {
-  background-color: #FF008C!important;
+  background-color: var(--dangercustom)!important;
 }
 
 .text-bold{
@@ -165,7 +173,7 @@ mat-slider {
 
 
 .text-primary-custom{
-  color: #04459C !important
+  color: var(--primarycustom) !important
 }
 
 .bg-primary-accent{
