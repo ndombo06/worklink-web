@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-permissions-table',
@@ -40,6 +41,7 @@ export class PermissionsTable implements OnInit {
   workerId: any;
   roles: any;
   permissionsList =[ ];
+  appName= environment.appName;
 
   constructor(
     private router: Router,

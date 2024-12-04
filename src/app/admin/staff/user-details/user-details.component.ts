@@ -2,6 +2,7 @@ import { ToastrService } from 'ngx-toastr';
 import { UsersService } from './../../../shared/services/users.service';
 import { ActivatedRoute } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-user-details',
@@ -15,6 +16,7 @@ export class UserDetailsComponent implements OnInit {
   worker: any;
   selectedRole: any;
   permissionsList: any;
+appName= environment.appName;
 
   constructor(
     private activateRoute: ActivatedRoute,

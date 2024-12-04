@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { UsersService } from 'src/app/shared/services/users.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -25,6 +26,7 @@ export class SystemUsersComponent implements OnInit {
   last: boolean;
   selectedRole: any;
   addFormEnabled: boolean;
+appName= environment.appName;
 
   constructor(
     private toast: ToastrService,

@@ -165,7 +165,7 @@
                           <th>Edit</th>
                       </tr>
                       <tr>
-                        <td>Worklink Billing</td>
+                        <td>{{appName}} Billing</td>
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(57)"  type="checkbox" value="57" > </td>
                         <td><input (click)="updatePermissions($event, 57)"   [checked]="checkRole(58)"  type="checkbox" value="58" > </td>
                       </tr>
@@ -515,7 +515,7 @@
                 <th>Edit</th>
             </tr>
             <tr>
-              <td>Worklink Billing</td>
+              <td>{{appName}} Billing</td>
               <td class="text-center">
                 <i *ngIf="checkRole(57)" class="fa fa-check text-primary-custom" title="Allowed"></i>
                 <i *ngIf="!checkRole(57)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>

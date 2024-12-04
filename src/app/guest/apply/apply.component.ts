@@ -23,6 +23,7 @@ import { UsersService } from 'src/app/shared/services/users.service';
 import {MatChipInputEvent} from '@angular/material/chips';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { ClientService } from 'src/app/shared/services/client.service';
+import { environment } from 'src/environments/environment';
 
 
 
@@ -82,6 +83,7 @@ export class ApplyComponent  implements OnInit {
   agencyId: any;
   msg: string;
   worker: any;
+appName = environment.appName;
 
   constructor(
     private router: Router,
