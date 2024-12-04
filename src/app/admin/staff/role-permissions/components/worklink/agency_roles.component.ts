@@ -25,7 +25,7 @@ export class AgencyRolesComponent implements OnInit {
   showing = "agencies";
   providerType = "AGENCY";
   invoiceItems: any;
-
+  appName= environment.appName;
   clientFilter: string = "";
   startFilter: string ;
   endFilter: string  ;

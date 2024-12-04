@@ -138,7 +138,7 @@
         <div id="collapseSeven" class="collapse" [ngClass]="{'show' : uiBilling}" aria-labelledby="heading7" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
 
-                <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING' | permission" routerLink="/admin/billing/agency" routerLinkActive="active" #bill1="routerLinkActive">MyWorklink Billing</a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING' | permission" routerLink="/admin/billing/agency" routerLinkActive="active" #bill1="routerLinkActive">{{appName}} Billing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING' | permission" routerLink="/admin/billing/invoicing" routerLinkActive="active" #bill2="routerLinkActive" hidden>Invoicing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING' | permission" routerLink="/admin/billing/debit-notes" routerLinkActive="active" #bill3="routerLinkActive" hidden>Debit Notes</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING' | permission" routerLink="/admin/billing/vat-rate" routerLinkActive="active" #bill4="routerLinkActive">VAT Rate</a>
@@ -500,7 +500,7 @@
             <div class="collapse-inner rounded">
                 <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-list" routerLinkActive="active" #rate1="routerLinkActive">Jobs</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-vehicles" routerLinkActive="active" #rate2="routerLinkActive">Fleet Management</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-logs-list" routerLinkActive="active" #rate3="routerLinkActive">General Logs</a> 
+                <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-logs-list" routerLinkActive="active" #rate3="routerLinkActive">General Logs</a>
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
             </div>
         </div>
@@ -580,7 +580,7 @@
         </a>
         <div id="collapseSeven" class="collapse" [ngClass]="{'show' : uiBilling}" aria-labelledby="heading7" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/agency" routerLinkActive="active" #bill1="routerLinkActive">MyWorklink Billing</a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/agency" routerLinkActive="active" #bill1="routerLinkActive">{{appName}} Billing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_CLIENT_BILLING'| permission"  routerLink="/agency/billing/client-billing" routerLinkActive="active" #bill4="routerLinkActive">Client Billing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_TRAINING_BILLING'| permission"  routerLink="/agency/billing/training-billing" routerLinkActive="active" #bill4="routerLinkActive">Training Billing</a>
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/invoicing" routerLinkActive="active" #bill2="routerLinkActive" >Invoicing</a>
@@ -646,7 +646,7 @@
         </a>
         <div id="collapseNine" class="collapse" [ngClass]="{'show': uiReport}" aria-labelledby="heading9" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/agency" routerLinkActive="active" #report1="routerLinkActive">Worklink Reports</a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/agency" routerLinkActive="active" #report1="routerLinkActive">{{appName}} Reports</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/client" routerLinkActive="active" #report2="routerLinkActive">Client Reports</a>
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/flexi-worker" routerLinkActive="active" #report3="routerLinkActive">Flexi-Worker Reports</a> -->
                 <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/closed-shift" routerLinkActive="active" #report4="routerLinkActive">Shift Reports</a>

@@ -11,6 +11,7 @@ import { AssignmentCodeService } from 'src/app/shared/services/assignment-code.s
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StatisticsService } from 'src/app/shared/services/statistics.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-transport-request-form',
@@ -22,6 +23,7 @@ export class TransportRequestFormComponent implements OnInit {
   agency:any;
   agencyId:any;
   userType: any;
+appName = environment.appName;
 
 
   constructor(

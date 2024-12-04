@@ -2,6 +2,7 @@ import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-agency-billing',
@@ -21,6 +22,7 @@ export class AgencyBillingComponent implements OnInit {
   agencies: any;
   shifts: any;
   selectedAgent: any;
+  appName = environment.appName;
 
   constructor(
     private router: Router,

@@ -18,6 +18,7 @@ export const environment = {
 
 
   primarycustom : "#04459C",
+  appName : "Worklink",
   dangercustom : "#FF008C",
   primarymaincustom : "#032755",
   primaryaccentcustom : "#04469c2e",

@@ -380,7 +380,7 @@ export class InvoiceComponent implements OnInit {
 
         this.payee= {
           "agencyId": 1,
-          "name": "MyWorklink Billing",
+          "name": environment.appName+" Billing",
           "email": "accounts@myworklink.uk",
           "telephone": "01919191",
           "address": {
