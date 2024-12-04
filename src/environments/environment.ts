@@ -15,6 +15,18 @@ export const environment = {
   // API_url: 'https://api.myworklink.uk', // dev server
   // baseUrl:'https://online.myworklink.uk', // dev server
 
+
+
+  primarycustom : "#04459C",
+  appName : "Worklink",
+  dangercustom : "#FF008C",
+  primarymaincustom : "#032755",
+  primaryaccentcustom : "#04469c2e",
+
+
+
+
+
   firebaseConfig : {
 
     apiKey: "AIzaSyCIVLmP9vbK__6R7qOq3rQ7Rj6Inw3mzZA",

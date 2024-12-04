@@ -27,7 +27,7 @@
   --secondary: #858796;
   --success: #1cc88a;
   --info: #36b9cc;
-  --warning: #f6c23e; 
+  --warning: #f6c23e;
   --danger: #e74a3b;
   --light: #f8f9fc;
   --dark: #5a5c69;
@@ -1784,16 +1784,16 @@ pre code {
 .table th {
   padding: .75rem;
   vertical-align: top;
-  border-top: 1px solid #e3e6f0
+  border-top: 1px solid var(--primaryaccentcustom)
 }
 
 .table thead th {
   vertical-align: bottom;
-  border-bottom: 2px solid #e3e6f0
+  border-bottom: 2px solid var(--primaryaccentcustom)
 }
 
 .table tbody+tbody {
-  border-top: 2px solid #e3e6f0
+  border-top: 2px solid var(--primaryaccentcustom)
 }
 
 .table-sm td,
@@ -1802,12 +1802,12 @@ pre code {
 }
 
 .table-bordered {
-  border: 1px solid #e3e6f0
+  border: 1px solid var(--primaryaccentcustom)
 }
 
 .table-bordered td,
 .table-bordered th {
-  border: 1px solid #e3e6f0
+  border: 1px solid var(--primaryaccentcustom)
 }
 
 .table-bordered thead td,
@@ -2031,7 +2031,7 @@ pre code {
 .table .thead-light th {
   color: #6e707e;
   background-color: #eaecf4;
-  border-color: #e3e6f0
+  border-color: var(--primaryaccentcustom)
 }
 
 .table-dark {
@@ -3424,7 +3424,7 @@ input[type=submit].btn-block {
   list-style: none;
   background-color: #fff;
   background-clip: padding-box;
-  border: 1px solid #e3e6f0;
+  border: 1px solid var(--primaryaccentcustom);
   border-radius: .35rem
 }
 
@@ -4962,7 +4962,7 @@ input[type=submit].btn-block {
   word-wrap: break-word;
   background-color: #fff;
   background-clip: border-box;
-  border: 1px solid #e3e6f0;
+  border: 1px solid var(--primaryaccentcustom);
   border-radius: .35rem
 }
 
@@ -5024,7 +5024,7 @@ input[type=submit].btn-block {
   padding: .75rem 1.25rem;
   margin-bottom: 0;
   /* background-color: #f8f9fc; */
-  border-bottom: 1px solid #e3e6f0
+  border-bottom: 1px solid var(--primaryaccentcustom)
 }
 
 .card-header:first-child {
@@ -5034,7 +5034,7 @@ input[type=submit].btn-block {
 .card-footer {
   padding: .75rem 1.25rem;
   background-color: #f8f9fc;
-  border-top: 1px solid #e3e6f0
+  border-top: 1px solid var(--primaryaccentcustom)
 }
 
 .card-footer:last-child {
@@ -6283,7 +6283,7 @@ a.close.disabled {
   border: 1px solid rgba(0, 0, 0, .2);
   border-radius: .3rem;
   outline: 0
-}  
+}
 
 .modal-backdrop {
   position: fixed;
@@ -6308,7 +6308,7 @@ a.close.disabled {
   align-items: flex-start;
   justify-content: space-between;
   padding: 1rem 1rem;
-  border-bottom: 1px solid #e3e6f0;
+  border-bottom: 1px solid var(--primaryaccentcustom);
   border-top-left-radius: calc(.3rem - 1px);
   border-top-right-radius: calc(.3rem - 1px)
 }
@@ -6336,7 +6336,7 @@ a.close.disabled {
   align-items: center;
   justify-content: flex-end;
   padding: .75rem;
-  border-top: 1px solid #e3e6f0;
+  border-top: 1px solid var(--primaryaccentcustom);
   border-bottom-right-radius: calc(.3rem - 1px);
   border-bottom-left-radius: calc(.3rem - 1px)
 }
@@ -7082,23 +7082,23 @@ button.bg-dark:hover {
 }
 
 .border {
-  border: 1px solid #e3e6f0 !important
+  border: 1px solid var(--primaryaccentcustom) !important
 }
 
 .border-top {
-  border-top: 1px solid #e3e6f0 !important
+  border-top: 1px solid var(--primaryaccentcustom) !important
 }
 
 .border-right {
-  border-right: 1px solid #e3e6f0 !important
+  border-right: 1px solid var(--primaryaccentcustom) !important
 }
 
 .border-bottom {
-  border-bottom: 1px solid #e3e6f0 !important
+  border-bottom: 1px solid var(--primaryaccentcustom) !important
 }
 
 .border-left {
-  border-left: 1px solid #e3e6f0 !important
+  border-left: 1px solid var(--primaryaccentcustom) !important
 }
 
 .border-0 {
@@ -10752,12 +10752,12 @@ a.text-success:hover {
 }
 
 .text-info-custom {
-  color: #04459c !important
+  color: var(--primarycustom) !important
 }
 
 a.text-info-custom:focus,
 a.text-info-custom:hover {
-  color: #04459c !important
+  color: var(--primarycustom) !important
 }
 
 .text-warning {
@@ -10931,12 +10931,12 @@ a.text-dark:hover {
   .table-dark td,
   .table-dark th,
   .table-dark thead th {
-    border-color: #e3e6f0
+    border-color: var(--primaryaccentcustom)
   }
 
   .table .thead-dark th {
     color: inherit;
-    border-color: #e3e6f0
+    border-color: var(--primaryaccentcustom)
   }
 }
 
@@ -11362,7 +11362,7 @@ a:focus {
 
 .topbar .topbar-divider {
   width: 0;
-  border-right: 1px solid #e3e6f0;
+  border-right: 1px solid var(--primaryaccentcustom);
   height: calc(4.375rem - 2rem);
   margin: auto 1rem
 }
@@ -11409,9 +11409,9 @@ a:focus {
   white-space: normal;
   padding-top: .5rem;
   padding-bottom: .5rem;
-  border-left: 1px solid #e3e6f0;
-  border-right: 1px solid #e3e6f0;
-  border-bottom: 1px solid #e3e6f0;
+  border-left: 1px solid var(--primaryaccentcustom);
+  border-right: 1px solid var(--primaryaccentcustom);
+  border-bottom: 1px solid var(--primaryaccentcustom);
   line-height: 1.3rem
 }
 

@@ -43,7 +43,7 @@ input[type="radio"] + label {
 }
 
 input[type="radio"]:checked + label {
-  background-color: #dee2e6;
+  background-color: var(--primaryaccentcustom);
   border-radius: 50%;
 }
 

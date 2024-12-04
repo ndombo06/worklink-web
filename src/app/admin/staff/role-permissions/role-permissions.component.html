@@ -18,7 +18,7 @@
         <div class="row">
           <div class="col-4 ml-3 pointer col-sm-4 col-md-3 text-center" (click)="selectTab('worklink')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'worklink','bg-custom-unselected': selectedTab != 'worklink'}" style="border-top-left-radius: 20px;">
-           <b>Worklink</b>
+           <b>{{appName}}</b>
           </div>
           <div class="col-4  pointer text-center" (click)="selectTab('client')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'client','bg-custom-unselected': selectedTab != 'client'}">

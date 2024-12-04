@@ -8,6 +8,7 @@ import { empty } from 'rxjs';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { OthersService } from 'src/app/shared/services/others.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -35,6 +36,7 @@ export class DebitNotesComponent implements OnInit {
   startDate = null;
   endDate = null;
   groupedShifts: any;
+  appName = environment.appName;
 
   constructor(
     private shiftsService: ShiftService,
