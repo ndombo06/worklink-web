@@ -53,9 +53,13 @@
                     <label>Select Client(s)</label>
                     <select class="form-control" formControlName="clientId"  (change)="clientSelected($event)">
                       <option value="" selected disabled>Select Client</option>
-                      <option *ngFor="let c of clients;" value="{{c.id}}"  >{{c.name}}</option>
+                      <option *ngFor="let c of clients;" value="{{c.id}}">{{c.name}}</option>
                     </select>
+                    <small class="form-text text-muted">
+                      If no client is selected, one will be created automatically during job planning and transport job edit.
+                    </small>
                   </div>
+                  
                   <div class="mt-1 form-group col-sm-12 col-md-6">
                     <Label>Date & Time Transport Is Required </Label>
                     <input type="datetime-local" formControlName="dateTimeRequired" class="form-control">
