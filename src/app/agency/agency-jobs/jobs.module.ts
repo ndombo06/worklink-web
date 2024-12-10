@@ -29,6 +29,7 @@ import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab
 import { MatCheckboxModule } from '@angular/material/checkbox'; // Import MatCheckboxModule
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 
