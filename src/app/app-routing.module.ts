@@ -17,6 +17,16 @@ const routes: Routes = [
   { path: 'change-password', component: ChangePasswordComponent },
 
   { path: 'error', component: ErrorComponent },
+
+
+// Lazy load the Karlink module
+{
+  path: 'admin',
+  loadChildren: () =>
+    import('./karlink/karlink.module').then((m) => m.KarlinkModule),
+},
+
+
   // not found
   // { path: '**', component: NotFoundComponent, pathMatch: 'full' },
 ];
