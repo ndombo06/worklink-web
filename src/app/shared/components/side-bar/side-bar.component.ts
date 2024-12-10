@@ -3,6 +3,7 @@ import { ToastrService } from 'ngx-toastr';
 import { StorageService } from '../../services/storage.service';
 import { WorkerService } from '../../services/worker.service';
 import { AuthService } from '../../services/auth.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -28,6 +29,7 @@ export class SideBarComponent implements OnInit {
   public uiPayroll = false;
   agencies: any;
   public uiJobs = false;
+appName= environment.appName;
 
   constructor(
     private toast: ToastrService,

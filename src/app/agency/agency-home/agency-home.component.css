@@ -11,7 +11,7 @@
 }
 
 .bg-link-card {
-    background-color: #04459C;
+    background-color: var(--primarycustom);
     padding: 3rem 1rem;
     background-repeat: no-repeat;
     height: 100%;

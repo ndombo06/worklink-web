@@ -1,9 +1,16 @@
+:root {
+  --primarycustom: #0000ce;
+  --dangercustom: #e200e6;
+  --primarymaincustom: #010932;
+  --primaryaccentcustom: #85c2ff72;
+}
+
 body{
   font-size: 14px !important;
 }
 
 a {
-  color: #2b5ab0 !important;
+  color: var(--primarycustom) !important;
   text-decoration: none;
   background-color: transparent;
 }
@@ -46,49 +53,49 @@ a {
 
 
 .sidebar .nav-item .collapse .collapse-inner .collapse-item:hover, .sidebar .nav-item .collapsing .collapse-inner .collapse-item:hover {
-  background-color: #FF008C;
+  background-color: var(--dangercustom);
 }
 
 
 .nav-link.active {
-  background-color: #032755;
-  border-right: 5px solid #FF008C;
+  background-color: var(--primarymaincustom);
+  border-right: 5px solid var(--dangercustom);
 }
 
 .styled-table thead tr {
-  background-color: #04469c2e;
-  color: #04459C;
+  background-color: var(--primaryaccentcustom);
+  color: var(--primarycustom);
   text-align: left;
 }
 
 .badge-danger {
   color: #fff;
-  background-color: #FF008C !important;
+  background-color: var(--dangercustom) !important;
 }
 
 .badge-primary {
   color: #fff;
-  background-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
 }
 
 .badge-success {
   color: #fff;
-  background-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
 }
 
 
 .text-danger-custom {
-  color: #FF008C!important;
+  color: var(--dangercustom)!important;
 }
 
 .text-info-custom {
-  color: #04459C !important;
+  color: var(--primarycustom) !important;
 }
 
 .sidebar .nav-item .collapse .collapse-inner .collapse-item.active, .sidebar .nav-item .collapsing .collapse-inner .collapse-item.active {
   font-weight: normal;
-  background-color: #032755 !important;
-  border-right: 5px solid #FF008C !important;
+  background-color: var(--primarymaincustom) !important;
+  border-right: 5px solid var(--dangercustom) !important;
 }
 
 
@@ -108,7 +115,7 @@ table th:last-child{
 
 .styled-table tbody tr:hover {
     /* font-weight: 500; */
-    color: #04459C;
+    color: var(--primarycustom);
 }
 
 .pointer {
@@ -122,7 +129,7 @@ table th:last-child{
 .pagination-container {
   color: white;
   /* font-weight: 600; */
-  background-color: #04459C;
+  background-color: var(--primarycustom);
   padding: 3px 3px;
   border-radius: 0 0 5px 5px;
   margin-top: .5rem;
@@ -163,7 +170,7 @@ table th:last-child{
 
 
 .bg-custom-danger {
-  background-color: #04459C;
+  background-color: var(--primarycustom);
   color: white;
   padding: .2rem 1px .2rem 0;
   border-radius: 3px;
@@ -185,7 +192,7 @@ table th:last-child{
 }
 
 .bg-core-blue {
-  background-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
 }
 
 .bg-core-lime {
@@ -197,7 +204,7 @@ table th:last-child{
 }
 
 .text-core-blue {
-  color: #04459C !important;
+  color: var(--primarycustom) !important;
 }
 
 .text-core-lime {
@@ -207,19 +214,19 @@ table th:last-child{
 
 
 .bg-main {
-  background-color: #04459C!important;
+  background-color: var(--primarycustom)!important;
 }
 
 .btn-success {
   color: #fff;
-  background-color: #04459C !important;
-  border-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
+  border-color: var(--primarycustom) !important;
 }
 
 .btn-info {
   color: #fff;
-  background-color: #04459C !important;
-  border-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
+  border-color: var(--primarycustom) !important;
 }
 
 .modal-header .close {
@@ -234,8 +241,8 @@ table th:last-child{
 
 .btn-primary {
   color: #fff;
-  background-color: #04459C !important;
-  border-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
+  border-color: var(--primarycustom) !important;
 }
 
 .topbar {
@@ -260,7 +267,7 @@ textarea.form-control {
 }
 
 .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
-  background-color: #04459C !important;
+  background-color: var(--primarycustom) !important;
 }
 
 .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
@@ -275,7 +282,7 @@ textarea.form-control {
 
 
 .btn-danger {
-  color: #FF008C !important;
+  color: var(--dangercustom) !important;
   background-color: #ffecf7 !important;
   border-color: transparent !important;
 }
@@ -294,7 +301,7 @@ textarea.form-control {
 
 
 .text-primary-custom {
-  color: #04459C !important ;
+  color: var(--primarycustom) !important ;
 }
 
 #inputGroupPrepend2{

@@ -65,8 +65,8 @@
               <div class="col-sm-12 col-md-6">
                 <div class="form-group">
                     <span class="text-muted">User Role Name</span>
-                    <input *ngIf="selectedRole.id==null" type="text" maxlength="255" placeholder="Role Name" class="form-control" [(ngModel)]="newRoleName" >
-                    <input *ngIf="selectedRole.id!=null" type="text" maxlength="255" placeholder="Role Name"disabled class="form-control" value="{{getName(selectedRole.name)}}" >
+                    <input *ngIf="selectedRole?.id==null" type="text" maxlength="255" placeholder="Role Name" class="form-control" [(ngModel)]="newRoleName" >
+                    <input *ngIf="selectedRole?.id!=null" type="text" maxlength="255" placeholder="Role Name"disabled class="form-control" value="{{getName(selectedRole?.name)}}" >
                 </div>
             </div>
               <div class="container-fluid">
@@ -165,7 +165,7 @@
                           <th>Edit</th>
                       </tr>
                       <tr>
-                        <td>Worklink Billing</td>
+                        <td>{{appName}} Billing</td>
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(57)"  type="checkbox" value="57" > </td>
                         <td><input (click)="updatePermissions($event, 57)"   [checked]="checkRole(58)"  type="checkbox" value="58" > </td>
                       </tr>
@@ -354,10 +354,10 @@
               <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
                   Cancel
               </button>
-              <button *ngIf="selectedRole.id==null && 'UPDATE_SYSTEM_USERS' | permission"  type="button" class="btn btn-sm btn-success" (click)="createRole()">
+              <button *ngIf="selectedRole?.id==null && 'UPDATE_SYSTEM_USERS' | permission"  type="button" class="btn btn-sm btn-success" (click)="createRole()">
                   Add User Role
               </button>
-              <button *ngIf="selectedRole.id!=null && 'UPDATE_SYSTEM_USERS' | permission" type="button" class="btn btn-sm btn-success" (click)="updateRole();">
+              <button *ngIf="selectedRole?.id!=null && 'UPDATE_SYSTEM_USERS' | permission" type="button" class="btn btn-sm btn-success" (click)="updateRole();">
                   Update User Role
               </button>
             </div>
@@ -515,7 +515,7 @@
                 <th>Edit</th>
             </tr>
             <tr>
-              <td>Worklink Billing</td>
+              <td>{{appName}} Billing</td>
               <td class="text-center">
                 <i *ngIf="checkRole(57)" class="fa fa-check text-primary-custom" title="Allowed"></i>
                 <i *ngIf="!checkRole(57)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>

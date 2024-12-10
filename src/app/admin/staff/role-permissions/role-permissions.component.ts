@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-role-permissions',
@@ -9,6 +10,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 export class RolesPermissionsComponent implements OnInit {
   selectedTab: any = 'worklink';
   workerId: any;
+appName= environment.appName;
 
   constructor(
     private modalService: NgbModal,
@@ -28,5 +30,5 @@ export class RolesPermissionsComponent implements OnInit {
     // this.workerId = workerId;
     this.modalService.open(modal)
   };
-  
+
 }

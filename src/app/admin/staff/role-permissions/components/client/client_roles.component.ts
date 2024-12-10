@@ -25,7 +25,7 @@ export class ClientRolesComponent implements OnInit {
   showing = "clients";
   invoiceItems: any;
   providerType = "AGENCY";
-
+  appName= environment.appName;
   clientFilter: string = "";
   startFilter: string ;
   endFilter: string  ;

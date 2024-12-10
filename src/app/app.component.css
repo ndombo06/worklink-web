@@ -8,7 +8,12 @@
   }
 }
 
-
+:host {
+  --primarycustom: #0000ce;
+  --dangercustom: #e200e6;
+  --primarymaincustom: #010932;
+  --primaryaccentcustom: #85c2ff72;
+}
 
 
 .skipnav {

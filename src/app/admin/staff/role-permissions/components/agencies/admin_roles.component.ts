@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { UsersService } from 'src/app/shared/services/users.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 @Component({
   selector: 'app-agencies',
@@ -19,6 +20,7 @@ export class AdminRolesComponent implements OnInit {
   clients: any;
   showing = "admins";
   invoiceItems: any;
+  appName= environment.appName;
   providerType = "AGENCY";
 
   clientFilter: string = "";
