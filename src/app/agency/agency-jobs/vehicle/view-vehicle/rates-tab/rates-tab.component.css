@@ -1,9 +1,6 @@
-/* h4 > input[type=radio], input[type=radio] {
-  width: 15px;
-} */
-
-input[type=checkbox], input[type=radio] {
-  box-sizing: border-box;
-  padding: 0;
-  width: 20px;
+.small-input {
+  width: 150px;
+  padding: 5px;
+  font-size: 14px;
 }
+
