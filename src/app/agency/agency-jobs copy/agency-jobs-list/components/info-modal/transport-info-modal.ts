@@ -35,6 +35,10 @@ export class TransportInfoModalComponent implements OnInit {
   uploadDoc: boolean = false;
   agencyId: any;
 viewFullDetails: boolean = false;
+fuelLevel: number = 1; // Default value at 1/4
+mileage: number | null = null;
+
+
 
   constructor(
     private storageService: StorageService,
@@ -74,6 +78,13 @@ viewFullDetails: boolean = false;
 
   }
 
+
+  getFuelGradient() {
+    // Gradual colors from Red to Green based on the fuel level
+    const colors = ['#FF0000', '#FF7F00', '#FFFF00', '#ADFF2F', '#00FF00'];
+    const index = Math.min(this.fuelLevel, colors.length - 1);
+    return `linear-gradient(to right, ${colors.slice(0, index + 1).join(', ')})`;
+  }
 
   pushBookedWorkers(){
     this.transportService.findById(this.selectedJob.id).subscribe(
