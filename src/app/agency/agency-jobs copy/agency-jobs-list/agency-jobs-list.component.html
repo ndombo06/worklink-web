@@ -5,7 +5,7 @@
         <div class="col-3 text-left">
           <h3>Bookings Manager</h3>
         </div>
-        <div class="col-4 input-container" >
+        <!-- <div class="col-4 input-container" >
           <span>
             <input
               type="text"
@@ -15,43 +15,42 @@
               required
               [(ngModel)]="searchCriteria"/>
           </span>
-        </div>
+        </div> -->
       </div>
     </div>
 
     <!-- content -->
     <section class="content mt-2">
-      <div class="container-fluid" hidden>
+      <div class="container-fluid">
         <div class="row">
-          <div class="col-12 col-sm-12 col-md-1 text-right pt-2">
+          <!-- <div class="col-12 col-sm-12 col-md-1 text-right pt-2">
             <span class="text-black-50">Filters</span>
-          </div>
-          <div class="col-12 col-sm-12 col-md-3 text-left mt-2 mt-md-0">
+          </div> -->
+          <div class="col-2">
             <select name="" class="form-control" [(ngModel)]="clientFilter">
-              <option value="" selected disabled>Select Client</option>
+              <option value="" selected disabled>Reg Number</option>
               <option *ngFor="let c of clients" [value]="c.id" selected >{{ c.name }}</option>
             </select>
           </div>
-          <div class="col-12 col-sm-12 col-md-5 text-left mt-2 mt-md-0">
+          <div class="col-2">
             <div class="input-group">
               <input type="date" class="form-control" [(ngModel)]="startDateFilter">
-              <input type="date" class="form-control" [(ngModel)]="endDateFilter">
             </div>
           </div>
-          <div class="col-12 col-sm-12 col-md-1 mt-3 mt-md-0 ">
+          <!-- <div class="col-12 col-sm-12 col-md-1 mt-3 mt-md-0 ">
             <div class="input-group" (click)="reloadTab()">
               <button type="submit" class="btn btn-sm"><i class="fa fa-search"></i></button>
             </div>
-          </div>
+          </div> -->
 
-          <div class="col-12 col-sm-12 col-md-2 mt-2 mt-md-0">
+          <!-- <div class="col-12 col-sm-12 col-md-2 mt-2 mt-md-0">
             <div class="input-group" style="justify-content: right;">
               <p (click)="clearFilters()" class="btn btn-success" >Clear</p>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
-
+      <br>
       <div class="container-fluid">
         <div class="row text-center mx-0 my-1">
 
