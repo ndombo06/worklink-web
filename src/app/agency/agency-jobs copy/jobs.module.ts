@@ -6,6 +6,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule, DatePipe } from '@angular/common';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatSliderModule } from '@angular/material/slider';
 import { FormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
 import { AgencyJobsListComponent } from './agency-jobs-list/agency-jobs-list.component';
@@ -47,6 +48,7 @@ import { CreateCopyTransportJobComponent } from './create-transport-job/create-t
     NgSelectModule,
     NgbModule, // Import NgbModule
     MatCheckboxModule, // Add MatCheckboxModule here
+    MatSliderModule,
   ],
   exports: [
     TransportInfoModalComponent,
