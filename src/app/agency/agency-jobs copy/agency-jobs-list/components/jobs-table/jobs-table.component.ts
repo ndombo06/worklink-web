@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { JobService } from 'src/app/shared/services/job.service';
+import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 
 @Component({
-  selector: 'app-jobs-table', 
+  selector: 'app-jobs-table',
   templateUrl: './jobs-table.component.html',
   styleUrls: ['./jobs-table.component.css']
 })
@@ -32,7 +33,8 @@ export class JobsTableComponent implements OnChanges {
   showin = 0;
   first: boolean;
   last: boolean;
-  
+  bookings: any[] = []; // Array to store the response data
+
 
   constructor(
     private jobsService: JobService,
@@ -40,7 +42,8 @@ export class JobsTableComponent implements OnChanges {
     private router: Router,
     private authService: AuthService,
     private modalService: NgbModal,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private bookingService: VehicleBookingService,
   ) {
     this.userType = authService.getUserType();
    }
@@ -48,11 +51,32 @@ export class JobsTableComponent implements OnChanges {
   ngOnChanges(): void {
     this.jobs = [];
     this.getJobs();
+    this.fetchBookings();
     console.log(this.selectedJob)
     console.log(this.jobs)
 
 
   }
+
+  fetchBookings(): void {
+    this.bookingService.getVehicleBookings().subscribe(
+      (response) => {
+        this.bookings = response.content || []; // Assuming the content is inside `response.content`
+        console.log(this.bookings);
+      },
+      (error) => {
+        console.error('Error fetching bookings:', error);
+      }
+    );
+  }
+
+  calculateDays(start: string, end: string): number {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  }
+
 
   handlePageChange(event) {
     if(event == 'next'){
@@ -84,7 +108,7 @@ export class JobsTableComponent implements OnChanges {
         else{
           this.showin = this.page * this.pageSize;
         }
-       
+
       }
 
     );
