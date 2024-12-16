@@ -21,6 +21,7 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 export class TransportInfoModalComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;
   @Input('teamLeaderView') teamLeaderView = false ;
+  @Input() dataFromParent!: string;
   @Output() updated = new EventEmitter<boolean>();
 
   workers:any;
@@ -34,9 +35,9 @@ export class TransportInfoModalComponent implements OnInit {
   extremeRag: Array<String> = ['S','H','M'];
   uploadDoc: boolean = false;
   agencyId: any;
-viewFullDetails: boolean = false;
-fuelLevel: number = 1; // Default value at 1/4
-mileage: number | null = null;
+  viewFullDetails: boolean = false;
+  fuelLevel: number = 1; // Default value at 1/4
+  mileage: number | null = null;
 
 
 
