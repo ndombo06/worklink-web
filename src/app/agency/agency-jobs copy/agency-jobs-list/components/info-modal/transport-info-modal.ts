@@ -22,6 +22,7 @@ export class TransportInfoModalComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
+  @Input() selectedBookings: any;
   @Output() updated = new EventEmitter<boolean>();
 
   workers:any;
@@ -67,6 +68,7 @@ export class TransportInfoModalComponent implements OnInit {
     if(this.userType=='agency'&&this.selectedJob.transportStatus!='NEW')this.getWorkers();
     this.pushBookedWorkers();
     console.log(this.selectedJob);
+    console.log(this.selectedBookings);
     this.authorizeForm = this.fb.group({
       transportId: [this.selectedJob.id, Validators.required],
       start: ['', Validators.required],

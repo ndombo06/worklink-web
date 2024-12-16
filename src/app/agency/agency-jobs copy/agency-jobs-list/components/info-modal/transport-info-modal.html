@@ -41,20 +41,16 @@
   <div class="container mt-4">
     <!-- Customer and Vehicle Information Card -->
     <div class="card bg-light p-3 mb-3">
-      <div class="row">
+      <div *ngIf="selectedBookings && selectedBookings.length > 0; else noData" class="row">
         <!-- Left Column -->
         <div class="col-md-6">
           <p class="mb-1">
             <strong>Customer:</strong>
-            <span class="fw-bold">Vin Petrol</span>
+            <span class="fw-bold">{{ selectedBookings.id}}</span>
           </p>
-          <div class="mb-1">
-            <h2>Child Component</h2>
-            <p>Recieved Data: {{ dataFromParent}}</p>
-          </div>
           <p class="mb-1">
             <strong>Reg Number:</strong>
-            <span class="text-muted">MC73TDX</span>
+            <span class="text-muted">{{ selectedBookings[0]?.vehicle?.name}}</span>
           </p>
           <p class="mb-0">
             <strong>Vehicle Type:</strong>
@@ -342,5 +338,9 @@
       </small>
     </div>
   </div>
+
+  <ng-template #noData>
+    <p>No Vehicle data available.</p>
+  </ng-template>
 
 </div>

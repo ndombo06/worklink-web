@@ -17,7 +17,10 @@ export class JobsTableComponent implements OnChanges {
   @Output() updated = new EventEmitter<boolean>();
 
   bookings: any[] = [];
+  selectedBookings: any[] = [];
   selectedJob: any;
+  selectedVehicle: any;
+
 
   constructor(
     private bookingService: VehicleBookingService,
@@ -33,6 +36,8 @@ export class JobsTableComponent implements OnChanges {
     this.bookingService.getVehicleBookings().subscribe(
       (response) => {
         this.bookings = response.content || [];
+        console.log(this.bookings);
+
       },
       (error) => {
         console.error('Error fetching bookings:', error);
@@ -40,7 +45,6 @@ export class JobsTableComponent implements OnChanges {
     );
   }
 
-  // Calculate Days Between Two Dates
   calculateDays(start: string, end: string): number {
     const startDate = new Date(start);
     const endDate = new Date(end);
@@ -48,11 +52,21 @@ export class JobsTableComponent implements OnChanges {
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }
 
-  // View Details and Open Modal
   viewDetails(ref: any, modal: any): void {
     this.selectedJob = ref;
+    this.selectedBookings = ref;
+
+    // Filter or assign specific bookings for selectedJob
+    // this.selectedBookings = this.bookings.filter(
+    //   booking => booking.id === ref.id
+    // );
+
+    console.log("Selected Job:", this.selectedJob);
+    console.log("Selected Bookings:", this.selectedBookings);
+
     this.modalService.open(modal, { centered: true, size: 'lg' });
   }
+
 
   // Refresh Data After Changes
   refreshPage(event: any): void {
