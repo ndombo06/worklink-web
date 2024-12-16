@@ -41,27 +41,27 @@
   <div class="container mt-4">
     <!-- Customer and Vehicle Information Card -->
     <div class="card bg-light p-3 mb-3">
-      <div *ngIf="selectedBookings && selectedBookings.length > 0; else noData" class="row">
+      <div *ngIf="selectedBookings" class="row">
         <!-- Left Column -->
         <div class="col-md-6">
           <p class="mb-1">
             <strong>Customer:</strong>
-            <span class="fw-bold">{{ selectedBookings.id}}</span>
+            <span class="fw-bold">{{ selectedBookings.firstname}}</span>
           </p>
           <p class="mb-1">
             <strong>Reg Number:</strong>
-            <span class="text-muted">{{ selectedBookings[0]?.vehicle?.name}}</span>
+            <span class="text-muted">{{ selectedBookings.vehicle?.regno}}</span>
           </p>
           <p class="mb-0">
             <strong>Vehicle Type:</strong>
-            <span class="fw-bold">208 1.2 Mazda CX5</span>
+            <span class="fw-bold">{{ selectedBookings.vehicle.type}}</span>
           </p>
         </div>
         <!-- Right Column -->
         <div class="col-md-6 text-end">
           <p class="mb-0">
             <strong>Rental Agreement Number:</strong>
-            <span class="fw-bold">KLW-051524</span>
+            <span class="fw-bold">{{selectedBookings.vehicle.engineNumber}}</span>
           </p>
         </div>
       </div>
@@ -149,14 +149,11 @@
 
       <!-- Fuel Type -->
       <div>
-        <span class="text-muted">Fuel Type</span>
-        <strong class="ms-2">Petrol</strong>
+        <span class="text-muted">Fuel Type: </span>
+        <strong class="ms-2">{{selectedBookings.vehicle.fuelType}}</strong>
       </div>
     </div>
   </div>
-
-
-  >
 
   <div class="container mt-4">
     <!-- Mileage Input Section -->

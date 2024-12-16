@@ -61,7 +61,7 @@ export class JobsTableComponent implements OnChanges {
     //   booking => booking.id === ref.id
     // );
 
-    console.log("Selected Job:", this.selectedJob);
+    //console.log("Selected Job:", this.selectedJob);
     console.log("Selected Bookings:", this.selectedBookings);
 
     this.modalService.open(modal, { centered: true, size: 'lg' });
