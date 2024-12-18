@@ -32,7 +32,7 @@
         <a class="nav-link {{uiClients ? '' : 'collapsed'}}" [ngClass]="{'active' : client1.isActive || client2.isActive || client3.isActive}" href="#" data-toggle="collapse" data-target="#collapseFive"
             aria-expanded="true" aria-controls="collapseFive">
             <img class="nav-icon" src="/assets/images/svg/clients.svg" alt="clients">
-            <span class="text-white">Clients</span>
+            <span class="text-white">Hirers</span>
         </a>
         <div id="collapseFive" class="collapse" [ngClass]="{'show' : uiClients}" aria-labelledby="heading5" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
@@ -127,22 +127,6 @@
         <input type="hidden" #report3>
     </li>
 
-    <!-- Nav Item - Comms -->
-    <li class="nav-item" *ngIf="'VIEW_BROADCAST'| permission">
-        <a class="nav-link {{uiComms ? '' : 'collapsed'}}" [ngClass]="{'active' : comms1.isActive}" href="#" data-toggle="collapse" data-target="#collapseTen"
-            aria-expanded="true" aria-controls="collapseTen">
-            <img class="nav-icon" src="/assets/images/svg/communication.svg" alt="comms">
-            <span class="text-white">Communications</span>
-        </a>
-        <div id="collapseTen" [ngClass]="{'show' : uiComms}" class="collapse" aria-labelledby="heading10" data-parent="#accordionSidebar">
-            <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_BROADCAST'| permission" routerLink="/admin/communications/broadcast" routerLinkActive="active" #comms1="routerLinkActive">Broadcast</a>
-            </div>
-        </div>
-        <input type="hidden" #comms1>
-        <input type="hidden" #comms2>
-        <input type="hidden" #comms3>
-    </li>
 
     <!-- Nav Item - Settings -->
     <li class="nav-item">
