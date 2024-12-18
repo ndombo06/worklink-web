@@ -9,6 +9,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatSliderModule } from '@angular/material/slider';
 import { FormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
+import { ReportFormComponent } from './agency-jobs-list/components/report-form/report-form.component';
 import { AgencyJobsListComponent } from './agency-jobs-list/agency-jobs-list.component';
 import { AgencyLogsListComponent } from './agency-logs-list/agency-logs-list.component';
 import { JobsTableComponent } from './agency-jobs-list/components/jobs-table/jobs-table.component';
@@ -37,7 +38,7 @@ import { CreateCopyTransportJobComponent } from './create-transport-job/create-t
   declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent],
+       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent, ReportFormComponent],
   imports: [
     CommonModule,
     JobsRoutingModule,
