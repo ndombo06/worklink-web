@@ -98,7 +98,7 @@
         </a>
         <div id="collapseEight" class="collapse" [ngClass]="{'show': uiStaff}" aria-labelledby="heading8" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_SYSTEM_USERS' | permission" routerLink="/admin/staff/system-users" routerLinkActive="active" #staff1="routerLinkActive"></a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_SYSTEM_USERS' | permission" routerLink="/admin/staff/system-users" routerLinkActive="active" #staff1="routerLinkActive">System Users</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_SYSTEM_USERS' | permission" routerLink="/admin/staff/system-user/info/" routerLinkActive="active" #staff2="routerLinkActive" hidden>User Info</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_SYSTEM_USERS' | permission" routerLink="/admin/staff/role-permissions" routerLinkActive="active" #staff3="routerLinkActive">Roles & Permissions</a>
             </div>
