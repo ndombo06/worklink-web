@@ -71,11 +71,6 @@
 
           <div>
               <app-jobs-table
-              [agencyFilter]  =    "agencyFilter"
-              [searchCriteria]  =    "searchCriteria"
-              [clientFilter]  =    "clientFilter"
-              [startDateFilter]  = "startDateFilter"
-              [endDateFilter]  = "endDateFilter"
               [transportStatus] = "selectedTab"
               (updated)="refreshPage($event)"
               ></app-jobs-table>
