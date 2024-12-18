@@ -22,6 +22,7 @@ export const environment = {
   dangercustom : "#FF008C",
   primarymaincustom : "#032755",
   primaryaccentcustom : "#04469c2e",
+  isCarRental: true,
 
 
 
