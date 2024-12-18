@@ -17,15 +17,24 @@
     </li>
 
 
+        <!-- Nav Item - Agencies -->
+        <li class="nav-item">
+            <a class="nav-link" *ngIf="'VIEW_AGENCY'| permission" routerLink="/admin/agencies/list" routerLinkActive="active">
+                <img class="nav-icon" src="/assets/images/svg/agency.svg" alt="agency">
+                <span class="text-white">Businesses</span>
+            </a>
+            <input type="hidden" #agency1>
+        </li>
 
-    <!-- Nav Item - Agencies -->
-    <li class="nav-item">
-        <a class="nav-link" *ngIf="'VIEW_AGENCY'| permission" routerLink="/admin/agencies/list" routerLinkActive="active">
-            <img class="nav-icon" src="/assets/images/svg/agency.svg" alt="agency">
-            <span class="text-white">Businesses</span>
-        </a>
-        <input type="hidden" #agency1>
-    </li>
+        <!-- Nav Item - Agencies -->
+        <li class="nav-item">
+            <a class="nav-link"  routerLink="/admin/vehicles" routerLinkActive="active">
+                <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="agency">
+                <span class="text-white">Vehicle Manager</span>
+            </a>
+            <input type="hidden" #agency1>
+        </li>
+
 
     <!-- Nav Item - Clients -->
     <li class="nav-item">
@@ -48,24 +57,7 @@
 
     </li>
 
-    <!-- Nav Item - Flexi-Workers -->
-    <li class="nav-item" *ngIf="'VIEW_WORKER'| permission">
-        <a class="nav-link {{uiWorkers ? '' : 'collapsed'}}" [ngClass]="{'active' : workers1.isActive || workers2.isActive}" href="#" data-toggle="collapse" data-target="#collapseSix"
-            aria-expanded="true" aria-controls="collapseSix">
-            <img class="nav-icon" src="/assets/images/svg/workers.svg" alt="workers">
-            <span class="text-white">Flexi-Workers</span>
-        </a>
-        <div id="collapseSix" class="collapse" [ngClass]="{'show': uiWorkers}" aria-labelledby="heading6" data-parent="#accordionSidebar">
-            <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_WORKER'| permission" routerLink="/admin/workers/list" routerLinkActive="active" #workers1="routerLinkActive">List Flexi-Workers</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_WORKER'| permission" routerLink="/admin/workers/training-and-qualifications" routerLinkActive="active" #workers1="routerLinkActive">Trainings & Qualifications</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_WORKER'| permission" routerLink="/admin/workers/info/" routerLinkActive="active" #workers2="routerLinkActive" hidden>Flexi-Worker Info</a>
-            </div>
-        </div>
-        <input type="hidden" #workers1>
-        <input type="hidden" #workers2>
-        <input type="hidden" #workers3>
-    </li>
+
 
     <!-- Nav Item - Billing -->
     <li class="nav-item">
