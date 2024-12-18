@@ -7,6 +7,7 @@ import { IfStmt } from '@angular/compiler';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-individual-training-bill',
@@ -25,6 +26,7 @@ export class IndividualTrainingBillComponent implements OnInit {
   trainings: any = [];
   trainingInfo: any;
   selectedTraining: number;
+  currency = environment.currency;
 
   userType: string;
 

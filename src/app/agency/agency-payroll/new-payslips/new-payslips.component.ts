@@ -7,6 +7,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -21,6 +22,7 @@ export class NewPayslipsComponent implements OnInit {
   selectedShifts: string[] = [];
 
   addForm: FormGroup;
+  currency = environment.currency;
 
   page = 1;
   pageSize = 1000;

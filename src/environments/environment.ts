@@ -23,6 +23,7 @@ export const environment = {
   primarymaincustom : "#032755",
   primaryaccentcustom : "#04469c2e",
   isCarRental: true,
+  currency: "£",
 
 
 

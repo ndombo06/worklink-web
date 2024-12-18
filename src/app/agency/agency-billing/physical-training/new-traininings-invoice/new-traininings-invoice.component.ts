@@ -12,6 +12,7 @@ import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Location } from '@angular/common';
 import { TrainingService } from 'src/app/shared/services/training.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -29,6 +30,7 @@ export class NewTrainingsInvoice implements OnInit {
   payDate:any;
   notes:any;
   email:any;
+  currency = environment.currency;
 
   page = 1;
   pageSize = 50;

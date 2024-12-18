@@ -6,6 +6,7 @@ import { TrainingService } from 'src/app/shared/services/training.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { IfStmt } from '@angular/compiler';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-closed-trainings',
@@ -23,6 +24,7 @@ export class ClosedTrainingsComponent implements OnInit {
 
   trainings = [];
   selectedTraining;
+  currency = environment.currency;
 
   userType: string;
 
