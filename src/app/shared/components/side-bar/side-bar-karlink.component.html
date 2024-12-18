@@ -16,76 +16,15 @@
         </a>
     </li>
 
-    <!-- Nav Item - Shifts -->
-    <li class="nav-item" *ngIf="('VIEW_SHIFT'| permission)||('VIEW_SHIFT_LOCATION'| permission)||('VIEW_SHIFT_DIRECTORATE'| permission)">
-        <a class="nav-link  {{uiShifts ? '' : 'collapsed'}}" [ngClass]="{'active' : shift1.isActive || shift2.isActive || shift3.isActive || shift4.isActive || shift5.isActive}" href="#" data-toggle="collapse" data-target="#collapseTwo"
-            aria-expanded="true" aria-controls="collapseTwo">
-            <img class="nav-icon" src="/assets/images/svg/shifts.svg" alt="dashboard">
-            <span class="text-white">Shifts</span>
-        </a>
-        <div id="collapseTwo" class="collapse" [ngClass]="{'show' : uiShifts}"  aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_SHIFT'| permission"  routerLink="/admin/shifts/applied" routerLinkActive="active" #shift5="routerLinkActive" hidden>Applied Shift</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_SHIFT'| permission"  routerLink="/admin/shifts/list" routerLinkActive="active" #shift1="routerLinkActive">Shifts</a>
-                <a class="collapse-item text-white"  *ngIf="'VIEW_SHIFT_LOCATION'| permission"  routerLink="/admin/shifts/locations" routerLinkActive="active" #shift2="routerLinkActive">Shift Locations</a>
-                <a class="collapse-item text-white"  *ngIf="'VIEW_SHIFT_DIRECTORATE'| permission" routerLink="/admin/shifts/directorates" routerLinkActive="active" #shift3="routerLinkActive">Shift Directorates</a>
-                <a class="collapse-item text-white"  routerLink="/admin/shifts/types" routerLinkActive="active" #shift4="routerLinkActive">Shift Types</a>
-            </div>
 
-            <input type="hidden" #shift1>
-            <input type="hidden" #shift2>
-            <input type="hidden" #shift3>
-            <input type="hidden" #shift4>
-            <input type="hidden" #shift5>
-
-        </div>
-    </li>
-
-    <!-- Nav Item - Training -->
-    <!-- <li class="nav-item" *ngIf="'VIEW_TRAINING_SESSION'| permission"> -->
-    <li class="nav-item" >
-      <a class="nav-link" routerLink="/admin/trainings/list" routerLinkActive="active">
-          <img class="nav-icon" src="/assets/images/svg/trainings.svg" style="color: white;" alt="settings">
-          <span class="text-white">Trainings</span>
-      </a>
-    </li>
-
-
-    <!-- Nav Item - Rates & codes -->
-    <li class="nav-item">
-        <a class="nav-link {{uiRates ? '' : 'collapsed'}}" href="#" [ngClass]="{'active' : rate1.isActive || rate2.isActive}" data-toggle="collapse" data-target="#collapseThree"
-            aria-expanded="true" aria-controls="collapseThree">
-            <img class="nav-icon" src="/assets/images/svg/rates_codes.svg" alt="rates">
-            <span class="text-white">Rates & Codes</span>
-        </a>
-        <div id="collapseThree" class="collapse" [ngClass]="{'show' : uiRates}" aria-labelledby="heading3" data-parent="#accordionSidebar">
-            <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_ASSIGNMENT_CODE'| permission" routerLink="/admin/rates/codes" routerLinkActive="active" #rate1="routerLinkActive">Assignment Codes</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_ASSIGNMENT_CODE_RATE'| permission" routerLink="/admin/rates/charge-rates" routerLinkActive="active" #rate2="routerLinkActive">Charge Rates</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_EXPENSE_RATE'| permission" routerLink="/admin/rates/expense-rates" routerLinkActive="active" #rate3="routerLinkActive">Expense Rates</a>
-
-            </div>
-        </div>
-        <input type="hidden" #rate1>
-        <input type="hidden" #rate2>
-        <input type="hidden" #rate3>
-    </li>
 
     <!-- Nav Item - Agencies -->
     <li class="nav-item">
-        <a class="nav-link"
-        *ngIf="'VIEW_AGENCY'| permission" routerLink="/admin/agencies/list" routerLinkActive="active"
-         >
+        <a class="nav-link" *ngIf="'VIEW_AGENCY'| permission" routerLink="/admin/agencies/list" routerLinkActive="active">
             <img class="nav-icon" src="/assets/images/svg/agency.svg" alt="agency">
-            <span class="text-white">Service Providers</span>
+            <span class="text-white">Businesses</span>
         </a>
-        <!-- <div id="collapseFour" class="collapse" [ngClass]="{'show' : uiAgency}" aria-labelledby="heading4" data-parent="#accordionSidebar">
-            <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY'| permission" routerLink="/admin/agencies/list" routerLinkActive="active" #agency1="routerLinkActive">Service Providers</a>
-            </div>
-        </div> -->
         <input type="hidden" #agency1>
-
     </li>
 
     <!-- Nav Item - Clients -->
