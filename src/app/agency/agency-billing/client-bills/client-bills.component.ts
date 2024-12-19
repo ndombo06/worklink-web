@@ -7,6 +7,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import * as fileSaver from 'file-saver';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-client-bills',
@@ -22,6 +23,7 @@ export class ClientBillsComponent implements OnInit {
   invoice: any;
   clients: any;
   type: any;
+  currency = environment.currency;
 
   invoiceItems: any;
 

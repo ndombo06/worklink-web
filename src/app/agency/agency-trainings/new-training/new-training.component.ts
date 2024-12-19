@@ -15,6 +15,7 @@ import { DatePipe } from '@angular/common';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { concat } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 declare var $: any;
 
@@ -32,6 +33,9 @@ export class NewTrainingComponent implements OnInit {
   isAgencyPaying = false;
   trainingId :any;
 
+
+
+  currency = environment.currency;
 
 
   page = 1;

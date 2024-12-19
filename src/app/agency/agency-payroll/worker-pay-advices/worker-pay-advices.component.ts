@@ -23,6 +23,7 @@ export class WorkerPayAdvicesComponent implements OnInit {
   api_url: string = environment.API_url;
   payslipFile : any;
   workerId: any;
+  currency = environment.currency;
 
   page = 1;
   pageSize = 100;

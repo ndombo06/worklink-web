@@ -10,6 +10,7 @@ import { FormArray, Validators } from '@angular/forms';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { environment } from 'src/environments/environment';
 
 
   @Component({
@@ -30,6 +31,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
     vehicles: any;
     locations: any;
     selectedDirectorate: any;
+    currency = environment.currency;
 
     locationFilter:number = null;
 

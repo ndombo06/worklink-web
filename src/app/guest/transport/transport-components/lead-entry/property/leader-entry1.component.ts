@@ -7,6 +7,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-leader-entry2',
@@ -22,6 +23,7 @@ export class LeaderEntry1Component implements OnChanges {
   @Output() tabindexO = new EventEmitter<number>();
 
   propertyListForm: FormGroup;
+  currency = environment.currency;
 
   constructor(
     private toast: ToastrService,

@@ -7,6 +7,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { AgencyTrainingsListComponent } from '../agency/agency-trainings/agency-training-list/agency-trainings-list.component';
 import { NewTrainingComponent } from '../agency/agency-trainings/new-training/new-training.component';
 import { ApproveTrainingComponent } from '../agency/agency-trainings/approve-training/approve-training.component';
+import { VehicleComponent } from '../agency/agency-jobs/vehicle/vehicle.component';
 
 const routes: Routes = [
   {
@@ -17,6 +18,8 @@ const routes: Routes = [
 
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: AdminHomeComponent },
+        { path: 'vehicles', component: VehicleComponent },
+
 
       { path: 'shifts', loadChildren: () => import('./shifts/shifts.module').then(m => m.ShiftsModule) },
 

@@ -8,6 +8,7 @@ import { ClientService } from 'src/app/shared/services/client.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import * as fileSaver from 'file-saver';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-my-billing',
@@ -19,6 +20,7 @@ export class MyBillingComponent implements OnInit {
     debitNotes: any;
     startFilter: string ;
     endFilter: string;
+    currency = environment.currency;
 
     page = 1;
     pageSize = 20;

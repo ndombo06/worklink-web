@@ -12,6 +12,7 @@ import { JobService } from 'src/app/shared/services/job.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'transport-info-modal',
@@ -24,6 +25,7 @@ export class TransportInfoModalComponent implements OnInit {
   @Input() dataFromParent!: string;
   @Input() selectedBookings: any;
   @Output() updated = new EventEmitter<boolean>();
+  currency = environment.currency;
 
   workers:any;
   vehicles: any;
