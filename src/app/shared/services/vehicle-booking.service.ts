@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, forkJoin} from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -35,4 +36,49 @@ export class VehicleBookingService {
     // HTTP GET Request with query params
     return this.http.get<any>(url, { params: queryParams });
   }
+
+  getVehicleStatusCounts(): Observable<{ [key: string]: number }> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1';
+    const size = '1'; // Set size small as we only need counts.
+
+    const statuses = ['BOOKED', 'RESERVED', 'AUTHORIZED', 'CANCELLED'];
+
+    const requests = statuses.map((status) => {
+      const params = new HttpParams().set('status', status);
+      const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+      return this.http.get<any>(url, { params }).pipe(
+        map((response) => ({
+          status,
+          count: response.totalElements || response.content.length || 0,
+        }))
+      );
+    });
+
+
+
+    // Combine all requests
+    return forkJoin(requests).pipe(
+      map((results) => {
+        const counts: { [key: string]: number } = {};
+        results.forEach((res) => {
+          counts[res.status] = res.count;
+        });
+        return counts;
+      })
+    );
+  }
+
+  getVehicleBookingsByStatus(status: string): Observable<any> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1'; // Default page
+    const size = '25'; // Default page size
+
+    const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+    const params = { status }; // Pass status as query parameter
+
+    return this.http.get<any>(url, { params });
+  }
+
+
 }

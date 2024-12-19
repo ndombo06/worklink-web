@@ -1,0 +1,129 @@
+<div class="container mt-4 bg-white">
+  <div class="row align-items-center justify-content-between">
+    <!-- Left Section: Title -->
+    <div class="col-6">
+      <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+    </div>
+
+    <!-- Right Section: Icons and Logo -->
+    <div class="col-6 text-end d-flex justify-content-end align-items-center">
+      <div class="d-flex align-items-center me-4">
+        <!-- Restriction Icons -->
+        <div class="text-center me-3">
+          <img src="assets/icons/nosmoking.png" alt="No Smoking" class="img-fluid" width="40" />
+          <small class="d-block">No smoking<br />in car</small>
+        </div>
+        <div class="text-center me-3">
+          <img src="assets/icons/noanimals.png" alt="No Animals" class="img-fluid" width="40" />
+          <small class="d-block">No animals<br />in car</small>
+        </div>
+      </div>
+      <div>
+        <!-- Company Logo -->
+        <img src="assets/logo.png" alt="KarLink Logo" class="img-fluid" width="100" />
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Customer and Vehicle Information -->
+  <div class="card bg-light p-3 mb-3">
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Customer:</strong> {{ report.customer }}</p>
+        <p><strong>Reg Number:</strong> {{ report.regNumber }}</p>
+        <p><strong>Vehicle Type:</strong> {{ report.vehicleType }}</p>
+      </div>
+      <div class="col-md-6 text-end">
+        <p>
+          <strong>Rental Agreement Number:</strong> {{ report.rentalAgreement }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Check Out Items -->
+  <div class="card bg-light p-3">
+    <p class="fw-bold mb-2">Check Out Items</p>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let item of checkOutItems">
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" [id]="item.id" [(ngModel)]="item.checked" />
+          <label [for]="item.id" class="form-check-label">{{ item.name }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fuel Level -->
+  <div class="card p-3 mt-3">
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <label class="fw-bold">Fuel Level</label>
+        <input type="range" class="form-range" min="0" max="4" [(ngModel)]="report.fuelLevel" />
+        <div class="d-flex justify-content-between">
+          <span>E</span><span>1/4</span><span>1/2</span><span>3/4</span><span>F</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label class="fw-bold">Fuel Type:</label>
+        <p>{{ report.fuelType }}</p>
+      </div>
+      <div class="col-md-4">
+        <label class="fw-bold">Mileage Out:</label>
+        <input type="number" class="form-control" [(ngModel)]="report.mileageOut" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Damage Information -->
+  <div class="card p-3 mt-3">
+    <p class="fw-bold">Damage Information</p>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Area</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let damage of report.damageInfo; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ damage.area }}</td>
+          <td>{{ damage.description }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Signature Section -->
+  <div class="card p-3 mt-3">
+    <div class="row">
+      <div class="col-md-4">
+        <label class="fw-bold">Date:</label>
+        <p>{{ report.date }}</p>
+      </div>
+      <div class="col-md-4">
+        <label class="fw-bold">Customer:</label>
+        <p>{{ report.customer }}</p>
+      </div>
+      <div class="col-md-4 text-end">
+        <label class="fw-bold">Signature:</label>
+        <div class="border p-4"></div>
+      </div>
+    </div>
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="acknowledge" />
+      <label for="acknowledge" class="form-check-label">
+        By signing, I agree with the above condition of this vehicle and the fuel level.
+      </label>
+    </div>
+  </div>
+
+  <!-- Dispatch Button -->
+  <div class="text-center mt-4">
+    <button class="btn btn-primary btn-lg" (click)="onDispatch()">Dispatch</button>
+  </div>
+</div>

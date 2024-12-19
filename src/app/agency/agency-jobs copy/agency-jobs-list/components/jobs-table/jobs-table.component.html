@@ -22,6 +22,9 @@
         <span class="m-1 text-primary pointer" (click)="viewDetails(booking, jobInfo)">
           <i class="fa fa-eye" title="View"></i>
         </span>
+        <span class="m-1 text-primary pointer" (click)="viewDetails(booking, reportForm)">
+          <i class="fa fa-eye" title="View"></i>
+        </span>
         <span class="m-1 text-success pointer" (click)="viewDetails(booking, editJobModal)">
           <i class="fa fa-edit" title="Edit"></i>
         </span>
@@ -62,4 +65,17 @@
       (updated)="refreshPage($event)">
     </app-delete-transport-modal>
   </div>
+</ng-template>
+
+<ng-template #formIn>
+
+</ng-template>
+
+<ng-template #formOut>
+
+</ng-template>
+
+<ng-template #reportForm>
+  <app-report-form>
+  </app-report-form>
 </ng-template>

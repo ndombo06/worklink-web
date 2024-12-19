@@ -8,13 +8,21 @@ import { Router } from '@angular/router';
 import { StatisticsService } from 'src/app/shared/services/statistics.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
+import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 
 @Component({
   selector: 'app-agency-jobs-list',
-  templateUrl: './agency-jobs-list.component.html',
+  templateUrl: './agency-bookings-list.component.html',
   styleUrls: ['./agency-jobs-list.component.css']
 })
 export class AgencyJobsListComponent implements OnInit {
+
+  statusCounts: { [key: string]: number } = {
+    BOOKED: 0,
+    RESERVED: 0,
+    AUTHORIZED: 0,
+    CANCELLED: 0,
+  };
 
   agencyFilter  : string= "";
   clientFilter  : string= "";
@@ -22,7 +30,7 @@ export class AgencyJobsListComponent implements OnInit {
   endDateFilter: string= "";
   searchCriteria: string= "";
 
-  selectedTab: string = 'NEW';
+  selectedTab: string = 'RESERVED';
   clients: any;
 
   page: number =1;
@@ -44,13 +52,16 @@ export class AgencyJobsListComponent implements OnInit {
     private statisticsService: StatisticsService,
     private authService: AuthService,
     private storageService: StorageService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private vehicleService: VehicleBookingService
 
   ) {this.userType = authService.getUserType(); }
 
   ngOnInit(): void {
     this.getClients();
     this.getStats();
+    this.fetchStatusCounts();
+
   }
 
 
@@ -168,6 +179,18 @@ export class AgencyJobsListComponent implements OnInit {
         console.log(this.shiftsSummary)
       }
     );
+}
+
+fetchStatusCounts(): void {
+  this.vehicleService.getVehicleStatusCounts().subscribe(
+    (counts) => {
+      this.statusCounts = counts;
+      console.log('Vehicle Status Counts:', this.statusCounts);
+    },
+    (error) => {
+      console.error('Error fetching vehicle status counts:', error);
+    }
+  );
 }
 
 copyMessage(val: string){
