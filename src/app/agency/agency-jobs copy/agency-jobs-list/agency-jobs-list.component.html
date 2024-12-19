@@ -1,0 +1,91 @@
+<main class="mt-5">
+    <!-- Header part -->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-3 text-left">
+          <h3>Bookings Manager</h3>
+        </div>
+        <!-- <div class="col-4 input-container" >
+          <span>
+            <input
+              type="text"
+              class="form-control "
+              placeholder="Search By Job Ref"
+              aria-describedby="inputGroupPrepend2"
+              required
+              [(ngModel)]="searchCriteria"/>
+          </span>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- content -->
+    <section class="content mt-2">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- <div class="col-12 col-sm-12 col-md-1 text-right pt-2">
+            <span class="text-black-50">Filters</span>
+          </div> -->
+          <div class="col-2">
+            <select name="" class="form-control" [(ngModel)]="clientFilter">
+              <option value="" selected disabled>Reg Number</option>
+              <option *ngFor="let c of clients" [value]="c.id" selected >{{ c.name }}</option>
+            </select>
+          </div>
+          <div class="col-2">
+            <div class="input-group">
+              <input type="date" class="form-control" [(ngModel)]="startDateFilter">
+            </div>
+          </div>
+          <!-- <div class="col-12 col-sm-12 col-md-1 mt-3 mt-md-0 ">
+            <div class="input-group" (click)="reloadTab()">
+              <button type="submit" class="btn btn-sm"><i class="fa fa-search"></i></button>
+            </div>
+          </div> -->
+
+          <!-- <div class="col-12 col-sm-12 col-md-2 mt-2 mt-md-0">
+            <div class="input-group" style="justify-content: right;">
+              <p (click)="clearFilters()" class="btn btn-success" >Clear</p>
+            </div>
+          </div> -->
+        </div>
+      </div>
+      <br>
+      <div class="container-fluid">
+        <div class="row text-center mx-0 my-1">
+
+          <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('WAITING')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'WAITING','bg-custom-unselected': selectedTab != 'WAITING'}">Vehicle Handover
+            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span>
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('AUTHORIZED')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'AUTHORIZED','bg-custom-unselected': selectedTab != 'AUTHORIZED'}">Vehicle Return
+            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'AUTHORIZED'}" >{{shiftsSummary?.authorized!=0?shiftsSummary?.authorized:null}}</span>
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('CLOSED')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'CLOSED','bg-custom-unselected': selectedTab != 'CLOSED'}" style="border-top-right-radius: 5px;">Completed
+            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'CLOSED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span>
+          </div>
+        </div>
+
+
+          <div>
+              <app-jobs-table
+              [transportStatus] = "selectedTab"
+              (updated)="refreshPage($event)"
+              ></app-jobs-table>
+          </div>
+
+
+          <div *ngIf="selectedTab == ''">
+            <div>Processing</div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+  <ng-template class="modal fade" #add let-modal>
+    <app-create-copy-transport-job (updated)="refreshPage($event)"></app-create-copy-transport-job>
+</ng-template>
+

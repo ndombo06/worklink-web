@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-flexi-worker-report',
@@ -6,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./flexi-worker-report.component.css']
 })
 export class FlexiWorkerReportComponent implements OnInit {
+  currency = environment.currency;
 
   constructor() { }
 

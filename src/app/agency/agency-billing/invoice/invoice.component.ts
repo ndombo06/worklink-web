@@ -26,6 +26,7 @@ export class InvoiceComponent implements OnInit {
     sendEmail = false;
     invoiceItems: any;
     discount: Float32Array;
+    currency = environment.currency;
 
     clientFilter: string;
     startFilter: string ;

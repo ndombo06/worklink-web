@@ -1,0 +1,84 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, forkJoin} from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class VehicleBookingService {
+
+  private baseUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency';
+
+  constructor(private http: HttpClient) {}
+
+  // Fetch parameters from localStorage
+  private getParamsFromStorage(): { agencyId: string; page: string; size: string; status: string; searchCriteria: string } {
+    return {
+      agencyId: localStorage.getItem('agencyId') || '1',
+      page: localStorage.getItem('page') || '0',
+      size: localStorage.getItem('size') || '25',
+      searchCriteria: localStorage.getItem('searchCriteria') || '',
+      status: localStorage.getItem('status') || '',
+    };
+  }
+
+  // Fetch vehicle bookings dynamically
+  getVehicleBookings(): Observable<any> {
+    const params = this.getParamsFromStorage();
+    let url = `${this.baseUrl}/${params.agencyId}/${params.page}/${params.size}`;
+
+    // Append query parameters dynamically
+    const queryParams: any = {};
+    if (params.searchCriteria) queryParams.searchCriteria = params.searchCriteria;
+    if (params.status) queryParams.status = params.status;
+
+    // HTTP GET Request with query params
+    return this.http.get<any>(url, { params: queryParams });
+  }
+
+  getVehicleStatusCounts(): Observable<{ [key: string]: number }> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1';
+    const size = '1'; // Set size small as we only need counts.
+
+    const statuses = ['BOOKED', 'RESERVED', 'AUTHORIZED', 'CANCELLED'];
+
+    const requests = statuses.map((status) => {
+      const params = new HttpParams().set('status', status);
+      const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+      return this.http.get<any>(url, { params }).pipe(
+        map((response) => ({
+          status,
+          count: response.totalElements || response.content.length || 0,
+        }))
+      );
+    });
+
+
+
+    // Combine all requests
+    return forkJoin(requests).pipe(
+      map((results) => {
+        const counts: { [key: string]: number } = {};
+        results.forEach((res) => {
+          counts[res.status] = res.count;
+        });
+        return counts;
+      })
+    );
+  }
+
+  getVehicleBookingsByStatus(status: string): Observable<any> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1'; // Default page
+    const size = '25'; // Default page size
+
+    const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+    const params = { status }; // Pass status as query parameter
+
+    return this.http.get<any>(url, { params });
+  }
+
+
+}

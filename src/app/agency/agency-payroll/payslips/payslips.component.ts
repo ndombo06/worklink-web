@@ -25,6 +25,7 @@ export class PayslipsComponent implements OnInit {
   api_url: string = environment.API_url;
   payslipFile : any;
   workerId = "";
+  currency = environment.currency;
 
   page = 1;
   pageSize = 50;

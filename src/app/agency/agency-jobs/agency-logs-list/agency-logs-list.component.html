@@ -59,15 +59,16 @@
 
       <div>
         <app-logs-table
-        [agencyFilter]  =    "agencyFilter"
-        [searchCriteria]  =    "searchCriteria"
-        [clientFilter]  =    "clientFilter"
-        [startDateFilter]  = "startDateFilter"
-        [endDateFilter]  = "endDateFilter"
         [transportStatus] = "selectedTab"
         (updated)="refreshPage($event)"
         ></app-logs-table>
       </div>
+
+      <!-- [agencyFilter]  =    "agencyFilter"
+        [searchCriteria]  =    "searchCriteria"
+        [clientFilter]  =    "clientFilter"
+        [startDateFilter]  = "startDateFilter"
+        [endDateFilter]  = "endDateFilter" -->
 
   </section>
     </div>

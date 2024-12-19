@@ -42,6 +42,8 @@ const routes: Routes = [
 
       { path: 'shifts', loadChildren: () => import('./agency-shifts/agency-shifts.module').then(m => m.AgencyShiftsModule) },
       { path: 'jobs', loadChildren: () => import('./agency-jobs/jobs.module').then(m => m.AgencyJobsModule) },
+      { path: 'bookings', loadChildren: () => import('./agency-jobs copy/jobs.module').then(m => m.AgencyBookingsModule) },
+
       { path: 'trainings', loadChildren: () => import('./agency-trainings/agency-trainings.module').then(m => m.AgencyTrainingsModule) },
       { path: 'staff', loadChildren: () => import('./agency-staff/agency-staff.module').then(m => m.AgencyStaffModule) },
       { path: 'billing', loadChildren: () => import('./agency-billing/agency-billing.module').then(m => m.AgencyBillingModule) },
