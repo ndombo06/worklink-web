@@ -8,10 +8,10 @@ export const environment = {
   // API_url2: window["env"]["apiUrl"] || "default",
   // debug: window["env"]["debug"] || false,
 
-  API_url: 'http://localhost:8765', // dev server
-  baseUrl:'http://localhost:4200', // dev server
-  // API_url: 'https://qa-api.myworklink.uk', // dev server
-  // baseUrl:'https://qa.myworklink.uk', // dev server
+  // API_url: 'http://localhost:8765', // dev server
+  // baseUrl:'http://localhost:4200', // dev server
+  API_url: 'https://qa-api.myworklink.uk', // dev server
+  baseUrl:'https://qa.myworklink.uk', // dev server
   // API_url: 'https://api.myworklink.uk', // dev server
   // baseUrl:'https://online.myworklink.uk', // dev server
 
@@ -23,7 +23,7 @@ export const environment = {
   // primarymaincustom : "#032755",
   // primaryaccentcustom : "#04469c2e",
   isCarRental: true,
-  currency: "£",
+  currency: "$",
 
 
   appName : "Karlink",
