@@ -1,15 +1,28 @@
 import { Component, OnInit } from '@angular/core';
+import { StatisticsService } from 'src/app/shared/services/statistics.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-admin-home',
-  templateUrl: './admin-home.component.html',
+  templateUrl: !environment.isCarRental ? './admin-home.component.html' : './admin-home-karlink.component.html',
   styleUrls: ['./admin-home.component.css']
 })
 export class AdminHomeComponent implements OnInit {
+  stats: any;
 
-  constructor() { }
+  constructor(
+    private adminService: StatisticsService
+  ) { }
 
   ngOnInit(): void {
+    this.getStats();
   }
 
+  getStats(){
+    this.adminService.adminDashboardStatistics().subscribe(
+      data => {
+        this.stats = data;
+      },
+    );
+  }
 }

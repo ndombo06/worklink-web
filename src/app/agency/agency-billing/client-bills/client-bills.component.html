@@ -36,7 +36,7 @@
                 <tr class="text-left">
                   <th>Debit Number</th>
                   <th>Client</th>
-                  <th class="text-right" >Charge &#163;</th>
+                  <th class="text-right" >Charge {{currency}}</th>
                   <th>Status</th>
                   <!-- <th>Payment Reference</th> -->
                   <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th>
@@ -156,8 +156,8 @@
                 <th>End<br>Date</th>
                 <th>Start/END<br>Time</th>
                 <th>Total HOURS</th>
-                <th>Rate (£)</th>
-                <th>Charge (£)</th>
+                <th>Rate ({{currency}})</th>
+                <th>Charge ({{currency}})</th>
             </tr>
         </thead>
         <tbody *ngIf="invoiceItems">

@@ -16,9 +16,7 @@ const routes: Routes = [
   { path: 'resetPassword/changePassword', component: SavePasswordComponent },
   { path: 'change-password', component: ChangePasswordComponent },
 
-  { path: 'error', component: ErrorComponent },
-  // not found
-  // { path: '**', component: NotFoundComponent, pathMatch: 'full' },
+  { path: 'error', component: ErrorComponent }
 ];
 
 @NgModule({

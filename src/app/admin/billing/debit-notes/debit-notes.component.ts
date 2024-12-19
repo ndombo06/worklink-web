@@ -37,6 +37,7 @@ export class DebitNotesComponent implements OnInit {
   endDate = null;
   groupedShifts: any;
   appName = environment.appName;
+  currency = environment.currency;
 
   constructor(
     private shiftsService: ShiftService,

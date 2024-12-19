@@ -97,8 +97,8 @@
                   <th>Description</th>
                   <th *ngIf="invoice?.invoiceType=='AGENCY'" class="text-center">BOOKINGS</th>
                   <th class=" text-center">Units</th>
-                  <th>Rate (£)</th>
-                  <th class="text-right">Total (£)</th>
+                  <th>Rate ({{currency}})</th>
+                  <th class="text-right">Total ({{currency}})</th>
               </tr>
           </thead>
 
@@ -231,10 +231,10 @@
               <thead>
                   <tr class="text-center">
                     <th>Date</th>
-                    <th>AMOUNT DUE (£)</th>
-                    <th>AMOUNT PAID (£)</th>
+                    <th>AMOUNT DUE ({{currency}})</th>
+                    <th>AMOUNT PAID ({{currency}})</th>
                     <th>Ref</th>
-                    <th>Total DUE (£)</th>
+                    <th>Total DUE ({{currency}})</th>
                   </tr>
               </thead>
               <tbody >

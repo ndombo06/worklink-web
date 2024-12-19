@@ -36,7 +36,7 @@ export class UsersService {
   }
 
   getPaginatedAgencyUsers(page, size, agency): Observable<any> {
-    return this.http.get(`${this.base_url}/users/agent/${page}/${size}/${agency}`);
+    return this.http.get(`${this.base_url}/users/agency/${page}/${size}/${agency}`);
   }
 
   getPaginatedClientUsers(page, size, client): Observable<any> {

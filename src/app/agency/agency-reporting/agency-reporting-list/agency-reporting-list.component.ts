@@ -7,6 +7,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-agency-reporting-list',
@@ -18,6 +19,7 @@ export class AgencyReportingListComponent implements OnInit {
   debitNotes: any;
   startFilter: string ;
   endFilter: string;
+  currency = environment.currency;
 
   page = 1;
   pageSize = 20;

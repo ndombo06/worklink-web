@@ -20,7 +20,7 @@ export class RouterLinkActiveDirectiveStub {
 }
 
 @NgModule({
-  declarations: [FooterComponent, NavBarComponent, SideBarComponent, NotFoundComponent, ErrorComponent, ChangePasswordDialog],
+  declarations: [FooterComponent, NavBarComponent, SideBarComponent, NotFoundComponent, ErrorComponent, ChangePasswordDialog,],
   imports: [
     CommonModule,
     AppRoutingModule,

@@ -1,0 +1,343 @@
+<div class="container mt-4">
+  <div class="row align-items-center justify-content-between">
+    <!-- Left Section: Title -->
+    <div class="col-6">
+      <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+    </div>
+
+    <!-- Right Section: Icons and Logo -->
+    <div class="col-6 text-end d-flex justify-content-end align-items-center">
+      <!-- Restriction Icons -->
+      <div class="d-flex align-items-center me-4">
+        <div class="text-center me-3">
+          <img
+            src="https://via.placeholder.com/40x40?text=🚭"
+            alt="No Smoking"
+            class="img-fluid"
+          />
+          <small class="d-block">No smoking<br />in car</small>
+        </div>
+        <div class="text-center me-3">
+          <img
+            src="https://via.placeholder.com/40x40?text=🚫"
+            alt="No Animals"
+            class="img-fluid"
+          />
+          <small class="d-block">No animals<br />in car</small>
+        </div>
+      </div>
+
+      <!-- Company Logo -->
+      <div>
+        <img
+          src="https://via.placeholder.com/100x40?text=KarLink"
+          alt="KarLink Logo"
+          class="img-fluid"
+        />
+      </div>
+    </div>
+  </div>
+  <hr/>
+  <div class="container mt-4">
+    <!-- Customer and Vehicle Information Card -->
+    <div class="card bg-light p-3 mb-3">
+      <div *ngIf="selectedBookings" class="row">
+        <!-- Left Column -->
+        <div class="col-md-6">
+          <p class="mb-1">
+            <strong>Customer:</strong>
+            <span class="fw-bold">{{ selectedBookings.firstname}}</span>
+          </p>
+          <p class="mb-1">
+            <strong>Reg Number:</strong>
+            <span class="text-muted">{{ selectedBookings.vehicle?.regno}}</span>
+          </p>
+          <p class="mb-0">
+            <strong>Vehicle Type:</strong>
+            <span class="fw-bold">{{ selectedBookings.vehicle.type}}</span>
+          </p>
+        </div>
+        <!-- Right Column -->
+        <div class="col-md-6 text-end">
+          <p class="mb-0">
+            <strong>Rental Agreement Number:</strong>
+            <span class="fw-bold">{{selectedBookings.vehicle.engineNumber}}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check Out Items Card -->
+    <div class="card bg-light p-3">
+      <div class="row">
+        <!-- Left Section -->
+        <div class="col-md-3">
+          <p class="text-muted fw-light mb-0">Check out items</p>
+        </div>
+        <!-- Right Section -->
+        <div class="col-md-9">
+          <div class="row">
+            <!-- First Column -->
+            <div class="col-md-4">
+              <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" id="babySitter" checked />
+                <label for="babySitter" class="form-check-label">Baby sitter</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="spareWheel" />
+                <label for="spareWheel" class="form-check-label">Spare wheel</label>
+              </div>
+            </div>
+            <!-- Second Column -->
+            <div class="col-md-4">
+              <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" id="spannerKit" checked />
+                <label for="spannerKit" class="form-check-label">Spanner Kit</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="emergencyTriangle" />
+                <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
+              </div>
+            </div>
+            <!-- Third Column -->
+            <div class="col-md-4">
+              <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" id="item5" />
+                <label for="item5" class="form-check-label">Item 5</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="item6" />
+                <label for="item6" class="form-check-label">Item 6</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <!-- Header -->
+    <div class="bg-primary text-white p-2">
+      <strong>Handover condition</strong>
+    </div>
+
+    <!-- Fuel Slider Section -->
+    <div class="mt-3 d-flex justify-content-between align-items-center">
+      <!-- Fuel Level Label -->
+      <div class="text-muted">Fuel level</div>
+
+      <!-- Slider -->
+      <div class="d-flex flex-column align-items-center">
+        <mat-slider
+          min="0"
+          max="4"
+          step="1"
+          value="1"
+          color="primary"
+          class="w-75"
+        ></mat-slider>
+        <div class="d-flex justify-content-between w-100 slider-labels">
+          <span class="text-danger">E</span>
+          <span>1/4</span>
+          <span>1/2</span>
+          <span>3/2</span>
+          <span class="text-success">F</span>
+        </div>
+        <small class="text-secondary">Move slider</small>
+      </div>
+
+      <!-- Fuel Type -->
+      <div>
+        <span class="text-muted">Fuel Type: </span>
+        <strong class="ms-2">{{selectedBookings.vehicle.fuelType}}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <!-- Mileage Input Section -->
+    <div class="row align-items-center mb-3">
+      <div class="col-md-3">
+        <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
+        <input
+          type="number"
+          id="mileageOut"
+          class="form-control"
+          placeholder=""
+          [(ngModel)]="mileage"
+        />
+      </div>
+      <div class="col-md-9 d-flex align-items-center">
+        <span class="text-muted ms-2">
+          &#9432; The hirer is responsible for all fuel used once leaving our branch
+        </span>
+      </div>
+    </div>
+
+    <!-- Vehicle Diagram Section -->
+    <div class="row">
+      <div class="col-12">
+        <div class=" col-12 border p-3 bg-light">
+          <img
+            src="https://via.placeholder.com/600x400?text=Vehicle+Diagram"
+            alt="Vehicle Diagram"
+            class="img-fluid"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="row mt-2">
+      <div class="col-6">
+        <small class="text-muted">
+          In keeping with the industry standards, short term vehicle rental does not have a margin of
+          fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
+          the rental is the responsibility of the customer.
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <!-- Vehicle Handover Agreement Section -->
+    <div class="row">
+      <div class="col-6">
+        <div class="card-header bg-dark text-white fw-bold">
+          Vehicle Handover Agreement
+        </div>
+        <div class="card-body">
+          <p class="text-muted">
+            By signing this document, you agree that the rental agent has made you
+            aware of your contracted excess / liability for the duration of your hire
+            and presented available waiver reduction options which enabled you to make
+            an informed decision before driving. You understand in the event of a
+            change in condition (regardless of fault) to the vehicle during your hire,
+            you may be charged in line with the terms of the excess stated on your
+            rental agreement contract.
+          </p>
+          <p class="text-muted">
+            You have been instructed to inspect the vehicle and to take photographs to
+            show any change of condition, or anything you are unsure of. You should
+            take as long as you wish to complete your inspection of both the exterior
+            (including wheels and tyres) and interior of the vehicle. You should ensure
+            you are satisfied with the condition of the vehicle before you drive away
+            from the location in line with the damage thresholds (details overleaf).
+            Any discrepancies must be emailed to the location immediately:
+            <a href="mailto:report@karlink.uk" class="text-primary">report@karlink.uk</a>.
+          </p>
+          <p class="text-muted">
+            Any/all Penalty Charge Notices (PCNs) received from the duration of your
+            hire will attract an admin charge of {{currency}}68. This does NOT include payment for
+            the fine. We advise all customers to read your guidance overleaf,
+            especially if they are unfamiliar with the London area and/or planning to
+            use tolls during their trip. Our information is provided to help you avoid
+            PCN charges.
+          </p>
+          <p class="text-muted">
+            In the event of any damage to the vehicle, you must contact the Accident
+            Management Line on
+            <span class="fw-bold text-danger">08444148408</span>
+            within 2 hours of the incident. If you fail to call, you will become fully
+            liable for all costs related to the damage/accident for all vehicles
+            involved irrespective of any waiver products purchased from Kar-Link.
+          </p>
+        </div>
+      </div>
+      <div class="col-6">
+
+        <div class="card mb-4">
+          <div class="card-header bg-dark text-white fw-bold">Damage Information</div>
+          <div class="card-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Area</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>#123 - Diamond Cut/polished Alloy</td>
+                  <td>Scratch/Scuff >2mm deep >20mm wide</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>#084 - Mirror Housing</td>
+                  <td>Scratch/Scuff 25mm-75mm Paint Damage</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>#152 - Bonnet</td>
+                  <td>Scratch/Scuff 40 - 75mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+
+    <!-- Damage Information Section -->
+
+
+    <!-- Signature Section -->
+    <div class="card p-3 mb-4">
+      <div class="row">
+        <div class="col-md-4">
+          <label class="fw-bold">Date:</label>
+          <p>06/12/2024</p>
+        </div>
+        <div class="col-md-4">
+          <label class="fw-bold">Customer:</label>
+          <p>Vin Petrol</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <small>Tap to sign</small>
+          <div class="border border-dark rounded p-3"></div>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-12">
+          <p>
+            For the customer to agree that the above report is a true record of the
+            received condition and has understood the vehicle handover agreement
+            terms.
+          </p>
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="acknowledge" />
+            <label for="acknowledge" class="form-check-label text-muted">
+              By dispatching I acknowledge that the customer has signed and agreed to
+              the terms and conditions
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dispatch Button -->
+    <div class="text-center mb-2">
+      <button class="btn btn-primary btn-lg">Dispatch</button>
+    </div>
+
+    <!-- Dev Note -->
+    <div class="text-muted text-center">
+      <small>
+        Dev note: At dispatch, a form will be automatically emailed to customer:
+        Accident damage and report form, in-hire terms and conditions,
+        <a href="#" class="text-primary">see form example</a>
+      </small>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <p>No Vehicle data available.</p>
+  </ng-template>
+
+</div>

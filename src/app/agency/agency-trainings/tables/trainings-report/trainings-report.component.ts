@@ -6,6 +6,7 @@ import { TrainingService } from 'src/app/shared/services/training.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { IfStmt } from '@angular/compiler';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-training-reports',
@@ -22,6 +23,8 @@ export class TraininsgReportComponent implements OnInit {
 
 
   trainings: any = [];
+    currency = environment.currency;
+
   trainingInfo: any;
   selectedTraining: number;
 

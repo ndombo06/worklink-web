@@ -6,6 +6,7 @@ import * as fileSaver from 'file-saver';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-client-report',
@@ -30,6 +31,7 @@ export class ClientReportComponent implements OnInit {
   ;
   refEdit: number ;
 
+  currency = environment.currency;
 
   selectedClient: number;
 

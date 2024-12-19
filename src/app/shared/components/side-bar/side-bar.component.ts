@@ -8,7 +8,7 @@ declare var $: any;
 
 @Component({
   selector: 'app-side-bar',
-  templateUrl: './side-bar.component.html',
+  templateUrl: environment.isCarRental ? 'side-bar-karlink.component.html' : './side-bar.component.html',
   styleUrls: ['./side-bar.component.css']
 })
 export class SideBarComponent implements OnInit {

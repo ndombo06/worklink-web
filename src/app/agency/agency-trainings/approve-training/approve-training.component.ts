@@ -15,6 +15,7 @@ import { MatCalendarCellClassFunction, MatCalendarCellCssClasses } from '@angula
 import { DatePipe } from '@angular/common';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { error } from 'console';
+import { environment } from 'src/environments/environment';
 
 declare var $: any;
 
@@ -32,6 +33,7 @@ export class ApproveTrainingComponent implements OnInit {
   booking: any;
   agencyId: any;
   sessionId: any;
+  currency = environment.currency;
 
   constructor(
     private fb: FormBuilder,

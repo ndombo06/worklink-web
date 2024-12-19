@@ -1,0 +1,32 @@
+
+
+.cardForm {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.cardForm h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.info-box {
+  background-color: #f4f4f4;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-box span {
+  color: #555;
+  vertical-align: middle;
+}
+
+.info-box strong {
+  font-weight: bold;
+}

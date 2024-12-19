@@ -12,6 +12,7 @@ import { environment } from 'src/environments/environment';
 export class AgencyBillingComponent implements OnInit {
 
   debitNotes: any;
+  currency = environment.currency;
 
   page = 1;
   pageSize = 100;
