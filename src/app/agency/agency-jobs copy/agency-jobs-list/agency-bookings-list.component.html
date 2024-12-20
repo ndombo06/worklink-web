@@ -71,18 +71,21 @@
             {{ statusCounts?.COMPLETE || 0 }}
           </span>
         </div>
+        <div *ngIf="selectedTab == ''"  class="w-100 mt-2">
+          <div>Processing</div>
+        </div>
+
+        <div class="w-100 mt-2">
+          <app-jobs-table [transportStatus]="selectedTab" (updated)="refreshPage($event)"></app-jobs-table>
+        </div>
       </div>
     </div>
 
     <!-- Jobs Table -->
-    <div>
-      <app-jobs-table [transportStatus]="selectedTab" (updated)="refreshPage($event)"></app-jobs-table>
-    </div>
+
 
     <!-- Processing Placeholder -->
-    <div *ngIf="selectedTab == ''">
-      <div>Processing</div>
-    </div>
+
   </section>
 </main>
 
