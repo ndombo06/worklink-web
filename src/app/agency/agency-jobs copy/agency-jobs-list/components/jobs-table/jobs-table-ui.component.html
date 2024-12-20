@@ -6,10 +6,11 @@
       <th>ID</th>
       <th>Date</th>
       <th>Vehicle</th>
+      <th>Client Name</th>
       <th>Reg Number</th>
       <th>Days Hired</th>
       <th>Amount</th>
-      <th>Actions</th>
+      <th>Return Condition Form</th>
     </tr>
   </thead>
 
@@ -19,6 +20,7 @@
       <td>{{ booking.id }}</td>
       <td>{{ booking.start | date: 'yyyy-MM-dd' }}</td>
       <td>{{ booking.vehicle?.name }} - {{ booking.vehicle?.model }}</td>
+      <td>{{booking.firstname}}</td>
       <td>{{ booking.vehicle?.regno }}</td>
       <td>{{ calculateDays(booking.start, booking.end) }}</td>
       <td>{{ booking.amount || 'N/A' }}</td>
@@ -27,18 +29,18 @@
         <span class="m-1 text-primary pointer" (click)="viewDetails(booking, jobInfo)">
           <i class="fa fa-eye" title="View"></i>
         </span>
-        <!-- View Report -->
+        <!-- View Report
         <span class="m-1 text-primary pointer" (click)="viewDetails(booking, reportForm)">
           <i class="fa fa-eye" title="Report"></i>
         </span>
-        <!-- Edit Booking -->
+        Edit Booking
         <span class="m-1 text-success pointer" (click)="viewDetails(booking, editJobModal)">
           <i class="fa fa-edit" title="Edit"></i>
         </span>
-        <!-- Delete Booking -->
+        Delete Booking
         <span class="m-1 text-danger pointer" (click)="viewDetails(booking, deleteModal)">
           <i class="fa fa-trash-alt" title="Delete"></i>
-        </span>
+        </span> -->
       </td>
     </tr>
 

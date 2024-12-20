@@ -16,8 +16,7 @@
         </a>
     </li>
 
-    <!-- Nav Item - Shifts -->
-    <li class="nav-item" *ngIf="('VIEW_SHIFT'| permission)||('VIEW_SHIFT_LOCATION'| permission)||('VIEW_SHIFT_DIRECTORATE'| permission)">
+    <!-- <li class="nav-item" *ngIf="('VIEW_SHIFT'| permission)||('VIEW_SHIFT_LOCATION'| permission)||('VIEW_SHIFT_DIRECTORATE'| permission)">
         <a class="nav-link  {{uiShifts ? '' : 'collapsed'}}" [ngClass]="{'active' : shift1.isActive || shift2.isActive || shift3.isActive || shift4.isActive || shift5.isActive}" href="#" data-toggle="collapse" data-target="#collapseTwo"
             aria-expanded="true" aria-controls="collapseTwo">
             <img class="nav-icon" src="/assets/images/svg/shifts.svg" alt="dashboard">
@@ -39,7 +38,7 @@
             <input type="hidden" #shift5>
 
         </div>
-    </li>
+    </li> -->
 
     <!-- Nav Item - Training -->
     <!-- <li class="nav-item" *ngIf="'VIEW_TRAINING_SESSION'| permission"> -->
@@ -599,7 +598,7 @@
             <div class="collapse-inner rounded">
                 <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/agency" routerLinkActive="active" #bill1="routerLinkActive">{{appName}} Billing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_CLIENT_BILLING'| permission"  routerLink="/agency/billing/client-billing" routerLinkActive="active" #bill4="routerLinkActive">Client Billing</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_TRAINING_BILLING'| permission"  routerLink="/agency/billing/training-billing" routerLinkActive="active" #bill4="routerLinkActive">Training Billing</a>
+                <!-- <a class="collapse-item text-white" *ngIf="'VIEW_TRAINING_BILLING'| permission"  routerLink="/agency/billing/training-billing" routerLinkActive="active" #bill4="routerLinkActive">Training Billing</a> -->
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/invoicing" routerLinkActive="active" #bill2="routerLinkActive" >Invoicing</a>
                 <a class="collapse-item text-white" *ngIf="'VIEW_WORKLINK_BILLING'| permission"  routerLink="/agency/billing/invoice-notes" routerLinkActive="active" #bill3="routerLinkActive" >Invoice Notes</a> -->
             </div>
@@ -667,7 +666,7 @@
                 <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/client" routerLinkActive="active" #report2="routerLinkActive">Client Reports</a>
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/flexi-worker" routerLinkActive="active" #report3="routerLinkActive">Flexi-Worker Reports</a> -->
                 <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/closed-shift" routerLinkActive="active" #report4="routerLinkActive">Shift Reports</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/physical-trainings" routerLinkActive="active" #report4="routerLinkActive">Training Billing Reports</a>
+                <!-- <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT'| permission"  routerLink="/agency/reporting/physical-trainings" routerLinkActive="active" #report4="routerLinkActive">Training Billing Reports</a> -->
             </div>
         </div>
 

@@ -35,7 +35,7 @@
         <!-- RESERVED Tab -->
         <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('RESERVED')"
           [ngClass]="{'bg-custom-danger': selectedTab == 'RESERVED', 'bg-custom-unselected': selectedTab != 'RESERVED'}">
-          Vehicle Reserved
+          Vehicle Hand Over
           <br />
           <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'RESERVED'}">
             {{ statusCounts?.RESERVED || 0 }}
@@ -43,16 +43,16 @@
         </div>
 
         <!-- BOOKED Tab -->
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('BOOKED')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'BOOKED', 'bg-custom-unselected': selectedTab != 'BOOKED'}">
-          Vehicle Booked
+        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('WAITINGAUTH')"
+          [ngClass]="{'bg-custom-danger': selectedTab == 'WAITINGAUTH', 'bg-custom-unselected': selectedTab != 'WAITINGAUTH'}">
+          Vehicle Return
           <br />
-          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'BOOKED'}">
+          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'WAITINGAUTH'}">
             {{ statusCounts?.BOOKED || 0 }}
           </span>
         </div>
 
-        <!-- AUTHORIZED Tab -->
+         <!-- AUTHORIZED Tab
         <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('AUTHORIZED')"
           [ngClass]="{'bg-custom-danger': selectedTab == 'AUTHORIZED', 'bg-custom-unselected': selectedTab != 'AUTHORIZED'}">
           Vehicle Return
@@ -60,29 +60,32 @@
           <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'AUTHORIZED'}">
             {{ statusCounts?.AUTHORIZED || 0 }}
           </span>
-        </div>
+        </div> -->
 
         <!-- CANCELLED Tab -->
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('CANCELLED')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'CANCELLED', 'bg-custom-unselected': selectedTab != 'CANCELLED'}">
+        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('COMPLETE')"
+          [ngClass]="{'bg-custom-danger': selectedTab == 'COMPLETE', 'bg-custom-unselected': selectedTab != 'COMPLETE'}">
           Completed
           <br />
           <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'CANCELLED'}">
-            {{ statusCounts?.CANCELLED || 0 }}
+            {{ statusCounts?.COMPLETE || 0 }}
           </span>
+        </div>
+        <div *ngIf="selectedTab == ''"  class="w-100 mt-2">
+          <div>Processing</div>
+        </div>
+
+        <div class="w-100 mt-2">
+          <app-jobs-table [transportStatus]="selectedTab" (updated)="refreshPage($event)"></app-jobs-table>
         </div>
       </div>
     </div>
 
     <!-- Jobs Table -->
-    <div>
-      <app-jobs-table [transportStatus]="selectedTab" (updated)="refreshPage($event)"></app-jobs-table>
-    </div>
+
 
     <!-- Processing Placeholder -->
-    <div *ngIf="selectedTab == ''">
-      <div>Processing</div>
-    </div>
+
   </section>
 </main>
 
