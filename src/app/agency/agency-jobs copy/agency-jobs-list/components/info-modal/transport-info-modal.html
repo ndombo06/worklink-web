@@ -80,23 +80,39 @@
             <!-- First Column -->
             <div class="col-md-4">
               <div class="form-check mb-2">
-                <input type="checkbox" class="form-check-input" id="babySitter" checked />
+                <input
+                type="checkbox"
+                [(ngModel)]="checkoutItems.babySitter"
+                class="form-check-input" />
                 <label for="babySitter" class="form-check-label">Baby sitter</label>
               </div>
               <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="spareWheel" />
+                <input
+                type="checkbox"
+                [(ngModel)]="checkoutItems.spareWheel"
+                class="form-check-input"/>
+
                 <label for="spareWheel" class="form-check-label">Spare wheel</label>
               </div>
             </div>
             <!-- Second Column -->
             <div class="col-md-4">
               <div class="form-check mb-2">
-                <input type="checkbox" class="form-check-input" id="spannerKit" checked />
+                <input
+                type="checkbox"
+                [(ngModel)]="checkoutItems.spannerKit"
+                class="form-check-input"
+              />
                 <label for="spannerKit" class="form-check-label">Spanner Kit</label>
               </div>
               <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="emergencyTriangle" />
-                <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
+                <input
+                type="checkbox"
+                [(ngModel)]="checkoutItems.emergencyTriangle"
+                class="form-check-input"
+              />
+
+              <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
               </div>
             </div>
             <!-- Third Column -->
@@ -130,13 +146,14 @@
       <!-- Slider -->
       <div class="d-flex flex-column align-items-center">
         <mat-slider
-          min="0"
-          max="4"
-          step="1"
-          value="1"
-          color="primary"
-          class="w-75"
-        ></mat-slider>
+        min="0"
+        max="4"
+        step="1"
+        [(ngModel)]="fuelLevel"
+        color="primary"
+        class="w-100"
+      ></mat-slider>
+
         <div class="d-flex justify-content-between w-100 slider-labels">
           <span class="text-danger">E</span>
           <span>1/4</span>
@@ -161,11 +178,10 @@
       <div class="col-md-3">
         <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
         <input
-          type="number"
-          id="mileageOut"
-          class="form-control"
-          placeholder=""
-          [(ngModel)]="mileage"
+         type="number"
+        [(ngModel)]="mileageOut"
+        class="form-control"
+        placeholder="Enter mileage"
         />
       </div>
       <div class="col-md-9 d-flex align-items-center">
@@ -186,6 +202,16 @@
           />
         </div>
       </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Damage Image URL</label>
+      <input
+        type="text"
+        [(ngModel)]="damageImage"
+        class="form-control"
+        placeholder="Enter damage image URL"
+      />
     </div>
 
     <!-- Disclaimer -->
@@ -323,7 +349,7 @@
 
     <!-- Dispatch Button -->
     <div class="text-center mb-2">
-      <button class="btn btn-primary btn-lg">Dispatch</button>
+      <button class="btn btn-primary" (click)="submitForm()">Dispatch</button>
     </div>
 
     <!-- Dev Note -->

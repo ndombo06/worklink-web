@@ -1,5 +1,5 @@
 import { W } from '@angular/cdk/keycodes';
-import { HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -38,12 +38,28 @@ export class TransportInfoModalComponent implements OnInit {
   uploadDoc: boolean = false;
   agencyId: any;
   viewFullDetails: boolean = false;
-  fuelLevel: number = 1; // Default value at 1/4
   mileage: number | null = null;
+
+  //Handover fields
+
+  // Bind the form data
+  fuelLevel: number = 1; // Default value at 1/4
+  mileageOut: number;
+  checkoutItems = {
+    babySitter: false,
+    spareWheel: false,
+    spannerKit: false,
+    emergencyTriangle: false
+  };
+
+  damageImage: string;  // The URL of the damage image
+
 
 
 
   constructor(
+
+    private http: HttpClient,
     private storageService: StorageService,
     private agencyService: AgencyService,
     private assetService: AssetService,
@@ -75,6 +91,39 @@ export class TransportInfoModalComponent implements OnInit {
     // // this.initForm();
     // this.addForm.disable();
 
+  }
+
+  // Method to handle form submission
+  submitForm() {
+    const formData = {
+      checkoutItems: this.getCheckoutItems(),
+      damageImage: this.damageImage,
+      fuelOut: this.fuelLevel,
+      id: this.log.id,  // Assuming a static ID or it can be dynamic
+      mileageOut:this.mileageOut
+    };
+
+    this.sendDataToApi(formData);
+  }
+
+   // Method to gather the selected checkout items
+   getCheckoutItems() {
+    const items = [];
+    if (this.checkoutItems.babySitter) items.push('baby sitter');
+    if (this.checkoutItems.spareWheel) items.push('spare wheel');
+    if (this.checkoutItems.spannerKit) items.push('spanner kit');
+    if (this.checkoutItems.emergencyTriangle) items.push('emergency triangle');
+    return items.join(', ');
+  }
+
+   // Method to send the data to the API
+   sendDataToApi(data: any) {
+    const apiUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/handover';  // Replace with the actual API URL
+    this.http.put(apiUrl, data).subscribe(response => {
+      console.log('Form submitted successfully', response);
+    }, error => {
+      console.error('Error submitting form', error);
+    });
   }
 
 
