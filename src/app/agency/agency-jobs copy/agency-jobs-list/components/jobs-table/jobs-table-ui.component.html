@@ -83,8 +83,7 @@
 <ng-template #jobInfo>
   <div class="card">
     <transport-info-modal
-      [selectedJob]="selectedJob"
-      [selectedBookings]="selectedBookings"
+      [log]="selectedVehicle"
       (updated)="refreshPage($event)">
     </transport-info-modal>
   </div>

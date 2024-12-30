@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, Output, EventEmitter, SimpleChanges, TemplateRef } from '@angular/core';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -21,7 +21,6 @@ export class JobsTableComponent implements OnChanges {
   bookings: any[] = [];
   selectedBookings: any[] = [];
   selectedJob: any;
-  selectedVehicle: any;
   isLoading: boolean = false; // Loading state
   page = 1;
   pageSize = 100;
@@ -30,6 +29,7 @@ export class JobsTableComponent implements OnChanges {
   first: boolean;
   last: boolean;
   vehicles: [];
+  selectedVehicle: any;
   userType: any;
 
 
@@ -111,10 +111,10 @@ export class JobsTableComponent implements OnChanges {
   // }
 
   // View Details: Open modal
-  viewDetails(booking: any, modal: any): void {
-    this.selectedJob = booking;
-    this.selectedBookings = [booking]; // Example of selecting bookings for modals
-    this.modalService.open(modal, { centered: true, size: 'lg' });
+  viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
+    // this.selectedJob = booking;
+    this.selectedVehicle = vehicles;
+    this.modalService.open(modalContent, { ariaLabelledBy: 'modal-basic-title', backdrop: true, centered: true });
   }
 
 

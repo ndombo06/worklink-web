@@ -20,15 +20,14 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./transport-info-modal.css']
 })
 export class TransportInfoModalComponent implements OnInit {
-  @Input('selectedJob') selectedJob : any;
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
-  @Input() selectedBookings: any;
+  @Input() log: any;
   @Output() updated = new EventEmitter<boolean>();
   currency = environment.currency;
 
   workers:any;
-  vehicles: any;
+  // vehicles: any;
   bookedWorkers=[];
   authorizeForm: FormGroup;
   userType: any;
@@ -63,23 +62,18 @@ export class TransportInfoModalComponent implements OnInit {
 
   ngOnInit(): void {
 
+    // if(this.userType!='client')this.getVehicles();
+    // if(this.userType=='agency'&&this.selectedJob.transportStatus!='NEW')this.getWorkers();
+    console.log(this.log);
+    // this.authorizeForm = this.fb.group({
+    //   transportId: [this.log.id, Validators.required],
+    //   start: ['', Validators.required],
+    //   end: ['', Validators.required],
+    //   breakTime: ['', Validators.required],
+    // });
 
-    this.viewFullDetails = this.selectedJob.transportStatus == "NEW";
-
-    if(this.userType!='client')this.getVehicles();
-    if(this.userType=='agency'&&this.selectedJob.transportStatus!='NEW')this.getWorkers();
-    this.pushBookedWorkers();
-    console.log(this.selectedJob);
-    console.log(this.selectedBookings);
-    this.authorizeForm = this.fb.group({
-      transportId: [this.selectedJob.id, Validators.required],
-      start: ['', Validators.required],
-      end: ['', Validators.required],
-      breakTime: ['', Validators.required],
-    });
-
-    this.initForm();
-    this.addForm.disable();
+    // // this.initForm();
+    // this.addForm.disable();
 
   }
 
@@ -91,48 +85,48 @@ export class TransportInfoModalComponent implements OnInit {
     return `linear-gradient(to right, ${colors.slice(0, index + 1).join(', ')})`;
   }
 
-  pushBookedWorkers(){
-    this.transportService.findById(this.selectedJob.id).subscribe(
-      data => {
-        this.bookedWorkers = [];
-        this.selectedJob = data;
-        // Create list of all bookings
-        this.selectedJob.transportWorkerSpecList.forEach(ws => {
-          ws.bookings?.forEach(bks => {
-            if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
-              this.bookedWorkers.push(bks);
-          });
-        });
+  // pushBookedWorkers(){
+  //   this.transportService.findById(this.selectedJob.id).subscribe(
+  //     data => {
+  //       this.bookedWorkers = [];
+  //       this.selectedJob = data;
+  //       // Create list of all bookings
+  //       this.selectedJob.transportWorkerSpecList.forEach(ws => {
+  //         ws.bookings?.forEach(bks => {
+  //           if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
+  //             this.bookedWorkers.push(bks);
+  //         });
+  //       });
 
-        // Get total valid bookings
+  //       // Get total vaid bookings
 
-        this.selectedJob.transportWorkerSpecList.forEach(ws => {
-          let count = 0;
-          ws.bookings?.forEach(bks => {
-            if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
-              count++;
-          });
-          ws.bookingsCount = count;
-        });
-      }
-    );
-  }
+  //       this.selectedJob.transportWorkerSpecList.forEach(ws => {
+  //         let count = 0;
+  //         ws.bookings?.forEach(bks => {
+  //           if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
+  //             count++;
+  //         });
+  //         ws.bookingsCount = count;
+  //       });
+  //     }
+  //   );
+  // }
 
 
-  uploadCompliance(riskDoc){
-    console.log(this.riskDoc);
-    if(this.riskDoc.size>=1048576){
-      this.toast.warning("Maximum upload file size is 1mb")
-    }
-    else {
-    this.transportService.uploadRisk(this.riskDoc,this.selectedJob.id).subscribe(
-      event => {
-        if(event instanceof HttpResponse) {
-        };
-        this.toast.info("Sucessfully uploaded.");
-      },
-    );}
-  }
+  // uploadCompliance(riskDoc){
+  //   console.log(this.riskDoc);
+  //   if(this.riskDoc.size>=1048576){
+  //     this.toast.warning("Maximum upload file size is 1mb")
+  //   }
+  //   else {
+  //   this.transportService.uploadRisk(this.riskDoc,this.selectedJob.id).subscribe(
+  //     event => {
+  //       if(event instanceof HttpResponse) {
+  //       };
+  //       this.toast.info("Sucessfully uploaded.");
+  //     },
+  //   );}
+  // }
 
   toggleTrue(val){
     this.uploadDoc = true;
@@ -158,39 +152,39 @@ export class TransportInfoModalComponent implements OnInit {
   }
 
 
-  onChange(event) {
-    this.riskDoc = event.target.files[0];
-    this.uploadCompliance(this.riskDoc);
-  }
+  // onChange(event) {
+  //   this.riskDoc = event.target.files[0];
+  //   this.uploadCompliance(this.riskDoc);
+  // }
 
   openDoc(selectedJo){
     this.workerService.openDoc(selectedJo);
   }
 
 
-  getVehicles(){
+  // getVehicles(){
 
-    this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId'))??this.selectedJob.agencyId,'VEHICLE',"", 0, 1000).subscribe(
-      data => {
-        let array = data.content;
-        array.sort(function(a, b){
-            if(a.name < b.name) { return -1; }
-            if(a.name > b.name) { return 1; }
-            return 0;
-        })
-        this.vehicles = array;
-      }
-    );
-  }
+  //   this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId'))??this.selectedJob.agencyId,'VEHICLE',"", 0, 1000).subscribe(
+  //     data => {
+  //       let array = data.content;
+  //       array.sort(function(a, b){
+  //           if(a.name < b.name) { return -1; }
+  //           if(a.name > b.name) { return 1; }
+  //           return 0;
+  //       })
+  //       this.vehicles = array;
+  //     }
+  //   );
+  // }
 
 
-  getWorkers(){
-      this.agencyService.getLegibleTransportWorkers(this.selectedJob.id).subscribe(
-        data => {
-          this.workers = data;
-        }
-      );
-  }
+  // getWorkers(){
+  //     this.agencyService.getLegibleTransportWorkers(this.selectedJob.id).subscribe(
+  //       data => {
+  //         this.workers = data;
+  //       }
+  //     );
+  // }
 
   getSpecWorkers(id){
     let woks = this.workers?.filter(wk=>wk.workerSpecId == id);
@@ -198,60 +192,60 @@ export class TransportInfoModalComponent implements OnInit {
   }
 
 
-  bookWorker(specId: number,ele: any) {
-    this.transportService.bookWorker(ele.target.value, specId).subscribe(
-      data => {
-        this.toast.info("Booked worker");
-        this.pushBookedWorkers();
-      }
-    );
-  }
+  // bookWorker(specId: number,ele: any) {
+  //   this.transportService.bookWorker(ele.target.value, specId).subscribe(
+  //     data => {
+  //       this.toast.info("Booked worker");
+  //       this.pushBookedWorkers();
+  //     }
+  //   );
+  // }
 
 
-commitJob() {
-    this.transportService.commitJob(this.selectedJob.id).subscribe(
-      data => {
-        this.toast.info("Job commited and ready for execution");
-        this.updated.emit(true);
-        this.modalService.dismissAll();
-        this.pushBookedWorkers();
-      }
-    );
-  }
+// commitJob() {
+//     this.transportService.commitJob(this.selectedJob.id).subscribe(
+//       data => {
+//         this.toast.info("Job commited and ready for execution");
+//         this.updated.emit(true);
+//         this.modalService.dismissAll();
+//         this.pushBookedWorkers();
+//       }
+//     );
+//   }
 
 
 
 
-  pickVehicle( ele: any) {
-    console.log(ele.target.value);
-    this.transportService.pickVehicle(  ele.target.value, this.selectedJob.id ).subscribe(
-      data => {
-        this.toast.info("Vehicle set");
-        this.selectedJob = data;
-        this.pushBookedWorkers();
-      }
-    );
-  }
+  // pickVehicle( ele: any) {
+  //   console.log(ele.target.value);
+  //   this.transportService.pickVehicle(  ele.target.value, this.selectedJob.id ).subscribe(
+  //     data => {
+  //       this.toast.info("Vehicle set");
+  //       this.selectedJob = data;
+  //       this.pushBookedWorkers();
+  //     }
+  //   );
+  // }
 
-  pickDriver(ele: any) {
-    this.transportService.pickDriver(ele.target.value, this.selectedJob.id ).subscribe(
-      data => {
-        this.toast.info("Driver saved");
-        this.selectedJob = data;
-        this.pushBookedWorkers();
-      }
-    );
-  }
+  // pickDriver(ele: any) {
+  //   this.transportService.pickDriver(ele.target.value, this.selectedJob.id ).subscribe(
+  //     data => {
+  //       this.toast.info("Driver saved");
+  //       this.selectedJob = data;
+  //       this.pushBookedWorkers();
+  //     }
+  //   );
+  // }
 
-  pickTeamLeader(ele: any) {
-    this.transportService.pickTeamLeader(ele.target.value, this.selectedJob.id ).subscribe(
-      data => {
-        this.toast.info("Team leader selected");
-        this.selectedJob = data;
-        this.pushBookedWorkers();
-      }
-    );
-  }
+  // pickTeamLeader(ele: any) {
+  //   this.transportService.pickTeamLeader(ele.target.value, this.selectedJob.id ).subscribe(
+  //     data => {
+  //       this.toast.info("Team leader selected");
+  //       this.selectedJob = data;
+  //       this.pushBookedWorkers();
+  //     }
+  //   );
+  // }
 
 
   authorizeJob(form: FormGroup){
@@ -273,25 +267,25 @@ commitJob() {
 
 
 
-  approveJobApplication(id){
-    this.jobsService.approveAppliedJob(id).subscribe(data => {
-      this.toast.success("Approved");
-      this.pushBookedWorkers();
-     });
-  }
+  // approveJobApplication(id){
+  //   this.jobsService.approveAppliedJob(id).subscribe(data => {
+  //     this.toast.success("Approved");
+  //     this.pushBookedWorkers();
+  //    });
+  // }
 
-  rejectJobApplication(id){
-    this.jobsService.rejectAppliedJob(id).subscribe(data => {this.toast.success("Rejected");
-    this.pushBookedWorkers();
-    });
-  }
+  // rejectJobApplication(id){
+  //   this.jobsService.rejectAppliedJob(id).subscribe(data => {this.toast.success("Rejected");
+  //   this.pushBookedWorkers();
+  //   });
+  // }
 
-  removeBooking(id){
-    this.jobsService.rejectAppliedJob(id).subscribe(data => {
-      this.toast.success("Rejected");
-      this.pushBookedWorkers();
-     });
-  }
+  // removeBooking(id){
+  //   this.jobsService.rejectAppliedJob(id).subscribe(data => {
+  //     this.toast.success("Rejected");
+  //     this.pushBookedWorkers();
+  //    });
+  // }
 
   openModal(modal) {
     this.modalService.dismissAll();
@@ -302,114 +296,114 @@ commitJob() {
     this.modalService.dismissAll();
   };
 
-  initForm(){
-    this.addForm = this.fb.group({
-      transportLegibleAgencyIds : [""],
-      pickupDirectorateId : [],
-      id : [],
-      version: [],
-      agencyId : [""],
-      clientId : [""],
-      dateTimeRequired : ["", Validators.required],
-      destination : ["", Validators.required],
-      destinationContactNumber : [""],
-      destinationPostCode : ["", Validators.required],
-      escortServiceRisk : [],
-      passengerAdditionalRisks : [],
-      wardEscort   : [""],
-      areStaffEscortingPatient   : ["",Validators.required],
-      patientMedication   : ["",Validators.required],
-      pmeds   : [""],
-      disclaimer   : ["", Validators.required],
-      isPassengerAwareOfTransport : ['', Validators.required],
-      passengerGender : ["", Validators.required],
-      physicalAggression : [],
-      verballyAggressive : [],
-      assaultStaffDesc : [""],
-      selfNeglect : [""],
-      selfNeglectDesc : [""],
-      selfHarmDesc : [""],
-      physicalAggressionDesc : [""],
-      verballyAggressiveDesc : [""],
-      absconsionRiskDesc : [""],
-      genderIssuesDesc : [""],
-      racialIssuesDesc : [""],
-      sexuallyInappropriateDesc : [""],
-      mentalHealthStatus : ["", Validators.required],
-      specialRequests : [],
-      patientName : ["", Validators.required],
-      sexuallyInappropriate : [],
-      selfHarm : [],
-      reasonsForRestrains : [],
-      reasonForTransport : ["",Validators.required],
-      passengerRequiresRestraints : ["", Validators.required],
-      pickupLocationContactNumber : [],
-      pickupPostCode : ["", Validators.required],
-      assaultStaff : [],
-      absconsionRisk: [],
-      otherRisks: [],
-      otherMobilityIssues: [],
-      mobilityIssues: [],
-      transportWorkerSpecList : this.fb.array([
-        this.fb.group({
-          assignmentCode : ["1", Validators.required],
-          gender : ["NO_PREFERENCE"],
-          numberOfStaff : ["0",Validators.required],
-       }),
-        this.fb.group({
-          assignmentCode : ["2", Validators.required],
-          gender : ["NO_PREFERENCE"],
-          numberOfStaff : ["0",Validators.required],
-       }),
-        this.fb.group({
-          assignmentCode : ["32", Validators.required],
-          gender : ["NO_PREFERENCE"],
-          numberOfStaff : ["0",Validators.required],
-       }),
-     ]),
-    mha:[],
-    pcaddress:["",Validators.required],
-    pcemail:["",[Validators.required,, Validators.email]],
-    pcbusiness:[],
-    pward:[],
-    pname:["",Validators.required],
-    pdob:["",Validators.required],
-    walk:["",Validators.required],
-    walkInfo:[""],
-    nhs:[],
-    diagnosis:[],
-    dname:[""],
-    dbusiness:[],
-    dward:[],
-    dcontact:[],
-    demail:[, Validators.email],
-    bpostCode:[],
-    genderIssues:[],
-    racialIssues:[],
-    medication:[],
-    physicalHealth:[],
-    rapidTranq:[],
-    infectionControl:[],
-    covid:[],
-    offerFood:[],
-    allergies:[],
-    submittedBy:[],
-    semail:["",Validators.required],
-    sphone:[],
-    porderNum:[],
-    sbsCode:[],
-    bname:["",Validators.required],
-    baddress:[],
-    binvoice:[],
-    bphone:[],
-    bemail:["",Validators.required, Validators.email],
-    authority:[],
-    });
+  // initForm(){
+  //   this.addForm = this.fb.group({
+  //     transportLegibleAgencyIds : [""],
+  //     pickupDirectorateId : [],
+  //     id : [],
+  //     version: [],
+  //     agencyId : [""],
+  //     clientId : [""],
+  //     dateTimeRequired : ["", Validators.required],
+  //     destination : ["", Validators.required],
+  //     destinationContactNumber : [""],
+  //     destinationPostCode : ["", Validators.required],
+  //     escortServiceRisk : [],
+  //     passengerAdditionalRisks : [],
+  //     wardEscort   : [""],
+  //     areStaffEscortingPatient   : ["",Validators.required],
+  //     patientMedication   : ["",Validators.required],
+  //     pmeds   : [""],
+  //     disclaimer   : ["", Validators.required],
+  //     isPassengerAwareOfTransport : ['', Validators.required],
+  //     passengerGender : ["", Validators.required],
+  //     physicalAggression : [],
+  //     verballyAggressive : [],
+  //     assaultStaffDesc : [""],
+  //     selfNeglect : [""],
+  //     selfNeglectDesc : [""],
+  //     selfHarmDesc : [""],
+  //     physicalAggressionDesc : [""],
+  //     verballyAggressiveDesc : [""],
+  //     absconsionRiskDesc : [""],
+  //     genderIssuesDesc : [""],
+  //     racialIssuesDesc : [""],
+  //     sexuallyInappropriateDesc : [""],
+  //     mentalHealthStatus : ["", Validators.required],
+  //     specialRequests : [],
+  //     patientName : ["", Validators.required],
+  //     sexuallyInappropriate : [],
+  //     selfHarm : [],
+  //     reasonsForRestrains : [],
+  //     reasonForTransport : ["",Validators.required],
+  //     passengerRequiresRestraints : ["", Validators.required],
+  //     pickupLocationContactNumber : [],
+  //     pickupPostCode : ["", Validators.required],
+  //     assaultStaff : [],
+  //     absconsionRisk: [],
+  //     otherRisks: [],
+  //     otherMobilityIssues: [],
+  //     mobilityIssues: [],
+  //     transportWorkerSpecList : this.fb.array([
+  //       this.fb.group({
+  //         assignmentCode : ["1", Validators.required],
+  //         gender : ["NO_PREFERENCE"],
+  //         numberOfStaff : ["0",Validators.required],
+  //      }),
+  //       this.fb.group({
+  //         assignmentCode : ["2", Validators.required],
+  //         gender : ["NO_PREFERENCE"],
+  //         numberOfStaff : ["0",Validators.required],
+  //      }),
+  //       this.fb.group({
+  //         assignmentCode : ["32", Validators.required],
+  //         gender : ["NO_PREFERENCE"],
+  //         numberOfStaff : ["0",Validators.required],
+  //      }),
+  //    ]),
+  //   mha:[],
+  //   pcaddress:["",Validators.required],
+  //   pcemail:["",[Validators.required,, Validators.email]],
+  //   pcbusiness:[],
+  //   pward:[],
+  //   pname:["",Validators.required],
+  //   pdob:["",Validators.required],
+  //   walk:["",Validators.required],
+  //   walkInfo:[""],
+  //   nhs:[],
+  //   diagnosis:[],
+  //   dname:[""],
+  //   dbusiness:[],
+  //   dward:[],
+  //   dcontact:[],
+  //   demail:[, Validators.email],
+  //   bpostCode:[],
+  //   genderIssues:[],
+  //   racialIssues:[],
+  //   medication:[],
+  //   physicalHealth:[],
+  //   rapidTranq:[],
+  //   infectionControl:[],
+  //   covid:[],
+  //   offerFood:[],
+  //   allergies:[],
+  //   submittedBy:[],
+  //   semail:["",Validators.required],
+  //   sphone:[],
+  //   porderNum:[],
+  //   sbsCode:[],
+  //   bname:["",Validators.required],
+  //   baddress:[],
+  //   binvoice:[],
+  //   bphone:[],
+  //   bemail:["",Validators.required, Validators.email],
+  //   authority:[],
+  //   });
 
 
 
-    this.formFromJson();
-  }
+  //   this.formFromJson();
+  // }
 
 
 
@@ -427,30 +421,30 @@ commitJob() {
 
 
 
-  formFromJson(){
-    if (this.selectedJob != null) {
-      this.addForm.patchValue(this.selectedJob);
-   }
-  }
+  // formFromJson(){
+  //   if (this.selectedJob != null) {
+  //     this.addForm.patchValue(this.selectedJob);
+  //  }
+  // }
 
-  acceptJob(saveClient){
-
-
-    if(this.selectedJob){
-      this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
-        resp => {
-          this.updated.emit(true);
-          this.modalService.dismissAll();
-          this.toast.success('Job Accepted Successfully');
-        }
-      );
-    }
-    else{
-      this.toast.warning('Missing Required Info');
-    }
+  // acceptJob(saveClient){
 
 
-  }
+  //   if(this.selectedJob){
+  //     this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
+  //       resp => {
+  //         this.updated.emit(true);
+  //         this.modalService.dismissAll();
+  //         this.toast.success('Job Accepted Successfully');
+  //       }
+  //     );
+  //   }
+  //   else{
+  //     this.toast.warning('Missing Required Info');
+  //   }
+
+
+  // }
 
 
 

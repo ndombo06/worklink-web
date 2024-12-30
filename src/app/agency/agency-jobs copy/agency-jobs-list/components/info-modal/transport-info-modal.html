@@ -41,27 +41,27 @@
   <div class="container mt-4">
     <!-- Customer and Vehicle Information Card -->
     <div class="card bg-light p-3 mb-3">
-      <div *ngIf="selectedBookings" class="row">
+      <div *ngIf="log" class="row">
         <!-- Left Column -->
         <div class="col-md-6">
           <p class="mb-1">
             <strong>Customer:</strong>
-            <span class="fw-bold">{{ selectedBookings.firstname}}</span>
+            <span class="fw-bold">{{ log.firstname}}</span>
           </p>
           <p class="mb-1">
             <strong>Reg Number:</strong>
-            <span class="text-muted">{{ selectedBookings.vehicle?.regno}}</span>
+            <span class="text-muted">{{ log.vehicle?.regno}}</span>
           </p>
           <p class="mb-0">
             <strong>Vehicle Type:</strong>
-            <span class="fw-bold">{{ selectedBookings.vehicle.type}}</span>
+            <span class="fw-bold">{{ log.vehicle.type}}</span>
           </p>
         </div>
         <!-- Right Column -->
         <div class="col-md-6 text-end">
           <p class="mb-0">
             <strong>Rental Agreement Number:</strong>
-            <span class="fw-bold">{{selectedBookings.vehicle.engineNumber}}</span>
+            <span class="fw-bold">{{log.vehicle.engineNumber}}</span>
           </p>
         </div>
       </div>
@@ -150,7 +150,7 @@
       <!-- Fuel Type -->
       <div>
         <span class="text-muted">Fuel Type: </span>
-        <strong class="ms-2">{{selectedBookings.vehicle.fuelType}}</strong>
+        <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
       </div>
     </div>
   </div>
