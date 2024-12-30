@@ -7,6 +7,8 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
+
 declare var $: any;
 
 declare var $: any;
@@ -38,6 +40,7 @@ export class VehicleComponent implements OnInit {
   userType: string;
   clients: any;
   searchCriteria: string = null;
+  isCarRental = environment.isCarRental;
 
   constructor(
     private shiftsService: ShiftService,
