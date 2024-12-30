@@ -17,20 +17,21 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 })
 export class AgencyJobsListComponent implements OnInit {
 
-  statusCounts: { [key: string]: number } = {
-    BOOKED: 0,
-    RESERVED: 0,
-    AUTHORIZED: 0,
-    CANCELLED: 0,
-  };
+  // statusCounts: { [key: string]: number } = {
+  //   BOOKED: 0,
+  //   RESERVED: 0,
+  //   AUTHORIZED: 0,
+  //   CANCELLED: 0,
+  // };
 
   agencyFilter  : string= "";
   clientFilter  : string= "";
   startDateFilter: string= "";
   endDateFilter: string= "";
   searchCriteria: string= "";
+  transportStatus: any;
 
-  selectedTab: string = 'RESERVED';
+  selectedTab: string = 'BOOKED';
   clients: any;
 
   page: number =1;
@@ -58,16 +59,13 @@ export class AgencyJobsListComponent implements OnInit {
   ) {this.userType = authService.getUserType(); }
 
   ngOnInit(): void {
-    this.getClients();
     this.getStats();
-    this.fetchStatusCounts();
 
   }
 
 
   selectTab(ref) {
       this.selectedTab = ref;
-      this.getStats();
   }
 
   refreshPage(changes): void {
@@ -181,17 +179,17 @@ export class AgencyJobsListComponent implements OnInit {
     );
 }
 
-fetchStatusCounts(): void {
-  this.vehicleService.getVehicleStatusCounts().subscribe(
-    (counts) => {
-      this.statusCounts = counts;
-      console.log('Vehicle Status Counts:', this.statusCounts);
-    },
-    (error) => {
-      console.error('Error fetching vehicle status counts:', error);
-    }
-  );
-}
+// fetchStatusCounts(): void {
+//   this.vehicleService.getVehicleStatusCounts().subscribe(
+//     (counts) => {
+//       this.statusCounts = counts;
+//       console.log('Vehicle Status Counts:', this.statusCounts);
+//     },
+//     (error) => {
+//       console.error('Error fetching vehicle status counts:', error);
+//     }
+//   );
+// }
 
 copyMessage(val: string){
   const selBox = document.createElement('textarea');

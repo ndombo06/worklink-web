@@ -2,11 +2,15 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, forkJoin} from 'rxjs';
 import { map } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class VehicleBookingService {
+
+    base_url: string = environment.API_url + '/worklink-api/api/v1';
+
 
   private baseUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency';
 
@@ -57,6 +61,7 @@ export class VehicleBookingService {
 
 
 
+
     // Combine all requests
     return forkJoin(requests).pipe(
       map((results) => {
@@ -68,6 +73,10 @@ export class VehicleBookingService {
       })
     );
   }
+
+  getAgencyLogsByStatus(status,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
+    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?status=${status}`);
+}
 
   getVehicleBookingsByStatus(status: string): Observable<any> {
     const agencyId = localStorage.getItem('agencyId') || '1';

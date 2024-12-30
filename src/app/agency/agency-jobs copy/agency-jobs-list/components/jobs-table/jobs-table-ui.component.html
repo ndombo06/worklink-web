@@ -1,6 +1,4 @@
-<!-- Table -->
-<table class="table table-striped mb-0 styled-table text-center">
-  <!-- Table Header -->
+<!-- <table class="table table-striped mb-0 styled-table text-center">
   <thead>
     <tr>
       <th>ID</th>
@@ -14,9 +12,8 @@
     </tr>
   </thead>
 
-  <!-- Table Body -->
   <tbody>
-    <tr *ngFor="let booking of bookings">
+    <tr *ngFor="let booking of vehicles">
       <td>{{ booking.id }}</td>
       <td>{{ booking.start | date: 'yyyy-MM-dd' }}</td>
       <td>{{ booking.vehicle?.name }} - {{ booking.vehicle?.model }}</td>
@@ -25,7 +22,6 @@
       <td>{{ calculateDays(booking.start, booking.end) }}</td>
       <td>{{ booking.amount || 'N/A' }}</td>
       <td>
-        <!-- View Details -->
         <span class="m-1 text-primary pointer" (click)="viewDetails(booking, jobInfo)">
           <i class="fa fa-eye" title="View"></i>
         </span>
@@ -40,14 +36,44 @@
         Delete Booking
         <span class="m-1 text-danger pointer" (click)="viewDetails(booking, deleteModal)">
           <i class="fa fa-trash-alt" title="Delete"></i>
-        </span> -->
+        </span>
       </td>
     </tr>
 
-    <!-- No Records Found -->
     <tr *ngIf="bookings.length === 0">
       <td colspan="7" class="text-center text-muted">No records found for the selected status.</td>
     </tr>
+  </tbody>
+</table> -->
+
+<table class="table table-striped mb-0 styled-table text-center">
+  <thead class="">
+      <tr class="text-center">
+          <th>Id</th>
+          <th>Date</th>
+          <!-- <th>Date Booked</th> -->
+          <th>Vehicle</th>
+          <th>Reg Number</th>
+          <th> Days Hired</th>
+          <th>Amount </th>
+          <th> Condition Form Out</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr  *ngFor="let log of vehicles">
+        <td>{{ log.id }}</td>
+        <td>{{log.vehicle.createdDate | date:'dd/MM/yyyy'}}</td>
+        <td>{{ log.vehicle.name + ' ' + log.vehicle.model }}</td>
+        <td>{{ log.vehicle.regno }}</td>
+        <td>{{log.vehicle.stock}}</td>
+        <td>{{log.vehicle.depositAmt}}</td>
+        <td>
+              <span class="m-1 text-primary-custom pointer" (click)="viewDetails(log, jobInfo)">
+                  <i class="fa fa-eye" title="view"></i>
+              </span>
+
+          </td>
+      </tr>
   </tbody>
 </table>
 
