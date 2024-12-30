@@ -26,9 +26,9 @@ export class AssetService {
     return this.http.post(`${this.base_url}/asset`,data);
   }
 
-  getAgencyAssets(agencyId: Int32Array, status: string, searchCriteria: string, page, size): Observable<any> {
+  getAgencyAssets(agencyId, status: string, searchCriteria: string, page, size): Observable<any> {
 
-    if(this.userType == "agent")
+    if(this.userType == "agency")
       return this.http.get(`${this.base_url}/asset/agency/type/${agencyId}/${page}/${size}?searchCriteria=${searchCriteria??''}`);
     else   if(this.userType == "admin")
       return this.http.get(`${this.base_url}/vehicle/admin/${page}/${size}`);

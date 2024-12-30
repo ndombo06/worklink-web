@@ -4,35 +4,35 @@
     <div class="row aitems-center">
       <div class="col-12 col-sm-12 col-md-4 text-left">
         <h3 class="mb-0"></h3>
-      </div>
-      <div class="col-12 col-sm-6 col-md-8 row pr-0 justify-right">
         <span>
-            <div class="input-group">
-                <input
-                  type="text"
-                  class="form-control  border-right-0"
-                  placeholder="Search"
-                  aria-describedby="inputGroupPrepend2"
-                  required
-                  [(ngModel)]="searchCriteria"
-                />
-                <div class="input-group-prepend" (click)="getVehicles()">
-                  <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
-                      <i class="fa fa-search"></i>
-                  </span>
-                </div>
+          <div class="input-group">
+              <input
+                type="text"
+                class="form-control  border-right-0"
+                placeholder="Search"
+                aria-describedby="inputGroupPrepend2"
+                required
+                [(ngModel)]="searchCriteria"
+              />
+              <div class="input-group-prepend" (click)="getVehicles()">
+                <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                    <i class="fa fa-search"></i>
+                </span>
               </div>
-            </span>
-            <span *ngIf="!isCarRental" class="ml-2">
+            </div>
+          </span>
+      </div>
+      <div class="col-12 col-sm-6 col-md-8 pr-0 justify-right">
+            <span *ngIf="!isCarRental" class="pl-2">
               <button class="btn btn-success" (click)="formInit(add)">
                 Add Vehicle
             </button>
             </span>
-            <span *ngIf="isCarRental" class="ml-2">
+            <span *ngIf="isCarRental" class="pl-2">
               <button class="btn btn-success" (click)="formInitRental(addVehicleModal)">
                 Add Rental Vehicle </button>
             </span>
-            <span *ngIf="isCarRental" class="ml-2">
+            <span *ngIf="isCarRental" class="pl-2">
               <button class="btn btn-success" (click)="formInitRental(vehiclesLink)">
                 Share Link</button>
             </span>
