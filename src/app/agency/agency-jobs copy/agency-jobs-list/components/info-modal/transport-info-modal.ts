@@ -104,6 +104,8 @@ export class TransportInfoModalComponent implements OnInit {
     };
 
     this.sendDataToApi(formData);
+    this.closeModal();
+    this.refresh();
   }
 
    // Method to gather the selected checkout items
@@ -124,6 +126,26 @@ export class TransportInfoModalComponent implements OnInit {
     }, error => {
       console.error('Error submitting form', error);
     });
+  }
+
+
+
+  // Method to close the modal (using ng-bootstrap modal service)
+  closeModal() {
+    this.modalService.dismissAll(); // This closes the modal
+  }
+
+  // Method to refresh the form data
+  refresh() {
+    this.fuelLevel = 1; // Reset fuel level slider
+    this.mileageOut = 0; // Reset mileage input
+    this.checkoutItems = {
+      babySitter: false,
+      spareWheel: false,
+      spannerKit: false,
+      emergencyTriangle: false
+    }; // Reset checkboxes
+    this.damageImage = ''; // Reset damage image URL
   }
 
 
