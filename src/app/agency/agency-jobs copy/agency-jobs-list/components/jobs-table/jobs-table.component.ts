@@ -1,9 +1,11 @@
-import { Component, Input, OnChanges, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, Output, EventEmitter, SimpleChanges, TemplateRef } from '@angular/core';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { StorageService } from 'src/app/shared/services/storage.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-jobs-table',
+  selector: 'app-bookings-table',
   templateUrl: './jobs-table-ui.component.html',
   styleUrls: ['./jobs-table.component.css']
 })
@@ -13,52 +15,85 @@ export class JobsTableComponent implements OnChanges {
   @Input() clientFilter: string = '';
   @Input() startDateFilter: string = '';
   @Input() endDateFilter: string = '';
-  @Input() transportStatus: string = '';
+  @Input('transportStatus') transportStatus = '';
   @Output() updated = new EventEmitter<boolean>();
 
   bookings: any[] = [];
   selectedBookings: any[] = [];
   selectedJob: any;
-  selectedVehicle: any;
   isLoading: boolean = false; // Loading state
+  page = 1;
+  pageSize = 100;
+  totalItems = 0;
+  showin = 0;
+  first: boolean;
+  last: boolean;
+  vehicles: [];
+  selectedVehicle: any;
+  userType: any;
 
 
 
   constructor(
+    private authService: AuthService,
     private bookingService: VehicleBookingService,
-    private modalService: NgbModal
-  ) {}
+    private modalService: NgbModal,
+    private storageService: StorageService,
+
+  ) {
+    this.userType = authService.getUserType();
+
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['transportStatus']) {
-      this.fetchBookings();
-    }
+    // if (changes['transportStatus']) {
+    //   this.fetchBookings();
+    // }
+    console.log(this.transportStatus);
+    this.vehicles = [];
+    this.getVehicleBookingStatus();
    }
 
-    // Fetch records filtered by transportStatus
-    fetchBookings(): void {
-      if (!this.transportStatus) return;
-
-      this.isLoading = true;
-      this.bookingService.getVehicleBookingsByStatus(this.transportStatus).subscribe(
-        (response) => {
-          this.bookings = response.content || [];
-          this.isLoading = false;
-          console.log(`Bookings for status ${this.transportStatus}:`, this.bookings);
-        },
-        (error) => {
-          console.error('Error fetching bookings:', error);
-          this.isLoading = false;
-        }
-      );
-    }
-
-  calculateDays(start: string, end: string): number {
-    const startDate = new Date(start);
-    const endDate = new Date(end);
-    const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+   getVehicleBookingStatus(){
+    this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
+      data => {
+        this.totalItems = data.totalElements;
+        this.first = data.first;
+        this.last = data.last;
+        if(this.page * this.pageSize > data.totalElements)
+          this.showin = data.totalElements;
+        else
+          this.showin = this.page * this.pageSize;
+        this.vehicles = data.content;
+        console.log(this.vehicles);
+      }
+    );
   }
+
+  //   // Fetch records filtered by transportStatus
+  //   fetchBookings(): void {
+  //     if (!this.transportStatus) return;
+
+  //     this.isLoading = true;
+  //     this.bookingService.getVehicleBookingsByStatus(this.transportStatus).subscribe(
+  //       (response) => {
+  //         this.bookings = response.content || [];
+  //         this.isLoading = false;
+  //         console.log(`Bookings for status ${this.transportStatus}:`, this.bookings);
+  //       },
+  //       (error) => {
+  //         console.error('Error fetching bookings:', error);
+  //         this.isLoading = false;
+  //       }
+  //     );
+  //   }
+
+  // calculateDays(start: string, end: string): number {
+  //   const startDate = new Date(start);
+  //   const endDate = new Date(end);
+  //   const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
+  //   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  // }
 
   // viewDetails(ref: any, modal: any): void {
   //   this.selectedJob = ref;
@@ -76,24 +111,24 @@ export class JobsTableComponent implements OnChanges {
   // }
 
   // View Details: Open modal
-  viewDetails(booking: any, modal: any): void {
-    this.selectedJob = booking;
-    this.selectedBookings = [booking]; // Example of selecting bookings for modals
-    this.modalService.open(modal, { centered: true, size: 'lg' });
+  viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
+    // this.selectedJob = booking;
+    this.selectedVehicle = vehicles;
+    this.modalService.open(modalContent, { ariaLabelledBy: 'modal-basic-title', backdrop: true, centered: true });
   }
 
 
-  // Refresh Data After Changes
+  // // Refresh Data After Changes
   refreshPage(event: any): void {
     this.updated.emit(true);
-    this.fetchBookings();
+    this.getVehicleBookingStatus();
   }
 
 
-  // Refresh table data
-  refresh(): void {
-    this.fetchBookings();
-    this.updated.emit(true);
-  }
+  // // Refresh table data
+  // refresh(): void {
+  //   this.fetchBookings();
+  //   this.updated.emit(true);
+  // }
 
 }

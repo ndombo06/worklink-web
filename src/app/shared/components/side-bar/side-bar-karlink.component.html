@@ -110,7 +110,7 @@
         <div id="collapseNine" class="collapse" [ngClass]="{'show': uiReport}" aria-labelledby="heading9" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
                 <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT' permission" routerLink="/admin/reporting/agency" routerLinkActive="active" #report1="routerLinkActive">Agency Reports</a>
-                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT' permission" routerLink="/admin/reporting/client" routerLinkActive="active" #report2="routerLinkActive">Client Reports</a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT' permission" routerLink="/admin/reporting/client" routerLinkActive="active" #report2="routerLinkActive">Hirer Reports</a>
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_AGENCY_REPORT' permission" routerLink="/admin/reporting/flexi-worker" routerLinkActive="active" #report3="routerLinkActive">Flexi-Worker Reports</a> -->
             </div>
         </div>
@@ -469,11 +469,11 @@
         <a class="nav-link {{uiClients ? '' : 'collapsed'}}" [ngClass]="{'active' : client1.isActive}" href="#" data-toggle="collapse" data-target="#collapseFive"
             aria-expanded="true" aria-controls="collapseFive">
             <img class="nav-icon" src="/assets/images/svg/clients.svg" alt="clients">
-            <span class="text-white">Clients</span>
+            <span class="text-white">Hirers</span>
         </a>
         <div id="collapseFive" class="collapse" [ngClass]="{'show' : uiClients}" aria-labelledby="heading5" data-parent="#accordionSidebar">
             <div class="collapse-inner rounded">
-                <a class="collapse-item text-white" *ngIf="'VIEW_CLIENT'| permission"  routerLink="/agency/clients" routerLinkActive="active" #client1="routerLinkActive">List Clients</a>
+                <a class="collapse-item text-white" *ngIf="'VIEW_CLIENT'| permission"  routerLink="/agency/clients" routerLinkActive="active" #client1="routerLinkActive">List Hirers</a>
             </div>
         </div>
         <input type="hidden" #client1>
