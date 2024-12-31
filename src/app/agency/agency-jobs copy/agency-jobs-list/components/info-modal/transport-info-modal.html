@@ -445,10 +445,10 @@
       <button class="btn btn-primary" (click)="submitForm()">Dispatch</button>
     </div>
 
-    <!-- Dispatch Button -->
-    <div *ngIf="log.status === 'WAITINGAUTH' " class="text-center mb-2">
-      <button class="btn btn-primary" (click)="submitForm()">Complete Booking</button>
-    </div>
+     <!-- Complete Booking Button -->
+  <div class="text-center mb-2" *ngIf="log.status === 'WAITINGAUTH'">
+    <button class="btn btn-primary" (click)="completeBooking()">Complete Booking</button>
+  </div>
 
     <!-- Dev Note -->
     <div class="text-muted text-center">

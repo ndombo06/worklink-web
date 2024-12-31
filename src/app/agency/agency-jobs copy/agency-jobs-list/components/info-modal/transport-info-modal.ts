@@ -55,6 +55,12 @@ export class TransportInfoModalComponent implements OnInit {
 
   damageImage: string;  // The URL of the damage image
 
+   // Initialize necessary form data properties for return
+   fuelIn: number = 0;
+   mileageIn: number = 0;
+   returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
+   signatureIn: string = 'string'; // Placeholder, replace it with actual signature
+
 
 
 
@@ -92,6 +98,33 @@ export class TransportInfoModalComponent implements OnInit {
     // // this.initForm();
     // this.addForm.disable();
 
+  }
+
+  // Method to handle the Complete Booking button click
+  completeBooking() {
+    const payload = {
+      fuelIn: this.fuelIn,
+      id: this.log.id,
+      mileageIn: this.mileageIn,
+      returnItems: this.returnItems,
+      signatureIn: this.signatureIn
+    };
+
+    // Make the POST request to the API
+    this.http.put('http://94.72.116.223:8300/api/v1/vehicle-booking/returnVehicle', payload)
+      .subscribe(
+        (response) => {
+          console.log('Booking Completed:', response);
+          alert('Booking completed successfully!');
+        },
+        (error) => {
+          console.error('Error completing booking:', error);
+          alert('There was an error completing the booking!');
+        }
+      );
+
+      this.closeModal();
+      this.refresh();
   }
 
   // Method to handle form submission
