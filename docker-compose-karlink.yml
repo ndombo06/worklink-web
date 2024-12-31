@@ -4,7 +4,7 @@ services:
   karlink-admin-frontend:
       build:
         context: .
-        dockerfile: Dockerfile
+        dockerfile: DockerfileKarlink
       image: tinashemk/myrepository:karlink-admin-frontend
       container_name: karlink-admin-frontend
       ports:
