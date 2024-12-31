@@ -56,15 +56,15 @@
 
           <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('WAITING')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'WAITING','bg-custom-unselected': selectedTab != 'WAITING'}">Vehicle Handover
-            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span>
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span> -->
           </div>
           <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('AUTHORIZED')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'AUTHORIZED','bg-custom-unselected': selectedTab != 'AUTHORIZED'}">Vehicle Return
-            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'AUTHORIZED'}" >{{shiftsSummary?.authorized!=0?shiftsSummary?.authorized:null}}</span>
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'AUTHORIZED'}" >{{shiftsSummary?.authorized!=0?shiftsSummary?.authorized:null}}</span> -->
           </div>
           <div class="col-6 col-sm-4 col-md-2 pointer " (click)="selectTab('CLOSED')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'CLOSED','bg-custom-unselected': selectedTab != 'CLOSED'}" style="border-top-right-radius: 5px;">Completed
-            <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'CLOSED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span>
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'CLOSED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span> -->
           </div>
         </div>
 

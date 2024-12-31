@@ -31,58 +31,33 @@
 
     <!-- Status Tabs with Counts -->
     <div class="container-fluid">
-      <div class="row text-center mx-0 my-1">
-        <!-- RESERVED Tab -->
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('RESERVED')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'RESERVED', 'bg-custom-unselected': selectedTab != 'RESERVED'}">
-          Vehicle Hand Over
-          <br />
-          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'RESERVED'}">
-            {{ statusCounts?.RESERVED || 0 }}
-          </span>
-        </div>
+      <div class="">
+        <div class="row text-center mx-0 my-1">
+            <div class="col-6  pointer col-sm-4 col-md-3 " (click)="selectTab('BOOKED')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'BOOKED','bg-custom-unselected': selectedTab != 'BOOKED'}" style="border-top-left-radius: 5px;">Vehicle Hand Over
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'NEW'}" >{{shiftsSummary?.newShift!=0?shiftsSummary?.newShift:null}}</span> -->
+          </div>
+          <div class="col-6 col-sm-4 col-md-4 pointer text" (click)="selectTab('WAITINGAUTH')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'WAITINGAUTH','bg-custom-unselected': selectedTab != 'WAITINGAUTH'}">Vehicle Return
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING_APPROVAL'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span> -->
+          </div>
+          <div class="col-6 col-sm-4 col-md-3 pointer " (click)="selectTab('COMPLETE')"
+            [ngClass]="{'bg-custom-danger': selectedTab == 'COMPLETE','bg-custom-unselected': selectedTab != 'COMPLETE'}" style="border-top-right-radius: 5px;">Completed
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'APPROVED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span> -->
+          </div>
 
-        <!-- BOOKED Tab -->
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('WAITINGAUTH')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'WAITINGAUTH', 'bg-custom-unselected': selectedTab != 'WAITINGAUTH'}">
-          Vehicle Return
-          <br />
-          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'WAITINGAUTH'}">
-            {{ statusCounts?.BOOKED || 0 }}
-          </span>
         </div>
-
-         <!-- AUTHORIZED Tab
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('AUTHORIZED')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'AUTHORIZED', 'bg-custom-unselected': selectedTab != 'AUTHORIZED'}">
-          Vehicle Return
-          <br />
-          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'AUTHORIZED'}">
-            {{ statusCounts?.AUTHORIZED || 0 }}
-          </span>
-        </div> -->
-
-        <!-- CANCELLED Tab -->
-        <div class="col-6 col-sm-4 col-md-2 pointer" (click)="selectTab('COMPLETE')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'COMPLETE', 'bg-custom-unselected': selectedTab != 'COMPLETE'}">
-          Completed
-          <br />
-          <span class="badge btn-dark" [ngClass]="{'badge-light': selectedTab == 'CANCELLED'}">
-            {{ statusCounts?.COMPLETE || 0 }}
-          </span>
-        </div>
-        <div *ngIf="selectedTab == ''"  class="w-100 mt-2">
-          <div>Processing</div>
-        </div>
-
-        <div class="w-100 mt-2">
-          <app-jobs-table [transportStatus]="selectedTab" (updated)="refreshPage($event)"></app-jobs-table>
-        </div>
-      </div>
+    </div>
     </div>
 
     <!-- Jobs Table -->
 
+    <div>
+      <app-bookings-table
+      [transportStatus] = "selectedTab"
+      (updated)="refreshPage($event)"
+      ></app-bookings-table>
+    </div>
 
     <!-- Processing Placeholder -->
 
