@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -42,6 +43,7 @@ export class ClientsListComponent implements OnInit {
   existing: boolean;
   formArea: boolean;
   agencyId: any;
+isCarRental = environment.isCarRental;
 
   constructor(
     private toast: ToastrService,

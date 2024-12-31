@@ -4,33 +4,37 @@
     <div class="row aitems-center">
       <div class="col-12 col-sm-12 col-md-4 text-left">
         <h3 class="mb-0"></h3>
-      </div>
-      <div class="col-12 col-sm-6 col-md-8 row pr-0 justify-right">
         <span>
-            <div class="input-group">
-                <input
-                  type="text"
-                  class="form-control  border-right-0"
-                  placeholder="Search"
-                  aria-describedby="inputGroupPrepend2"
-                  required
-                  [(ngModel)]="searchCriteria"
-                />
-                <div class="input-group-prepend" (click)="getVehicles()">
-                  <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
-                      <i class="fa fa-search"></i>
-                  </span>
-                </div>
+          <div class="input-group">
+              <input
+                type="text"
+                class="form-control  border-right-0"
+                placeholder="Search"
+                aria-describedby="inputGroupPrepend2"
+                required
+                [(ngModel)]="searchCriteria"
+              />
+              <div class="input-group-prepend" (click)="getVehicles()">
+                <span class="input-group-text bg-transparent border-left-0" id="inputGroupPrepend2">
+                    <i class="fa fa-search"></i>
+                </span>
               </div>
-            </span>
-            <span class="ml-2">
+            </div>
+          </span>
+      </div>
+      <div class="col-12 col-sm-6 col-md-8 pr-0 justify-right">
+            <span *ngIf="!isCarRental" class="pl-2">
               <button class="btn btn-success" (click)="formInit(add)">
                 Add Vehicle
             </button>
             </span>
-            <span class="ml-2">
+            <span *ngIf="isCarRental" class="pl-2">
               <button class="btn btn-success" (click)="formInitRental(addVehicleModal)">
                 Add Rental Vehicle </button>
+            </span>
+            <span *ngIf="isCarRental" class="pl-2">
+              <button class="btn btn-success" (click)="formInitRental(vehiclesLink)">
+                Share Link</button>
             </span>
       </div>
     </div>
@@ -43,7 +47,7 @@
           <thead>
               <tr class="text-left">
                   <th>Model</th>
-                  <th>Name</th>
+                  <th>Make</th>
                   <th>Reg No</th>
                   <th>Colour</th>
                   <th>Status</th>
@@ -141,7 +145,7 @@
             <div class="">
               <div class="form-group">
                 <!-- <label>Name</label> -->
-                <input type="text" maxlength="255" formControlName="name" placeholder="Vehicle Name" class="form-control">
+                <input type="text" maxlength="255" formControlName="name" placeholder="Vehicle Make" class="form-control">
               </div>
             </div>
             <div class="">
@@ -215,7 +219,7 @@
             </div>
             <div class="col-12">
               <div class="form-group">
-                <input type="text" maxlength="255" formControlName="name" disabled  placeholder="Vehicle Name"
+                <input type="text" maxlength="255" formControlName="name" disabled  placeholder="Vehicle Make"
                   class="form-control">
               </div>
             </div>
@@ -290,7 +294,7 @@
               <div class="col-md-4">
                 <div class="form-group">
                   <!-- <label>Name</label> -->
-                  <input type="text" maxlength="255" formControlName="name" placeholder="Vehicle Name" class="form-control">
+                  <input type="text" maxlength="255" formControlName="name" placeholder="Vehicle Make" class="form-control">
                 </div>
               </div>
               <div class="col-md-4">
@@ -401,6 +405,23 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+  </ng-template>
+
+
+
+  <ng-template class="modal fade" #vehiclesLink let-modal>
+  <div class="">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center mx-4 w-100">Vehicles Public Listing</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
+        (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <p>https://mykarlink.uk</p>
     </div>
   </div>
   </ng-template>
