@@ -178,6 +178,8 @@ export class TransportInfoModalComponent implements OnInit {
           y: 10
         });
       }
+      this.closeModal();
+    this.refresh();
     }
 
     // Method to print the form
@@ -189,6 +191,9 @@ export class TransportInfoModalComponent implements OnInit {
         printWindow?.document.close();
         printWindow?.print(); // Open the print dialog
       }
+
+      this.closeModal();
+    this.refresh();
     }
 
 
