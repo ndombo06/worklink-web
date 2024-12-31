@@ -3,6 +3,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
@@ -161,6 +162,34 @@ export class TransportInfoModalComponent implements OnInit {
       console.error('Error submitting form', error);
     });
   }
+
+    // Method for downloading the form as PDF
+    downloadPDF() {
+      const doc = new jsPDF();
+      const formContent = document.getElementById('formContent'); // Get the form content to be captured
+
+      if (formContent) {
+        // Convert HTML to canvas (if needed for complex content)
+        doc.html(formContent, {
+          callback: (doc) => {
+            doc.save('vehicle-condition-report.pdf'); // Download the PDF with a name
+          },
+          x: 10,
+          y: 10
+        });
+      }
+    }
+
+    // Method to print the form
+    printReport() {
+      const formContent = document.getElementById('formContent'); // Get the form content to be printed
+      if (formContent) {
+        const printWindow = window.open('', '_blank');
+        printWindow?.document.write(formContent.innerHTML);
+        printWindow?.document.close();
+        printWindow?.print(); // Open the print dialog
+      }
+    }
 
 
 
