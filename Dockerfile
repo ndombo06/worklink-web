@@ -8,7 +8,7 @@ COPY package.json package-lock.json ./
 RUN npm install
 
 COPY . .
-COPY /src/environments/environment_kalink.ts.copy /src/environments/environment.ts
+COPY ./src/environments/environment_kalink.ts.copy ./src/environments/environment.ts
 
 RUN npm run build
 
