@@ -137,57 +137,146 @@
     <div class="bg-primary text-white p-2">
       <strong>Handover condition</strong>
     </div>
+    <br>
+    <br>
 
     <!-- Fuel Slider Section -->
-    <div class="mt-3 d-flex justify-content-between align-items-center">
-      <!-- Fuel Level Label -->
-      <div class="text-muted">Fuel level</div>
 
-      <!-- Slider -->
-      <div class="d-flex flex-column align-items-center">
-        <mat-slider
-        min="0"
-        max="4"
-        step="1"
-        [(ngModel)]="fuelLevel"
-        color="primary"
-        class="w-100"
-      ></mat-slider>
+    <div class="row">
+      <div class="col">
+        <div class="">
+          <!-- Fuel Level Label -->
+          <div class="text-muted">Fuel level</div>
+          <!-- Slider -->
+          <div class="d-flex flex-column align-items-center">
+            <mat-slider
+            min="0"
+            max="4"
+            step="1"
+            [(ngModel)]="fuelLevelOut"
+            color="primary"
+            class="w-100"
+          ></mat-slider>
 
-        <div class="d-flex justify-content-between w-100 slider-labels">
-          <span class="text-danger">E</span>
-          <span>1/4</span>
-          <span>1/2</span>
-          <span>3/2</span>
-          <span class="text-success">F</span>
+            <div class="d-flex justify-content-between w-100 slider-labels">
+              <span class="text-danger">E</span>
+              <span>1/4</span>
+              <span>1/2</span>
+              <span>3/2</span>
+              <span class="text-success">F</span>
+            </div>
+            <small class="text-secondary">Move slider</small>
+          </div>
+
+          <!-- Fuel Type -->
+          <div>
+            <span class="text-muted">Fuel Type: </span>
+            <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
+          </div>
         </div>
-        <small class="text-secondary">Move slider</small>
       </div>
 
-      <!-- Fuel Type -->
-      <div>
-        <span class="text-muted">Fuel Type: </span>
-        <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
+      <div class="col">
+        <div class="">
+          <!-- Fuel Level Label -->
+          <div class="text-muted">Fuel level</div>
+          <!-- Slider -->
+          <div class="d-flex flex-column align-items-center">
+            <mat-slider
+            min="0"
+            max="4"
+            step="1"
+            [(ngModel)]="fuelLevelIn"
+            color="primary"
+            class="w-100"
+          ></mat-slider>
+
+            <div class="d-flex justify-content-between w-100 slider-labels">
+              <span class="text-danger">E</span>
+              <span>1/4</span>
+              <span>1/2</span>
+              <span>3/2</span>
+              <span class="text-success">F</span>
+            </div>
+            <small class="text-secondary">Move slider</small>
+          </div>
+
+          <!-- Fuel Type -->
+          <div>
+            <span class="text-muted">Fuel Type: </span>
+            <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
+          </div>
+        </div>
       </div>
+
     </div>
   </div>
 
-  <div class="container mt-4">
+  <br>
+  <br>
+
+  <div class="">
     <!-- Mileage Input Section -->
-    <div class="row align-items-center mb-3">
-      <div class="col-md-3">
+    <div class="row">
+      <div class="col">
         <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
         <input
-         type="number"
+        type="number"
         [(ngModel)]="mileageOut"
         class="form-control"
         placeholder="Enter mileage"
         />
       </div>
-      <div class="col-md-9 d-flex align-items-center">
-        <span class="text-muted ms-2">
-          &#9432; The hirer is responsible for all fuel used once leaving our branch
-        </span>
+      <div class="col">
+        <label for="mileageOut" class="form-label fw-light text-muted">Mileage In</label>
+        <input
+        type="number"
+        [(ngModel)]="mileageOut"
+        class="form-control"
+        placeholder="Enter mileage"
+        />
+      </div>
+    </div>
+    <br>
+
+    <div class="col-md-9 d-flex align-items-center">
+      <span class="text-muted ms-2">
+        &#9432; The hirer is responsible for all fuel used once leaving our branch
+      </span>
+    </div>
+
+    <br>
+
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">Damage Information</div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Area</th>
+              <th>Description</th>
+              <th>Charge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>#123 - Diamond Cut/polished Alloy</td>
+              <td>Scratch/Scuff >2mm deep >20mm wide</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>#084 - Mirror Housing</td>
+              <td>Scratch/Scuff 25mm-75mm Paint Damage</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>#152 - Bonnet</td>
+              <td>Scratch/Scuff 40 - 75mm</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -282,23 +371,22 @@
                   <th>#</th>
                   <th>Area</th>
                   <th>Description</th>
+                  <th>Charge</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>#123 - Diamond Cut/polished Alloy</td>
-                  <td>Scratch/Scuff >2mm deep >20mm wide</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>#084 - Mirror Housing</td>
-                  <td>Scratch/Scuff 25mm-75mm Paint Damage</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>#152 - Bonnet</td>
-                  <td>Scratch/Scuff 40 - 75mm</td>
+                <tr *ngFor="let item of damageItems; let i = index">
+                  <td>{{i + 1}}</td>
+                  <td>{{item.area}}</td>
+                  <td>{{item.description}}</td>
+                  <td>
+                    <input
+                      type="number"
+                      [(ngModel)]="item.charge"
+                      class="form-control"
+                      placeholder="Enter charge"
+                    />
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -310,7 +398,6 @@
 
     </div>
 
-    <!-- Damage Information Section -->
 
 
     <!-- Signature Section -->
@@ -329,6 +416,12 @@
           <div class="border border-dark rounded p-3"></div>
         </div>
       </div>
+      <div class="form-group">
+        <label for="staffMember" class="form-label fw-bold">Staff Member:</label>
+        <!-- <p>{{ staffMember }}</p> -- Display staff member's name (fetched from backend)  -->
+      </div>
+
+
       <div class="row mt-2">
         <div class="col-md-12">
           <p>
@@ -348,8 +441,13 @@
     </div>
 
     <!-- Dispatch Button -->
-    <div class="text-center mb-2">
+    <div class="text-center mb-2" *ngIf=" log.status === 'BOOKED' ">
       <button class="btn btn-primary" (click)="submitForm()">Dispatch</button>
+    </div>
+
+    <!-- Dispatch Button -->
+    <div *ngIf="log.status === 'WAITINGAUTH' " class="text-center mb-2">
+      <button class="btn btn-primary" (click)="submitForm()">Complete Booking</button>
     </div>
 
     <!-- Dev Note -->

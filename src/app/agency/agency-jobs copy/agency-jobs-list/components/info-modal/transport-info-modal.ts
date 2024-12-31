@@ -43,7 +43,8 @@ export class TransportInfoModalComponent implements OnInit {
   //Handover fields
 
   // Bind the form data
-  fuelLevel: number = 1; // Default value at 1/4
+  fuelLevelOut: number = 1; // Default value at 1/4
+  fuelLevelIn: number = 1; // Default value at 1/4
   mileageOut: number;
   checkoutItems = {
     babySitter: false,
@@ -98,7 +99,7 @@ export class TransportInfoModalComponent implements OnInit {
     const formData = {
       checkoutItems: this.getCheckoutItems(),
       damageImage: this.damageImage,
-      fuelOut: this.fuelLevel,
+      fuelOut: this.fuelLevelOut,
       id: this.log.id,  // Assuming a static ID or it can be dynamic
       mileageOut:this.mileageOut
     };
@@ -137,7 +138,7 @@ export class TransportInfoModalComponent implements OnInit {
 
   // Method to refresh the form data
   refresh() {
-    this.fuelLevel = 1; // Reset fuel level slider
+    this.fuelLevelOut = 1; // Reset fuel level slider
     this.mileageOut = 0; // Reset mileage input
     this.checkoutItems = {
       babySitter: false,
@@ -148,11 +149,18 @@ export class TransportInfoModalComponent implements OnInit {
     this.damageImage = ''; // Reset damage image URL
   }
 
+  damageItems = [
+    { area: '#123 - Diamond Cut/polished Alloy', description: 'Scratch/Scuff >2mm deep >20mm wide', charge: 0 },
+    { area: '#084 - Mirror Housing', description: 'Scratch/Scuff 25mm-75mm Paint Damage', charge: 0 },
+    { area: '#152 - Bonnet', description: 'Scratch/Scuff 40 - 75mm', charge: 0 }
+  ];
+
+
 
   getFuelGradient() {
     // Gradual colors from Red to Green based on the fuel level
     const colors = ['#FF0000', '#FF7F00', '#FFFF00', '#ADFF2F', '#00FF00'];
-    const index = Math.min(this.fuelLevel, colors.length - 1);
+    const index = Math.min(this.fuelLevelOut, colors.length - 1);
     return `linear-gradient(to right, ${colors.slice(0, index + 1).join(', ')})`;
   }
 
