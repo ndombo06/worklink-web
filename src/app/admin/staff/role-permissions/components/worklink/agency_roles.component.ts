@@ -12,9 +12,10 @@ import { environment } from 'src/environments/environment';
 import { UsersService } from 'src/app/shared/services/users.service';
 
 @Component({
-  selector: 'app-worklink',
-  templateUrl: './roles.component.html',
-  styleUrls: ['./roles.component.css']
+    selector: 'app-worklink',
+    templateUrl: './roles.component.html',
+    styleUrls: ['./roles.component.css'],
+    standalone: false
 })
 
 export class AgencyRolesComponent implements OnInit {

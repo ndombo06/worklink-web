@@ -10,9 +10,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-agency-jobs-list',
-  templateUrl: './agency-logs-list.component.html',
-  styleUrls: ['./agency-logs-list.component.css']
+    selector: 'app-agency-jobs-list',
+    templateUrl: './agency-logs-list.component.html',
+    styleUrls: ['./agency-logs-list.component.css'],
+    standalone: false
 })
 export class AgencyLogsListComponent implements OnInit {
   agencyFilter  : string= "";

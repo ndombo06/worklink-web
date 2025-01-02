@@ -6,9 +6,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
-  selector: 'app-queried-shifts',
-  templateUrl: './queried-shifts.component.html',
-  styleUrls: ['./queried-shifts.component.css']
+    selector: 'app-queried-shifts',
+    templateUrl: './queried-shifts.component.html',
+    styleUrls: ['./queried-shifts.component.css'],
+    standalone: false
 })
 export class QueriedShiftsComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

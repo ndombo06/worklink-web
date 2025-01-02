@@ -11,9 +11,10 @@ import { StatisticsService } from 'src/app/shared/services/statistics.service';
 
 
 @Component({
-  selector: 'app-shifts-list',
-  templateUrl: './shifts-list.component.html',
-  styleUrls: ['./shifts-list.component.css']
+    selector: 'app-shifts-list',
+    templateUrl: './shifts-list.component.html',
+    styleUrls: ['./shifts-list.component.css'],
+    standalone: false
 })
 export class ShiftsListComponent implements OnInit {
 

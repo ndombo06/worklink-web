@@ -7,8 +7,9 @@ import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'team-leader-login',
-  templateUrl: './team-leader-login.component.html',
+    selector: 'team-leader-login',
+    templateUrl: './team-leader-login.component.html',
+    standalone: false
 })
 export class TeamLeaderLogin implements OnInit {
 

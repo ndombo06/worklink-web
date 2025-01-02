@@ -6,9 +6,10 @@ import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-clients-services',
-  templateUrl: './clients-services.component.html',
-  styleUrls: ['./clients-services.component.css']
+    selector: 'app-clients-services',
+    templateUrl: './clients-services.component.html',
+    styleUrls: ['./clients-services.component.css'],
+    standalone: false
 })
 export class ClientsServicesComponent implements OnInit {
 

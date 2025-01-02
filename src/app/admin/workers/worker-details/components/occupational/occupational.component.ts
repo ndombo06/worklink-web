@@ -9,9 +9,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-occupational',
-  templateUrl: './occupational.component.html',
-  styleUrls: ['./occupational.component.css']
+    selector: 'app-occupational',
+    templateUrl: './occupational.component.html',
+    styleUrls: ['./occupational.component.css'],
+    standalone: false
 })
 export class OccupationalComponent implements OnInit {
   worker: any;

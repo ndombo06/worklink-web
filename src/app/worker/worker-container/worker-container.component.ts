@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 declare var $: any;
 
 @Component({
-  selector: 'app-worker-container',
-  templateUrl: './worker-container.component.html',
-  styleUrls: ['./worker-container.component.css']
+    selector: 'app-worker-container',
+    templateUrl: './worker-container.component.html',
+    styleUrls: ['./worker-container.component.css'],
+    standalone: false
 })
 export class WorkerContainerComponent implements OnInit {
 

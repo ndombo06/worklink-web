@@ -13,9 +13,10 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-leader-entry',
-  templateUrl: './leader-entry.component.html',
-  styleUrls: ['./leader-entry.css']
+    selector: 'app-leader-entry',
+    templateUrl: './leader-entry.component.html',
+    styleUrls: ['./leader-entry.css'],
+    standalone: false
 })
 export class LeaderEntryComponent implements OnInit {
 

@@ -10,9 +10,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-agency-training-bill',
-  templateUrl: './agency-training-bill.component.html',
-  styleUrls: ['./agency-training-bill.component.css']
+    selector: 'app-agency-training-bill',
+    templateUrl: './agency-training-bill.component.html',
+    styleUrls: ['./agency-training-bill.component.css'],
+    standalone: false
 })
 export class AgencyTrainingBillComponent implements OnInit {
 

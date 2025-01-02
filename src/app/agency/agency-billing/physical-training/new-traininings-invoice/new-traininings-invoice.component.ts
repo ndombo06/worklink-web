@@ -16,9 +16,10 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-new-traininings-invoice',
-  templateUrl: './new-traininings-invoice.component.html',
-  styleUrls: ['./new-traininings-invoice.component.css'],
+    selector: 'app-new-traininings-invoice',
+    templateUrl: './new-traininings-invoice.component.html',
+    styleUrls: ['./new-traininings-invoice.component.css'],
+    standalone: false
 })
 export class NewTrainingsInvoice implements OnInit {
 

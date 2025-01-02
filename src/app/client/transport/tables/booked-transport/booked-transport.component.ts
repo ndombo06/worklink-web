@@ -8,9 +8,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 //import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
-  selector: 'app-booked-transport',
-  templateUrl: './booked-shifts.component.html',
-  styleUrls: ['./booked-transport.component.css']
+    selector: 'app-booked-transport',
+    templateUrl: './booked-shifts.component.html',
+    styleUrls: ['./booked-transport.component.css'],
+    standalone: false
 })
 export class BookedTransportComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { resourceLimits } from 'worker_threads';
 
 @Pipe({
-  name: 'ratesFilter'
+    name: 'ratesFilter',
+    standalone: false
 })
 export class ClientRatesFilterPipe implements PipeTransform {
 

@@ -9,9 +9,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-application',
-  templateUrl: './application.component.html',
-  styleUrls: ['./application.component.css']
+    selector: 'app-application',
+    templateUrl: './application.component.html',
+    styleUrls: ['./application.component.css'],
+    standalone: false
 })
 export class ApplicationComponent implements OnInit {
   countries: { name: string; code: string; }[];

@@ -30,9 +30,10 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 declare var $: any;
 
 @Component({
-  selector: 'dialog-overview-example-dialog',
-  styleUrls: ['../applicant-list.component.css'],
-  templateUrl: 'applicant-list-dialog.component.html',
+    selector: 'dialog-overview-example-dialog',
+    styleUrls: ['../applicant-list.component.css'],
+    templateUrl: 'applicant-list-dialog.component.html',
+    standalone: false
 })
 export class ApplicantListDialog {
   animal: string;

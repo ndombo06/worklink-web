@@ -40,10 +40,11 @@ export interface allWorkers {
 }
 
 @Component({
-  selector: 'app-workers-list',
-  templateUrl: './applicant-list.component.html',
-  styleUrls: ['./applicant-list.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-workers-list',
+    templateUrl: './applicant-list.component.html',
+    styleUrls: ['./applicant-list.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class ApplicantListComponent implements OnInit {
 

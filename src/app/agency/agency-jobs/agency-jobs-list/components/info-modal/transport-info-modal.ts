@@ -14,9 +14,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'transport-info-modal',
-  templateUrl: './transport-info-modal.html',
-  styleUrls: ['./transport-info-modal.css']
+    selector: 'transport-info-modal',
+    templateUrl: './transport-info-modal.html',
+    styleUrls: ['./transport-info-modal.css'],
+    standalone: false
 })
 export class TransportInfoModalComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;

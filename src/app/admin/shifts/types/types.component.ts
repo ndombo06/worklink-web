@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
-  selector: 'app-types',
-  templateUrl: './types.component.html',
-  styleUrls: ['./types.component.css']
+    selector: 'app-types',
+    templateUrl: './types.component.html',
+    styleUrls: ['./types.component.css'],
+    standalone: false
 })
 export class TypesComponent implements OnInit {
 

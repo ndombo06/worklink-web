@@ -12,9 +12,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-invoice',
-  templateUrl: './invoice.component.html',
-  styleUrls: ['./invoice.component.css']
+    selector: 'app-invoice',
+    templateUrl: './invoice.component.html',
+    styleUrls: ['./invoice.component.css'],
+    standalone: false
 })
 export class InvoiceComponent implements OnInit {
 

@@ -10,9 +10,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-assignment-rates',
-  templateUrl: './assignment-rates.component.html',
-  styleUrls: ['./assignment-rates.component.css']
+    selector: 'app-assignment-rates',
+    templateUrl: './assignment-rates.component.html',
+    styleUrls: ['./assignment-rates.component.css'],
+    standalone: false
 })
 export class AssignmentRatesComponent implements OnInit {
 

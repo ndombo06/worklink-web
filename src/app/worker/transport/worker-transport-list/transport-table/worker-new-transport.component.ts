@@ -11,9 +11,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { LogService } from 'src/app/shared/services/log.service';
 
 @Component({
-  selector: 'app-worker-new-transport',
-  templateUrl: './worker-new-transport.component.html',
-  styleUrls: ['./worker-new-transport.component.css']
+    selector: 'app-worker-new-transport',
+    templateUrl: './worker-new-transport.component.html',
+    styleUrls: ['./worker-new-transport.component.css'],
+    standalone: false
 })
 export class NewTransportComponent implements OnChanges {
 

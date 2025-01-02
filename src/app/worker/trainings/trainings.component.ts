@@ -13,9 +13,10 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-trainings',
-  templateUrl: './trainings.component.html',
-  styleUrls: ['./trainings.component.css']
+    selector: 'app-trainings',
+    templateUrl: './trainings.component.html',
+    styleUrls: ['./trainings.component.css'],
+    standalone: false
 })
 
 export class TrainingsComponent implements OnInit {

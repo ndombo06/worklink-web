@@ -12,9 +12,10 @@ import { environment } from 'src/environments/environment';
 import { FormsService } from 'src/app/shared/services/forms.service';
 
 @Component({
-  selector: 'app-worker-agency',
-  templateUrl: './worker-agency.component.html',
-  styleUrls: ['./worker-agency.component.css']
+    selector: 'app-worker-agency',
+    templateUrl: './worker-agency.component.html',
+    styleUrls: ['./worker-agency.component.css'],
+    standalone: false
 })
 
 export class WorkerAgencyComponent implements OnInit {

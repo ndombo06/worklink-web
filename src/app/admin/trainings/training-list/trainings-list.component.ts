@@ -8,9 +8,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TrainingService } from 'src/app/shared/services/training.service';
 
 @Component({
-  selector: 'app-trainings-list',
-  templateUrl: './trainings-list.component.html',
-  styleUrls: ['./trainings-list.component.css']
+    selector: 'app-trainings-list',
+    templateUrl: './trainings-list.component.html',
+    styleUrls: ['./trainings-list.component.css'],
+    standalone: false
 })
 export class TrainingsListComponent implements OnInit {
 

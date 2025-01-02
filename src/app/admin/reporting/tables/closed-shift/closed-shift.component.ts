@@ -10,9 +10,10 @@ import { ClientService } from 'src/app/shared/services/client.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
-  selector: 'app-closed-shift',
-  templateUrl: './closed-shift.component.html',
-  styleUrls: ['./closed-shift.component.css']
+    selector: 'app-closed-shift',
+    templateUrl: './closed-shift.component.html',
+    styleUrls: ['./closed-shift.component.css'],
+    standalone: false
 })
 export class ClosedShiftComponent implements OnInit {
   //@Input('startDateFilter') startDateFilter = '';

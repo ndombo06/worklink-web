@@ -4,9 +4,10 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { throwError } from 'rxjs';
 @Component({
-  selector: 'app-add-new-inventory',
-  templateUrl: './add-new-inventory.component.html',
-  styleUrls: ['./add-new-inventory.component.css']
+    selector: 'app-add-new-inventory',
+    templateUrl: './add-new-inventory.component.html',
+    styleUrls: ['./add-new-inventory.component.css'],
+    standalone: false
 })
 export class AddNewInventoryComponent {
   

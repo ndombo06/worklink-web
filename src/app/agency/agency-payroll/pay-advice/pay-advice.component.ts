@@ -9,9 +9,10 @@ import { WorkerService } from '../../../shared/services/worker.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
 
 @Component({
-  selector: 'app-pay-advice',
-  templateUrl: './pay-advice.component.html',
-  styleUrls: ['./pay-advice.component.css']
+    selector: 'app-pay-advice',
+    templateUrl: './pay-advice.component.html',
+    styleUrls: ['./pay-advice.component.css'],
+    standalone: false
 })
 export class PayAdviceComponent implements OnInit {
 

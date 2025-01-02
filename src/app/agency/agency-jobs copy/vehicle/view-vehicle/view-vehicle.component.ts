@@ -9,8 +9,9 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 
 @Component({
-  selector: 'app-view-vehicle',
-  templateUrl: './view-vehicle.component.html'
+    selector: 'app-view-vehicle',
+    templateUrl: './view-vehicle.component.html',
+    standalone: false
 })
 export class ViewVehicleComponent implements OnInit {
 

@@ -6,9 +6,10 @@ import { UsersService } from 'src/app/shared/services/users.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-save-password',
-  templateUrl: './save-password.component.html',
-  styleUrls: ['./save-password.component.css']
+    selector: 'app-save-password',
+    templateUrl: './save-password.component.html',
+    styleUrls: ['./save-password.component.css'],
+    standalone: false
 })
 export class SavePasswordComponent implements OnInit {
 

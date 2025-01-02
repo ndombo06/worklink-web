@@ -15,9 +15,10 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 
 
 @Component({
-  selector: 'edit-worker-training-modal',
-  templateUrl: './edit-worker-training-modal.component.html',
-  styleUrls: ['./edit-worker-training-modal.component.css']
+    selector: 'edit-worker-training-modal',
+    templateUrl: './edit-worker-training-modal.component.html',
+    styleUrls: ['./edit-worker-training-modal.component.css'],
+    standalone: false
 })
 
 export class EditWorkerTrainingModalComponent implements OnInit {

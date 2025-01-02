@@ -20,10 +20,11 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-new-training',
-  templateUrl: './new-training.component.html',
-  styleUrls: ['./new-training.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-new-training',
+    templateUrl: './new-training.component.html',
+    styleUrls: ['./new-training.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class NewTrainingComponent implements OnInit {
 

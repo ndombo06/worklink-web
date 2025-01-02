@@ -9,9 +9,10 @@ import { TrainingService } from 'src/app/shared/services/training.service';
 import { format } from 'path';
 
 @Component({
-  selector: 'app-compliances',
-  templateUrl: './compliance.component.html',
-  styleUrls: ['./compliance.component.css']
+    selector: 'app-compliances',
+    templateUrl: './compliance.component.html',
+    styleUrls: ['./compliance.component.css'],
+    standalone: false
 })
 export class CompliancesComponent implements OnInit {
   selectedTab: any = 'compliances';

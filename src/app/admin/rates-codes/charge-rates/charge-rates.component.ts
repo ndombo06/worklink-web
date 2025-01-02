@@ -11,9 +11,10 @@ import { ClientService } from 'src/app/shared/services/client.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-charge-rates',
-  templateUrl: './charge-rates.component.html',
-  styleUrls: ['./charge-rates.component.css']
+    selector: 'app-charge-rates',
+    templateUrl: './charge-rates.component.html',
+    styleUrls: ['./charge-rates.component.css'],
+    standalone: false
 })
 export class ChargeRatesComponent implements OnInit {
 

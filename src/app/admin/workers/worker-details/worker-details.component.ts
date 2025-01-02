@@ -16,9 +16,10 @@ import { HttpResponse } from '@angular/common/http';
 import { FileService } from 'src/app/shared/services/file.service';
 
 @Component({
-  selector: 'app-worker-details',
-  templateUrl: './worker-details.component.html',
-  styleUrls: ['./worker-details.component.css']
+    selector: 'app-worker-details',
+    templateUrl: './worker-details.component.html',
+    styleUrls: ['./worker-details.component.css'],
+    standalone: false
 })
 
 export class WorkerDetailsComponent implements OnInit {

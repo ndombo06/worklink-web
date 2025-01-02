@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
 
 @Component({
-  selector: 'app-client-users',
-  templateUrl: './client-users.component.html',
-  styleUrls: ['./client-users.component.css']
+    selector: 'app-client-users',
+    templateUrl: './client-users.component.html',
+    styleUrls: ['./client-users.component.css'],
+    standalone: false
 })
 export class ClientUsersComponent implements OnInit {
 

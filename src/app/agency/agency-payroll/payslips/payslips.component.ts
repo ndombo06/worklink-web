@@ -13,9 +13,10 @@ import { error } from 'console';
 
 
 @Component({
-  selector: 'app-payslips',
-  templateUrl: './payslips.component.html',
-  styleUrls: ['./payslips.component.css']
+    selector: 'app-payslips',
+    templateUrl: './payslips.component.html',
+    styleUrls: ['./payslips.component.css'],
+    standalone: false
 })
 export class PayslipsComponent implements OnInit {
 

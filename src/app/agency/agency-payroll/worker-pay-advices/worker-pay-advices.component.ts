@@ -11,9 +11,10 @@ import * as fileSaver from 'file-saver';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-worker-pay-advices',
-  templateUrl: './worker-pay-advices.component.html',
-  styleUrls: ['./worker-pay-advices.component.css']
+    selector: 'app-worker-pay-advices',
+    templateUrl: './worker-pay-advices.component.html',
+    styleUrls: ['./worker-pay-advices.component.css'],
+    standalone: false
 })
 export class WorkerPayAdvicesComponent implements OnInit {
 

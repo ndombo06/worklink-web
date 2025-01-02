@@ -8,9 +8,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-awaiting-transport',
-  templateUrl: './awaiting-transport.component.html',
-  styleUrls: ['./awaiting-transport.component.css'],
+    selector: 'app-awaiting-transport',
+    templateUrl: './awaiting-transport.component.html',
+    styleUrls: ['./awaiting-transport.component.css'],
+    standalone: false
 })
 export class AwaitingTransportComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

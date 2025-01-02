@@ -14,10 +14,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-view-transport-tab',
-  templateUrl: './view-transport-tab.component.html',
-  styleUrls: ['./view-transport-tab.component.css']
-
+    selector: 'app-view-transport-tab',
+    templateUrl: './view-transport-tab.component.html',
+    styleUrls: ['./view-transport-tab.component.css'],
+    standalone: false
 })
 export class ViewTransportTabComponent implements OnChanges {
   @Input('form') form:UntypedFormGroup;

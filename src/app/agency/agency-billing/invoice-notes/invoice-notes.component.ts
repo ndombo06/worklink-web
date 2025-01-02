@@ -12,9 +12,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-invoice-notes',
-  templateUrl: './invoice-notes.component.html',
-  styleUrls: ['./invoice-notes.component.css']
+    selector: 'app-invoice-notes',
+    templateUrl: './invoice-notes.component.html',
+    styleUrls: ['./invoice-notes.component.css'],
+    standalone: false
 })
 export class InvoiceNotesComponent implements OnInit {
 

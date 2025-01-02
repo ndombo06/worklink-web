@@ -6,9 +6,10 @@ import { OthersService } from 'src/app/shared/services/others.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-vat-rate',
-  templateUrl: './vat-rate.component.html',
-  styleUrls: ['./vat-rate.component.css']
+    selector: 'app-vat-rate',
+    templateUrl: './vat-rate.component.html',
+    styleUrls: ['./vat-rate.component.css'],
+    standalone: false
 })
 export class VatRateComponent implements OnInit {
 

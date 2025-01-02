@@ -6,9 +6,10 @@ import { TrainingService } from './../../../../shared/services/training.service'
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-authorized-trainings',
-  templateUrl: './authorized-trainings.component.html',
-  styleUrls: ['./authorized-trainings.component.css']
+    selector: 'app-authorized-trainings',
+    templateUrl: './authorized-trainings.component.html',
+    styleUrls: ['./authorized-trainings.component.css'],
+    standalone: false
 })
 export class AuthorizedTrainingsComponent implements OnInit {
 

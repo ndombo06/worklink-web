@@ -7,9 +7,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-applied-shifts',
-  templateUrl: './applied-shifts.component.html',
-  styleUrls: ['./applied-shifts.component.css']
+    selector: 'app-applied-shifts',
+    templateUrl: './applied-shifts.component.html',
+    styleUrls: ['./applied-shifts.component.css'],
+    standalone: false
 })
 export class AppliedShiftsComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

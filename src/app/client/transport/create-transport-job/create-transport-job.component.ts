@@ -14,9 +14,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { WorkerService } from '../../../shared/services/worker.service';
 
 @Component({
-  selector: 'app-create-transport-job',
-  templateUrl: './create-transport-job.component.html',
-  styleUrls: ['./create-transport-job.component.css']
+    selector: 'app-create-transport-job',
+    templateUrl: './create-transport-job.component.html',
+    styleUrls: ['./create-transport-job.component.css'],
+    standalone: false
 })
 export class CreateTransportJobComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;

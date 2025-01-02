@@ -9,9 +9,10 @@ import { UsersService } from 'src/app/shared/services/users.service';
 import { environment } from 'src/environments/environment';
 declare var $: any;
 @Component({
-  selector: 'app-agencies',
-  templateUrl: '../worklink/roles.component.html',
-  styleUrls: ['../worklink/roles.component.css']
+    selector: 'app-agencies',
+    templateUrl: '../worklink/roles.component.html',
+    styleUrls: ['../worklink/roles.component.css'],
+    standalone: false
 })
 export class AdminRolesComponent implements OnInit {
 

@@ -11,9 +11,10 @@ import * as fileSaver from 'file-saver';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-pay-slips',
-  templateUrl: './pay-slips.component.html',
-  styleUrls: ['./pay-slips.component.css']
+    selector: 'app-pay-slips',
+    templateUrl: './pay-slips.component.html',
+    styleUrls: ['./pay-slips.component.css'],
+    standalone: false
 })
 
 export class PaySlipsComponent implements OnInit {

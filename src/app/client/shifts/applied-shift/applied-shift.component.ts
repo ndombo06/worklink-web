@@ -10,9 +10,10 @@ declare var $: any;
 
 
 @Component({
-  selector: 'app-applied-shift',
-  templateUrl: './applied-shift.component.html',
-  styleUrls: ['./applied-shift.component.css']
+    selector: 'app-applied-shift',
+    templateUrl: './applied-shift.component.html',
+    styleUrls: ['./applied-shift.component.css'],
+    standalone: false
 })
 export class AppliedShiftComponent implements OnInit {
 

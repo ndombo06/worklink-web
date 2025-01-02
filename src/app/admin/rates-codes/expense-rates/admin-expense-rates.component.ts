@@ -8,9 +8,10 @@ import { concat } from 'rxjs';
 import { timeStamp } from 'console';
 
 @Component({
-  selector: 'admin-app-expense-rates',
-  templateUrl: './admin-expense-rates.component.html',
-  styleUrls: ['./admin-expense-rates.component.css']
+    selector: 'admin-app-expense-rates',
+    templateUrl: './admin-expense-rates.component.html',
+    styleUrls: ['./admin-expense-rates.component.css'],
+    standalone: false
 })
 export class AdminExpenseRatesComponent implements OnInit {
 

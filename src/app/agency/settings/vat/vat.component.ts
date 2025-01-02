@@ -6,9 +6,10 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'app-vat',
-  templateUrl: './vat.component.html',
-  styleUrls: ['./vat.component.css']
+    selector: 'app-vat',
+    templateUrl: './vat.component.html',
+    styleUrls: ['./vat.component.css'],
+    standalone: false
 })
 export class VatComponent implements OnInit {
 

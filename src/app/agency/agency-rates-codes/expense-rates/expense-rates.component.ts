@@ -8,9 +8,10 @@ import { concat } from 'rxjs';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-expense-rates',
-  templateUrl: './expense-rates.component.html',
-  styleUrls: ['./expense-rates.component.css']
+    selector: 'app-expense-rates',
+    templateUrl: './expense-rates.component.html',
+    styleUrls: ['./expense-rates.component.css'],
+    standalone: false
 })
 export class ExpenseRatesComponent implements OnInit {
 

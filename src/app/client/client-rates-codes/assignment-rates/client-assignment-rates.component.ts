@@ -11,9 +11,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-client-assignment-rates',
-  templateUrl: './client-assignment-rates.component.html',
-  styleUrls: ['./client-assignment-rates.component.css']
+    selector: 'app-client-assignment-rates',
+    templateUrl: './client-assignment-rates.component.html',
+    styleUrls: ['./client-assignment-rates.component.css'],
+    standalone: false
 })
 export class ClientAssignmentRatesComponent implements OnInit {
 

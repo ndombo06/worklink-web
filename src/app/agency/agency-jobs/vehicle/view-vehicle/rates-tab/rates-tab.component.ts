@@ -16,8 +16,9 @@ import { environment } from 'src/environments/environment';
   @Component({
     selector: 'app-rates-tab',
     templateUrl: './rates-tab.component.html',
-    styleUrls: ['./rates-tab.component.css']
-  })
+    styleUrls: ['./rates-tab.component.css'],
+    standalone: false
+})
 
 
 

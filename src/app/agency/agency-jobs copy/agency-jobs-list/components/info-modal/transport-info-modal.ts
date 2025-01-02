@@ -17,9 +17,10 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'transport-info-modal',
-  templateUrl: './transport-info-modal.html',
-  styleUrls: ['./transport-info-modal.css']
+    selector: 'transport-info-modal',
+    templateUrl: './transport-info-modal.html',
+    styleUrls: ['./transport-info-modal.css'],
+    standalone: false
 })
 export class TransportInfoModalComponent implements OnInit {
   @Input('teamLeaderView') teamLeaderView = false ;

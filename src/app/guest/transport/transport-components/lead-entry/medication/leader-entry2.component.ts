@@ -8,9 +8,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-leader-entry3',
-  templateUrl: './leader-entry2.component.html',
-  styleUrls: ['../leader-entry.css']
+    selector: 'app-leader-entry3',
+    templateUrl: './leader-entry2.component.html',
+    styleUrls: ['../leader-entry.css'],
+    standalone: false
 })
 export class LeaderEntry2Component implements OnChanges {
   @Input('form') form:UntypedFormGroup;

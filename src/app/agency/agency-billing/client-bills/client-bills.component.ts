@@ -10,9 +10,10 @@ import * as fileSaver from 'file-saver';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-client-bills',
-  templateUrl: './client-bills.component.html',
-  styleUrls: ['./client-bills.component.css']
+    selector: 'app-client-bills',
+    templateUrl: './client-bills.component.html',
+    styleUrls: ['./client-bills.component.css'],
+    standalone: false
 })
 export class ClientBillsComponent implements OnInit {
 

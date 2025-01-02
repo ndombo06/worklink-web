@@ -5,9 +5,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-agency-billing',
-  templateUrl: './agency-billing.component.html',
-  styleUrls: ['./agency-billing.component.css']
+    selector: 'app-agency-billing',
+    templateUrl: './agency-billing.component.html',
+    styleUrls: ['./agency-billing.component.css'],
+    standalone: false
 })
 export class AgencyBillingComponent implements OnInit {
 

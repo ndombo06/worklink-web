@@ -7,9 +7,10 @@ import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-assignment-codes',
-  templateUrl: './assignment-codes.component.html',
-  styleUrls: ['./assignment-codes.component.css']
+    selector: 'app-assignment-codes',
+    templateUrl: './assignment-codes.component.html',
+    styleUrls: ['./assignment-codes.component.css'],
+    standalone: false
 })
 export class AssignmentCodesComponent implements OnInit {
 

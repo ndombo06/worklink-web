@@ -9,9 +9,10 @@ import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'training-and-qualifications',
-  templateUrl: './training-and-qualifications.component.html',
-  styleUrls: ['./training-and-qualifications.component.css']
+    selector: 'training-and-qualifications',
+    templateUrl: './training-and-qualifications.component.html',
+    styleUrls: ['./training-and-qualifications.component.css'],
+    standalone: false
 })
 export class TrainingAndQualificationsComponent implements OnInit {
   selectedTab: any = 'training';

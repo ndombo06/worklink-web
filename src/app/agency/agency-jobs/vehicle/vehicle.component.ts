@@ -14,9 +14,10 @@ declare var $: any;
 declare var $: any;
 
 @Component({
-  selector: 'app-vehicle',
-  templateUrl: './vehicle.component.html',
-  styleUrls: ['./vehicle.component.css'],
+    selector: 'app-vehicle',
+    templateUrl: './vehicle.component.html',
+    styleUrls: ['./vehicle.component.css'],
+    standalone: false
 })
 export class VehicleComponent implements OnInit {
 

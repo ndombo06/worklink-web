@@ -9,8 +9,9 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 
 @Component({
-  selector: 'app-log-transport-tab1',
-  templateUrl: './log-transport-job1.component.html'
+    selector: 'app-log-transport-tab1',
+    templateUrl: './log-transport-job1.component.html',
+    standalone: false
 })
 export class LogTransportJob1Component implements OnInit {
 

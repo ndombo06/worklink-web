@@ -11,9 +11,10 @@ import { FileService } from 'src/app/shared/services/file.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-broadcast',
-  templateUrl: './broadcast.component.html',
-  styleUrls: ['./broadcast.component.css']
+    selector: 'app-broadcast',
+    templateUrl: './broadcast.component.html',
+    styleUrls: ['./broadcast.component.css'],
+    standalone: false
 })
 export class BroadcastComponent implements OnInit {
 

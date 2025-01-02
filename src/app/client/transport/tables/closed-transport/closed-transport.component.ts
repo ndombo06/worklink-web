@@ -8,9 +8,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 
 
 @Component({
-  selector: 'app-closed-transport',
-  templateUrl: './closed-shifts.component.html',
-  styleUrls: ['./closed-transport.component.css']
+    selector: 'app-closed-transport',
+    templateUrl: './closed-shifts.component.html',
+    styleUrls: ['./closed-transport.component.css'],
+    standalone: false
 })
 export class ClosedTransportComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

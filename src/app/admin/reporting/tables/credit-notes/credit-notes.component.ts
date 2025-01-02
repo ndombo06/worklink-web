@@ -8,9 +8,10 @@ import { IfStmt } from '@angular/compiler';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-credit-notes',
-  templateUrl: './credit-notes.component.html',
-  styleUrls: ['./credit-notes.component.css']
+    selector: 'app-credit-notes',
+    templateUrl: './credit-notes.component.html',
+    styleUrls: ['./credit-notes.component.css'],
+    standalone: false
 })
 export class CreditNotesComponent implements OnInit {
 

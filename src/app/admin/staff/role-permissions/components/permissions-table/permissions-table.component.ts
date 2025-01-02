@@ -7,9 +7,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-permissions-table',
-  templateUrl: './permissions-table.component.html',
-  styleUrls: ['./permissions-table.component.css']
+    selector: 'app-permissions-table',
+    templateUrl: './permissions-table.component.html',
+    styleUrls: ['./permissions-table.component.css'],
+    standalone: false
 })
 export class PermissionsTable implements OnInit {
   @Input('role') selectedRole:any;

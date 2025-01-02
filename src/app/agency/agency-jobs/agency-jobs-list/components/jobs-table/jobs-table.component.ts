@@ -7,9 +7,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { JobService } from 'src/app/shared/services/job.service';
 
 @Component({
-  selector: 'app-jobs-table', 
-  templateUrl: './jobs-table.component.html',
-  styleUrls: ['./jobs-table.component.css']
+    selector: 'app-jobs-table',
+    templateUrl: './jobs-table.component.html',
+    styleUrls: ['./jobs-table.component.css'],
+    standalone: false
 })
 export class JobsTableComponent implements OnChanges {
   @Input('agencyFilter') agencyFilter = '';
