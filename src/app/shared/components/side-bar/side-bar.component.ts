@@ -31,6 +31,7 @@ export class SideBarComponent implements OnInit {
   agencies: any;
   public uiJobs = false;
 appName= environment.appName;
+isCarRental = environment.isCarRental;
 
   constructor(
     private toast: ToastrService,
