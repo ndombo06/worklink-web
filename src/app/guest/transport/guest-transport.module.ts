@@ -4,9 +4,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatDialogModule} from '@angular/material/dialog';
-import { MatSliderModule } from '@angular/material/slider';
+import {MatLegacyFormFieldModule as MatFormFieldModule} from '@angular/material/legacy-form-field';
+import {MatLegacyDialogModule as MatDialogModule} from '@angular/material/legacy-dialog';
+import { MatLegacySliderModule as MatSliderModule } from '@angular/material/legacy-slider';
 import { AgencyJobsModule } from 'src/app/agency/agency-jobs/jobs.module';
 
 

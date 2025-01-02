@@ -6,7 +6,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule, DatePipe } from '@angular/common';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatSliderModule } from '@angular/material/slider';
+import { MatLegacySliderModule as MatSliderModule } from '@angular/material/legacy-slider';
 import { FormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
 import { ReportFormComponent } from './agency-jobs-list/components/report-form/report-form.component';
@@ -27,7 +27,7 @@ import { VehicleTab2Component } from './vehicle/view-vehicle/document-tab/vehicl
 import { VehicleInventoryTabComponent } from './vehicle/view-vehicle/inventory-tab/vehicle-inventory-tab.component';
 import { VehicleTab4Component } from './vehicle/view-vehicle/logs-tab/view-vehicle-tab4.component';
 import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab.component';
-import { MatCheckboxModule } from '@angular/material/checkbox'; // Import MatCheckboxModule
+import { MatLegacyCheckboxModule as MatCheckboxModule } from '@angular/material/legacy-checkbox'; // Import MatCheckboxModule
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { CreateCopyTransportJobComponent } from './create-transport-job/create-transport-job.component';

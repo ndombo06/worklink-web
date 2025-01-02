@@ -4,11 +4,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatLegacyFormFieldModule as MatFormFieldModule} from '@angular/material/legacy-form-field';
 import { WorkerTransportListComponent } from './worker-transport-list/worker-transport-list.component';
 import { NewTransportComponent } from './worker-transport-list/transport-table/worker-new-transport.component';
 import { WorkerTransportRoutingModule } from './worker-transport-routing.module';
-import { MatSliderModule } from '@angular/material/slider';
+import { MatLegacySliderModule as MatSliderModule } from '@angular/material/legacy-slider';
 import { AgencyJobsModule } from 'src/app/agency/agency-jobs/jobs.module';
 import { LogTransportTabsComponent } from './log-transport-job/log-transport-job1.component';
 import { LogTransportJob2Component } from './log-transport-job/tab2/log-transport-job1.component';
