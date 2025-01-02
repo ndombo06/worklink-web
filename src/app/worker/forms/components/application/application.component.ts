@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { FileService } from 'src/app/shared/services/file.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
@@ -18,13 +18,13 @@ export class ApplicationComponent implements OnInit {
   rde2 =false;
   restriction = false;
   eHistory= [{}];
-  nHistory:[FormGroup];
+  nHistory:[UntypedFormGroup];
   education=[{}];
 
-  refsForms:[FormGroup];
-  employersForms:[FormGroup];
-  educationsForms:[FormGroup];
-  employmentsForms:[FormGroup];
+  refsForms:[UntypedFormGroup];
+  employersForms:[UntypedFormGroup];
+  educationsForms:[UntypedFormGroup];
+  employmentsForms:[UntypedFormGroup];
 
 
   dbs = false;
@@ -37,7 +37,7 @@ export class ApplicationComponent implements OnInit {
   uploaded2 = false;
   interview = false;
   workerId: any;
-  addApplicationForm: FormGroup;
+  addApplicationForm: UntypedFormGroup;
   signedDoc: any;
   applicationData: any;
   applicationLoaded = false;
@@ -49,7 +49,7 @@ export class ApplicationComponent implements OnInit {
     private fileService: FileService,
     private toast: ToastrService,
     private storageService: StorageService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
 
 
   ) {
@@ -184,16 +184,16 @@ export class ApplicationComponent implements OnInit {
 
 
   get refsArray() {
-    return <FormArray>this.addApplicationForm.get('references');
+    return <UntypedFormArray>this.addApplicationForm.get('references');
   }
   get employersArray() {
-    return <FormArray>this.addApplicationForm.get('employers');
+    return <UntypedFormArray>this.addApplicationForm.get('employers');
   }
   get employmentArray() {
-    return <FormArray>this.addApplicationForm.get('employments');
+    return <UntypedFormArray>this.addApplicationForm.get('employments');
   }
   get educationArray() {
-    return <FormArray>this.addApplicationForm.get('educations');
+    return <UntypedFormArray>this.addApplicationForm.get('educations');
   }
 
   ngOnInit(): void {
@@ -227,7 +227,7 @@ export class ApplicationComponent implements OnInit {
     this.submitForm = true;
   }
 
-  addWorkerApplication(form: FormGroup, submit?, saved?){
+  addWorkerApplication(form: UntypedFormGroup, submit?, saved?){
     console.log(this.addApplicationForm);
     // let form = this.addApplicationForm;
     if(submit){

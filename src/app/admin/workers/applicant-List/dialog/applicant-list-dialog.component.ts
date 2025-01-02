@@ -4,7 +4,7 @@ import { AuthService } from '../../../../shared/services/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { WorkerService } from '../../../../shared/services/worker.service';
-import { FormGroup, FormBuilder, Validators, FormControl} from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete';
@@ -48,7 +48,7 @@ export class ApplicantListDialog {
 
 
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  applicantCtrl = new FormControl('');
+  applicantCtrl = new UntypedFormControl('');
   filteredFruits: Observable<string[]>;
   applicants: string[] = ['New Worker'];
   allFruits: string[] = [''] ;
@@ -62,8 +62,8 @@ export class ApplicantListDialog {
   selectedWorker: any;
   workerId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -76,7 +76,7 @@ export class ApplicantListDialog {
   new: boolean = true;
   existing: boolean;
   formArea: boolean;
-  query = new FormControl('');
+  query = new UntypedFormControl('');
   email: any;
   // inviteEmail: string = null;
   emails = [];
@@ -89,7 +89,7 @@ export class ApplicantListDialog {
     private workerService: WorkerService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentCodeService: AssignmentCodeService,
     private authService: AuthService,
     private agencyService: AgencyService,
@@ -385,7 +385,7 @@ export class ApplicantListDialog {
 
 
 
-  newWorker(form: FormGroup){
+  newWorker(form: UntypedFormGroup){
     this.email = form.value.email;
 
     form.patchValue({
@@ -482,7 +482,7 @@ export class ApplicantListDialog {
 
   }
 
-  updateWorker(form: FormGroup){
+  updateWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

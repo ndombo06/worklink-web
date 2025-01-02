@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -34,15 +34,15 @@ export class FormsComponent implements OnInit {
   fitToWork:any;
   // complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  addFormForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateFormForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  addFormForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateFormForm: UntypedFormGroup;
   docLink = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
-  updateComplianceForm: FormGroup;
+  updateComplianceForm: UntypedFormGroup;
   // complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -63,7 +63,7 @@ export class FormsComponent implements OnInit {
 
   constructor(
     private activateRoute: ActivatedRoute,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private storageService: StorageService,
     private formsService: FormsService,
     private workerService: WorkerService,

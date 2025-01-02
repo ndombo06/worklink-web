@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -17,10 +17,10 @@ import { CompressImageService } from 'src/app/shared/utilities/compress-image';
   styleUrls: ['./vehicle-inventory-tab.component.css']
 })
 export class VehicleInventoryTabComponent implements OnChanges {
-  @Input('form') form: FormGroup;
+  @Input('form') form: UntypedFormGroup;
   @Input('job') job: any;
   @Input('tabindex') tabindex: string;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
 
   directorates: any;
@@ -49,7 +49,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal,
     private inventoryService: InventoryService,

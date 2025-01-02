@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -30,15 +30,15 @@ export class PayrollDetailsComponent implements OnInit {
   fitToWork:any;
   complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  agencyReviewForm: FormGroup;
-  addTrainingForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateTrainingForm: FormGroup;
-  updateComplianceForm: FormGroup;
-  complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  agencyReviewForm: UntypedFormGroup;
+  addTrainingForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateTrainingForm: UntypedFormGroup;
+  updateComplianceForm: UntypedFormGroup;
+  complianceInformationForm: UntypedFormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -68,7 +68,7 @@ export class PayrollDetailsComponent implements OnInit {
     private authService: AuthService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private formsService: FormsService,
     private storageService: StorageService
   ){
@@ -150,7 +150,7 @@ export class PayrollDetailsComponent implements OnInit {
 
 
 
-  updateWorkerInfo(form: FormGroup){
+  updateWorkerInfo(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.workerService.updateWorkerInfo(form.value).subscribe(
@@ -190,7 +190,7 @@ export class PayrollDetailsComponent implements OnInit {
     }
   }
 
-  updateAgencyWorkerInfo(form: FormGroup){
+  updateAgencyWorkerInfo(form: UntypedFormGroup){
     console.log(form.value)
     if(form.valid){
       console.log(form.value);
@@ -208,7 +208,7 @@ export class PayrollDetailsComponent implements OnInit {
     }
   }
 
-  updateAgencyWorkerInfoReview(form: FormGroup){
+  updateAgencyWorkerInfoReview(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.agencyService.updateAgencyWorkerProperties(form.value).subscribe(

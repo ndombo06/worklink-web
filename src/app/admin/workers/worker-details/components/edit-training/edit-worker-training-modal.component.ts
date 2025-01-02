@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -24,7 +24,7 @@ export class EditWorkerTrainingModalComponent implements OnInit {
  
   trainingId: number;
   trainings: any;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
  startTrainingDate: any;
  expiryDate: any;
   agencyId: any;
@@ -34,7 +34,7 @@ export class EditWorkerTrainingModalComponent implements OnInit {
     private storageService: StorageService,
     private workerService: WorkerService,
     private toast: ToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private modalService: NgbModal,
     private activateRoute: ActivatedRoute,
 
@@ -79,7 +79,7 @@ export class EditWorkerTrainingModalComponent implements OnInit {
       );
     }
 
-  updateTraining(form: FormGroup){
+  updateTraining(form: UntypedFormGroup){
       console.log(form.value);
   
       if(form.valid){

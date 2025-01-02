@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -33,16 +33,16 @@ export class TrainingsComponent implements OnInit {
   fitToWork:any;
   // complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  addTrainingForm: FormGroup;
-  editTrainingForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateTrainingForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  addTrainingForm: UntypedFormGroup;
+  editTrainingForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateTrainingForm: UntypedFormGroup;
   docLink = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
-  updateComplianceForm: FormGroup;
+  updateComplianceForm: UntypedFormGroup;
   // complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -65,7 +65,7 @@ export class TrainingsComponent implements OnInit {
     private fileService: FileService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private storageService: StorageService
   ){
     this.userType = authService.getUserType();
@@ -280,7 +280,7 @@ getWorkerJobCount(){
   }
 
 
-  addTraining(form: FormGroup){
+  addTraining(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       form.value.workerId =this.workerId ;
@@ -305,7 +305,7 @@ getWorkerJobCount(){
     }
   }
 
-  updateTraining(form: FormGroup){
+  updateTraining(form: UntypedFormGroup){
     form.value.id =this.activeTraining.id ;
     console.log(form.value);
     if(form.valid){
@@ -322,7 +322,7 @@ getWorkerJobCount(){
     }
   }
 
-  deleteTraining(form: FormGroup){
+  deleteTraining(form: UntypedFormGroup){
     form.value.id =this.activeTraining.id ;
     console.log(form.value);
     if(form.valid){

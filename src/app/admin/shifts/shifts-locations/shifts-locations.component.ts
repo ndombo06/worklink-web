@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ShiftService } from './../../../shared/services/shift.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 
@@ -19,8 +19,8 @@ export class ShiftsLocationsComponent implements OnInit {
   clients: any;
   selectedLocation: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -36,7 +36,7 @@ export class ShiftsLocationsComponent implements OnInit {
     private shiftsService: ShiftService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private clientService: ClientService,
     private agencyService: AgencyService,
     private authService: AuthService,
@@ -190,7 +190,7 @@ export class ShiftsLocationsComponent implements OnInit {
     }
   }
 
-  newLocation(form: FormGroup){
+  newLocation(form: UntypedFormGroup){
     console.table(form.value);
 
     if(form.valid){
@@ -210,7 +210,7 @@ export class ShiftsLocationsComponent implements OnInit {
     }
   }
 
-  updateLocation(form: FormGroup){
+  updateLocation(form: UntypedFormGroup){
     console.log(form.value);
 
     if(form.valid){

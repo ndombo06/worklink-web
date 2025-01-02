@@ -2,7 +2,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OthersService } from './../../../shared/services/others.service';
 import { ToastrService } from 'ngx-toastr';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssignmentCodeService } from 'src/app/shared/services/assignment-code.service';
@@ -35,18 +35,18 @@ export class ChargeRatesComponent implements OnInit {
   page = 1;
   pageSize = 25;
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
 
   filterc='';
   filterd='';
   filtere='';
   editRate = false;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   shiftTypes: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toast: ToastrService,
     private agencyService: AgencyService,
     private otherService: OthersService,
@@ -105,7 +105,7 @@ export class ChargeRatesComponent implements OnInit {
   }
 
 
-  addRate(form: FormGroup){
+  addRate(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

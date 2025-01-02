@@ -1,6 +1,6 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -25,8 +25,8 @@ export class VehicleComponent implements OnInit {
   locationFilter:number = null;
 
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -46,7 +46,7 @@ export class VehicleComponent implements OnInit {
     private assetService: AssetService,
     private agencyService: AgencyService,
     private storageService: StorageService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
@@ -174,7 +174,7 @@ export class VehicleComponent implements OnInit {
   }
 
   get ratesArray() {
-    return <FormArray>this.addForm.get('vehicleRates');
+    return <UntypedFormArray>this.addForm.get('vehicleRates');
   }
 
   handlePageChange(event) {
@@ -245,7 +245,7 @@ export class VehicleComponent implements OnInit {
     }
   }
 
-  createVehicle(form: FormGroup){
+  createVehicle(form: UntypedFormGroup){
     console.table(form.value);
     if(form.valid){
       this.assetService.createAsset(form.value).subscribe(
@@ -261,7 +261,7 @@ export class VehicleComponent implements OnInit {
     }
   }
 
-  updateDirectorate(form: FormGroup){
+  updateDirectorate(form: UntypedFormGroup){
     console.log(form.value);
 
     if(form.valid){

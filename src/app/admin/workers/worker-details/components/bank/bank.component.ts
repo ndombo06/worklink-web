@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { FileService } from 'src/app/shared/services/file.service';
@@ -14,7 +14,7 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
   styleUrls: ['./bank.component.css']
 })
 export class BankComponent implements OnInit {
-  addBankForm: FormGroup;
+  addBankForm: UntypedFormGroup;
   workerId: any;
   signedDoc: any;
   uploaded=false;
@@ -25,7 +25,7 @@ export class BankComponent implements OnInit {
     private toast: ToastrService,
     private formsService: FormsService,
     private workerService: WorkerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private fileService: FileService,
     private storageService: StorageService,
 
@@ -82,7 +82,7 @@ export class BankComponent implements OnInit {
   }
 
 
-  addWorkerBank(form: FormGroup, submit?){
+  addWorkerBank(form: UntypedFormGroup, submit?){
     if(submit=='accept'){
       this.addBankForm.value.status = 'APPROVED';
     }else{

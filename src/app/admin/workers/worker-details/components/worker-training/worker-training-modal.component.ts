@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -37,15 +37,15 @@ export class WorkerTrainingModalComponent implements OnInit {
   fitToWork:any;
   complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  agencyReviewForm: FormGroup;
-  addTrainingForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateTrainingForm: FormGroup;
-  updateComplianceForm: FormGroup;
-  complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  agencyReviewForm: UntypedFormGroup;
+  addTrainingForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateTrainingForm: UntypedFormGroup;
+  updateComplianceForm: UntypedFormGroup;
+  complianceInformationForm: UntypedFormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -79,7 +79,7 @@ export class WorkerTrainingModalComponent implements OnInit {
     private toast: ToastrService,
     private modalService: NgbModal,
     private fileService: FileService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private formsService: FormsService,
     private storageService: StorageService
   ){
@@ -174,7 +174,7 @@ export class WorkerTrainingModalComponent implements OnInit {
   }
 
 
-  addTraining(form: FormGroup){
+  addTraining(form: UntypedFormGroup){
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
     }
@@ -212,7 +212,7 @@ export class WorkerTrainingModalComponent implements OnInit {
     }
   }
 
-  updateTraining(form: FormGroup, status: string){
+  updateTraining(form: UntypedFormGroup, status: string){
     form.value.id =this.activeTraining.id ;
     form.value.status = status ;
     form.value.workerId = this.workerId ;
@@ -301,7 +301,7 @@ export class WorkerTrainingModalComponent implements OnInit {
   }
 
 
-  addWorkerCompliance(form: FormGroup){
+  addWorkerCompliance(form: UntypedFormGroup){
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
     }

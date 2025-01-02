@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { ControlContainer, FormBuilder, FormGroup } from '@angular/forms';
+import { ControlContainer, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,10 +13,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 })
 export class AboutVehicleTabComponent implements OnChanges {
 
-  @Input('form') form: FormGroup;
+  @Input('form') form: UntypedFormGroup;
   @Input('job') job: any;
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
 
   constructor(
@@ -24,7 +24,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     private transportService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal
   ) { }

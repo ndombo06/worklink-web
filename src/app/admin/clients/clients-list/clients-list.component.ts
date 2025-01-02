@@ -2,7 +2,7 @@ import { AuthService } from './../../../shared/services/auth.service';
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ServicesService } from './../../../shared/services/services.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
@@ -27,8 +27,8 @@ export class ClientsListComponent implements OnInit {
   selectedClient: any;
   clientId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 25;
@@ -48,7 +48,7 @@ isCarRental = environment.isCarRental;
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private clientService: ClientService,
     private servicesService: ServicesService,
     private agencyService: AgencyService,
@@ -238,7 +238,7 @@ isCarRental = environment.isCarRental;
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
-  newClient(form: FormGroup){
+  newClient(form: UntypedFormGroup){
     if(form.valid){
       this.clientService.createClient(form.value).subscribe(
         resp => {
@@ -254,7 +254,7 @@ isCarRental = environment.isCarRental;
   }
 
 
-  updateClient(form: FormGroup){
+  updateClient(form: UntypedFormGroup){
     console.table(form.value);
 
     if(form.valid){
@@ -376,7 +376,7 @@ isCarRental = environment.isCarRental;
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

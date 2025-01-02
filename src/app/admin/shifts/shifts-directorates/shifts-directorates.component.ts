@@ -1,6 +1,6 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -21,8 +21,8 @@ export class ShiftsDirectoratesComponent implements OnInit {
   locationFilter:number = null;
 
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -41,7 +41,7 @@ export class ShiftsDirectoratesComponent implements OnInit {
     private modalService: NgbModal,
     private agencyService: AgencyService,
     private storageService: StorageService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
@@ -151,7 +151,7 @@ export class ShiftsDirectoratesComponent implements OnInit {
     }
   }
 
-  newDirectorate(form: FormGroup){
+  newDirectorate(form: UntypedFormGroup){
     console.table(form.value);
 
     if(form.valid){
@@ -168,7 +168,7 @@ export class ShiftsDirectoratesComponent implements OnInit {
     }
   }
 
-  updateDirectorate(form: FormGroup){
+  updateDirectorate(form: UntypedFormGroup){
     console.log(form.value);
 
     if(form.valid){

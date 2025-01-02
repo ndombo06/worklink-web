@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -19,12 +19,12 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 export class VehicleTab2Component implements OnChanges {
   @Input('tabindex') tabindex: string;
   @Input('job') job;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
 
   directorates: any;
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -42,7 +42,7 @@ export class VehicleTab2Component implements OnChanges {
   selectedDate: string | null = null;
   selectedFile: File = null;
   http: any;
-  vehicleDocumentForm: FormGroup;
+  vehicleDocumentForm: UntypedFormGroup;
   documentFile: any;
 
   constructor(
@@ -50,7 +50,7 @@ export class VehicleTab2Component implements OnChanges {
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal,
     private documentService: DocumentService,

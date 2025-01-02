@@ -1,7 +1,7 @@
 import { W } from '@angular/cdk/keycodes';
 import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Injectable, Input, OnInit, Output, TemplateRef, ViewEncapsulation } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -41,10 +41,10 @@ export class DriverInfoModalComponent implements OnInit {
       workers:any;
       vehicles: any;
       bookedWorkers=[];
-      authorizeForm: FormGroup;
+      authorizeForm: UntypedFormGroup;
       userType: any;
       riskDoc: any;
-      addForm: FormGroup;
+      addForm: UntypedFormGroup;
       extremeRag: Array<String> = ['S','H','M'];
       uploadDoc: boolean = false;
       agencyId: any;

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { ShiftService } from 'src/app/shared/services/shift.service';
@@ -14,8 +14,8 @@ export class TypesComponent implements OnInit {
   types: any;
   selectedType: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -27,7 +27,7 @@ export class TypesComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private shiftsService: ShiftService
   ) { }
 
@@ -102,7 +102,7 @@ export class TypesComponent implements OnInit {
     }
   }
 
-  saveType(form: FormGroup){
+  saveType(form: UntypedFormGroup){
     // console.log(form.value);
 
     if(form.valid){
@@ -122,7 +122,7 @@ export class TypesComponent implements OnInit {
 
   }
 
-  updateType(form: FormGroup){
+  updateType(form: UntypedFormGroup){
     // console.log(form.value);
 
     if(form.valid){

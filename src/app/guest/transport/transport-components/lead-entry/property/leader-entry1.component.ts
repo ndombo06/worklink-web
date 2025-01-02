@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -16,13 +16,13 @@ import { environment } from 'src/environments/environment';
 })
 export class LeaderEntry1Component implements OnChanges {
 
-  @Input('form') form:FormGroup;
+  @Input('form') form:UntypedFormGroup;
   @Input('job') job:any;
   @Input('tabindex') tabindex:number;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<number>();
 
-  propertyListForm: FormGroup;
+  propertyListForm: UntypedFormGroup;
   currency = environment.currency;
 
   constructor(
@@ -30,7 +30,7 @@ export class LeaderEntry1Component implements OnChanges {
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal
   ) { }

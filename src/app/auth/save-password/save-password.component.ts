@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { UsersService } from 'src/app/shared/services/users.service';
@@ -12,7 +12,7 @@ declare var $: any;
 })
 export class SavePasswordComponent implements OnInit {
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   token: any;
   StrongPasswordRegx: RegExp =
   /^(?=[^A-Z]*[A-Z])(?=[^a-z]*[a-z])(?=\D*\d).{8,}$/;
@@ -21,7 +21,7 @@ export class SavePasswordComponent implements OnInit {
     private router: Router,
     private toast: ToastrService,
     private userService: UsersService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private activateRoute: ActivatedRoute,
   ) {
 
@@ -57,7 +57,7 @@ export class SavePasswordComponent implements OnInit {
     })
   }
 
-  savePassword(form:FormGroup){
+  savePassword(form:UntypedFormGroup){
     console.log(form.value);
     if(!$('#password').val()){
       this.toast.warning('Enter New Password');

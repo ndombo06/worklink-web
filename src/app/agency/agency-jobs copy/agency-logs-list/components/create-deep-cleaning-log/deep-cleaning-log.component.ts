@@ -2,7 +2,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { TransportService } from 'src/app/shared/services/transport.service';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -40,10 +40,10 @@ throw new Error('Method not implemented.');
   rde2 =false;
   restriction = false;
   eHistory= [{}];
-  nHistory:[FormGroup];
+  nHistory:[UntypedFormGroup];
   education=[{}];
   directorates :any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   selectedTab: string = 'new';
   edit: any;
   locations: any;
@@ -80,7 +80,7 @@ deepCleaningLogForm: any;
     private shiftsService: ShiftService,
     private storageService: StorageService,
     private assignmentCodeService: AssignmentCodeService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService,
     private clientService: ClientService,
     private activateRoute: ActivatedRoute,
@@ -269,7 +269,7 @@ deepCleaningLogForm: any;
   }
 
   get escortStaffArray() {
-    return <FormArray>this.addForm.get('transportWorkerSpecList');
+    return <UntypedFormArray>this.addForm.get('transportWorkerSpecList');
   }
 
 
@@ -543,10 +543,10 @@ splitStringOnCapitalLetters(input: string): string {
 
 
 
-  private markAllControlsAsTouched(formGroup: FormGroup) {
+  private markAllControlsAsTouched(formGroup: UntypedFormGroup) {
     Object.values(formGroup.controls).forEach(control => {
       control.markAsTouched();
-      if (control instanceof FormGroup) {
+      if (control instanceof UntypedFormGroup) {
         this.markAllControlsAsTouched(control);
       }
     });

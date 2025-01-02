@@ -1,7 +1,7 @@
 import { ClientService } from './../../../shared/services/client.service';
 import { ServicesService } from './../../../shared/services/services.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -24,8 +24,8 @@ export class AgenciesListComponent implements OnInit {
   agencyId: number;
   selectedAgency: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
   agencyTypeFilter="";
 
   page = 1;
@@ -40,7 +40,7 @@ export class AgenciesListComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private agencyService: AgencyService,
     private servicesService: ServicesService,
     private authService: AuthService,
@@ -188,7 +188,7 @@ export class AgenciesListComponent implements OnInit {
     this.modalService.open(modal, {centered: true, size: 'xl'});
   }
 
-  newAgency(form: FormGroup){
+  newAgency(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -205,7 +205,7 @@ export class AgenciesListComponent implements OnInit {
     }
   }
 
-  updateAgency(form: FormGroup){
+  updateAgency(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -310,7 +310,7 @@ export class AgenciesListComponent implements OnInit {
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

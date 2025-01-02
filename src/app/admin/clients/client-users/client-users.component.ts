@@ -1,5 +1,5 @@
 import { UsersService } from './../../../shared/services/users.service';
-import { FormGroup, FormBuilder } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
@@ -17,7 +17,7 @@ export class ClientUsersComponent implements OnInit {
 
   constructor(
     private toast: ToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private usersService: UsersService,
     private clientService: ClientService
   ) { }
@@ -44,7 +44,7 @@ export class ClientUsersComponent implements OnInit {
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

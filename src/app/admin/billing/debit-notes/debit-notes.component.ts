@@ -1,6 +1,6 @@
 import { formatDate } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -21,7 +21,7 @@ export class DebitNotesComponent implements OnInit {
   shifts: any;
   selectedShifts= [];
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 100;
@@ -46,7 +46,7 @@ export class DebitNotesComponent implements OnInit {
     private modalService: NgbModal,
     private agencyService: AgencyService,
     private otherService: OthersService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) { }
 
   ngOnInit(): void {
@@ -259,7 +259,7 @@ export class DebitNotesComponent implements OnInit {
 
   }
 
-  createNote(form: FormGroup){
+  createNote(form: UntypedFormGroup){
 
     var billShifts = [];
     this.selectedShifts.forEach(e => {

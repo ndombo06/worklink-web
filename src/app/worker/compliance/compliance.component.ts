@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -33,13 +33,13 @@ export class ComplianceComponent implements OnInit {
   fitToWork:any;
   // complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateComplianceForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateComplianceForm: UntypedFormGroup;
   docLink = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
   // complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -61,7 +61,7 @@ export class ComplianceComponent implements OnInit {
     private fileService: FileService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private storageService: StorageService
   ){
     this.userType = authService.getUserType();
@@ -252,7 +252,7 @@ getWorkerJobCount(){
   }
 
 
-  addCompliance(form: FormGroup){
+  addCompliance(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       form.value.workerId =this.workerId ;
@@ -279,7 +279,7 @@ getWorkerJobCount(){
   }
 
 
-  addWorkerCompliance(form: FormGroup){
+  addWorkerCompliance(form: UntypedFormGroup){
     // console.table(form.value);
     form.value.serviceId = 1;
     if(form.valid){
@@ -322,7 +322,7 @@ getWorkerJobCount(){
     );
   }
 
-  addNote(form: FormGroup){
+  addNote(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addNote(form.value).subscribe(
@@ -344,7 +344,7 @@ getWorkerJobCount(){
   };
 
 
-  addJob(form: FormGroup){
+  addJob(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addJob(form.value).subscribe(
@@ -435,7 +435,7 @@ getWorkerJobCount(){
 
 
 
-  updateCompliance(form: FormGroup){
+  updateCompliance(form: UntypedFormGroup){
     form.value.id =this.activeCompliance.id ;
     if(form.valid){
       if(this.complianceDoc==null){
@@ -449,7 +449,7 @@ getWorkerJobCount(){
     }
   }
 
-  deleteCompliance(form: FormGroup){
+  deleteCompliance(form: UntypedFormGroup){
     form.value.id =this.activecompliance.id ;
     console.log(form.value);
     if(true){

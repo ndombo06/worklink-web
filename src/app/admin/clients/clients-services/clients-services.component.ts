@@ -2,7 +2,7 @@ import { AuthService } from './../../../shared/services/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ServicesService } from './../../../shared/services/services.service';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -15,8 +15,8 @@ export class ClientsServicesComponent implements OnInit {
   services: any;
   selectedService: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -28,7 +28,7 @@ export class ClientsServicesComponent implements OnInit {
   userType: string;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toast: ToastrService,
     private servicesService: ServicesService,
     private modalService: NgbModal,
@@ -91,7 +91,7 @@ export class ClientsServicesComponent implements OnInit {
     );
   }
 
-  newService(form: FormGroup){
+  newService(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -121,7 +121,7 @@ export class ClientsServicesComponent implements OnInit {
     }
   }
 
-  updateService(form: FormGroup){
+  updateService(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

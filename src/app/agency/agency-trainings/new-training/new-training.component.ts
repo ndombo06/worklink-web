@@ -5,7 +5,7 @@ import { AgencyService } from './../../../shared/services/agency.service';
 import { ToastrService } from 'ngx-toastr';
 import { TrainingService } from './../../../shared/services/training.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import {Component, OnInit, ViewEncapsulation} from '@angular/core';
@@ -27,7 +27,7 @@ declare var $: any;
 })
 export class NewTrainingComponent implements OnInit {
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   loader: boolean;
   bookingConflicts = [];
   isAgencyPaying = false;
@@ -98,7 +98,7 @@ export class NewTrainingComponent implements OnInit {
   vacanciesOnCreate: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private trainingService: TrainingService,
     private shiftService: ShiftService,
@@ -307,7 +307,7 @@ export class NewTrainingComponent implements OnInit {
 
 
 
-  createTraining(form: FormGroup, publishToAllWorkers, modal?){
+  createTraining(form: UntypedFormGroup, publishToAllWorkers, modal?){
     console.log(form.value);
     this.createdTraining = null;
     let startDate =  form.value.startDate + " "+ form.value.startTime

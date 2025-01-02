@@ -3,7 +3,7 @@ import { AuthService } from '../../../shared/services/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { WorkerService } from '../../../shared/services/worker.service';
-import { FormGroup, FormBuilder, Validators, FormControl} from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete';
@@ -66,8 +66,8 @@ export class ApplicantListComponent implements OnInit {
   selectedWorker: any;
   workerId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 25;
@@ -80,7 +80,7 @@ export class ApplicantListComponent implements OnInit {
   new: boolean = true;
   existing: boolean;
   formArea: boolean;
-  query = new FormControl('');
+  query = new UntypedFormControl('');
   currentBookings: any;
   bookedShifts: any;
   searchResult: boolean;
@@ -95,7 +95,7 @@ export class ApplicantListComponent implements OnInit {
     private workerService: WorkerService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentCodeService: AssignmentCodeService,
     private authService: AuthService,
     private agencyService: AgencyService,
@@ -347,7 +347,7 @@ export class ApplicantListComponent implements OnInit {
     });
   }
 
-  newWorker(form: FormGroup){
+  newWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -419,7 +419,7 @@ export class ApplicantListComponent implements OnInit {
 
   }
 
-  updateWorker(form: FormGroup){
+  updateWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -32,14 +32,14 @@ export class WorkerAgencyComponent implements OnInit {
   fitToWork:any;
   complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  addTrainingForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateTrainingForm: FormGroup;
-  updateComplianceForm: FormGroup;
-  complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  addTrainingForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateTrainingForm: UntypedFormGroup;
+  updateComplianceForm: UntypedFormGroup;
+  complianceInformationForm: UntypedFormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -66,7 +66,7 @@ export class WorkerAgencyComponent implements OnInit {
     private authService: AuthService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private storageService: StorageService
   ){
     this.userType = authService.getUserType();
@@ -344,7 +344,7 @@ export class WorkerAgencyComponent implements OnInit {
     );
   }
 
-  updateWorkerInfo(form: FormGroup){
+  updateWorkerInfo(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.workerService.updateWorkerInfo(form.value).subscribe(
@@ -359,7 +359,7 @@ export class WorkerAgencyComponent implements OnInit {
   }
 
 
-  updateAgencyWorkerInfo(form: FormGroup){
+  updateAgencyWorkerInfo(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.agencyService.updateAgencyWorkerProperties(form.value).subscribe(
@@ -399,7 +399,7 @@ export class WorkerAgencyComponent implements OnInit {
   }
 
 
-  addTraining(form: FormGroup){
+  addTraining(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       form.value.workerId =this.workerId ;
@@ -420,7 +420,7 @@ export class WorkerAgencyComponent implements OnInit {
     }
   }
 
-  updateTraining(form: FormGroup, status: string){
+  updateTraining(form: UntypedFormGroup, status: string){
     form.value.id =this.activeTraining.id ;
     form.value.status = status ;
     console.log(form.value);
@@ -440,7 +440,7 @@ export class WorkerAgencyComponent implements OnInit {
     }
   }
 
-  addWorkerCompliance(form: FormGroup){
+  addWorkerCompliance(form: UntypedFormGroup){
     // console.table(form.value);
     form.value.serviceId = 1;
     if(form.valid){
@@ -462,7 +462,7 @@ export class WorkerAgencyComponent implements OnInit {
     }
   }
 
-  updateCompliance(form: FormGroup, status: string){
+  updateCompliance(form: UntypedFormGroup, status: string){
     form.value.id =this.activeTraining.id ;
     form.value.status = status ;
     console.log(form.value);
@@ -538,7 +538,7 @@ export class WorkerAgencyComponent implements OnInit {
     );
   }
 
-  addNote(form: FormGroup){
+  addNote(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addNote(form.value).subscribe(
@@ -554,7 +554,7 @@ export class WorkerAgencyComponent implements OnInit {
     }
   }
 
-  addJob(form: FormGroup){
+  addJob(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addJob(form.value).subscribe(
