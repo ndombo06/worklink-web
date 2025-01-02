@@ -92,12 +92,12 @@
                     routerLink="/admin/clients/list"
                     routerLinkActive="active"
                     #client1="routerLinkActive"
-                    >List Clients</a
+                    >List {{ isCarRental ? 'Hirers' : 'Clients' }}</a
                 >
                 <!-- <a class="collapse-item text-white" *ngIf="'VIEW_CLIENT'| permission" routerLink="/admin/clients/users" routerLinkActive="active" #client2="routerLinkActive">Client Users</a> -->
                 <a
                     class="collapse-item text-white"
-                    *ngIf="'VIEW_CLIENT' | permission"
+                    *ngIf="!isCarRental && 'VIEW_CLIENT' | permission"
                     routerLink="/admin/clients/services"
                     routerLinkActive="active"
                     #client3="routerLinkActive"
