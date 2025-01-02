@@ -6,7 +6,7 @@ import { AdminRoutingModule } from './admin-routing.module';
 import { AdminContainerComponent } from './admin-container/admin-container.component';
 import { AdminHomeComponent } from './admin-home/admin-home.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 

@@ -10,7 +10,7 @@ import { NewShiftComponent } from './new-shift/new-shift.component';
 import { EditShiftComponent } from './edit-shift/edit-shift.component';
 import { AppliedShiftComponent } from './applied-shift/applied-shift.component';
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatLegacyFormFieldModule as MatFormFieldModule} from '@angular/material/legacy-form-field';
 
 
 
