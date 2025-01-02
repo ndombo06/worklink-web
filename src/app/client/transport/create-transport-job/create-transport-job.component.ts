@@ -439,7 +439,7 @@ export class CreateTransportJobComponent implements OnInit {
 splitStringOnCapitalLetters(input: string): string {
   // Match chunks with uppercase letters followed by zero or more non-uppercase letters
   const regex = /[A-Z]+[^A-Z]*|[^A-Z]+/g;
-  let stringArr = input.match(regex) || [];
+  let stringArr: string[] = input.match(regex) || [];
   let str = "";
   stringArr.forEach(s=>{
     str +=s.toLowerCase();
