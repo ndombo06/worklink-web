@@ -1,9 +1,4 @@
-:root {
-  --primarycustom: #0000ce;
-  --dangercustom: #e200e6;
-  --primarymaincustom: #010932;
-  --primaryaccentcustom: #85c2ff72;
-}
+
 
 body{
   font-size: 14px !important;
@@ -286,7 +281,7 @@ textarea.form-control {
 
 .btn-danger {
   color: var(--dangercustom) !important;
-  background-color: #ffecf7 !important;
+  background-color: var(--primaryaccentcustom) !important;
   border-color: transparent !important;
 }
 

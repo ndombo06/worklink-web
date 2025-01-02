@@ -1,12 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
+import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 
 @Component({
   selector: 'app-view-vehicle',
@@ -18,6 +21,8 @@ selectedTab: String = "about";
 logForm: FormGroup;
   transportId: any;
   job: any;
+  userType: any;
+comment: any;
 
 
 constructor(
@@ -27,6 +32,8 @@ constructor(
   private transportService: TransportService,
   private fb: FormBuilder,
   private router: Router,
+  public dialog: MatDialog,
+  private authService: AuthService,
   private activateRoute: ActivatedRoute,
   private modalService: NgbModal
 ) {
@@ -76,6 +83,7 @@ constructor(
       ]),
 
     });
+    this.userType = authService.getUserType();
   });
 }
 
@@ -85,15 +93,33 @@ constructor(
     this.getJob();
   }
 
+  openPopup(): void {
+    this.dialog.open(RejectPopupComponent, {
+      data: this.job
+    });
+  }
+
   getJob(){
     this.transportService.findVehicleById(this.transportId).subscribe(
       data => {
         this.job = data;
         this.logForm.patchValue(data);
-
-        console.log(this.logForm);
       }
     );
+  }
+
+  approveVehicle(){
+    this.transportService.approveVehicle(this.transportId).subscribe(
+      data => {
+        this.toast.success("Vehicle approved");
+        this.ngOnInit();
+      }
+    );
+  }
+
+
+  openModal(modal){
+    this.modalService.open(modal, {centered: true, size: 'md'});
   }
 
   selectTab(arg0: string) {

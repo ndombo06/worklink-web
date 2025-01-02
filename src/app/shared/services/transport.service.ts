@@ -87,6 +87,15 @@ export class TransportService {
     return this.http.get(`${this.base_url}/asset/${ref}`);
   }
 
+  approveVehicle(ref): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle/approve/${ref}`, {});
+  }
+
+
+  rejectVehicle(ref,comment): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle/reject/${ref}`, {comment: comment});
+  }
+
   uploadRisk(file: File, transportId): Observable<any> {
     const formData: FormData = new FormData();
     formData.append('file', file, file.name);
