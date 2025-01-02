@@ -34,7 +34,10 @@
                         Add Vehicle
                     </button>
                 </span>
-                <span *ngIf="isCarRental" class="pl-2">
+                <span
+                    *ngIf="isCarRental && !('VIEW_AGENCY' | permission)"
+                    class="pl-2"
+                >
                     <button
                         class="btn btn-success"
                         (click)="formInitRental(addVehicleModal)"
@@ -42,7 +45,10 @@
                         Add Rental Vehicle
                     </button>
                 </span>
-                <span *ngIf="isCarRental" class="pl-2">
+                <span
+                    *ngIf="isCarRental && !('VIEW_AGENCY' | permission)"
+                    class="pl-2"
+                >
                     <button
                         class="btn btn-success"
                         (click)="formInitRental(vehiclesLink)"
