@@ -15,11 +15,11 @@ import { TrainingsFilterPipe } from './tables/trainings-filter.pipe';
 import { NewTrainingComponent } from './new-training/new-training.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ApproveTrainingComponent } from './approve-training/approve-training.component';
-import { MatLegacySlideToggleModule as MatSlideToggleModule } from '@angular/material/legacy-slide-toggle';
-import { MatLegacyInputModule as MatInputModule } from '@angular/material/legacy-input';
 import { TrainingsReportsComponent } from './offered-reports/trainings-report.component';
 import { TraininsgReportComponent } from './tables/trainings-report/trainings-report.component';
 import { TrainingFeedbackComponent } from './feeback/training-feedback.component';
+import { MatInputModule } from '@angular/material/input';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 
 @NgModule({

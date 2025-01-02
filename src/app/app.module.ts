@@ -18,19 +18,18 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 
-import { MatLegacyChipsModule as MatChipsModule } from '@angular/material/legacy-chips';
 import { MatIconModule } from '@angular/material/icon';
-import { MatLegacyAutocompleteModule as MatAutocompleteModule } from '@angular/material/legacy-autocomplete';
-import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { GuestModule } from './guest/guest.module';
-import {MatLegacySlideToggleModule as MatSlideToggleModule} from '@angular/material/legacy-slide-toggle'; 
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 
 
 /*
-import { 
+import {
 	IgxTimePickerModule,
 	IgxInputGroupModule,
 	IgxIconModule
@@ -63,13 +62,12 @@ import {
     NgxPaginationModule,
     NgbModule,
     MatAutocompleteModule,
-    MatChipsModule,
     MatIconModule,
     MatDialogModule,
     MatNativeDateModule,
     MatSlideToggleModule,
     BrowserModule,
-	
+
   ],
   exports: [],
   schemas: [],

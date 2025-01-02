@@ -4,9 +4,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatLegacyFormFieldModule as MatFormFieldModule} from '@angular/material/legacy-form-field';
-import {MatLegacyDialogModule as MatDialogModule} from '@angular/material/legacy-dialog';
-import { MatLegacySliderModule as MatSliderModule } from '@angular/material/legacy-slider';
 import { AgencyJobsModule } from 'src/app/agency/agency-jobs/jobs.module';
 
 
@@ -22,6 +19,7 @@ import { RouterModule } from '@angular/router';
 import { PipesModule } from "../../shared/pipes.module";
 import { WorkerTransportsModule } from 'src/app/worker/transport/worker-transport.module';
 import { JobPlanTabComponent } from 'src/app/agency/agency-jobs/agency-jobs-list/components/job-plan-tab/job-plan-tab';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   declarations: [JobPlanTabComponent, TeamLeaderViewJobComponent,TeamLeaderLogin, LeaderEntryComponent, LeaderEntry1Component, LeaderEntry2Component, LeaderEntry3Component,ViewTransportTabComponent],
@@ -32,7 +30,6 @@ import { JobPlanTabComponent } from 'src/app/agency/agency-jobs/agency-jobs-list
     BrowserModule,
     RouterModule,
     NgSelectModule,
-    MatSliderModule,
     FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,

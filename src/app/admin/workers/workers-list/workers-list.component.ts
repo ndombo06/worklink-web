@@ -6,7 +6,6 @@ import { WorkerService } from './../../../shared/services/worker.service';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
-import {MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent} from '@angular/material/legacy-autocomplete';
 import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
 
@@ -18,10 +17,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
-import {MatLegacyChipInputEvent as MatChipInputEvent} from '@angular/material/legacy-chips';
-import {MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA} from '@angular/material/legacy-dialog';
 import { MatCalendarCellClassFunction, MatCalendarCellCssClasses } from '@angular/material/datepicker';
 import { DatePipe } from '@angular/common';
+import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 
 
@@ -753,7 +752,7 @@ export class WorkerListDialog {
     this.dialogRef.close();
   }
 
-  addval(event: MatChipInputEvent): void {
+  addval(event): void {
     const value = (event.value || '').trim();
     console.log(value);
     // this.loadWorkerInfo(value);
