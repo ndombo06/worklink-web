@@ -66,8 +66,8 @@
             <table class="table table-striped mb-0 styled-table text-left">
                 <thead>
                     <tr class="text-left">
-                        <th>Model</th>
                         <th>Make</th>
+                        <th>Model</th>
                         <th>Reg No</th>
                         <th>Colour</th>
                         <th>Status</th>
@@ -76,8 +76,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let d of vehicles">
-                        <td>{{ d.model }}</td>
                         <td>{{ d.name }}</td>
+                        <td>{{ d.model }}</td>
                         <td>{{ d.regno }}</td>
                         <td>{{ d.color }}</td>
                         <td>{{ d.status }}</td>
@@ -453,7 +453,7 @@
                                         type="text"
                                         maxlength="255"
                                         formControlName="model"
-                                        placeholder="Model"
+                                        placeholder="Vehicle Model"
                                         class="form-control"
                                     />
                                 </div>
