@@ -95,9 +95,9 @@ deepCleaningLogForm: any;
     if(this.userType==undefined){
       this.activateRoute.params.subscribe((params) => {
         this.agencyId = params["agencyId"];
-        
+
       });
-     
+
 
     this.initForm();
     }
@@ -201,7 +201,7 @@ deepCleaningLogForm: any;
     covid:[""],
     offerFood:[""],
     allergies:[""],
-    
+
     submittedBy:[""],
     semail:["",[Validators.required, Validators.email]],
     sphone:[""],
@@ -253,7 +253,7 @@ deepCleaningLogForm: any;
       bphone: client.telephone,
       bpostCode: client.postCode,
       bemail: client.billingEmail,
-      
+
     })
   }
 
@@ -396,7 +396,7 @@ deepCleaningLogForm: any;
       data => {this.job = data;}
     );
   }
-  
+
 
   closeModals(){
     this.modalService.dismissAll();
@@ -436,7 +436,7 @@ deepCleaningLogForm: any;
 splitStringOnCapitalLetters(input: string): string {
   // Match chunks with uppercase letters followed by zero or more non-uppercase letters
   const regex = /[A-Z]+[^A-Z]*|[^A-Z]+/g;
-  let stringArr = input.match(regex) || [];
+  let stringArr: string[] = input.match(regex) || [];
   let str = "";
   stringArr.forEach(s=>{
     str +=s.toLowerCase();
