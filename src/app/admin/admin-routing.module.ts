@@ -8,6 +8,7 @@ import { AgencyTrainingsListComponent } from '../agency/agency-trainings/agency-
 import { NewTrainingComponent } from '../agency/agency-trainings/new-training/new-training.component';
 import { ApproveTrainingComponent } from '../agency/agency-trainings/approve-training/approve-training.component';
 import { VehicleComponent } from '../agency/agency-jobs/vehicle/vehicle.component';
+import { ViewVehicleComponent } from '../agency/agency-jobs/vehicle/view-vehicle/view-vehicle.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,8 @@ const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: AdminHomeComponent },
         { path: 'vehicles', component: VehicleComponent },
+
+        { path: 'jobs/vehicle/view/:id', component: ViewVehicleComponent },
 
 
       { path: 'shifts', loadChildren: () => import('./shifts/shifts.module').then(m => m.ShiftsModule) },

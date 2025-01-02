@@ -1,0 +1,16 @@
+
+<h5 >Reject Vehicle</h5>
+<span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="onClose()">
+  <span aria-hidden="true">&times;</span>
+</span>
+
+<span class="">Comment: </span>
+<input type="text" class="form-control my-2" [(ngModel)]="comment">
+
+<button (click)="onClose()" value="click to copy"
+class="btn btn-sm btn-danger ml-3" >Cancel
+</button>
+<button (click)="rejectVehicle()" value="click to copy"
+class="btn btn-sm btn-success ml-3" >Reject
+</button>
+
