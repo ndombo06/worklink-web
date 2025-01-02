@@ -12,6 +12,7 @@ import { ClientService } from 'src/app/shared/services/client.service';
 import { JobService } from 'src/app/shared/services/job.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
+import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
 
@@ -40,6 +41,13 @@ export class TransportInfoModalComponent implements OnInit {
   agencyId: any;
   viewFullDetails: boolean = false;
   mileage: number | null = null;
+
+  //Signature fields
+
+  savedSignature: string | null = null; // Holds the saved signature (data URL)
+  private canvasContext: CanvasRenderingContext2D | null = null;
+  private drawing = false;
+
 
   //Handover fields
 
@@ -78,7 +86,8 @@ export class TransportInfoModalComponent implements OnInit {
     private authService: AuthService,
     private clientService: ClientService,
     private workerService: WorkerService,
-    private jobsService: JobService
+    private jobsService: JobService,
+    private bookingService: VehicleBookingService,
    ) {
     this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -111,16 +120,14 @@ export class TransportInfoModalComponent implements OnInit {
       signatureIn: this.signatureIn
     };
 
-    // Make the POST request to the API
-    this.http.put('http://94.72.116.223:8300/api/v1/vehicle-booking/returnVehicle', payload)
-      .subscribe(
+      this.bookingService.completeBooking(payload).subscribe(
         (response) => {
           console.log('Booking Completed:', response);
-          alert('Booking completed successfully!');
+          this.toast.success('Booking completed successfully!');
         },
         (error) => {
           console.error('Error completing booking:', error);
-          alert('There was an error completing the booking!');
+          this.toast.error('There was an error completing the booking!');
         }
       );
 
@@ -138,7 +145,17 @@ export class TransportInfoModalComponent implements OnInit {
       mileageOut:this.mileageOut
     };
 
-    this.sendDataToApi(formData);
+    this.bookingService.handoverVehicle(formData).subscribe(
+      (response) => {
+        console.log('Form submitted successfully', response);
+        this.toast.success('Form submitted successfully!');
+      },
+      (error) => {
+        console.error('Error submitting form', error);
+        this.toast.error('Error submitting the form!');
+      }
+    );
+
     this.closeModal();
     this.refresh();
   }
@@ -153,15 +170,6 @@ export class TransportInfoModalComponent implements OnInit {
     return items.join(', ');
   }
 
-   // Method to send the data to the API
-   sendDataToApi(data: any) {
-    const apiUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/handover';  // Replace with the actual API URL
-    this.http.put(apiUrl, data).subscribe(response => {
-      console.log('Form submitted successfully', response);
-    }, error => {
-      console.error('Error submitting form', error);
-    });
-  }
 
     // Method for downloading the form as PDF
     downloadPDF() {
@@ -178,6 +186,8 @@ export class TransportInfoModalComponent implements OnInit {
           y: 10
         });
       }
+      this.closeModal();
+    this.refresh();
     }
 
     // Method to print the form
@@ -189,6 +199,9 @@ export class TransportInfoModalComponent implements OnInit {
         printWindow?.document.close();
         printWindow?.print(); // Open the print dialog
       }
+
+      this.closeModal();
+    this.refresh();
     }
 
 
@@ -597,4 +610,72 @@ export class TransportInfoModalComponent implements OnInit {
       console.log('Form is invalid');
     }
   }
+
+  // Open the modal
+openSignatureModal(modal: any) {
+  this.modalService.open(modal, { size: 'lg', centered: true }).result.then(
+    (result) => {
+      console.log(`Closed with: ${result}`);
+    },
+    (reason) => {
+      console.log(`Dismissed: ${reason}`);
+    }
+  );
+
+  setTimeout(() => this.initializeCanvas(), 0); // Ensure canvas is initialized
+}
+
+// Initialize canvas for drawing
+initializeCanvas() {
+  const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
+  this.canvasContext = canvas.getContext('2d');
+  if (!this.canvasContext) return;
+
+  canvas.addEventListener('mousedown', this.startDrawing.bind(this));
+  canvas.addEventListener('mousemove', this.draw.bind(this));
+  canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
+  canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+}
+
+// Start drawing
+startDrawing(event: MouseEvent) {
+  if (!this.canvasContext) return;
+  this.drawing = true;
+  this.canvasContext.beginPath();
+  this.canvasContext.moveTo(
+    event.offsetX,
+    event.offsetY
+  );
+}
+
+// Draw on the canvas
+draw(event: MouseEvent) {
+  if (!this.canvasContext || !this.drawing) return;
+  this.canvasContext.lineTo(
+    event.offsetX,
+    event.offsetY
+  );
+  this.canvasContext.strokeStyle = 'black';
+  this.canvasContext.lineWidth = 2;
+  this.canvasContext.stroke();
+}
+
+// Stop drawing
+stopDrawing() {
+  this.drawing = false;
+}
+
+// Clear signature
+clearSignature() {
+  if (!this.canvasContext) return;
+  this.canvasContext.clearRect(0, 0, 500, 200);
+}
+
+// Save signature
+saveSignature(modal: any) {
+  const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
+  this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
+  modal.close(); // Close the modal
+}
+
 }
