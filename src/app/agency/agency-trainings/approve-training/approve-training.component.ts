@@ -5,7 +5,7 @@ import { AgencyService } from '../../../shared/services/agency.service';
 import { ToastrService } from 'ngx-toastr';
 import { TrainingService } from '../../../shared/services/training.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Location } from '@angular/common';
@@ -29,14 +29,14 @@ export class ApproveTrainingComponent implements OnInit {
 
   @Input('trainingId') trainingId :number;
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   booking: any;
   agencyId: any;
   sessionId: any;
   currency = environment.currency;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private trainingService: TrainingService,
     private activateRoute: ActivatedRoute,
     private toastrService: ToastrService,

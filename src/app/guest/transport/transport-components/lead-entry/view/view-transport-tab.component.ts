@@ -1,7 +1,7 @@
 import { W } from '@angular/cdk/keycodes';
 import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -20,19 +20,19 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 
 })
 export class ViewTransportTabComponent implements OnChanges {
-  @Input('form') form:FormGroup;
+  @Input('form') form:UntypedFormGroup;
   @Input('tabindex') tabindex:number;
   @Input('job') job:any;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<number>();
 
   workers:any;
   vehicles: any;
   bookedWorkers=[];
-  authorizeForm: FormGroup;
+  authorizeForm: UntypedFormGroup;
   userType: any;
   riskDoc: any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   extremeRag: Array<String> = ['S','H','M'];
   uploadDoc: boolean = false;
   agencyId: any;
@@ -47,7 +47,7 @@ export class ViewTransportTabComponent implements OnChanges {
     private transportService: TransportService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService,
     private workerService: WorkerService,
     private jobsService: JobService,
@@ -252,7 +252,7 @@ commitJob() {
 
 
 
-  authorizeJob(form: FormGroup){
+  authorizeJob(form: UntypedFormGroup){
     if(form.valid){
       this.transportService.authorizeTransport(form.value).subscribe(
         resp => {

@@ -1,12 +1,12 @@
 import { Component, EventEmitter,OnInit, Input, OnChanges, Output } from '@angular/core';
-import { ControlContainer, FormBuilder, FormGroup } from '@angular/forms';
+import { ControlContainer, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
-import { FormArray, Validators } from '@angular/forms';
+import { UntypedFormArray, Validators } from '@angular/forms';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -22,10 +22,10 @@ import { environment } from 'src/environments/environment';
 
 
   export class RatesTabComponent implements OnInit {
-    @Input('form') form: FormGroup;
+    @Input('form') form: UntypedFormGroup;
     @Input('job') job: any;
     @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
-    @Output() formO = new EventEmitter<FormGroup>();
+    @Output() formO = new EventEmitter<UntypedFormGroup>();
     @Output() tabindexO = new EventEmitter<string>();
 
     vehicles: any;
@@ -36,7 +36,7 @@ import { environment } from 'src/environments/environment';
     locationFilter:number = null;
 
 
-    editForm: FormGroup;
+    editForm: UntypedFormGroup;
 
     page = 1;
     pageSize = 20;
@@ -58,7 +58,7 @@ rateType = "D";
       private agencyService: AgencyService,
       private transportService: TransportService,
       private storageService: StorageService,
-      private fb: FormBuilder,
+      private fb: UntypedFormBuilder,
       private authService: AuthService
     ) {
       this.userType = authService.getUserType();
@@ -88,7 +88,7 @@ rateType = "D";
     }
 
     get ratesArray() {
-      return <FormArray>this.form.get('vehicleRates');
+      return <UntypedFormArray>this.form.get('vehicleRates');
     }
 
     handlePageChange(event) {
@@ -170,7 +170,7 @@ rateType = "D";
       );
     }
 
-    updateDirectorate(form: FormGroup){
+    updateDirectorate(form: UntypedFormGroup){
       console.log(form.value);
 
       if(form.valid){

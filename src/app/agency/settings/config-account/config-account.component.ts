@@ -3,7 +3,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { VatRateService } from './../../../shared/services/vat-rate.service';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl } from '@angular/forms';
 import { FileService } from '../../../shared/services/file.service';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -20,12 +20,12 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 
 export class ConfigAccountComponent implements OnInit {
 
-    vatForm: FormGroup;
-    bankForm: FormGroup;
+    vatForm: UntypedFormGroup;
+    bankForm: UntypedFormGroup;
     currentRate:any;
     profilePic = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
     agencyId: string;
-    toogle = new FormControl('', []);
+    toogle = new UntypedFormControl('', []);
     newToogleValue:any;
     settings:any;
     loading:boolean= true;
@@ -41,7 +41,7 @@ export class ConfigAccountComponent implements OnInit {
       private agencyService: AgencyService,
       private fileService: FileService,
       private toast: ToastrService,
-      private fb: FormBuilder,
+      private fb: UntypedFormBuilder,
       private modalService: NgbModal,
       private storageService: StorageService,
       private authService: AuthService,
@@ -91,12 +91,12 @@ export class ConfigAccountComponent implements OnInit {
 
     }
 
-    sendSettings(form:FormGroup){
+    sendSettings(form:UntypedFormGroup){
         this.createAgencySettings(form);
 
     }
 
-    createAgencySettings(form:FormGroup){
+    createAgencySettings(form:UntypedFormGroup){
       console.log(form.value)
       this.agencyService.createAgencySettings(form.value).subscribe(
         data => {
@@ -122,7 +122,7 @@ export class ConfigAccountComponent implements OnInit {
 
     }
 
-    updateAgencySettings(form:FormGroup){
+    updateAgencySettings(form:UntypedFormGroup){
       console.log(form.value)
       this.agencyService.updateAgencySettings(form.value, this.settings.id).subscribe(
         data => {
@@ -148,7 +148,7 @@ export class ConfigAccountComponent implements OnInit {
 
     }
 
-    updateAgencyBankingDetails(form:FormGroup){
+    updateAgencyBankingDetails(form:UntypedFormGroup){
 
       form.patchValue({
         sortCode: form.value.account1+"-"+form.value.account2+"-"+form.value.account3,

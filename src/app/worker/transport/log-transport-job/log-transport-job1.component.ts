@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -14,7 +14,7 @@ import { UsersService } from 'src/app/shared/services/users.service';
 })
 export class LogTransportTabsComponent implements OnInit {
 tabindex: number = 1;
-logForm: FormGroup;
+logForm: UntypedFormGroup;
   transportId: any;
   job: any;
 
@@ -24,7 +24,7 @@ constructor(
   private usersService: UsersService,
   private storageService: StorageService,
   private transportService: TransportService,
-  private fb: FormBuilder,
+  private fb: UntypedFormBuilder,
   private router: Router,
   private activateRoute: ActivatedRoute,
   private modalService: NgbModal

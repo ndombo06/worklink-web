@@ -1,7 +1,7 @@
 import { W } from '@angular/cdk/keycodes';
 import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -24,7 +24,7 @@ export class DeleteTransportModalComponent implements OnInit {
   workers:any;
   vehicles: any;
   bookedWorkers=[];
-  authorizeForm: FormGroup;
+  authorizeForm: UntypedFormGroup;
   userType: any;
   riskDoc: any;
   uploadDoc: boolean = false;
@@ -36,7 +36,7 @@ export class DeleteTransportModalComponent implements OnInit {
     private transportService: TransportService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService,
     private workerService: WorkerService,
     private jobsService: JobService

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -18,7 +18,7 @@ import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 export class ViewVehicleComponent implements OnInit {
 
 selectedTab: String = "about";
-logForm: FormGroup;
+logForm: UntypedFormGroup;
   transportId: any;
   job: any;
   userType: any;
@@ -30,7 +30,7 @@ constructor(
   private usersService: UsersService,
   private storageService: StorageService,
   private transportService: TransportService,
-  private fb: FormBuilder,
+  private fb: UntypedFormBuilder,
   private router: Router,
   public dialog: MatDialog,
   private authService: AuthService,

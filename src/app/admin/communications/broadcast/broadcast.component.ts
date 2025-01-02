@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { FileService } from 'src/app/shared/services/file.service';
 declare var $: any;
@@ -33,7 +33,7 @@ export class BroadcastComponent implements OnInit {
   sendToClients=[];
   sendToAll=false;
 
-  broadcastForm: FormGroup;
+  broadcastForm: UntypedFormGroup;
   attachment: any;
   notifications: any;
   selectedMessage: any;
@@ -47,7 +47,7 @@ export class BroadcastComponent implements OnInit {
     private modalService: NgbModal,
     private assignmentService: AssignmentCodeService,
     private authService : AuthService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private storageService: StorageService
 
   ) {
@@ -158,7 +158,7 @@ reset(){
 }
 
 
-  broadcast(form: FormGroup){
+  broadcast(form: UntypedFormGroup){
     // console.log(form.value);
 
 

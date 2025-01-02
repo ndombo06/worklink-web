@@ -2,7 +2,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { TransportService } from 'src/app/shared/services/transport.service';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -28,11 +28,11 @@ export class WorkerTransportListComponent implements OnInit {
   rde2 =false;
   restriction = false;
   eHistory= [{}];
-  nHistory:[FormGroup];
+  nHistory:[UntypedFormGroup];
   education=[{}];
 
   directorates :any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
   selectedTab: string = 'NEW';
   edit: any;
@@ -57,7 +57,7 @@ export class WorkerTransportListComponent implements OnInit {
     private shiftsService: ShiftService,
     private storageService: StorageService,
     private assignmentCodeService: AssignmentCodeService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private clientService: ClientService,
     private modalService: NgbModal
   ) {
@@ -73,7 +73,7 @@ export class WorkerTransportListComponent implements OnInit {
   }
 
   get escortStaffArray() {
-    return <FormArray>this.addForm.get('transportWorkerSpecList');
+    return <UntypedFormArray>this.addForm.get('transportWorkerSpecList');
   }
 
 

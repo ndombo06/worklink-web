@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -22,10 +22,10 @@ interface FeedbackItem {
 
 })
 export class LeaderEntry3Component implements OnChanges{
-  @Input('form') form: FormGroup;
+  @Input('form') form: UntypedFormGroup;
   @Input('job') job: any;
   @Input('tabindex') tabindex: number;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<number>();
 
   showModal: boolean = false;
@@ -45,16 +45,16 @@ export class LeaderEntry3Component implements OnChanges{
 
 
   // Declare and initialize LeaderEntry3ComponentForm
-  LeaderEntry3ComponentForm: FormGroup;
+  LeaderEntry3ComponentForm: UntypedFormGroup;
 
   showNewDestinationFields = false;
 
   showTest: boolean = false;
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   msg: string;
   authService: any;
   workerId: any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   agencyId: any;
   new: boolean;
   existing: boolean;
@@ -69,7 +69,7 @@ export class LeaderEntry3Component implements OnChanges{
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal,
     private workerService: WorkerService,
@@ -176,7 +176,7 @@ export class LeaderEntry3Component implements OnChanges{
 
 
 
-  loginUser(form: FormGroup){
+  loginUser(form: UntypedFormGroup){
     // console.log(form.value);
     this.msg = '';
 

@@ -3,7 +3,7 @@ import { AuthService } from './../../../shared/services/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { WorkerService } from './../../../shared/services/worker.service';
-import { FormGroup, FormBuilder, Validators, FormControl} from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete';
@@ -65,8 +65,8 @@ export class WorkersListComponent implements OnInit {
   selectedWorker: any;
   workerId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 25;
@@ -79,7 +79,7 @@ export class WorkersListComponent implements OnInit {
   new: boolean = true;
   existing: boolean;
   formArea: boolean;
-  query = new FormControl('');
+  query = new UntypedFormControl('');
   currentBookings: any;
   bookedShifts: any;
   searchResult: boolean;
@@ -95,7 +95,7 @@ export class WorkersListComponent implements OnInit {
     private workerService: WorkerService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentCodeService: AssignmentCodeService,
     private authService: AuthService,
     private agencyService: AgencyService,
@@ -383,7 +383,7 @@ export class WorkersListComponent implements OnInit {
     });
   }
 
-  newWorker(form: FormGroup){
+  newWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -453,7 +453,7 @@ export class WorkersListComponent implements OnInit {
 
   }
 
-  updateWorker(form: FormGroup){
+  updateWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -661,7 +661,7 @@ export class WorkerListDialog {
   removable = true;
 
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  fruitCtrl = new FormControl('');
+  fruitCtrl = new UntypedFormControl('');
   filteredFruits: Observable<string[]>;
   fruits: string[] = ['New Worker'];
   allFruits: string[] = [''] ;
@@ -675,8 +675,8 @@ export class WorkerListDialog {
   selectedWorker: any;
   workerId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -689,7 +689,7 @@ export class WorkerListDialog {
   new: boolean = true;
   existing: boolean;
   formArea: boolean;
-  query = new FormControl('');
+  query = new UntypedFormControl('');
   email: any;
   bookedDates: any;
   currentBookings: any;
@@ -699,7 +699,7 @@ export class WorkerListDialog {
     private workerService: WorkerService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentCodeService: AssignmentCodeService,
     private authService: AuthService,
     private agencyService: AgencyService,
@@ -923,7 +923,7 @@ export class WorkerListDialog {
 
 
 
-  newWorker(form: FormGroup){
+  newWorker(form: UntypedFormGroup){
     this.email = form.value.email;
 
     form.patchValue({
@@ -1002,7 +1002,7 @@ export class WorkerListDialog {
 
   }
 
-  updateWorker(form: FormGroup){
+  updateWorker(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

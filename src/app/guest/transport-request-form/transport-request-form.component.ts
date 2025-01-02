@@ -2,7 +2,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { TransportService } from 'src/app/shared/services/transport.service';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -35,7 +35,7 @@ appName = environment.appName;
     private shiftsService: ShiftService,
     private storageService: StorageService,
     private assignmentCodeService: AssignmentCodeService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authService: AuthService,
     private modalService: NgbModal,
     private activateRoute: ActivatedRoute,

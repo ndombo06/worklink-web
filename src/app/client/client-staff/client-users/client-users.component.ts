@@ -1,6 +1,6 @@
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { UsersService } from 'src/app/shared/services/users.service';
@@ -17,7 +17,7 @@ export class ClientUsersComponent implements OnInit {
   selected = false;
   users: any;
   roles: any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -33,7 +33,7 @@ export class ClientUsersComponent implements OnInit {
     private toast: ToastrService,
     private usersService: UsersService,
     private storageService: StorageService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal
   ) { }
@@ -142,7 +142,7 @@ export class ClientUsersComponent implements OnInit {
     }
   }
 
-  newUser(form: FormGroup){
+  newUser(form: UntypedFormGroup){
 
     form.patchValue({
       clientId: parseInt(this.clientId),
@@ -227,7 +227,7 @@ export class ClientUsersComponent implements OnInit {
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

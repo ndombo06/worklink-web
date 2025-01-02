@@ -1,13 +1,13 @@
 import { AuthService } from './../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import {  FormControl} from '@angular/forms';
+import {  UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete';
@@ -45,7 +45,7 @@ export class ApplyComponent  implements OnInit {
   removable = true;
 
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  fruitCtrl = new FormControl('');
+  fruitCtrl = new UntypedFormControl('');
   filteredFruits: Observable<string[]>;
   fruits: string[] = ['New Applicant'];
   allFruits: string[] = [''] ;
@@ -59,9 +59,9 @@ export class ApplyComponent  implements OnInit {
   selectedWorker: any;
   workerId: number;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
-  loginForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
+  loginForm: UntypedFormGroup;
 
 
   page = 1;
@@ -75,7 +75,7 @@ export class ApplyComponent  implements OnInit {
   new: boolean = true;
   existing: boolean;
   formArea: boolean;
-  query = new FormControl('');
+  query = new UntypedFormControl('');
   email: any;
   bookedDates: any;
   currentBookings: any;
@@ -90,7 +90,7 @@ appName = environment.appName;
     private workerService: WorkerService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentCodeService: AssignmentCodeService,
     private authService: AuthService,
     private agencyService: AgencyService,
@@ -215,7 +215,7 @@ appName = environment.appName;
 
 
 
-  newWorker(form: FormGroup){
+  newWorker(form: UntypedFormGroup){
     this.email = form.value.email;
 
     form.patchValue({
@@ -346,7 +346,7 @@ appName = environment.appName;
     this.router.navigate(['reset-password']);
   }
 
-  loginUser(form: FormGroup){
+  loginUser(form: UntypedFormGroup){
     // console.log(form.value);
     this.msg = '';
 

@@ -1,7 +1,7 @@
 import { I } from '@angular/cdk/keycodes';
 import { noUndefined } from '@angular/compiler/src/util';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -21,7 +21,7 @@ export class InvoiceNotesComponent implements OnInit {
   shifts: any;
   selectedShifts: string[] = [];
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   payDate:any;
   notes:any;
   email:any;
@@ -46,7 +46,7 @@ export class InvoiceNotesComponent implements OnInit {
     private toast: ToastrService,
     private router: Router,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private clientService: ClientService,
     private shiftService: ShiftService,
     private agencyService: AgencyService,

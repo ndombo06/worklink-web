@@ -1,4 +1,4 @@
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { WorkerService } from './../../../shared/services/worker.service';
 import { ServicesService } from './../../../shared/services/services.service';
@@ -36,15 +36,15 @@ export class WorkerDetailsComponent implements OnInit {
   fitToWork:any;
   complianceInformation:any;
   notes:any;
-  editInfoForm: FormGroup;
-  agencyReviewForm: FormGroup;
-  addTrainingForm: FormGroup;
-  addComplianceForm: FormGroup;
-  updateTrainingForm: FormGroup;
-  updateComplianceForm: FormGroup;
-  complianceInformationForm: FormGroup;
-  addNoteForm: FormGroup;
-  addJobForm: FormGroup;
+  editInfoForm: UntypedFormGroup;
+  agencyReviewForm: UntypedFormGroup;
+  addTrainingForm: UntypedFormGroup;
+  addComplianceForm: UntypedFormGroup;
+  updateTrainingForm: UntypedFormGroup;
+  updateComplianceForm: UntypedFormGroup;
+  complianceInformationForm: UntypedFormGroup;
+  addNoteForm: UntypedFormGroup;
+  addJobForm: UntypedFormGroup;
   edit = false;
   edit2 = false;
   editCompliance = false;
@@ -80,7 +80,7 @@ export class WorkerDetailsComponent implements OnInit {
     private toast: ToastrService,
     private modalService: NgbModal,
     private fileService: FileService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private formsService: FormsService,
     private storageService: StorageService
   ){
@@ -366,7 +366,7 @@ export class WorkerDetailsComponent implements OnInit {
 
 
 
-  updateWorkerInfo(form: FormGroup){
+  updateWorkerInfo(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.workerService.updateWorkerInfo(form.value).subscribe(
@@ -381,7 +381,7 @@ export class WorkerDetailsComponent implements OnInit {
   }
 
 
-  updateAgencyWorkerInfo(form: FormGroup){
+  updateAgencyWorkerInfo(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.agencyService.updateAgencyWorkerProperties(form.value).subscribe(
@@ -399,7 +399,7 @@ export class WorkerDetailsComponent implements OnInit {
     }
   }
 
-  updateAgencyWorkerInfoReview(form: FormGroup){
+  updateAgencyWorkerInfoReview(form: UntypedFormGroup){
     if(form.valid){
       console.log(form.value);
       this.agencyService.updateAgencyWorkerProperties(form.value).subscribe(
@@ -518,7 +518,7 @@ export class WorkerDetailsComponent implements OnInit {
   }
 
 
-  addTraining(form: FormGroup){
+  addTraining(form: UntypedFormGroup){
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
     }
@@ -540,7 +540,7 @@ export class WorkerDetailsComponent implements OnInit {
     }
   }
 
-  updateTraining(form: FormGroup, status: string){
+  updateTraining(form: UntypedFormGroup, status: string){
     form.value.id =this.activeTraining.id ;
     form.value.status = status ;
     form.value.workerId = this.workerId ;
@@ -562,7 +562,7 @@ export class WorkerDetailsComponent implements OnInit {
     }
   }
 
-  updateCompliance(form: FormGroup, status: string){
+  updateCompliance(form: UntypedFormGroup, status: string){
     form.value.id =this.activeTraining.id ;
     form.value.status = status ;
     form.value.workerId = this.workerId ;
@@ -631,7 +631,7 @@ export class WorkerDetailsComponent implements OnInit {
     );
   }
 
-  addNote(form: FormGroup){
+  addNote(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addNote(form.value).subscribe(
@@ -647,7 +647,7 @@ export class WorkerDetailsComponent implements OnInit {
     }
   }
 
-  addJob(form: FormGroup){
+  addJob(form: UntypedFormGroup){
     // console.table(form.value);
     if(form.valid){
       this.workerService.addJob(form.value).subscribe(
@@ -673,7 +673,7 @@ export class WorkerDetailsComponent implements OnInit {
 }
 
 
-addAgencyReview(form: FormGroup){
+addAgencyReview(form: UntypedFormGroup){
   // console.log(this.addApplicationForm);
   // let form = this.addApplicationForm;
   form.value.serviceId = 1;
@@ -862,7 +862,7 @@ openModal(content: any, training?: any){
   }
 
 
-  addWorkerCompliance(form: FormGroup){
+  addWorkerCompliance(form: UntypedFormGroup){
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
     }

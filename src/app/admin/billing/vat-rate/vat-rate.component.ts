@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { OthersService } from 'src/app/shared/services/others.service';
@@ -15,8 +15,8 @@ export class VatRateComponent implements OnInit {
   rates: any;
   selectedRate: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -29,7 +29,7 @@ export class VatRateComponent implements OnInit {
     private otherService: OthersService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) { }
 
   ngOnInit(): void {
@@ -115,7 +115,7 @@ export class VatRateComponent implements OnInit {
     }
   }
 
-  newRate(form: FormGroup){
+  newRate(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -146,7 +146,7 @@ export class VatRateComponent implements OnInit {
     }
   }
 
-  updateRate(form: FormGroup){
+  updateRate(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

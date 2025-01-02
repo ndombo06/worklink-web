@@ -3,7 +3,7 @@ import { ServicesService } from './../../../shared/services/services.service';
 import { AssignmentCodeService } from './../../../shared/services/assignment-code.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -17,8 +17,8 @@ export class AssignmentCodesComponent implements OnInit {
   services: any;
   selectedCode: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   userType: string;
 
@@ -32,7 +32,7 @@ export class AssignmentCodesComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentService: AssignmentCodeService,
     private servicesService: ServicesService,
     private authService: AuthService
@@ -140,7 +140,7 @@ export class AssignmentCodesComponent implements OnInit {
     }
   }
 
-  newCode(form: FormGroup){
+  newCode(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -166,7 +166,7 @@ export class AssignmentCodesComponent implements OnInit {
     }
   }
 
-  updateCode(form: FormGroup){
+  updateCode(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

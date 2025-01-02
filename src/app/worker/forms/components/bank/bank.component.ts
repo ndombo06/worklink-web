@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { FileService } from 'src/app/shared/services/file.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -12,7 +12,7 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
   styleUrls: ['./bank.component.css']
 })
 export class BankComponent implements OnInit {
-  addBankForm: FormGroup;
+  addBankForm: UntypedFormGroup;
   workerId: any;
   signedDoc: any;
   uploaded=false;
@@ -21,7 +21,7 @@ export class BankComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private workerService: WorkerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private fileService: FileService,
     private storageService: StorageService,
 
@@ -90,7 +90,7 @@ export class BankComponent implements OnInit {
   }
 
 
-  addWorkerBank(form: FormGroup){
+  addWorkerBank(form: UntypedFormGroup){
     // console.table(form.value);
     form.value.serviceId = 1;
     if(form.valid){

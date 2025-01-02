@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -22,18 +22,18 @@ export class LeaderEntryComponent implements OnInit {
   @ViewChild('edit', { static: true }) editTemplate;
 
   tabindex= 0;
-  logForm: FormGroup;
-  cleaningLogForm: FormGroup;
+  logForm: UntypedFormGroup;
+  cleaningLogForm: UntypedFormGroup;
   transportId: any;
   job: any;
 
   selectedTab: string = 'property';
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   msg: string;
   new: boolean;
   existing: boolean;
   formArea: boolean;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   authorized = false;
   workerId: any;
   agencyId: any;
@@ -45,7 +45,7 @@ export class LeaderEntryComponent implements OnInit {
     private usersService: UsersService,
     private storageService: StorageService,
     private transportService: TransportService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private activateRoute: ActivatedRoute,
 
@@ -207,7 +207,7 @@ export class LeaderEntryComponent implements OnInit {
     );
   }
 
-  loginUser(form: FormGroup) {
+  loginUser(form: UntypedFormGroup) {
     this.msg = '';
 
     if (form.valid) {

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -12,10 +12,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
   templateUrl: './log-transport-job1.component.html'
 })
 export class LogTransportJob4Component implements OnInit {
-  @Input('form') form: FormGroup;
+  @Input('form') form: UntypedFormGroup;
   @Input('job') job: any;
   @Input('tabindex') tabindex: number;
-  @Output() formO = new EventEmitter<FormGroup>();
+  @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<number>();
 
   constructor(
@@ -23,7 +23,7 @@ export class LogTransportJob4Component implements OnInit {
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal
   ) { }

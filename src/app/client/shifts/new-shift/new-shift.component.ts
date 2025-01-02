@@ -5,7 +5,7 @@ import { AgencyService } from './../../../shared/services/agency.service';
 import { ToastrService } from 'ngx-toastr';
 import { ShiftService } from './../../../shared/services/shift.service';
 import { Router } from '@angular/router';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import {Component, OnInit, ViewEncapsulation} from '@angular/core';
@@ -23,7 +23,7 @@ declare var $: any;
 })
 export class NewShiftComponent implements OnInit {
 
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   loader: boolean;
   bookingConflicts = [];
 
@@ -78,7 +78,7 @@ export class NewShiftComponent implements OnInit {
   clients: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private shiftService: ShiftService,
     private toast: ToastrService,
@@ -497,7 +497,7 @@ export class NewShiftComponent implements OnInit {
     );
   }
 
-  createShift(form: FormGroup, allWorkers, reqApp, directBook){
+  createShift(form: UntypedFormGroup, allWorkers, reqApp, directBook){
     form.patchValue({
       publishToAllWorkers : allWorkers,
       requireApplicationByWorkers : reqApp,

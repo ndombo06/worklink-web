@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { FileService } from 'src/app/shared/services/file.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
@@ -15,7 +15,7 @@ export class HmrcComponent implements OnInit {
   restriction = false;
   dbs = false;
   related = false;
-  addHmrcForm: FormGroup;
+  addHmrcForm: UntypedFormGroup;
   workerId: any;
   signedDoc: any;
   uploaded= false;
@@ -24,7 +24,7 @@ export class HmrcComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private formsService: FormsService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private fileService: FileService,
     private storageService: StorageService,
 
@@ -104,7 +104,7 @@ export class HmrcComponent implements OnInit {
   }
 
 
-  addWorkerHmrc(form: FormGroup, submit?){
+  addWorkerHmrc(form: UntypedFormGroup, submit?){
     // console.table(form.value);
     if(submit){
       form.value.submitted = true;

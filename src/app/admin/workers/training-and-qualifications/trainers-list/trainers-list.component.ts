@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 // import { TrainerService } from 'src/app/shared/services/trainer.service';
@@ -26,8 +26,8 @@ export class TrainersListComponent implements OnInit {
   trainerId: number;
   selectedTrainer: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -41,7 +41,7 @@ export class TrainersListComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private agencyService: AgencyService,
     private servicesService: ServicesService,
     private authService: AuthService,
@@ -188,7 +188,7 @@ export class TrainersListComponent implements OnInit {
     this.modalService.open(modal, {centered: true, size: 'xl'});
   }
 
-  newTrainer(form: FormGroup){
+  newTrainer(form: UntypedFormGroup){
     console.table(form.value);
 
     if(form.valid){
@@ -206,7 +206,7 @@ export class TrainersListComponent implements OnInit {
     }
   }
 
-  updateTrainer(form: FormGroup){
+  updateTrainer(form: UntypedFormGroup){
     // console.table(form.value);
 
     // if(form.valid){
@@ -322,7 +322,7 @@ export class TrainersListComponent implements OnInit {
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

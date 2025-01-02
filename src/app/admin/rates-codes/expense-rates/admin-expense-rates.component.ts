@@ -1,7 +1,7 @@
 import { RatesService } from './../../../shared/services/rates.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { $ } from 'protractor';
 import { concat } from 'rxjs';
@@ -18,12 +18,12 @@ export class AdminExpenseRatesComponent implements OnInit {
   rate: any;
   toggleEdit: any=false;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   constructor(
     private toast: ToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private modalService: NgbModal,
     private ratesService: RatesService
   ) { }
@@ -48,7 +48,7 @@ export class AdminExpenseRatesComponent implements OnInit {
     );
   }
 
-  createRate(form: FormGroup){
+  createRate(form: UntypedFormGroup){
     console.table(form.value);
 
     if(form.valid){

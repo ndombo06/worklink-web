@@ -1,4 +1,4 @@
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -60,7 +60,7 @@ export class NavBarComponent implements OnInit {
   templateUrl: './change-password-dialog.component.html',
 })
 export class ChangePasswordDialog implements OnInit {
-  passForm: FormGroup;
+  passForm: UntypedFormGroup;
 
 
   constructor(
@@ -68,7 +68,7 @@ export class ChangePasswordDialog implements OnInit {
     private toast: ToastrService,
     private userService: UsersService,
     private authService: AuthService,
-    private fb : FormBuilder,
+    private fb : UntypedFormBuilder,
     public dialogRef: MatDialogRef<ChangePasswordDialog>,
 
   ) { }

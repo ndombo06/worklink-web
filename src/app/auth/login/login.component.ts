@@ -1,6 +1,6 @@
 import { AuthService } from './../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,13 +13,13 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 })
 export class LoginComponent implements OnInit {
 
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   msg: string;
   otp: string;
 
   constructor(
     private router: Router,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toast: ToastrService,
     private authService: AuthService,
     private storageService: StorageService,
@@ -48,7 +48,7 @@ export class LoginComponent implements OnInit {
     this.router.navigate(['reset-password']);
   }
 
-  loginUser(form: FormGroup, OTPmodal){
+  loginUser(form: UntypedFormGroup, OTPmodal){
     this.msg = '';
 
     if(this.otp!=null && this.otp!=""){

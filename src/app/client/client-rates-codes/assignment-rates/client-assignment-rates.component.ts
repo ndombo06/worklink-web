@@ -4,7 +4,7 @@ import { AssignmentCodeService } from './../../../shared/services/assignment-cod
 import { ClientService } from './../../../shared/services/client.service';
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -39,10 +39,10 @@ export class ClientAssignmentRatesComponent implements OnInit {
   first: boolean;
   last: boolean;
 
-  addForm: FormGroup;
-  addForm1: FormGroup;
-  editForm: FormGroup;
-  editForm1: FormGroup;
+  addForm: UntypedFormGroup;
+  addForm1: UntypedFormGroup;
+  editForm: UntypedFormGroup;
+  editForm1: UntypedFormGroup;
 
   assignmentCodeId='';
   directorate='';
@@ -50,7 +50,7 @@ export class ClientAssignmentRatesComponent implements OnInit {
   userType: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private toast: ToastrService,
     private agencyService: AgencyService,
     private clientService: ClientService,

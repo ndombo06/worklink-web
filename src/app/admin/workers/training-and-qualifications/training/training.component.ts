@@ -5,7 +5,7 @@ import { TrainingService } from './../../../../shared/services/training.service'
 TrainingService
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -20,8 +20,8 @@ export class TrainingComponent implements OnInit {
   services: any;
   selectedCode: any;
 
-  addForm: FormGroup;
-  editForm: FormGroup;
+  addForm: UntypedFormGroup;
+  editForm: UntypedFormGroup;
 
   userType: string;
 
@@ -35,7 +35,7 @@ export class TrainingComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private assignmentService: AssignmentCodeService,
     private trainingService: TrainingService,
     private servicesService: ServicesService,
@@ -145,7 +145,7 @@ export class TrainingComponent implements OnInit {
     }
   }
 
-  newCode(form: FormGroup){
+  newCode(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){
@@ -181,7 +181,7 @@ export class TrainingComponent implements OnInit {
     }
   }
 
-  updateCode(form: FormGroup){
+  updateCode(form: UntypedFormGroup){
     // console.table(form.value);
 
     if(form.valid){

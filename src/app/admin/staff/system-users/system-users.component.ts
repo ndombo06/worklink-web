@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -16,7 +16,7 @@ export class SystemUsersComponent implements OnInit {
   selected = false;
   users: any;
   roles: any;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
   page = 1;
   pageSize = 20;
@@ -31,7 +31,7 @@ appName= environment.appName;
   constructor(
     private toast: ToastrService,
     private usersService: UsersService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal
   ) { }
@@ -136,7 +136,7 @@ appName= environment.appName;
     }
   }
 
-  newUser(form: FormGroup){
+  newUser(form: UntypedFormGroup){
 
     form.patchValue({
       username: form.value.email,
@@ -219,7 +219,7 @@ appName= environment.appName;
 
   activateUser(ref, role, enable){
 
-    let formData: FormGroup = this.fb.group({
+    let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
       enabled: enable

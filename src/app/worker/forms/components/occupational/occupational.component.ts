@@ -1,6 +1,6 @@
 import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { FileService } from 'src/app/shared/services/file.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
@@ -23,9 +23,9 @@ export class OccupationalComponent implements OnInit {
   dbscert: boolean;
   offenses: boolean;
   related: boolean;
-  addOccupationalForm: FormGroup;
+  addOccupationalForm: UntypedFormGroup;
   workerId: any;
-  journeyForms: [FormGroup];
+  journeyForms: [UntypedFormGroup];
   signedDoc: any;
   uploadedSig: boolean;
   uploadedVar: boolean;
@@ -41,7 +41,7 @@ export class OccupationalComponent implements OnInit {
     private workerService: WorkerService,
     private toast: ToastrService,
     private fileService: FileService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private formsService: FormsService,
     private storageService: StorageService
   ) {
@@ -122,7 +122,7 @@ export class OccupationalComponent implements OnInit {
 
 
   get journeyArray() {
-    return <FormArray>this.addOccupationalForm.get('journeys');
+    return <UntypedFormArray>this.addOccupationalForm.get('journeys');
   }
 
 
@@ -271,7 +271,7 @@ export class OccupationalComponent implements OnInit {
 
 
 
-  addWorkerOccupational(form: FormGroup, submit?){
+  addWorkerOccupational(form: UntypedFormGroup, submit?){
     console.log(form);
     form.value.serviceId = 1;
     if(submit){

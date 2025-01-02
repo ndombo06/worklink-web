@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AssignmentCodeService } from 'src/app/shared/services/assignment-code.service';
@@ -26,7 +26,7 @@ export class EditShiftComponent implements OnInit {
   locations: any;
   directorates: any;
 
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   searchCriteria: string = null;
   locationFilter: number = null;
 
@@ -34,7 +34,7 @@ export class EditShiftComponent implements OnInit {
     private activateRoute: ActivatedRoute,
     private toast: ToastrService,
     private shiftService: ShiftService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
     private assignmentService: AssignmentCodeService,
     public datepipe: DatePipe
@@ -99,7 +99,7 @@ export class EditShiftComponent implements OnInit {
     );
   }
 
-  updateShift(form: FormGroup){
+  updateShift(form: UntypedFormGroup){
 
     if(form.valid){
       this.shiftService.updateShift(form.value).subscribe(
