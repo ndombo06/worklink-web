@@ -11,9 +11,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-my-billing',
-  templateUrl: './my-billing.component.html',
-  styleUrls: ['./my-billing.component.css']
+    selector: 'app-my-billing',
+    templateUrl: './my-billing.component.html',
+    styleUrls: ['./my-billing.component.css'],
+    standalone: false
 })
 export class MyBillingComponent implements OnInit {
 

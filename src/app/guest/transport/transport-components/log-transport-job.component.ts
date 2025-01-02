@@ -13,9 +13,10 @@ import { StatisticsService } from 'src/app/shared/services/statistics.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-log-transport-job',
-  templateUrl: './log-transport-job.component.html',
-  styleUrls: ['./log-transport-job.component.css']
+    selector: 'app-log-transport-job',
+    templateUrl: './log-transport-job.component.html',
+    styleUrls: ['./log-transport-job.component.css'],
+    standalone: false
 })
 export class TeamLeaderViewJobComponent implements OnInit {
   selectedJob : any;

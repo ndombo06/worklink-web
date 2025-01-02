@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'jobsFilter'
+    name: 'jobsFilter',
+    standalone: false
 })
 export class JobsFilterPipe implements PipeTransform {
 

@@ -14,9 +14,10 @@ import { environment } from 'src/environments/environment';
 import { FormsService } from 'src/app/shared/services/forms.service';
 
 @Component({
-  selector: 'app-forms',
-  templateUrl: './forms.component.html',
-  styleUrls: ['./forms.component.css']
+    selector: 'app-forms',
+    templateUrl: './forms.component.html',
+    styleUrls: ['./forms.component.css'],
+    standalone: false
 })
 
 export class FormsComponent implements OnInit {

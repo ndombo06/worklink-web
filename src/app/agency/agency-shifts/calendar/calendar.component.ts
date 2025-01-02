@@ -2,9 +2,10 @@ import { Component, OnInit } from "@angular/core";
 import { Day } from "src/app/shared/models/day.model";
 import { CalendarCreator } from "src/app/shared/services/calendarCreator.service";
 @Component({
-  selector: "app-calendar",
-  templateUrl: "./calendar.component.html",
-  styleUrls: ["./calendar.component.less"]
+    selector: "app-calendar",
+    templateUrl: "./calendar.component.html",
+    styleUrls: ["./calendar.component.less"],
+    standalone: false
 })
 export class CalendarComponent implements OnInit {
   public weekDays: Day[];

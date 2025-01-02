@@ -9,9 +9,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 
 @Component({
-  selector: 'app-shifts-locations',
-  templateUrl: './shifts-locations.component.html',
-  styleUrls: ['./shifts-locations.component.css']
+    selector: 'app-shifts-locations',
+    templateUrl: './shifts-locations.component.html',
+    styleUrls: ['./shifts-locations.component.css'],
+    standalone: false
 })
 export class ShiftsLocationsComponent implements OnInit {
 

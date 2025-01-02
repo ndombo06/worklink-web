@@ -16,10 +16,11 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-new-shift',
-  templateUrl: './new-shift.component.html',
-  styleUrls: ['./new-shift.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-new-shift',
+    templateUrl: './new-shift.component.html',
+    styleUrls: ['./new-shift.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class NewShiftComponent implements OnInit {
 

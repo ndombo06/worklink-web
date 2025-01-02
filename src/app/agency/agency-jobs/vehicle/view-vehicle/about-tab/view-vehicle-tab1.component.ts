@@ -8,8 +8,9 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-about-vehicle-tab',
-  templateUrl: './about-vehicle-tab.component.html'
+    selector: 'app-about-vehicle-tab',
+    templateUrl: './about-vehicle-tab.component.html',
+    standalone: false
 })
 export class AboutVehicleTabComponent implements OnChanges {
 

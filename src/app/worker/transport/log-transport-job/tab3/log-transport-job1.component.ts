@@ -8,8 +8,9 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-log-transport-tab3',
-  templateUrl: './log-transport-job1.component.html'
+    selector: 'app-log-transport-tab3',
+    templateUrl: './log-transport-job1.component.html',
+    standalone: false
 })
 export class LogTransportJob3Component implements OnInit {
   @Input('form') form:UntypedFormGroup;

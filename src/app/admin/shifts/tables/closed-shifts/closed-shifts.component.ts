@@ -6,9 +6,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
-  selector: 'app-closed-shifts',
-  templateUrl: './closed-shifts.component.html',
-  styleUrls: ['./closed-shifts.component.css']
+    selector: 'app-closed-shifts',
+    templateUrl: './closed-shifts.component.html',
+    styleUrls: ['./closed-shifts.component.css'],
+    standalone: false
 })
 export class ClosedShiftsComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

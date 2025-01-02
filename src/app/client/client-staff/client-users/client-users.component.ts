@@ -8,9 +8,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-client-users',
-  templateUrl: './client-users.component.html',
-  styleUrls: ['./client-users.component.css']
+    selector: 'app-client-users',
+    templateUrl: './client-users.component.html',
+    styleUrls: ['./client-users.component.css'],
+    standalone: false
 })
 
 export class ClientUsersComponent implements OnInit {

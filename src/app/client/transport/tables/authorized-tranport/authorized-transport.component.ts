@@ -7,9 +7,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-authorized-transport',
-  templateUrl: './authorized-transport.component.html',
-  styleUrls: ['./authorized-transport.component.css']
+    selector: 'app-authorized-transport',
+    templateUrl: './authorized-transport.component.html',
+    styleUrls: ['./authorized-transport.component.css'],
+    standalone: false
 })
 export class AuthorizedTransportComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

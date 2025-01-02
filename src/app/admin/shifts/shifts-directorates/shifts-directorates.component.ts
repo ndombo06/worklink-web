@@ -8,9 +8,10 @@ import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 @Component({
-  selector: 'app-shifts-directorates',
-  templateUrl: './shifts-directorates.component.html',
-  styleUrls: ['./shifts-directorates.component.css']
+    selector: 'app-shifts-directorates',
+    templateUrl: './shifts-directorates.component.html',
+    styleUrls: ['./shifts-directorates.component.css'],
+    standalone: false
 })
 export class ShiftsDirectoratesComponent implements OnInit {
 

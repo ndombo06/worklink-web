@@ -7,9 +7,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-awaiting-shifts',
-  templateUrl: './awaiting-shifts.component.html',
-  styleUrls: ['./awaiting-shifts.component.css']
+    selector: 'app-awaiting-shifts',
+    templateUrl: './awaiting-shifts.component.html',
+    styleUrls: ['./awaiting-shifts.component.css'],
+    standalone: false
 })
 export class AwaitingShiftsComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

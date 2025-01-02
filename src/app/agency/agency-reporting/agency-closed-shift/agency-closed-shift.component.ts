@@ -6,9 +6,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-agency-closed-shift',
-  templateUrl: './agency-closed-shift.component.html',
-  styleUrls: ['./agency-closed-shift.component.css']
+    selector: 'app-agency-closed-shift',
+    templateUrl: './agency-closed-shift.component.html',
+    styleUrls: ['./agency-closed-shift.component.css'],
+    standalone: false
 })
 export class AgencyClosedShiftComponent implements OnInit {
   clients: any;

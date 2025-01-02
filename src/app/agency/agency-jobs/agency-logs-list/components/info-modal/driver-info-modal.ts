@@ -16,10 +16,12 @@ import { ActivatedRoute } from '@angular/router';
 import { Console } from 'console';
 
 @Component({
-  selector: 'driver-info-modal',
-  templateUrl: './driver-info-modal.html',
-  styleUrls: ['./driver-info-modal.css'],
-  encapsulation: ViewEncapsulation.None // or ShadowDom
+    selector: 'driver-info-modal',
+    templateUrl: './driver-info-modal.html',
+    styleUrls: ['./driver-info-modal.css'],
+    encapsulation: ViewEncapsulation.None // or ShadowDom
+    ,
+    standalone: false
 })
 @Injectable()
 export class DriverInfoModalComponent implements OnInit {

@@ -8,9 +8,10 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-system-users',
-  templateUrl:'./system-users.component.html',
-  styleUrls: ['./system-users.component.css']
+    selector: 'app-system-users',
+    templateUrl: './system-users.component.html',
+    styleUrls: ['./system-users.component.css'],
+    standalone: false
 })
 export class SystemUsersComponent implements OnInit {
   selected = false;

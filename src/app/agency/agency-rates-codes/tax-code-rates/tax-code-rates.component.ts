@@ -5,9 +5,10 @@ import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-tax-code-rates',
-  templateUrl: './tax-code-rates.component.html',
-  styleUrls: ['./tax-code-rates.component.css']
+    selector: 'app-tax-code-rates',
+    templateUrl: './tax-code-rates.component.html',
+    styleUrls: ['./tax-code-rates.component.css'],
+    standalone: false
 })
 export class TaxCodeRatesComponent implements OnInit {
 

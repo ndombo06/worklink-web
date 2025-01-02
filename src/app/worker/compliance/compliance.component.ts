@@ -13,9 +13,10 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-compliance',
-  templateUrl: './compliance.component.html',
-  styleUrls: ['./compliance.component.css']
+    selector: 'app-compliance',
+    templateUrl: './compliance.component.html',
+    styleUrls: ['./compliance.component.css'],
+    standalone: false
 })
 
 export class ComplianceComponent implements OnInit {

@@ -8,9 +8,10 @@ import { ClientService } from 'src/app/shared/services/client.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 
 @Component({
-  selector: 'app-training-invoice-list',
-  templateUrl: './training-invoice-list.component.html',
-  styleUrls: ['./training-invoice-list.component.css']
+    selector: 'app-training-invoice-list',
+    templateUrl: './training-invoice-list.component.html',
+    styleUrls: ['./training-invoice-list.component.css'],
+    standalone: false
 })
 export class TrainingInvoiceListComponent implements OnInit {
 

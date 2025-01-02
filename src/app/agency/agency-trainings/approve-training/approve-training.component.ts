@@ -20,10 +20,11 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-approve-training',
-  templateUrl: './approve-training.component.html',
-  styleUrls: ['./approve-training.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-approve-training',
+    templateUrl: './approve-training.component.html',
+    styleUrls: ['./approve-training.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class ApproveTrainingComponent implements OnInit {
 

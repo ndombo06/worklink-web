@@ -10,9 +10,10 @@ import { ServicesService } from 'src/app/shared/services/services.service';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 
 @Component({
-  selector: 'app-worker-home',
-  templateUrl: './worker-home.component.html',
-  styleUrls: ['./worker-home.component.css']
+    selector: 'app-worker-home',
+    templateUrl: './worker-home.component.html',
+    styleUrls: ['./worker-home.component.css'],
+    standalone: false
 })
 
 export class WorkerHomeComponent implements OnInit {

@@ -11,9 +11,10 @@ import { environment } from 'src/environments/environment';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 
 @Component({
-  selector: 'app-agency-jobs-list',
-  templateUrl: './agency-bookings-list.component.html',
-  styleUrls: ['./agency-jobs-list.component.css']
+    selector: 'app-agency-jobs-list',
+    templateUrl: './agency-bookings-list.component.html',
+    styleUrls: ['./agency-jobs-list.component.css'],
+    standalone: false
 })
 export class AgencyJobsListComponent implements OnInit {
 

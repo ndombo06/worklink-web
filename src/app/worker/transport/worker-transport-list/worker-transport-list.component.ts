@@ -12,9 +12,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StatisticsService } from 'src/app/shared/services/statistics.service';
 
 @Component({
-  selector: 'app-worker-transport-list',
-  templateUrl: './worker-transport-list.component.html',
-  styleUrls: ['./worker-transport-list.component.css']
+    selector: 'app-worker-transport-list',
+    templateUrl: './worker-transport-list.component.html',
+    styleUrls: ['./worker-transport-list.component.css'],
+    standalone: false
 })
 export class WorkerTransportListComponent implements OnInit {
 

@@ -12,9 +12,10 @@ import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
-  selector: 'app-photos-tab',
-  templateUrl: './photos-tab.component.html',
-  styleUrls: ['./photos-tab.component.css']
+    selector: 'app-photos-tab',
+    templateUrl: './photos-tab.component.html',
+    styleUrls: ['./photos-tab.component.css'],
+    standalone: false
 })
 export class PhotosTabComponent implements OnChanges {
   @Input('form') form: UntypedFormGroup;

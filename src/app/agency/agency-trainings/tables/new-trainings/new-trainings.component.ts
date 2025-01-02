@@ -9,9 +9,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-new-trainings',
-  templateUrl: './new-trainings.component.html',
-  styleUrls: ['./new-trainings.component.css']
+    selector: 'app-new-trainings',
+    templateUrl: './new-trainings.component.html',
+    styleUrls: ['./new-trainings.component.css'],
+    standalone: false
 })
 export class NewTrainingsComponent implements OnInit {
 

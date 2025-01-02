@@ -14,9 +14,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-transport-request-form',
-  templateUrl: './transport-request-form.component.html',
-  styleUrls: ['./transport-request-form.component.css']
+    selector: 'app-transport-request-form',
+    templateUrl: './transport-request-form.component.html',
+    styleUrls: ['./transport-request-form.component.css'],
+    standalone: false
 })
 export class TransportRequestFormComponent implements OnInit {
 

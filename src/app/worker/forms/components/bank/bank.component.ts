@@ -7,9 +7,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-bank',
-  templateUrl: './bank.component.html',
-  styleUrls: ['./bank.component.css']
+    selector: 'app-bank',
+    templateUrl: './bank.component.html',
+    styleUrls: ['./bank.component.css'],
+    standalone: false
 })
 export class BankComponent implements OnInit {
   addBankForm: UntypedFormGroup;

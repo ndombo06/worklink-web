@@ -8,8 +8,9 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-view-vehicle-tab4',
-  templateUrl: './view-vehicle-tab4.component.html'
+    selector: 'app-view-vehicle-tab4',
+    templateUrl: './view-vehicle-tab4.component.html',
+    standalone: false
 })
 export class VehicleTab4Component implements OnChanges {
   @Input('job') job;

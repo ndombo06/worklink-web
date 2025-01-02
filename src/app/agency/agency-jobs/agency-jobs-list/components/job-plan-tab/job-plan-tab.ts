@@ -13,9 +13,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-job-plan-tab',
-  templateUrl: './job-plan-tab.html',
-  styleUrls: ['./job-plan-tab.css']
+    selector: 'app-job-plan-tab',
+    templateUrl: './job-plan-tab.html',
+    styleUrls: ['./job-plan-tab.css'],
+    standalone: false
 })
 export class JobPlanTabComponent implements OnInit {
 

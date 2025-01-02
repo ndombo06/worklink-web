@@ -13,9 +13,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-delete-transport-modal',
-  templateUrl: './delete-transport-modal.html',
-  styleUrls: ['./delete-transport-modal.css']
+    selector: 'app-delete-transport-modal',
+    templateUrl: './delete-transport-modal.html',
+    styleUrls: ['./delete-transport-modal.css'],
+    standalone: false
 })
 export class DeleteTransportModalComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;

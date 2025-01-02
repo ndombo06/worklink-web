@@ -13,9 +13,10 @@ import { take } from 'rxjs/operators';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-config-account',
-  templateUrl: './config-account.component.html',
-  styleUrls: ['./config-account.component.css']
+    selector: 'app-config-account',
+    templateUrl: './config-account.component.html',
+    styleUrls: ['./config-account.component.css'],
+    standalone: false
 })
 
 export class ConfigAccountComponent implements OnInit {

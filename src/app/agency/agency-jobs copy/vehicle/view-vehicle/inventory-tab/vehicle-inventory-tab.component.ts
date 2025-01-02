@@ -12,9 +12,10 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 
 @Component({
-  selector: 'app-vehicle-inventory-tab',
-  templateUrl: './vehicle-inventory-tab.component.html',
-  styleUrls: ['./vehicle-inventory-tab.component.css']
+    selector: 'app-vehicle-inventory-tab',
+    templateUrl: './vehicle-inventory-tab.component.html',
+    styleUrls: ['./vehicle-inventory-tab.component.css'],
+    standalone: false
 })
 export class VehicleInventoryTabComponent implements OnChanges {
   @Input('form') form: UntypedFormGroup;

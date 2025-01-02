@@ -7,9 +7,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-pay-advices',
-  templateUrl: './pay-advices.component.html',
-  styleUrls: ['./pay-advices.component.css']
+    selector: 'app-pay-advices',
+    templateUrl: './pay-advices.component.html',
+    styleUrls: ['./pay-advices.component.css'],
+    standalone: false
 })
 export class PayAdvicesComponent implements OnInit {
 

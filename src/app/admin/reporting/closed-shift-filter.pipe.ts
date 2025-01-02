@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'closedShiftFilter'
+    name: 'closedShiftFilter',
+    standalone: false
 })
 export class ClosedShiftFilterPipe implements PipeTransform {
 

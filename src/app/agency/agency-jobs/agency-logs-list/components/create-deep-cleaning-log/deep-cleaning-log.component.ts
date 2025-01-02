@@ -13,9 +13,10 @@ import { StatisticsService } from 'src/app/shared/services/statistics.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-deep-cleaning-log',
-  templateUrl: './create-deep-cleaning-log.component.html',
-  styleUrls: ['./create-deep-cleaning-log.component.css']
+    selector: 'app-deep-cleaning-log',
+    templateUrl: './create-deep-cleaning-log.component.html',
+    styleUrls: ['./create-deep-cleaning-log.component.css'],
+    standalone: false
 })
 export class DeepCleaningLogComponent implements OnInit {
 onCancel() {

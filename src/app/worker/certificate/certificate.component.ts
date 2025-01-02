@@ -14,9 +14,10 @@ import { environment } from 'src/environments/environment';
 import { TrainingService } from 'src/app/shared/services/training.service';
 
 @Component({
-  selector: 'app-trainings',
-  templateUrl: './certificate.component.html',
-  styleUrls: ['./certificate.component.css']
+    selector: 'app-trainings',
+    templateUrl: './certificate.component.html',
+    styleUrls: ['./certificate.component.css'],
+    standalone: false
 })
 
 export class CertificateComponent implements OnInit {

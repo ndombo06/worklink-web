@@ -12,9 +12,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StatisticsService } from 'src/app/shared/services/statistics.service';
 
 @Component({
-  selector: 'app-transport',
-  templateUrl: './transport.component.html',
-  styleUrls: ['./transport.component.css']
+    selector: 'app-transport',
+    templateUrl: './transport.component.html',
+    styleUrls: ['./transport.component.css'],
+    standalone: false
 })
 export class ClientTransportListComponent implements OnInit {
 

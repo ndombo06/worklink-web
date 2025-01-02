@@ -14,9 +14,10 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'delete-worker-training-modal',
-  templateUrl: './delete-worker-training-modal.component.html',
-  styleUrls: ['./delete-worker-training-modal.component.css']
+    selector: 'delete-worker-training-modal',
+    templateUrl: './delete-worker-training-modal.component.html',
+    styleUrls: ['./delete-worker-training-modal.component.css'],
+    standalone: false
 })
 
 export class DeleteWorkerTrainingModalComponent implements OnInit {

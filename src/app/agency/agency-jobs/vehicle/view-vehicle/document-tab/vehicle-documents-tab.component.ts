@@ -11,10 +11,10 @@ import { HttpResponse } from '@angular/common/http';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-  selector: 'app-vehicle-documents-tab',
-  templateUrl: './vehicle-documents-tab.component.html',
-  styleUrls: ['./vehicle-documents-tab.component.css']
-
+    selector: 'app-vehicle-documents-tab',
+    templateUrl: './vehicle-documents-tab.component.html',
+    styleUrls: ['./vehicle-documents-tab.component.css'],
+    standalone: false
 })
 export class VehicleTab2Component implements OnChanges {
   @Input('tabindex') tabindex: string;

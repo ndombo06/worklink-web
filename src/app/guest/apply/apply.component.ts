@@ -30,9 +30,10 @@ import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 declare var $: any;
 
 @Component({
-  selector: 'app-apply',
-  templateUrl: './apply.component.html',
-  styleUrls: ['./apply.component.css']
+    selector: 'app-apply',
+    templateUrl: './apply.component.html',
+    styleUrls: ['./apply.component.css'],
+    standalone: false
 })
 export class ApplyComponent  implements OnInit {
   animal: string;

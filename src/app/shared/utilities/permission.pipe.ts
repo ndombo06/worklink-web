@@ -2,7 +2,10 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { StorageService } from '../services/storage.service';
 
 
-@Pipe({name: 'permission'})
+@Pipe({
+    name: 'permission',
+    standalone: false
+})
 export class PermissionPipe implements PipeTransform {
   constructor(
     private storageService: StorageService,

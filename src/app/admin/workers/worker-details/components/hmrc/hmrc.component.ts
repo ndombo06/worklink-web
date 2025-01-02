@@ -8,9 +8,10 @@ import { FormsService } from 'src/app/shared/services/forms.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
-  selector: 'app-hmrc',
-  templateUrl: './hmrc.component.html',
-  styleUrls: ['./hmrc.component.css']
+    selector: 'app-hmrc',
+    templateUrl: './hmrc.component.html',
+    styleUrls: ['./hmrc.component.css'],
+    standalone: false
 })
 export class HmrcComponent implements OnInit {
   restriction = false;

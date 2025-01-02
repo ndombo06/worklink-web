@@ -12,8 +12,9 @@ import { PipesModule } from './pipes.module';
 import { MatDialogModule } from '@angular/material/dialog';
 
 @Directive({
-  selector: '[routerLinkActive]',
-  exportAs: 'routerLinkActive'
+    selector: '[routerLinkActive]',
+    exportAs: 'routerLinkActive',
+    standalone: false
 })
 export class RouterLinkActiveDirectiveStub {
 }

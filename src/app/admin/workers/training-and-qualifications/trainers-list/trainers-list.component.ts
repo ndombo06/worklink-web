@@ -13,9 +13,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-trainers-list',
-  templateUrl: './trainers-list.component.html',
-  styleUrls: ['./trainers-list.component.css']
+    selector: 'app-trainers-list',
+    templateUrl: './trainers-list.component.html',
+    styleUrls: ['./trainers-list.component.css'],
+    standalone: false
 })
 export class TrainersListComponent implements OnInit {
 

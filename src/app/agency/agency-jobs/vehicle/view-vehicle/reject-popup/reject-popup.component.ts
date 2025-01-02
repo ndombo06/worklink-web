@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-reject-popup',
-  templateUrl: './reject-popup.component.html',
-  styleUrls: ['./reject-popup.component.css']
+    selector: 'app-reject-popup',
+    templateUrl: './reject-popup.component.html',
+    styleUrls: ['./reject-popup.component.css'],
+    standalone: false
 })
 export class RejectPopupComponent  {
   comment: null;

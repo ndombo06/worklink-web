@@ -8,9 +8,10 @@ import { Router } from '@angular/router';
 import { StatisticsService } from 'src/app/shared/services/statistics.service';
 
 @Component({
-  selector: 'app-agency-shifts-list',
-  templateUrl: './agency-shifts-list.component.html',
-  styleUrls: ['./agency-shifts-list.component.css']
+    selector: 'app-agency-shifts-list',
+    templateUrl: './agency-shifts-list.component.html',
+    styleUrls: ['./agency-shifts-list.component.css'],
+    standalone: false
 })
 export class AgencyShiftsListComponent implements OnInit {
 

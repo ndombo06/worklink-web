@@ -10,9 +10,9 @@ import { UsersService } from 'src/app/shared/services/users.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-leader-entry2',
-  templateUrl: './leader-entry1.component.html',
-
+    selector: 'app-leader-entry2',
+    templateUrl: './leader-entry1.component.html',
+    standalone: false
 })
 export class LeaderEntry1Component implements OnChanges {
 

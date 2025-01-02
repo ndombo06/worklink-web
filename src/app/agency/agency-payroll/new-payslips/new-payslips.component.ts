@@ -11,9 +11,10 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-new-payslips',
-  templateUrl: './new-payslips.component.html',
-  styleUrls: ['./new-payslips.component.css']
+    selector: 'app-new-payslips',
+    templateUrl: './new-payslips.component.html',
+    styleUrls: ['./new-payslips.component.css'],
+    standalone: false
 })
 export class NewPayslipsComponent implements OnInit {
 

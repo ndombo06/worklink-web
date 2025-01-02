@@ -6,9 +6,10 @@ import { ShiftService } from './../../../../shared/services/shift.service';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-authorized-shifts',
-  templateUrl: './authorized-shifts.component.html',
-  styleUrls: ['./authorized-shifts.component.css']
+    selector: 'app-authorized-shifts',
+    templateUrl: './authorized-shifts.component.html',
+    styleUrls: ['./authorized-shifts.component.css'],
+    standalone: false
 })
 export class AuthorizedShiftsComponent implements OnInit {
   @Input('agencyFilter') agencyFilter = '';

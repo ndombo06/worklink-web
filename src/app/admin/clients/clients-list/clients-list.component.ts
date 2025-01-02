@@ -12,9 +12,10 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-clients-list',
-  templateUrl: './clients-list.component.html',
-  styleUrls: ['./clients-list.component.css']
+    selector: 'app-clients-list',
+    templateUrl: './clients-list.component.html',
+    styleUrls: ['./clients-list.component.css'],
+    standalone: false
 })
 export class ClientsListComponent implements OnInit {
 

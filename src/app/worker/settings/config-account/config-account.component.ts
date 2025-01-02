@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-config-account',
-  templateUrl: './config-account.component.html',
-  styleUrls: ['./config-account.component.css']
+    selector: 'app-config-account',
+    templateUrl: './config-account.component.html',
+    styleUrls: ['./config-account.component.css'],
+    standalone: false
 })
 export class ConfigAccountComponent implements OnInit {
 

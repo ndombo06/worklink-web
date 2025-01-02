@@ -9,9 +9,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
 @Component({
-  selector: 'app-new-transport',
-  templateUrl: './new-transport.component.html',
-  styleUrls: ['./new-transport.component.css']
+    selector: 'app-new-transport',
+    templateUrl: './new-transport.component.html',
+    styleUrls: ['./new-transport.component.css'],
+    standalone: false
 })
 export class NewTransportComponent implements OnInit {
 

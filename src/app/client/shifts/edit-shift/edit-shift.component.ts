@@ -8,9 +8,10 @@ import { DatePipe } from '@angular/common';
 
 
 @Component({
-  selector: 'app-edit-shift',
-  templateUrl: './edit-shift.component.html',
-  styleUrls: ['./edit-shift.component.css']
+    selector: 'app-edit-shift',
+    templateUrl: './edit-shift.component.html',
+    styleUrls: ['./edit-shift.component.css'],
+    standalone: false
 })
 export class EditShiftComponent implements OnInit {
 

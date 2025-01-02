@@ -15,11 +15,10 @@ interface FeedbackItem {
 }
 
 @Component({
-  selector: 'app-leader-entry4',
-  templateUrl: './leader-entry3.component.html',
-  styleUrls: ['./leader-entry3.component.css']
-
-
+    selector: 'app-leader-entry4',
+    templateUrl: './leader-entry3.component.html',
+    styleUrls: ['./leader-entry3.component.css'],
+    standalone: false
 })
 export class LeaderEntry3Component implements OnChanges{
   @Input('form') form: UntypedFormGroup;

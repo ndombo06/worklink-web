@@ -9,9 +9,10 @@ import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 @Component({
-  selector: 'app-worker-compliance',
-  templateUrl: './worker-compliance.component.html',
-  styleUrls: ['./worker-compliance.component.css']
+    selector: 'app-worker-compliance',
+    templateUrl: './worker-compliance.component.html',
+    styleUrls: ['./worker-compliance.component.css'],
+    standalone: false
 })
 export class WorkerComplianceComponent implements OnInit {
 

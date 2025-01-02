@@ -8,9 +8,10 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 declare var $: any;
 
 @Component({
-  selector: 'app-nav-bar',
-  templateUrl: './nav-bar.component.html',
-  styleUrls: ['./nav-bar.component.css']
+    selector: 'app-nav-bar',
+    templateUrl: './nav-bar.component.html',
+    styleUrls: ['./nav-bar.component.css'],
+    standalone: false
 })
 export class NavBarComponent implements OnInit {
 
@@ -56,8 +57,9 @@ export class NavBarComponent implements OnInit {
 
 
 @Component({
-  selector: 'change-password-dialog',
-  templateUrl: './change-password-dialog.component.html',
+    selector: 'change-password-dialog',
+    templateUrl: './change-password-dialog.component.html',
+    standalone: false
 })
 export class ChangePasswordDialog implements OnInit {
   passForm: UntypedFormGroup;

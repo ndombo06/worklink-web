@@ -40,10 +40,11 @@ export interface allWorkers {
 }
 
 @Component({
-  selector: 'app-workers-list',
-  templateUrl: './workers-list.component.html',
-  styleUrls: ['./workers-list.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-workers-list',
+    templateUrl: './workers-list.component.html',
+    styleUrls: ['./workers-list.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class WorkersListComponent implements OnInit {
 
@@ -647,8 +648,9 @@ export class WorkersListComponent implements OnInit {
 
 
 @Component({
-  selector: 'dialog-overview-example-dialog',
-  templateUrl: 'workers-list-dialog.component.html',
+    selector: 'dialog-overview-example-dialog',
+    templateUrl: 'workers-list-dialog.component.html',
+    standalone: false
 })
 export class WorkerListDialog {
   animal: string;

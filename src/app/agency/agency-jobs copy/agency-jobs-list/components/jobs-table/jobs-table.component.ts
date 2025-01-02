@@ -5,9 +5,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-bookings-table',
-  templateUrl: './jobs-table-ui.component.html',
-  styleUrls: ['./jobs-table.component.css']
+    selector: 'app-bookings-table',
+    templateUrl: './jobs-table-ui.component.html',
+    styleUrls: ['./jobs-table.component.css'],
+    standalone: false
 })
 export class JobsTableComponent implements OnChanges {
   @Input() agencyFilter: string = '';

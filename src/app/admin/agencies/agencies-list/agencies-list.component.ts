@@ -11,9 +11,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-agencies-list',
-  templateUrl: './agencies-list.component.html',
-  styleUrls: ['./agencies-list.component.css']
+    selector: 'app-agencies-list',
+    templateUrl: './agencies-list.component.html',
+    styleUrls: ['./agencies-list.component.css'],
+    standalone: false
 })
 export class AgenciesListComponent implements OnInit {
 

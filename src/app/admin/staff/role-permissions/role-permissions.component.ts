@@ -3,9 +3,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-role-permissions',
-  templateUrl: './role-permissions.component.html',
-  styleUrls: ['./role-permissions.component.css']
+    selector: 'app-role-permissions',
+    templateUrl: './role-permissions.component.html',
+    styleUrls: ['./role-permissions.component.css'],
+    standalone: false
 })
 export class RolesPermissionsComponent implements OnInit {
   selectedTab: any = 'worklink';

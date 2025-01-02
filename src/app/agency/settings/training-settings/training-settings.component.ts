@@ -5,9 +5,10 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TrainingService } from 'src/app/shared/services/training.service';
 
 @Component({
-  selector: 'app-training-settings',
-  templateUrl: './training-settings.component.html',
-  styleUrls: ['./training-settings.component.css']
+    selector: 'app-training-settings',
+    templateUrl: './training-settings.component.html',
+    styleUrls: ['./training-settings.component.css'],
+    standalone: false
 })
 export class TrainingSettingsComponent implements OnInit {
   selectedRole: any;

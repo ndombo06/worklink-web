@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-  selector: 'app-side-bar',
-  templateUrl: environment.isCarRental ? 'side-bar-karlink.component.html' : './side-bar.component.html',
-  styleUrls: ['./side-bar.component.css']
+    selector: 'app-side-bar',
+    templateUrl: environment.isCarRental ? 'side-bar-karlink.component.html' : './side-bar.component.html',
+    styleUrls: ['./side-bar.component.css'],
+    standalone: false
 })
 export class SideBarComponent implements OnInit {
 

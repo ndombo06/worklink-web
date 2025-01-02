@@ -7,9 +7,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { IfStmt } from '@angular/compiler';
 
 @Component({
-  selector: 'app-new-shifts',
-  templateUrl: './new-shifts.component.html',
-  styleUrls: ['./new-shifts.component.css']
+    selector: 'app-new-shifts',
+    templateUrl: './new-shifts.component.html',
+    styleUrls: ['./new-shifts.component.css'],
+    standalone: false
 })
 export class NewShiftsComponent implements OnInit {
 

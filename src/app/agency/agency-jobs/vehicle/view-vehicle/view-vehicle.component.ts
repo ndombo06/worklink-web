@@ -12,8 +12,9 @@ import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-view-vehicle',
-  templateUrl: './view-vehicle.component.html'
+    selector: 'app-view-vehicle',
+    templateUrl: './view-vehicle.component.html',
+    standalone: false
 })
 export class ViewVehicleComponent implements OnInit {
 

@@ -6,10 +6,11 @@ import {Component, OnInit, ViewEncapsulation} from '@angular/core';
 declare var $: any;
 
 @Component({
-  selector: 'app-training-feedback',
-  templateUrl: './training-feedback.component.html',
-  styleUrls: ['./training-feedback.component.css'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-training-feedback',
+    templateUrl: './training-feedback.component.html',
+    styleUrls: ['./training-feedback.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TrainingFeedbackComponent implements OnInit {
   feedback: any;

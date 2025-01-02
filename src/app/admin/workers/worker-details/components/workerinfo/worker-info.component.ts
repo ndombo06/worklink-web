@@ -15,9 +15,10 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { ServicesService } from 'src/app/shared/services/services.service';
 
 @Component({
-  selector: 'app-worker-info',
-  templateUrl: './worker-info.component.html',
-  styleUrls: ['./worker-info.component.css']
+    selector: 'app-worker-info',
+    templateUrl: './worker-info.component.html',
+    styleUrls: ['./worker-info.component.css'],
+    standalone: false
 })
 
 export class WorkerInfoComponent implements OnInit {
