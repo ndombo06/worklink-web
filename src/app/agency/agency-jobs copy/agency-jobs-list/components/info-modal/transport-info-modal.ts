@@ -42,6 +42,13 @@ export class TransportInfoModalComponent implements OnInit {
   viewFullDetails: boolean = false;
   mileage: number | null = null;
 
+  //Signature fields
+
+  savedSignature: string | null = null; // Holds the saved signature (data URL)
+  private canvasContext: CanvasRenderingContext2D | null = null;
+  private drawing = false;
+
+
   //Handover fields
 
   // Bind the form data
@@ -603,4 +610,72 @@ export class TransportInfoModalComponent implements OnInit {
       console.log('Form is invalid');
     }
   }
+
+  // Open the modal
+openSignatureModal(modal: any) {
+  this.modalService.open(modal, { size: 'lg', centered: true }).result.then(
+    (result) => {
+      console.log(`Closed with: ${result}`);
+    },
+    (reason) => {
+      console.log(`Dismissed: ${reason}`);
+    }
+  );
+
+  setTimeout(() => this.initializeCanvas(), 0); // Ensure canvas is initialized
+}
+
+// Initialize canvas for drawing
+initializeCanvas() {
+  const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
+  this.canvasContext = canvas.getContext('2d');
+  if (!this.canvasContext) return;
+
+  canvas.addEventListener('mousedown', this.startDrawing.bind(this));
+  canvas.addEventListener('mousemove', this.draw.bind(this));
+  canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
+  canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+}
+
+// Start drawing
+startDrawing(event: MouseEvent) {
+  if (!this.canvasContext) return;
+  this.drawing = true;
+  this.canvasContext.beginPath();
+  this.canvasContext.moveTo(
+    event.offsetX,
+    event.offsetY
+  );
+}
+
+// Draw on the canvas
+draw(event: MouseEvent) {
+  if (!this.canvasContext || !this.drawing) return;
+  this.canvasContext.lineTo(
+    event.offsetX,
+    event.offsetY
+  );
+  this.canvasContext.strokeStyle = 'black';
+  this.canvasContext.lineWidth = 2;
+  this.canvasContext.stroke();
+}
+
+// Stop drawing
+stopDrawing() {
+  this.drawing = false;
+}
+
+// Clear signature
+clearSignature() {
+  if (!this.canvasContext) return;
+  this.canvasContext.clearRect(0, 0, 500, 200);
+}
+
+// Save signature
+saveSignature(modal: any) {
+  const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
+  this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
+  modal.close(); // Close the modal
+}
+
 }
