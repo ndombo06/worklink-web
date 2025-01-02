@@ -1312,7 +1312,7 @@
                 >
                 <a
                     class="collapse-item text-white"
-                    *ngIf="'VIEW_TRAINING_BILLING' | permission"
+                    *ngIf="!isCarRental && 'VIEW_TRAINING_BILLING' | permission"
                     routerLink="/agency/billing/training-billing"
                     routerLinkActive="active"
                     #bill4="routerLinkActive"
