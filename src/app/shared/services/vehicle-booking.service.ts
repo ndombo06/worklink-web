@@ -80,7 +80,7 @@ export class VehicleBookingService {
 
   getVehicleBookingsByStatus(status: string): Observable<any> {
     const agencyId = localStorage.getItem('agencyId') || '1';
-    const page = '1'; // Default page
+    const page = '1'; // Default page 
     const size = '25'; // Default page size
 
     const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
