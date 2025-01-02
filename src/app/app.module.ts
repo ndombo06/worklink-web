@@ -10,7 +10,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
 import { ToastrModule } from 'ngx-toastr';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { MyInterceptor } from './shared/utilities/my-interceptor.interceptor';
@@ -40,44 +40,37 @@ import {
 	  IgxIconModule,
 */
 
- @NgModule({
-  declarations: [
-    AppComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    CommonModule,
-    BrowserAnimationsModule,
-    ToastrModule.forRoot(),
-    AdminModule,
-    AuthModule,
-    AgencyModule,
-    WorkerModule,
-    ClientModule,
-    GuestModule,
-    HttpClientModule,
-    LoadingBarHttpClientModule,
-    LoadingBarRouterModule,
-    NgxPaginationModule,
-    NgbModule,
-    MatAutocompleteModule,
-    MatIconModule,
-    MatDialogModule,
-    MatNativeDateModule,
-    MatSlideToggleModule,
-    BrowserModule,
-
-  ],
-  exports: [],
-  schemas: [],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: MyInterceptor,
-      multi: true
-    }
-  ],
-  bootstrap: [AppComponent]
-})
+ @NgModule({ declarations: [
+        AppComponent,
+    ],
+    exports: [],
+    schemas: [],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        CommonModule,
+        BrowserAnimationsModule,
+        ToastrModule.forRoot(),
+        AdminModule,
+        AuthModule,
+        AgencyModule,
+        WorkerModule,
+        ClientModule,
+        GuestModule,
+        LoadingBarHttpClientModule,
+        LoadingBarRouterModule,
+        NgxPaginationModule,
+        NgbModule,
+        MatAutocompleteModule,
+        MatIconModule,
+        MatDialogModule,
+        MatNativeDateModule,
+        MatSlideToggleModule,
+        BrowserModule], providers: [
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: MyInterceptor,
+            multi: true
+        },
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class AppModule { }
