@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
-import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
-import { ActivatedRoute, Router } from '@angular/router';
+ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -10,6 +9,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { RejectPopupComponent } from './reject-popup/reject-popup.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-view-vehicle',

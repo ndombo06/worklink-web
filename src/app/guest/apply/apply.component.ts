@@ -10,8 +10,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {  UntypedFormControl} from '@angular/forms';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 
-import {MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent} from '@angular/material/legacy-autocomplete';
-import {Observable} from 'rxjs';
+ import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
 
 
@@ -20,10 +19,10 @@ import { AssignmentCodeService } from 'src/app/shared/services/assignment-code.s
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 
-import {MatLegacyChipInputEvent as MatChipInputEvent} from '@angular/material/legacy-chips';
-import { WorkerService } from 'src/app/shared/services/worker.service';
+ import { WorkerService } from 'src/app/shared/services/worker.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { environment } from 'src/environments/environment';
+import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 
 
 
@@ -173,7 +172,7 @@ appName = environment.appName;
   }
 
 
-  addval(event: MatChipInputEvent): void {
+  addval(event): void {
     const value = (event.value || '').trim();
     console.log(value);
     // this.loadWorkerInfo(value);

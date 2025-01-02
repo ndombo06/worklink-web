@@ -6,7 +6,6 @@ import { ToastrService } from 'ngx-toastr';
 import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
-import {MatLegacySliderModule as MatSliderModule} from '@angular/material/legacy-slider';
 
 @Component({
   selector: 'app-awaiting-transport',

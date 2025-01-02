@@ -1,10 +1,10 @@
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
-import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from '@angular/material/legacy-dialog';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../services/auth.service';
 import { UsersService } from '../../services/users.service';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 declare var $: any;
 
 @Component({
@@ -124,7 +124,7 @@ export class ChangePasswordDialog implements OnInit {
     //       this.router.navigate(['/login']);
     //     },
     //     err => {
-    //       
+    //
     //       if(err.status == 0){
     //         this.toast.error('Network Connection Failure');
     //       }

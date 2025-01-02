@@ -11,7 +11,6 @@ import { ClientRolesComponent } from './role-permissions/components/client/clien
 import { AgencyRolesComponent } from './role-permissions/components/worklink/agency_roles.component';
 import { PermissionsTable } from './role-permissions/components/permissions-table/permissions-table.component';
 import { PipesModule } from 'src/app/shared/pipes.module';
-import { MatLegacyCheckboxModule as MatCheckboxModule } from '@angular/material/legacy-checkbox';
 
 
 
@@ -26,7 +25,6 @@ import { MatLegacyCheckboxModule as MatCheckboxModule } from '@angular/material/
     ReactiveFormsModule,
     FormsModule,
     PipesModule,
-    MatCheckboxModule
   ],
   exports:[
     PermissionsTable

@@ -7,12 +7,7 @@ import { WorkerDetailsComponent } from './worker-details/worker-details.componen
 import { EditWorkerTrainingModalComponent } from './worker-details/components/edit-training/edit-worker-training-modal.component';
 import { DeleteWorkerTrainingModalComponent } from './worker-details/components/delete-training/delete-worker-training-modal.component';
 import { TrainingAndQualificationsComponent } from './training-and-qualifications/training-and-qualifications.component';
-import {MatLegacyButtonModule as MatButtonModule} from '@angular/material/legacy-button';
-import {MatLegacyChipsModule as MatChipsModule} from '@angular/material/legacy-chips';
-import {MatLegacyFormFieldModule as MatFormFieldModule, MAT_LEGACY_FORM_FIELD_DEFAULT_OPTIONS as MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/legacy-form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatLegacyAutocompleteModule as MatAutocompleteModule } from '@angular/material/legacy-autocomplete';
-import {MatLegacyDialogModule as MatDialogModule} from '@angular/material/legacy-dialog';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { TrainingComponent } from './training-and-qualifications/training/training.component';
 import { CompliancesComponent } from './training-and-qualifications/compliance/compliance.component';
@@ -28,6 +23,10 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { WorkerInfoComponent } from './worker-details/components/workerinfo/worker-info.component';
 import { WorkerComplianceModalComponent,  } from './worker-details/components/worker-compliance/worker-compliance-modal.component';
 import { WorkerTrainingModalComponent } from './worker-details/components/worker-training/worker-training-modal.component';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule, MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
 @NgModule({
   declarations: [WorkersListComponent, WorkerDetailsComponent, WorkerInfoComponent,
@@ -42,7 +41,6 @@ import { WorkerTrainingModalComponent } from './worker-details/components/worker
     CommonModule,
     WorkersRoutingModule,
     ReactiveFormsModule,
-    MatChipsModule,
     MatFormFieldModule,
     MatIconModule,
     MatAutocompleteModule,

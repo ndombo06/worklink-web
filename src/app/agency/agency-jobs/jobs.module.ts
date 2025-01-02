@@ -26,7 +26,6 @@ import { VehicleTab2Component } from './vehicle/view-vehicle/document-tab/vehicl
 import { VehicleInventoryTabComponent } from './vehicle/view-vehicle/inventory-tab/vehicle-inventory-tab.component';
 import { VehicleTab4Component } from './vehicle/view-vehicle/logs-tab/view-vehicle-tab4.component';
 import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab.component';
-import { MatLegacyCheckboxModule as MatCheckboxModule } from '@angular/material/legacy-checkbox'; // Import MatCheckboxModule
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
@@ -48,8 +47,7 @@ import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject
     PipesModule,
     NgSelectModule,
     NgbModule, // Import NgbModule
-    MatCheckboxModule, // Add MatCheckboxModule here
-  ],
+   ],
   exports: [
     TransportInfoModalComponent,
     DeleteTransportModalComponent,

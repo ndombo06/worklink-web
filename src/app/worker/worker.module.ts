@@ -6,14 +6,9 @@ import { WorkerRoutingModule } from './worker-routing.module';
 import { WorkerContainerComponent } from './worker-container/worker-container.component';
 import { WorkerHomeComponent } from './worker-home/worker-home.component';
 import { ShiftsModule } from '../admin/shifts/shifts.module';
-import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatLegacyChipsModule as MatChipsModule } from '@angular/material/legacy-chips';
-import { MatLegacyFormFieldModule as MatFormFieldModule } from '@angular/material/legacy-form-field';
 
 import { MatIconModule } from '@angular/material/icon';
-import { MatLegacyAutocompleteModule as MatAutocompleteModule } from '@angular/material/legacy-autocomplete';
-import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { WorkerAgencyComponent } from './worker-agency/worker-agency.component';
 // import { PayslipsComponent } from './worker-payroll/payslips/payslips.component';
@@ -27,6 +22,10 @@ import { HmrcComponent } from './forms/components/hmrc/hmrc.component';
 import { BankComponent } from './forms/components/bank/bank.component';
 import { CertificateComponent } from './certificate/certificate.component';
 import { AdminWorkersModule } from '../admin/workers/workers.module';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 
 @NgModule({
@@ -43,8 +42,7 @@ import { AdminWorkersModule } from '../admin/workers/workers.module';
     MatDialogModule,
     ReactiveFormsModule,
     FormsModule,
-    MatChipsModule,
-    MatFormFieldModule,
+     MatFormFieldModule,
     MatIconModule,
     MatAutocompleteModule,
     MatDialogModule,
