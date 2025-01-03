@@ -17,6 +17,7 @@ export class AppComponent {
   @HostBinding(`style.--primarycustom`) primarycustom =   environment.primarycustom;
   @HostBinding(`style.--dangercustom`) dangercustom =   environment.dangercustom;
   @HostBinding(`style.--primarymaincustom`) primarymaincustom =   environment.primarymaincustom;
+  @HostBinding(`style.--dangeraccentcustom`) dangeraccentcustom =   environment.dangerAccentCustom;
   @HostBinding(`style.--primaryaccentcustom`) primaryaccentcustom =   environment.primaryaccentcustom;
 
 
@@ -34,6 +35,12 @@ export class AppComponent {
   ) {
 
 
+    this.setCssVariable('--primarycustom', environment.primarycustom);
+    this.setCssVariable('--dangercustom', environment.dangercustom);
+    this.setCssVariable('--primarymaincustom', environment.primarymaincustom);
+    this.setCssVariable('--dangeraccentcustom', environment.dangerAccentCustom);
+    this.setCssVariable('--primaryaccentcustom', environment.primaryaccentcustom);
+
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
         e.url.replace('#content', '');
@@ -46,7 +53,9 @@ export class AppComponent {
     });
   }
 
-
+  setCssVariable(variable: string, value: string): void {
+    document.documentElement.style.setProperty(variable, value);
+  }
 
 
   public skipToMainContent(): void {

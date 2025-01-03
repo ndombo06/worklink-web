@@ -281,7 +281,7 @@ textarea.form-control {
 
 .btn-danger {
   color: var(--dangercustom) !important;
-  background-color: var(--primaryaccentcustom) !important;
+  background-color: var(--dangeraccentcustom) !important;
   border-color: transparent !important;
 }
 

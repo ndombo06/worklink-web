@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="updateVehicle()">
     <div class="d-flex">
         <h5>Vehicle Details</h5>
-        <button
+        <button *ngIf="!form.enabled"
             type="button"
             class="btn-primary btn ml-auto"
             (click)="enableEdit()"
@@ -147,13 +147,13 @@
             Cancel
         </button>
         <button *ngIf="form.enabled" type="submit" class="btn-primary btn">
-            Submit
+            Save Details
         </button>
     </div>
 
-    <div class="d-flex mt-2">
+    <div *ngIf="!form.enabled" class="d-flex mt-2">
         <div class="col-12 mt-2 text-right">
-            <button class="small-length blue-btn" onclick="history.back()">
+            <button class="btn btn-danger" onclick="history.back()">
                 Back
             </button>
             <button
