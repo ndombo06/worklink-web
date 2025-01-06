@@ -1,5 +1,5 @@
 # FROM node:alpine As builder
-FROM node:18-alpine As builder
+FROM node:23-alpine As builder
 
 WORKDIR /usr/src/app
 
