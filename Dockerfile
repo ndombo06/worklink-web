@@ -20,7 +20,7 @@ FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/nginx.conf
 
 WORKDIR /usr/share/nginx/html
-COPY --from=builder /usr/src/app/dist/worklinkangular/ .
+COPY --from=builder /usr/dist/worklinkangular/ .
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
