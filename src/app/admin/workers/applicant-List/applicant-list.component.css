@@ -4,7 +4,7 @@
 .eventClass a {
   background-color: #dda919 !important;
   color: #FFF !important;
-};
+}
 
 .cdk-overlay-container{
   z-index: 1070;

@@ -321,9 +321,6 @@ export class LogTransportJobComponent implements OnInit {
       case 'meds':
           this.meds=true;
           break;
-      case 'meds':
-          this.pmeds=true;
-          break;
       case 'pmeds':
           this.pmeds=true;
           break;
