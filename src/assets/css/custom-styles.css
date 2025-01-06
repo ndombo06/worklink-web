@@ -1,4 +1,13 @@
+<<<<<<< Updated upstream
 
+=======
+:root {
+  --primarycustom: #010932;
+  --dangercustom: #e200e6;
+  --primarymaincustom: #010932;
+  --primaryaccentcustom: #85c2ff72;
+}
+>>>>>>> Stashed changes
 
 body{
   font-size: 14px !important;
@@ -174,6 +183,7 @@ table th:last-child{
   border-radius: 3px;
   align-content: center;
 }
+
 
 .bg-custom-unselected {
   background-color: #dedede;
