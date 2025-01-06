@@ -16,21 +16,15 @@ export const environment = {
   // baseUrl:'https://online.myworklink.uk', // dev server
 
 
-
-  // primarycustom : "#04459C",
-  // appName : "Worklink",
-  // dangercustom : "#FF008C",
-  // primarymaincustom : "#032755",
-  // primaryaccentcustom : "#04469c2e",
   isCarRental: true,
   currency: "$",
 
 
-  appName : "Worklink x Karlink",
+  appName : "Karlink",
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
-  primarymaincustom: "#131f3a",
   dangerAccentCustom: "#ff6d612e",
+  primarymaincustom: "#131f3a",
   primaryaccentcustom: "#04469c2e",
 
 

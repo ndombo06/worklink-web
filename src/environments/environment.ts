@@ -26,7 +26,7 @@ export const environment = {
   currency: "$",
 
 
-  appName : "Karlink Test Env",
+  appName : "xKarlink Test Env",
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
   dangerAccentCustom: "#ff6d612e",
