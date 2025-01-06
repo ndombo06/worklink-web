@@ -26,7 +26,7 @@ export const environment = {
   currency: "$",
 
 
-  appName : "Worklink",
+  appName : "Worklink x Karlink",
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
   primarymaincustom: "#131f3a",
