@@ -12,7 +12,7 @@ RUN npm install
 
 # Copy other files and folders to the working directory
 
-COPY ./src/environments/environment_worlink.ts.copy ./src/environments/environment.prod.ts
+# COPY ./src/environments/environment_worlink.ts.copy ./src/environments/environment.prod.ts
 COPY . .
 
 # Build Angular application in PROD mode

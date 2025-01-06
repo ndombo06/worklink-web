@@ -26,11 +26,11 @@ export const environment = {
   currency: "$",
 
 
-  appName : "Karlink",
+  appName : "Worklink",
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
-  dangerAccentCustom: "#ff6d612e",
   primarymaincustom: "#131f3a",
+  dangerAccentCustom: "#ff6d612e",
   primaryaccentcustom: "#04469c2e",
 
 
