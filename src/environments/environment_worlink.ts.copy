@@ -30,6 +30,7 @@ export const environment = {
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
   primarymaincustom: "#131f3a",
+  dangerAccentCustom: "#ff6d612e",
   primaryaccentcustom: "#04469c2e",
 
 
