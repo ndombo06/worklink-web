@@ -7,9 +7,6 @@ WORKDIR /usr/src/app
 # Copy package.json and package-lock.json
 COPY package.json package-lock.json ./
 
-COPY ./src/environments/environment_worlink.ts.copy ./src/environments/environment.ts
-COPY ./src/environments/environment_worlink.ts.copy ./src/environments/environment.prod.ts
-
 # Install dependencies
 RUN npm install
 
