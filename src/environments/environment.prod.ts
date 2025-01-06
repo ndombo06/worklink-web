@@ -3,7 +3,7 @@
 // The list of file replacements can be found in `angular.json`.
 //
 export const environment = {
-  production: false,
+  production: true,
   // API_url: window["env"]["apiUrl"] || "default",
   // API_url2: window["env"]["apiUrl"] || "default",
   // debug: window["env"]["debug"] || false,
