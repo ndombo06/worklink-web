@@ -1,29 +1,23 @@
-# FROM node:alpine As builder
-FROM node:lts-alpine As builder
+# Stage 1: Build the Angular app
+FROM node:lts-alpine AS build
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-
+# Install dependencies
+COPY package*.json ./
 RUN npm install
 
+# Copy the source code and build the app
 COPY . .
+COPY ./src/environments/environment_kalink.ts.copy ./src/environments/environment.ts
+COPY ./src/environments/environment_kalink.ts.copy ./src/environments/environment.prod.ts
+RUN npm run build --prod
 
-COPY ./src/environments/environment_worlink.ts.copy ./src/environments/environment.ts
+# Stage 2: Serve the app using nginx
+FROM nginx:alpine
 
-RUN npm run build
-
-# Step 2: Use build output from 'builder'
-FROM nginx:stable-alpine
-# LABEL version="1.0"
-
-COPY nginx.conf /etc/nginx/nginx.conf
-
-WORKDIR /usr/share/nginx/html
-COPY --from=builder /usr/dist/worklinkangular/ .
+COPY --from=build /app/dist/worklinkangular /usr/share/nginx/html
 
 EXPOSE 80
+
 CMD ["nginx", "-g", "daemon off;"]
-
-
-
