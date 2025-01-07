@@ -29,6 +29,7 @@ import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { CreateCopyTransportJobComponent } from './create-transport-job/create-transport-job.component';
+import { MatSliderModule } from '@angular/material/slider';
 
 
 
@@ -46,6 +47,8 @@ import { CreateCopyTransportJobComponent } from './create-transport-job/create-t
     PipesModule,
     NgSelectModule,
     NgbModule,
+    MatSliderModule,      // For Angular Material slider
+
   ],
   exports: [
     TransportInfoModalComponent,
