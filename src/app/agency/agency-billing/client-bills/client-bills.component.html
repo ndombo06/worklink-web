@@ -7,11 +7,11 @@
             <h3>Client Billing</h3>
             <!-- <h4 class="text-muted ">Invoice Listing</h4> -->
           </div>
-          <div *ngIf="'UPDATE_WORKLINK_BILLING' | permission" class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+          <!-- <div *ngIf="'UPDATE_WORKLINK_BILLING' | permission" class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
             <button class="btn btn-success" (click)="debitNotesPage()">
                 <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create new Invoice
             </button>
-          </div>
+          </div> -->
         </div>
     </div>
 
@@ -36,11 +36,11 @@
                 <tr class="text-left">
                   <th>Debit Number</th>
                   <th>Client</th>
-                  <th class="text-right" >Charge {{currency}}</th>
-                  <th>Status</th>
+                  <th >Charge {{currency}}</th>
                   <!-- <th>Payment Reference</th> -->
                   <!-- <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th> -->
                   <!-- <th>PaymentS</th> -->
+                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -49,7 +49,7 @@
                   <td (click)="debitNote( r.id, selectedClient)">{{r.id}}</td>
                   <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
                   <td>{{r.clientName}}</td>
-                  <td class="text-right" >{{(r.totalAmount-r.discount)?.toFixed(2)}}</td>
+                  <td >{{(r.totalAmount-r.discount)?.toFixed(2)}}</td>
                   <td>
                     <span *ngIf="r.invoiceStatus == 'PAID'">Paid</span>
                     <span *ngIf="r.invoiceStatus == 'UNPAID'" >Unpaid</span>
@@ -106,9 +106,9 @@
                   </td> -->
                   <td>
                     <i class="text-primary-custom pointer fa fa-eye" title="View Items" (click)="debitNote( r.id, selectedClient)"></i>
-                    <span *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="deleteInvoice(r.id)">
+                    <!-- <span *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="deleteInvoice(r.id)">
                       <i class="fa fa-trash-alt" title="delete"></i>
-                    </span>
+                    </span> -->
                   </td>
                 </tr>
               </tbody>

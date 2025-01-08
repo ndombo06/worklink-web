@@ -15,7 +15,13 @@
         <!-- Filters -->
         <div class="col-2">
           <select name="" class="form-control" [(ngModel)]="clientFilter">
-            <option value="" selected disabled>Reg Number</option>
+            <option value="" selected disabled>Id</option>
+            <option *ngFor="let c of clients" [value]="c.id">{{ c.name }}</option>
+          </select>
+        </div>
+        <div class="col-2">
+          <select name="" class="form-control" [(ngModel)]="clientFilter">
+            <option value="" selected disabled>Booking Id</option>
             <option *ngFor="let c of clients" [value]="c.id">{{ c.name }}</option>
           </select>
         </div>
