@@ -1,50 +1,4 @@
-<!-- <table class="table table-striped mb-0 styled-table text-center">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Date</th>
-      <th>Vehicle</th>
-      <th>Client Name</th>
-      <th>Reg Number</th>
-      <th>Days Hired</th>
-      <th>Amount</th>
-      <th>Return Condition Form</th>
-    </tr>
-  </thead>
 
-  <tbody>
-    <tr *ngFor="let booking of vehicles">
-      <td>{{ booking.id }}</td>
-      <td>{{ booking.start | date: 'yyyy-MM-dd' }}</td>
-      <td>{{ booking.vehicle?.name }} - {{ booking.vehicle?.model }}</td>
-      <td>{{booking.firstname}}</td>
-      <td>{{ booking.vehicle?.regno }}</td>
-      <td>{{ calculateDays(booking.start, booking.end) }}</td>
-      <td>{{ booking.amount || 'N/A' }}</td>
-      <td>
-        <span class="m-1 text-primary pointer" (click)="viewDetails(booking, jobInfo)">
-          <i class="fa fa-eye" title="View"></i>
-        </span>
-        <!-- View Report
-        <span class="m-1 text-primary pointer" (click)="viewDetails(booking, reportForm)">
-          <i class="fa fa-eye" title="Report"></i>
-        </span>
-        Edit Booking
-        <span class="m-1 text-success pointer" (click)="viewDetails(booking, editJobModal)">
-          <i class="fa fa-edit" title="Edit"></i>
-        </span>
-        Delete Booking
-        <span class="m-1 text-danger pointer" (click)="viewDetails(booking, deleteModal)">
-          <i class="fa fa-trash-alt" title="Delete"></i>
-        </span>
-      </td>
-    </tr>
-
-    <tr *ngIf="bookings.length === 0">
-      <td colspan="7" class="text-center text-muted">No records found for the selected status.</td>
-    </tr>
-  </tbody>
-</table> -->
 
 <table class="table table-striped mb-0 styled-table text-center">
   <thead class="">
@@ -68,9 +22,17 @@
         <td>{{log.vehicle.stock}}</td>
         <td>{{log.vehicle.depositAmt}}</td>
         <td>
-              <span class="m-1 text-primary-custom pointer" (click)="viewDetails(log, jobInfo)">
+              <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'BOOKED'" (click)="viewDetails(log, vehicleHandOver)">
                   <i class="fa fa-eye" title="view"></i>
               </span>
+
+              <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'WAITINGAUTH'" (click)="viewDetails(log, vehicleReturn)">
+                <i class="fa fa-eye" title="view"></i>
+            </span>
+
+            <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'COMPLETE'" (click)="viewDetails(log, vehicleComplete)">
+              <i class="fa fa-eye" title="view"></i>
+          </span>
 
           </td>
       </tr>
@@ -80,22 +42,40 @@
 <!-- Modals -->
 
 <!-- Job Info Modal -->
+<ng-template #vehicleHandOver>
+  <div class="card">
+    <vehicle-handover-modal
+      [log]="selectedVehicle"
+      (updated)="refreshPage($event)">
+    </vehicle-handover-modal>
+  </div>
+</ng-template>
+
+<ng-template #vehicleReturn>
+  <div class="card">
+    <vehicle-return-modal
+      [log]="selectedVehicle"
+      (updated)="refreshPage($event)">
+    </vehicle-return-modal>
+  </div>
+</ng-template>
+
+<!-- Edit Job Modal -->
+<ng-template #vehicleComplete>
+  <div class="card">
+    <vehicle-complete-modal
+    [log]="selectedVehicle"
+    (updated)="refreshPage($event)">
+    </vehicle-complete-modal>
+  </div>
+</ng-template>
+
 <ng-template #jobInfo>
   <div class="card">
     <transport-info-modal
       [log]="selectedVehicle"
       (updated)="refreshPage($event)">
     </transport-info-modal>
-  </div>
-</ng-template>
-
-<!-- Edit Job Modal -->
-<ng-template #editJobModal>
-  <div class="card">
-    <app-create-copy-transport-job
-      [selectedJob]="selectedJob"
-      (updated)="refreshPage($event)">
-    </app-create-copy-transport-job>
   </div>
 </ng-template>
 
