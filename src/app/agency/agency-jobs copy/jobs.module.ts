@@ -45,7 +45,7 @@ import { VehicleCompletedComponent } from './agency-jobs-list/components/vehicle
     ReactiveFormsModule,
     NgxPaginationModule,
     FormsModule,
-    PipesModule, 
+    PipesModule,
     NgSelectModule,
     NgbModule,
     MatSliderModule,      // For Angular Material slider

@@ -165,7 +165,7 @@
             </mat-slider>
         </div>
 
-        <div class="col-6" *ngIf="log.status === 'BOOKED'">
+        <div class="col-6" *ngIf="log?.status === 'BOOKED'">
           <span class="text-muted">
             Fuel Type
             <strong>{{ log.vehicle.fuelType }}</strong>
@@ -300,7 +300,7 @@
 
     <div class="container mt-4">
       <!-- Vehicle Handover Agreement Section -->
-      <div class="row" *ngIf="log.status === 'BOOKED'">
+      <div class="row" *ngIf="log?.status === 'BOOKED'">
         <div class="col-6">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">

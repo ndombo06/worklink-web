@@ -18,7 +18,7 @@ import { environment } from 'src/environments/environment';
 export class VehicleCompletedComponent implements OnInit {
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
-  @Input() log: any;
+  @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
   currency = environment.currency;
 
