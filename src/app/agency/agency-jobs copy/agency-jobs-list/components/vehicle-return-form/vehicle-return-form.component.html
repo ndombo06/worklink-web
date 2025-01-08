@@ -2,13 +2,13 @@
   <div id="formContent" class="container mt-4">
     <div  class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
-      <div class="col-6" *ngIf=" log.status === 'BOOKED' ">
+      <div class="col-6" *ngIf=" log?.status === 'BOOKED' ">
         <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
       </div>
-      <div class="col-6" *ngIf=" log.status === 'WAITINGAUTH' ">
+      <div class="col-6" *ngIf=" log?.status === 'WAITINGAUTH' ">
         <h4 class="fw-bold">Vehicle Condition Report Form - IN</h4>
       </div>
-      <div class="col-6" *ngIf=" log.status === 'COMPLETE'">
+      <div class="col-6" *ngIf=" log?.status === 'COMPLETE'">
         <h4 class="fw-bold">Vehicle Condition Report Form</h4>
       </div>
 
@@ -63,14 +63,14 @@
             </p>
             <p class="mb-0">
               <strong>Vehicle Type:</strong>
-              <span class="fw-bold">{{ log.vehicle.type}}</span>
+              <span class="fw-bold">{{ log.vehicle?.type}}</span>
             </p>
           </div>
           <!-- Right Column -->
           <div class="col-md-6 text-end">
             <p class="mb-0">
               <strong>Rental Agreement Number:</strong>
-              <span class="fw-bold">{{log.vehicle.engineNumber}}</span>
+              <span class="fw-bold">{{log.vehicle?.engineNumber}}</span>
             </p>
           </div>
         </div>
@@ -454,7 +454,7 @@
 
     <!-- Trigger Button -->
   <div>
-    <div class="text-center mb-2" *ngIf=" log.status === 'BOOKED' ">
+    <div class="text-center mb-2" *ngIf=" log?.status === 'BOOKED' ">
       <button
       type="submit"
       class="btn btn-primary"
