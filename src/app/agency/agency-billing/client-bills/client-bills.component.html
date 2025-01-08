@@ -39,7 +39,7 @@
                   <th class="text-right" >Charge {{currency}}</th>
                   <th>Status</th>
                   <!-- <th>Payment Reference</th> -->
-                  <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th>
+                  <!-- <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th> -->
                   <!-- <th>PaymentS</th> -->
                   <th>Action</th>
                 </tr>
@@ -71,9 +71,9 @@
                       </div>
                     </div>
                   </td> -->
-                  <td *ngIf="r.published!=true && 'UPDATE_WORKLINK_BILLING'| permission">
+                  <!-- <td *ngIf="r.published!=true && 'UPDATE_WORKLINK_BILLING'| permission">
                     <span class="badge btn badge-primary" (click)="debitNote( r.id, selectedClient)">Publish</span>
-                  </td>
+                  </td> -->
                   <td *ngIf="r.published==true && 'UPDATE_WORKLINK_BILLING'| permission">
                     <span class="badge badge- text-black-50">PUBLISHED</span>
                   </td>

@@ -1,4 +1,9 @@
 <div>
-  <vehicle-handover-modal></vehicle-handover-modal>
-<vehicle-return-modal></vehicle-return-modal>
+  <vehicle-handover-modal
+  [log]="selectedVehicle"
+  ></vehicle-handover-modal>
+  <vehicle-return-modal
+   [log]="selectedVehicle"
+   >
+  </vehicle-return-modal>
 </div>

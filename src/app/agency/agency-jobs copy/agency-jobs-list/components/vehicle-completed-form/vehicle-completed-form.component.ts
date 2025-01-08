@@ -20,6 +20,7 @@ export class VehicleCompletedComponent implements OnInit {
   @Input() dataFromParent!: string;
   @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
+
   currency = environment.currency;
 
   workers:any;
@@ -60,6 +61,7 @@ export class VehicleCompletedComponent implements OnInit {
    mileageIn: number = 0;
    returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
    signatureIn: string = 'string'; // Placeholder, replace it with actual signature
+    selectedVehicle: any;
 
 
 
