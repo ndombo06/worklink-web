@@ -54,13 +54,38 @@
             </div>
             <div class="form-group col-6 col-sm-3 col-md-3">
                 <label>Vehicle Type</label>
-                <input
-                    type="text"
-                    maxlength="255"
-                    formControlName="carType"
-                    placeholder=""
-                    class="form-control"
-                />
+                <select
+                class="form-control"
+                formControlName="type"
+                placeholder=""
+            >
+                <option value="" disabled>
+                    Vehicle Type
+                </option>
+                <option value="SUV">SUV</option>
+                <option value="PICKUP_TRUCK">
+                    PICKUP TRUCK
+                </option>
+                <option value="DEFAULT">DEFAULT</option>
+                <option value="SEDAN">SEDAN</option>
+                <option value="HATCHBACK">
+                    HATCHBACK
+                </option>
+                <option value="COUPE">COUPE</option>
+                <option value="CONVERTIBLE">
+                    CONVERTIBLE
+                </option>
+                <option value="MINIVAN">MINIVAN</option>
+                <option value="STATION_WAGON">
+                    STATION WAGON
+                </option>
+                <option value="CROSSOVER">
+                    CROSSOVER
+                </option>
+                <option value="SPORTS_CAR">
+                    SPORTS_CAR
+                </option>
+            </select>
             </div>
         </div>
     </div>
