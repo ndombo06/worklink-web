@@ -30,21 +30,22 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { CreateCopyTransportJobComponent } from './create-transport-job/create-transport-job.component';
 import { MatSliderModule } from '@angular/material/slider';
-
-
+import { VehicleReturnComponent } from './agency-jobs-list/components/vehicle-return-form/vehicle-return-form.component';
+import { VehicleHandOverComponent } from './agency-jobs-list/components/vehicle-handover-form/vehicle-handover-form.component';
+import { VehicleCompletedComponent } from './agency-jobs-list/components/vehicle-completed-form/vehicle-completed-form.component';
 
 @NgModule({
   declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent, ReportFormComponent],
+       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,],
   imports: [
     CommonModule,
     JobsRoutingModule,
     ReactiveFormsModule,
     NgxPaginationModule,
     FormsModule,
-    PipesModule,
+    PipesModule, 
     NgSelectModule,
     NgbModule,
     MatSliderModule,      // For Angular Material slider
@@ -52,6 +53,9 @@ import { MatSliderModule } from '@angular/material/slider';
   ],
   exports: [
     TransportInfoModalComponent,
+    VehicleCompletedComponent,
+    VehicleHandOverComponent,
+    VehicleReturnComponent,
     DeleteTransportModalComponent,
     PhotosTabComponent,
     AboutVehicleTabComponent,

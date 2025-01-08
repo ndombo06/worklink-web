@@ -146,80 +146,46 @@
     </div>
 
     <div class="container mt-4">
-      <!-- Header -->
-      <div class="bg-custom-danger text-white p-2">
-        <strong>Handover condition</strong>
-      </div>
-      <br>
-      <br>
-
-      <!-- Fuel Slider Section -->
 
       <div class="row">
-        <div class="col">
-          <div class="">
-            <!-- Fuel Level Labl -->
-            <div class="text-muted">Fuel level In</div>
-            <!-- Slider -->
-            <!-- <div class="d-flex flex-column align-items-center">
-              <mat-slider
-                min="0"
-                max="4"
-                step="1"
-                [formControl]="fuelLevelOut"
-                color="primary"
-                class="w-100"
-              ></mat-slider>
 
-              <div class="d-flex justify-content-between w-100 slider-labels">
-                <span class="text-danger">E</span>
-                <span>1/4</span>
-                <span>1/2</span>
-                <span>3/2</span>
-                <span class="text-success">F</span>
-              </div>
-              <small class="text-secondary">Move slider</small>
-            </div> -->
+        <div class="col-6">
+          <label for="fuelLevelOut">Fuel Level Out:  </label>
+            <mat-slider>
+                <input
+                  matSliderThumb
+                  type="range"
 
-            <!-- Fuel Type -->
-            <div>
-              <span class="text-muted">Fuel Type: </span>
-              <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
-            </div>
-          </div>
+                  [(ngModel)]="fuelLevelOut"
+                  name="fuelLevelOut"
+                  [min]="0"
+                  [max]="4"
+                  [step]="1"
+                />
+            </mat-slider>
         </div>
 
-        <div class="col">
-          <div class="">
-            <!-- Fuel Level Label -->
-            <div class="text-muted">Fuel level Out</div>
-            <!-- Slider -->
-            <!-- <div class="d-flex flex-column align-items-center">
-              <mat-slider
-                min="0"
-                max="4"
-                step="1"
-                [formControl]="fuelLevelIn"
-                color="primary"
-                class="w-100"
-              ></mat-slider>
+        <div class="col-6" *ngIf="log.status === 'BOOKED'">
+          <span class="text-muted">
+            Fuel Type
+            <strong>{{ log.vehicle.fuelType }}</strong>
+          </span>
+        </div>
 
-              <div class="d-flex justify-content-between w-100 slider-labels">
-                <span class="text-danger">E</span>
-                <span>1/4</span>
-                <span>1/2</span>
-                <span>3/2</span>
-                <span class="text-success">F</span>
-              </div>
-              <small class="text-secondary">Move slider</small>
-            </div> -->
+        <div class="col-6" *ngIf="log.status === 'WAITINGAUTH'">
+          <label for="fuelLevelOut">Fuel Level In:  </label>
+            <mat-slider>
+                <input
+                  matSliderThumb
+                  type="range"
 
-            <!-- Fuel Type -->
-            <div>
-              <span class="text-muted">Fuel Type: </span>
-              <strong class="ms-2">{{log.vehicle.fuelType}}</strong>
-            </div>
-          </div>
+                  [(ngModel)]="fuelLevelOut"
+                  name="fuelLevelOut"
+                  [min]="0"
+                  [max]="4"
+                  [step]="1"
+                />
+            </mat-slider>
         </div>
 
       </div>
@@ -231,7 +197,7 @@
     <div class="">
       <!-- Mileage Input Section -->
       <div class="row">
-        <div class="col">
+        <div class="col-6">
           <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
           <input
           name="mileageOut"
@@ -241,8 +207,8 @@
           placeholder="Enter mileage"
           />
         </div>
-        <div class="col">
-          <label for="mileageOut" class="form-label fw-light text-muted">Mileage In</label>
+        <div class="col" *ngIf="log.status === 'WAITINGAUTH'" >
+          <label for="mileageOut" class="form-label fw-light text-muted">Return MileAge:</label>
           <input
           name="mileageIn"
           type="number"
@@ -262,7 +228,19 @@
 
       <br>
 
-      <div class="card mb-4 ">
+
+      <!-- Vehicle Diagram Section -->
+      <div class="row mb-4">
+        <div class="col-12 text-center">
+            <img
+              src="../../../../../../assets/images/vehicle damage mapping.jpg"
+              alt="Vehicle Diagram"
+              class="img-fluid"
+            />
+        </div>
+      </div>
+
+      <div *ngIf="log.status === 'WAITINGAUTH'" class="card mb-4 ">
         <div class="bg-custom-danger text-white p-2">
           <strong>Damage Information</strong>
         </div>
@@ -297,17 +275,6 @@
         </div>
       </div>
 
-      <!-- Vehicle Diagram Section -->
-      <div class="row mb-4">
-        <div class="col-12 text-center">
-            <img
-              src="../../../../../../assets/images/vehicle damage mapping.jpg"
-              alt="Vehicle Diagram"
-              class="img-fluid"
-            />
-        </div>
-      </div>
-
       <div class="col-md-6">
         <label class="form-label">Damage Image URL</label>
         <input
@@ -333,7 +300,7 @@
 
     <div class="container mt-4">
       <!-- Vehicle Handover Agreement Section -->
-      <div class="row">
+      <div class="row" *ngIf="log.status === 'BOOKED'">
         <div class="col-6">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
@@ -426,15 +393,15 @@
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
         <div class="row">
-          <div class="col-md-4">
+          <div class="col">
             <label class="fw-bold">Date:</label>
             <p>06/12/2024</p>
           </div>
-          <div class="col-md-4">
+          <div class="col">
             <label class="fw-bold">Customer:</label>
             <p>Vin Petrol</p>
           </div>
-          <div class="col-md-4 text-end">
+          <div class="col">
             <small>Tap to sign</small>
             <div
             class="border border-dark rounded p-3"
@@ -444,27 +411,29 @@
             <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
           </div>
           </div>
-        </div>
-        <div class="form-group">
-          <label for="staffMember" class="form-label fw-bold">Staff Member:</label>
-          <!-- <p>{{ staffMember }}</p> -- Display staff member's name (fetched from backend)  -->
-        </div>
-
-
-        <div class="row mt-2">
-          <div class="col-md-12">
+          <div class="col">
             <p>
               For the customer to agree that the above report is a true record of the
               received condition and has understood the vehicle handover agreement
               terms.
             </p>
-            <div class="form-check">
-              <input type="checkbox" name="acknowledge" class="form-check-input" id="acknowledge" />
-              <label for="acknowledge" class="form-check-label text-muted">
-                By dispatching I acknowledge that the customer has signed and agreed to
-                the terms and conditions
-              </label>
-            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col text-center">
+            <label for="staffMember" class="form-label fw-bold">Staff Member:</label>
+          </div>
+        </div>
+
+
+
+        <div class="row mt-2">
+          <div class="form-check">
+            <input type="checkbox" name="acknowledge"/>
+            <label for="acknowledge" class="form-check-label text-muted d-block text-center">
+              By dispatching I acknowledge that the customer has signed and agreed to
+              the terms and conditions
+            </label>
           </div>
         </div>
       </div>
@@ -485,16 +454,6 @@
 
     <!-- Trigger Button -->
   <div>
-    <small>Tap to sign</small>
-    <div
-      class="border border-dark rounded p-3"
-      style="cursor: pointer; height: 100px;"
-      (click)="openSignatureModal(signatureModal)"
-    >
-      <!-- Show the saved signature -->
-      <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
-    </div>
-
     <div class="text-center mb-2" *ngIf=" log.status === 'BOOKED' ">
       <button
       type="submit"
@@ -506,17 +465,17 @@
     </div>
 
      <!-- Complete Booking Button -->
-  <div class="text-center mb-2" *ngIf="log.status === 'WAITINGAUTH'">
-    <button
-    type="submit"
-    class="btn btn-primary"
-    *ngIf="log?.status === 'WAITINGAUTH'"
-    >
-    Complete Booking
-  </button>
-  </div>
+    <div class="text-center mb-2" *ngIf="log.status === 'WAITINGAUTH'">
+      <button
+      type="submit"
+      class="btn btn-primary"
+      *ngIf="log?.status === 'WAITINGAUTH'"
+      >
+      Complete Booking
+    </button>
+    </div>
 
-  <div class="row">
+   <div class="row">
     <div class="col">
     </div>
     <div class="row">
@@ -543,7 +502,7 @@
     </div>
 
 
-  </div>
+   </div>
 
     <!-- <div class="text-center mt-4">
       <button type="submit" class="btn btn-primary">Submit Form</button>
