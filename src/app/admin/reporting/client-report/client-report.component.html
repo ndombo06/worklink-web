@@ -31,7 +31,7 @@
               <tr class="text-left">
                 <th>Debit Number</th>
                 <th>Client</th>
-                <th class="text-right" >Charge {{currency}}</th>
+                <th >Charge {{currency}}</th>
                 <th>Status</th>
                 <!-- <th>Payment Reference</th> -->
                 <!-- <th>Invoice</th> -->
@@ -44,7 +44,7 @@
                 <td (click)="debitNote( r.id, selectedClient)">{{r.id}}</td>
                 <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
                 <td>{{r.clientName}}</td>
-                <td class="text-right" >{{r.totalAmount?.toFixed(2)}}</td>
+                <td >{{r.totalAmount?.toFixed(2)}}</td>
 
                 <td>
                     {{r.invoiceStatus}}
