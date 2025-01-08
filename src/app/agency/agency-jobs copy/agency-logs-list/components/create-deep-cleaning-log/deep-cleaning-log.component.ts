@@ -303,77 +303,60 @@ deepCleaningLogForm: any;
   }
 
 
-  toggleFalse(v){
+  toggleFalse(v: string) {
     switch (v) {
       case 'meds':
-          this.meds=false;
-          break;
+        this.meds = false;
+        break;
       case 'pmeds':
-          this.pmeds=false;
-          break;
-      case 'wardEscort':
-          this.wardEscort=false;
-          break;
-      case 'rapid':
-          this.rapid=false
-          break;
-      case 'covid':
-          this.covid=false;
-          break;
-      case 'phealth':
-          this.phealth=false
-          break;
-      case 'infection':
-          this.infection=false;
-      case 'diet':
-          this.diet=false
-          break;
-      case 'allergies':
-          this.allergies=false
-          break;
-      case 'walk':
-          this.walk=false
-          break;
+        this.pmeds = false;
+        break;
+      // Other cases...
+      default:
+        console.warn('Invalid toggle value:', v);
     }
   }
 
 
-  toggleTrue(v){
+
+
+  toggleTrue(v: string) {
     switch (v) {
       case 'meds':
-          this.meds=true;
-          break;
-      case 'meds':
-          this.pmeds=true;
-          break;
+        this.meds = true;
+        break;
       case 'pmeds':
-          this.pmeds=true;
-          break;
+        this.pmeds = true;
+        break;
       case 'wardEscort':
-          this.wardEscort=true;
-          break;
+        this.wardEscort = true;
+        break;
       case 'rapid':
-          this.rapid=true
-          break;
+        this.rapid = true;
+        break;
       case 'covid':
-          this.covid=true;
-          break;
+        this.covid = true;
+        break;
       case 'phealth':
-          this.phealth=true;
-          break;
+        this.phealth = true;
+        break;
       case 'infection':
-          this.infection=true;
+        this.infection = true;
+        break;
       case 'diet':
-          this.diet=true;
-          break;
+        this.diet = true;
+        break;
       case 'allergies':
-          this.allergies=true;
-          break;
+        this.allergies = true;
+        break;
       case 'walk':
-          this.walk=true;
-          break;
+        this.walk = true;
+        break;
+      default:
+        console.warn('Invalid toggle value:', v);
     }
   }
+
 
   getAgencies(){
     this.agencyService.getPaginatedAgencies(0, 100, 'TRANSPORTER').subscribe(

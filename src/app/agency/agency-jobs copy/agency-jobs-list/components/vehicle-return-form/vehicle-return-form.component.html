@@ -1,0 +1,534 @@
+<form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)">
+  <div id="formContent" class="container mt-4">
+    <div  class="row align-items-center justify-content-between">
+      <!-- Left Section: Title -->
+      <div class="col-6" *ngIf=" log?.status === 'BOOKED' ">
+        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+      </div>
+      <div class="col-6" *ngIf=" log?.status === 'WAITINGAUTH' ">
+        <h4 class="fw-bold">Vehicle Condition Report Form - IN</h4>
+      </div>
+      <div class="col-6" *ngIf=" log?.status === 'COMPLETE'">
+        <h4 class="fw-bold">Vehicle Condition Report Form</h4>
+      </div>
+
+
+      <!-- Right Section: Icons and Logo -->
+      <div class="col-6 text-end d-flex justify-content-end align-items-center">
+        <!-- Restriction Icons -->
+        <div class="d-flex align-items-center me-4">
+          <div class="text-center me-3">
+            <img
+              src="../../../../../../assets/images/Group 797.png"
+              alt="No Smoking"
+              class="img-fluid"
+            />
+            <small class="d-block">No smoking<br />in car</small>
+          </div>
+          <div class="text-center me-3">
+            <img
+              src="../../../../../../assets/images/Group 795.png"
+              alt="No Animals"
+              class="img-fluid"
+            />
+            <small class="d-block">No animals<br />in car</small>
+          </div>
+        </div>
+
+        <!-- Company Logo -->
+        <div>
+          <img
+            src="../../../../../../assets/images/Vector.png"
+            alt="KarLink Logo"
+            class="img-fluid"
+          />
+        </div>
+      </div>
+    </div>
+    <hr/>
+
+    <div class="container mt-4">
+      <!-- Customer and Vehicle Information Card -->
+      <div class="card bg-light p-3 mb-3">`
+        <div *ngIf="log" class="row">
+          <!-- Left Column -->
+          <div class="col-md-6">
+            <p class="mb-1">
+              <strong>Customer:</strong>
+              <span class="fw-bold">{{ log.firstname}}</span>
+            </p>
+            <p class="mb-1">
+              <strong>Reg Number:</strong>
+              <span class="text-muted">{{ log.vehicle?.regno}}</span>
+            </p>
+            <p class="mb-0">
+              <strong>Vehicle Type:</strong>
+              <span class="fw-bold">{{ log.vehicle?.type}}</span>
+            </p>
+          </div>
+          <!-- Right Column -->
+          <div class="col-md-6 text-end">
+            <p class="mb-0">
+              <strong>Booking ID:</strong>
+              <span class="fw-bold">{{log.vehicle?.engineNumber}}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check Out Items Card -->
+      <div class="card bg-light p-3">
+        <div class="row">
+          <!-- Left Section -->
+          <div class="col-md-3">
+            <p class="text-muted fw-light mb-0">Check out items</p>
+          </div>
+          <!-- Right Section -->
+          <div class="col-md-9">
+            <div class="row">
+              <!-- First Column -->
+              <div class="col-md-4">
+                <div class="form-check mb-2">
+                  <input
+                  type="checkbox"
+                  name="babySitter"
+                  [(ngModel)]="checkoutItems.babySitter"
+                  class="form-check-input" />
+                  <label for="babySitter" class="form-check-label">Baby sitter</label>
+                </div>
+                <div class="form-check">
+                  <input
+                  type="checkbox"
+                  name="spareWheel"
+                  [(ngModel)]="checkoutItems.spareWheel"
+                  class="form-check-input"/>
+
+                  <label for="spareWheel" class="form-check-label">Spare wheel</label>
+                </div>
+              </div>
+              <!-- Second Column -->
+              <div class="col-md-4">
+                <div class="form-check mb-2">
+                  <input
+                  name="spannerKit"
+                  type="checkbox"
+                  [(ngModel)]="checkoutItems.spannerKit"
+                  class="form-check-input"
+                />
+                  <label for="spannerKit" class="form-check-label">Spanner Kit</label>
+                </div>
+                <div class="form-check">
+                  <input
+                  name="emergencyTriangle"
+                  type="checkbox"
+                  [(ngModel)]="checkoutItems.emergencyTriangle"
+                  class="form-check-input"
+                />
+
+                <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
+                </div>
+              </div>
+              <!-- Third Column -->
+              <div class="col-md-4">
+                <div class="form-check mb-2">
+                  <input type="checkbox" name="item5" class="form-check-input" id="item5" />
+                  <label for="item5" class="form-check-label">Item 5</label>
+                </div>
+                <div class="form-check">
+                  <input type="checkbox" name="item6" class="form-check-input" id="item6" />
+                  <label for="item6" class="form-check-label">Item 6</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-4">
+
+      <div class="row">
+
+        <div class="col-6">
+          <label for="fuelLevelOut">Fuel Level Out:  </label>
+            <mat-slider>
+                <input
+                  matSliderThumb
+                  type="range"
+
+                  [(ngModel)]="fuelLevelOut"
+                  name="fuelLevelOut"
+                  [min]="0"
+                  [max]="4"
+                  [step]="1"
+                />
+            </mat-slider>
+        </div>
+
+        <div class="col-6" *ngIf="log.status === 'BOOKED'">
+          <span class="text-muted">
+            Fuel Type
+            <strong>{{ log.vehicle.fuelType }}</strong>
+          </span>
+        </div>
+
+        <div class="col-6" *ngIf="log.status === 'WAITINGAUTH'">
+          <label for="fuelLevelOut">Fuel Level In:  </label>
+            <mat-slider>
+                <input
+                  matSliderThumb
+                  type="range"
+
+                  [(ngModel)]="fuelLevelOut"
+                  name="fuelLevelOut"
+                  [min]="0"
+                  [max]="4"
+                  [step]="1"
+                />
+            </mat-slider>
+        </div>
+
+      </div>
+    </div>
+
+    <br>
+    <br>
+
+    <div class="">
+      <!-- Mileage Input Section -->
+      <div class="row">
+        <div class="col-6">
+          <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
+          <input
+          name="mileageOut"
+          type="number"
+          [(ngModel)]="mileageOut"
+          class="form-control"
+          placeholder="Enter mileage"
+          />
+        </div>
+        <div class="col" *ngIf="log.status === 'WAITINGAUTH'" >
+          <label for="mileageOut" class="form-label fw-light text-muted">Return MileAge:</label>
+          <input
+          name="mileageIn"
+          type="number"
+          [(ngModel)]="mileageOut"
+          class="form-control"
+          placeholder="Enter mileage"
+          />
+        </div>
+      </div>
+      <br>
+
+      <div class="col-md-9 d-flex align-items-center">
+        <span class="text-muted ms-2">
+          &#9432; The hirer is responsible for all fuel used once leaving our branch
+        </span>
+      </div>
+
+      <br>
+
+
+      <!-- Vehicle Diagram Section -->
+      <div class="row mb-4">
+        <div class="col-12 text-center">
+            <img
+              src="../../../../../../assets/images/vehicle damage mapping.jpg"
+              alt="Vehicle Diagram"
+              class="img-fluid"
+            />
+        </div>
+      </div>
+
+      <div *ngIf="log.status === 'WAITINGAUTH'" class="card mb-4 ">
+        <div class="bg-custom-danger text-white p-2">
+          <strong>Damage Information</strong>
+        </div>
+        <div class="card-body">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Area</th>
+                <th>Description</th>
+                <th>Charge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>#123 - Diamond Cut/polished Alloy</td>
+                <td>Scratch/Scuff >2mm deep >20mm wide</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>#084 - Mirror Housing</td>
+                <td>Scratch/Scuff 25mm-75mm Paint Damage</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>#152 - Bonnet</td>
+                <td>Scratch/Scuff 40 - 75mm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Damage Image URL</label>
+        <input
+          name="damageImage"
+          type="text"
+          [(ngModel)]="damageImage"
+          class="form-control"
+          placeholder="Enter damage image URL"
+        />
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="row mt-2">
+        <div class="col-6">
+          <small class="text-muted">
+            In keeping with the industry standards, short term vehicle rental does not have a margin of
+            fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
+            the rental is the responsibility of the customer.
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-4">
+      <!-- Vehicle Handover Agreement Section -->
+      <div class="row" *ngIf="log.status === 'BOOKED'">
+        <div class="col-6">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Vehicle Handover Agreement</strong>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">
+              By signing this document, you agree that the rental agent has made you
+              aware of your contracted excess / liability for the duration of your hire
+              and presented available waiver reduction options which enabled you to make
+              an informed decision before driving. You understand in the event of a
+              change in condition (regardless of fault) to the vehicle during your hire,
+              you may be charged in line with the terms of the excess stated on your
+              rental agreement contract.
+            </p>
+            <p class="text-muted">
+              You have been instructed to inspect the vehicle and to take photographs to
+              show any change of condition, or anything you are unsure of. You should
+              take as long as you wish to complete your inspection of both the exterior
+              (including wheels and tyres) and interior of the vehicle. You should ensure
+              you are satisfied with the condition of the vehicle before you drive away
+              from the location in line with the damage thresholds (details overleaf).
+              Any discrepancies must be emailed to the location immediately:
+              <a href="mailto:report@karlink.uk" class="text-primary">report&#64;karlink.uk</a>.
+            </p>
+            <p class="text-muted">
+              Any/all Penalty Charge Notices (PCNs) received from the duration of your
+              hire will attract an admin charge of {{currency}}68. This does NOT include payment for
+              the fine. We advise all customers to read your guidance overleaf,
+              especially if they are unfamiliar with the London area and/or planning to
+              use tolls during their trip. Our information is provided to help you avoid
+              PCN charges.
+            </p>
+            <p class="text-muted">
+              In the event of any damage to the vehicle, you must contact the Accident
+              Management Line on
+              <span class="fw-bold text-danger">08444148408</span>
+              within 2 hours of the incident. If you fail to call, you will become fully
+              liable for all costs related to the damage/accident for all vehicles
+              involved irrespective of any waiver products purchased from Kar-Link.
+            </p>
+          </div>
+        </div>
+        <div class="col-6">
+
+          <div class="card mb-4">
+            <div class="card-header">
+              <div class="bg-custom-danger text-white p-2">
+                <strong>Damage Information</strong>
+              </div>
+            </div>
+            <div class="card-body">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Area</th>
+                    <th>Description</th>
+                    <th>Charge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of damageItems; let i = index">
+                    <td>{{i + 1}}</td>
+                    <td>{{item.area}}</td>
+                    <td>{{item.description}}</td>
+                    <td>
+                      <input
+                        name="charge"
+                        type="number"
+                        [(ngModel)]="item.charge"
+                        class="form-control"
+                        placeholder="Enter charge"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- Signature Section -->
+      <div class="card p-3 mb-4">
+        <div class="row">
+          <div class="col">
+            <label class="fw-bold">Date:</label>
+            <p>06/12/2024</p>
+          </div>
+          <div class="col">
+            <label class="fw-bold">Customer:</label>
+            <p>Vin Petrol</p>
+          </div>
+          <div class="col">
+            <small>Tap to sign</small>
+            <div
+            class="border border-dark rounded p-3"
+            style="cursor: pointer; height: 100px;"
+            (click)="openSignatureModal(signatureModal)"
+            >
+            <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
+          </div>
+          </div>
+          <div class="col">
+            <p>
+              For the customer to agree that the above report is a true record of the
+              received condition and has understood the vehicle handover agreement
+              terms.
+            </p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col text-center">
+            <label for="staffMember" class="form-label fw-bold">Staff Member:</label>
+          </div>
+        </div>
+
+
+
+        <div class="row mt-2">
+          <div class="form-check">
+            <input type="checkbox" name="acknowledge"/>
+            <label for="acknowledge" class="form-check-label text-muted d-block text-center">
+              By dispatching I acknowledge that the customer has signed and agreed to
+              the terms and conditions
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dispatch Button -->
+
+
+
+      <!-- Dev Note -->
+      <div class="text-muted text-center">
+        <small>
+          Dev note: At dispatch, a form will be automatically emailed to customer:
+          Accident damage and report form, in-hire terms and conditions,
+          <a href="#" class="text-primary">see form example</a>
+        </small>
+      </div>
+    </div>
+
+    <!-- Trigger Button -->
+  <div>
+    <div class="text-center mb-2" *ngIf=" log?.status === 'BOOKED' ">
+      <button
+      type="submit"
+      class="btn btn-primary"
+      *ngIf="log?.status === 'BOOKED'"
+      >
+      Dispatch
+    </button>
+    </div>
+
+     <!-- Complete Booking Button -->
+    <div class="text-center mb-2" *ngIf="log.status === 'WAITINGAUTH'">
+      <button
+      type="submit"
+      class="btn btn-primary"
+      *ngIf="log?.status === 'WAITINGAUTH'"
+      >
+      Complete Booking
+    </button>
+    </div>
+
+   <div class="row">
+    <div class="col">
+    </div>
+    <div class="row">
+      <div class="col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
+        <button
+        type="button"
+        class="btn btn-primary"
+        *ngIf="log?.status === 'COMPLETE'"
+        (click)="downloadPDF()"
+        >
+        Download Pdf
+      </button>
+      </div>
+
+      <div class=" col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
+        <button
+        type="button"
+        class="btn btn-primary"
+        (click)="printReport()"
+        >
+        Print Report
+      </button>
+      </div>
+    </div>
+
+
+   </div>
+
+    <!-- <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary">Submit Form</button>
+    </div> -->
+  </div>
+  </div>
+</form>
+
+
+<ng-template #signatureModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Customer Signature</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="border p-2" style="height: 200px;">
+      <canvas id="signatureCanvas" width="500" height="200" style="border:1px solid #000;"></canvas>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
+    <button class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
+  </div>
+</ng-template>
+
+<ng-template #noData>
+  <p>No Vehicle data available.</p>
+</ng-template>
+

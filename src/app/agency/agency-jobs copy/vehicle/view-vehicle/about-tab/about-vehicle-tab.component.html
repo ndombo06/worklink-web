@@ -69,14 +69,14 @@
     <button *ngIf="form.enabled" type="button" (click)="disableForm()" class="btn-danger mr-1 btn">Cancel</button>
     <button *ngIf="form.enabled" type="submit" class="btn-primary btn">Submit</button>
   </div>
-  
+
 
   <div class="d-flex mt-2">
     <div class="col-12 mt-2 text-right">
-      <button class="small-length blue-btn" onclick="history.back()">Back</button>
+      <button class="btn btn-danger" onclick="history.back()">Back</button>
       <button type="submit" class="btn btn-primary" (click)="updateVehicle(); goNext();">Next</button>
     </div>
   </div>
-  
-    
+
+
 </form>

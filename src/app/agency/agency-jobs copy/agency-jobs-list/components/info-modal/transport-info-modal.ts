@@ -1,15 +1,8 @@
-import { W } from '@angular/cdk/keycodes';
-import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
-import { AgencyService } from 'src/app/shared/services/agency.service';
-import { AssetService } from 'src/app/shared/services/asset.service';
-import { AuthService } from 'src/app/shared/services/auth.service';
-import { ClientService } from 'src/app/shared/services/client.service';
-import { JobService } from 'src/app/shared/services/job.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
@@ -32,11 +25,8 @@ export class TransportInfoModalComponent implements OnInit {
   workers:any;
   // vehicles: any;
   bookedWorkers=[];
-  authorizeForm: UntypedFormGroup;
   userType: any;
   riskDoc: any;
-  addForm: UntypedFormGroup;
-  clientform: UntypedFormGroup;
   extremeRag: Array<String> = ['S','H','M'];
   uploadDoc: boolean = false;
   agencyId: any;
@@ -55,7 +45,7 @@ export class TransportInfoModalComponent implements OnInit {
   // Bind the form data
   fuelLevelOut: number = 1; // Default value at 1/4
   fuelLevelIn: number = 1; // Default value at 1/4
-  mileageOut: number;
+  mileageOut: number =0;
   checkoutItems = {
     babySitter: false,
     spareWheel: false,
@@ -76,90 +66,172 @@ export class TransportInfoModalComponent implements OnInit {
 
   constructor(
 
-    private http: HttpClient,
     private storageService: StorageService,
-    private agencyService: AgencyService,
-    private assetService: AssetService,
     private transportService: TransportService,
     private toast: ToastrService,
     private modalService: NgbModal,
-    private fb: UntypedFormBuilder,
-    private authService: AuthService,
-    private clientService: ClientService,
     private workerService: WorkerService,
-    private jobsService: JobService,
     private bookingService: VehicleBookingService,
    ) {
-    this.userType = authService.getUserType();
+    //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
    }
 
   ngOnInit(): void {
 
-    // if(this.userType!='client')this.getVehicles();
-    // if(this.userType=='agency'&&this.selectedJob.transportStatus!='NEW')this.getWorkers();
-    console.log(this.log);
-    // this.authorizeForm = this.fb.group({
-    //   transportId: [this.log.id, Validators.required],
-    //   start: ['', Validators.required],
-    //   end: ['', Validators.required],
-    //   breakTime: ['', Validators.required],
-    // });
-
-    // // this.initForm();
-    // this.addForm.disable();
-
+    console.log("Log Data:",this.log);
   }
 
-  // Method to handle the Complete Booking button click
-  completeBooking() {
-    const payload = {
-      fuelIn: this.fuelIn,
-      id: this.log.id,
-      mileageIn: this.mileageIn,
-      returnItems: this.returnItems,
-      signatureIn: this.signatureIn
-    };
 
-      this.bookingService.completeBooking(payload).subscribe(
-        (response) => {
-          console.log('Booking Completed:', response);
-          this.toast.success('Booking completed successfully!');
-        },
-        (error) => {
-          console.error('Error completing booking:', error);
-          this.toast.error('There was an error completing the booking!');
-        }
-      );
+  // Handle form submission
+  handleSubmit(form: NgForm) {
+    if (!form.valid) {
+      this.toast.error('Please complete all required fields.');
+      return;
+    }
 
-      this.closeModal();
-      this.refresh();
+    // Call the appropriate method based on the log's status
+    switch (this.log?.status) {
+      case 'BOOKED':
+        this.submitHandover();
+        break;
+
+      case 'WAITINGAUTH':
+        this.submitReturn();
+        break;
+
+      // case 'COMPLETE':
+      //   this.submitCompleteBooking();
+      //   break;
+
+      default:
+        this.toast.error('Unknown status. Cannot submit the form.');
+        break;
+    }
   }
 
-  // Method to handle form submission
-  submitForm() {
-    const formData = {
+
+// Submit for "AVAILABLE" status
+private submitHandover() {
+  const data = {
       checkoutItems: this.getCheckoutItems(),
       damageImage: this.damageImage,
       fuelOut: this.fuelLevelOut,
-      id: this.log.id,  // Assuming a static ID or it can be dynamic
+      id: this.log?.id,  // Assuming a static ID or it can be dynamic
       mileageOut:this.mileageOut
-    };
+  };
 
-    this.bookingService.handoverVehicle(formData).subscribe(
-      (response) => {
-        console.log('Form submitted successfully', response);
-        this.toast.success('Form submitted successfully!');
-      },
-      (error) => {
-        console.error('Error submitting form', error);
-        this.toast.error('Error submitting the form!');
-      }
-    );
+  this.bookingService.handoverVehicle(data).subscribe(
+    (response) => {
+      console.log('Vehicle returned:', response);
+      this.toast.success('Vehicle marked as returned!');
+      this.updated.emit(true);
+      this.refresh();
+    },
+    (error) => {
+      console.log('Failed to mark:', error);
+      this.toast.error('Failed to mark vehicle as returned.');
+    }
+  );
 
-    this.closeModal();
-    this.refresh();
-  }
+  this.closeModal();
+  this.refresh();
+}
+
+private submitReturn(){
+  const payload = {
+    fuelIn: this.fuelIn,
+    id: this.log.id,
+    mileageIn: this.mileageIn,
+    returnItems: this.returnItems,
+    signatureIn: this.signatureIn
+  };
+
+  this.bookingService.returnVehicle(payload).subscribe(
+    (response) => {
+      console.log('Booking Completed:', response);
+      this.toast.success('Booking completed successfully!');
+    },
+    (error) => {
+      console.error('Error completing booking:', error);
+      this.toast.error('There was an error completing the booking!');
+    }
+  );
+
+  this.closeModal();
+  this.refresh();
+
+}
+
+
+// Submit for "COMPLETE" status
+// private submitCompleteBooking() {
+//   const data = {
+//     id: this.log?.id,
+//     mileageOut: this.mileageOut,
+//     fuelLevelOut: this.fuelLevelOut
+//   };
+
+//   this.bookingService.completeBooking(data).subscribe(
+//     (response) => {
+//       this.toastr.success('Booking successfully completed!');
+//     },
+//     (error) => {
+//       this.toastr.error('Failed to complete booking.');
+//     }
+//   );
+// }
+
+
+  // // Method to handle the Complete Booking button click
+  // completeBooking() {
+  //   const payload = {
+  //     fuelIn: this.fuelIn,
+  //     id: this.log.id,
+  //     mileageIn: this.mileageIn,
+  //     returnItems: this.returnItems,
+  //     signatureIn: this.signatureIn
+  //   };
+
+  //     this.bookingService.completeBooking(payload).subscribe(
+  //       (response) => {
+  //         console.log('Booking Completed:', response);
+  //         this.toast.success('Booking completed successfully!');
+  //       },
+  //       (error) => {
+  //         console.error('Error completing booking:', error);
+  //         this.toast.error('There was an error completing the booking!');
+  //       }
+  //     );
+
+  //     this.closeModal();
+  //     this.refresh();
+  // }
+
+  // // Method to handle form submission
+  // submitForm() {
+  //   const formData = {
+  //     checkoutItems: this.getCheckoutItems(),
+  //     damageImage: this.damageImage,
+  //     fuelOut: this.fuelLevelOut,
+  //     id: this.log.id,  // Assuming a static ID or it can be dynamic
+  //     mileageOut:this.mileageOut
+  //   };
+
+  //   this.bookingService.handoverVehicle(formData).subscribe(
+  //     (response) => {
+  //       console.log('Form submitted successfully', response);
+  //       this.toast.success('Form submitted successfully!');
+  //     },
+  //     (error) => {
+  //       console.error('Error submitting form', error);
+  //       this.toast.error('Error submitting the form!');
+  //     }
+  //   );
+
+  //   this.closeModal();
+  //   this.refresh();
+  // }
 
    // Method to gather the selected checkout items
    getCheckoutItems() {
@@ -239,50 +311,6 @@ export class TransportInfoModalComponent implements OnInit {
     const index = Math.min(this.fuelLevelOut, colors.length - 1);
     return `linear-gradient(to right, ${colors.slice(0, index + 1).join(', ')})`;
   }
-
-  // pushBookedWorkers(){
-  //   this.transportService.findById(this.selectedJob.id).subscribe(
-  //     data => {
-  //       this.bookedWorkers = [];
-  //       this.selectedJob = data;
-  //       // Create list of all bookings
-  //       this.selectedJob.transportWorkerSpecList.forEach(ws => {
-  //         ws.bookings?.forEach(bks => {
-  //           if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
-  //             this.bookedWorkers.push(bks);
-  //         });
-  //       });
-
-  //       // Get total vaid bookings
-
-  //       this.selectedJob.transportWorkerSpecList.forEach(ws => {
-  //         let count = 0;
-  //         ws.bookings?.forEach(bks => {
-  //           if(!['NEW','APPLIED', 'CANCELLED', 'EXPIRED'].includes(bks.shiftStatus))
-  //             count++;
-  //         });
-  //         ws.bookingsCount = count;
-  //       });
-  //     }
-  //   );
-  // }
-
-
-  // uploadCompliance(riskDoc){
-  //   console.log(this.riskDoc);
-  //   if(this.riskDoc.size>=1048576){
-  //     this.toast.warning("Maximum upload file size is 1mb")
-  //   }
-  //   else {
-  //   this.transportService.uploadRisk(this.riskDoc,this.selectedJob.id).subscribe(
-  //     event => {
-  //       if(event instanceof HttpResponse) {
-  //       };
-  //       this.toast.info("Sucessfully uploaded.");
-  //     },
-  //   );}
-  // }
-
   toggleTrue(val){
     this.uploadDoc = true;
   }
@@ -306,141 +334,17 @@ export class TransportInfoModalComponent implements OnInit {
     }
   }
 
-
-  // onChange(event) {
-  //   this.riskDoc = event.target.files[0];
-  //   this.uploadCompliance(this.riskDoc);
-  // }
-
   openDoc(selectedJo){
     this.workerService.openDoc(selectedJo);
   }
 
 
-  // getVehicles(){
-
-  //   this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId'))??this.selectedJob.agencyId,'VEHICLE',"", 0, 1000).subscribe(
-  //     data => {
-  //       let array = data.content;
-  //       array.sort(function(a, b){
-  //           if(a.name < b.name) { return -1; }
-  //           if(a.name > b.name) { return 1; }
-  //           return 0;
-  //       })
-  //       this.vehicles = array;
-  //     }
-  //   );
-  // }
-
-
-  // getWorkers(){
-  //     this.agencyService.getLegibleTransportWorkers(this.selectedJob.id).subscribe(
-  //       data => {
-  //         this.workers = data;
-  //       }
-  //     );
-  // }
 
   getSpecWorkers(id){
     let woks = this.workers?.filter(wk=>wk.workerSpecId == id);
     return woks==undefined?[]:woks[0]?.workers;
   }
 
-
-  // bookWorker(specId: number,ele: any) {
-  //   this.transportService.bookWorker(ele.target.value, specId).subscribe(
-  //     data => {
-  //       this.toast.info("Booked worker");
-  //       this.pushBookedWorkers();
-  //     }
-  //   );
-  // }
-
-
-// commitJob() {
-//     this.transportService.commitJob(this.selectedJob.id).subscribe(
-//       data => {
-//         this.toast.info("Job commited and ready for execution");
-//         this.updated.emit(true);
-//         this.modalService.dismissAll();
-//         this.pushBookedWorkers();
-//       }
-//     );
-//   }
-
-
-
-
-  // pickVehicle( ele: any) {
-  //   console.log(ele.target.value);
-  //   this.transportService.pickVehicle(  ele.target.value, this.selectedJob.id ).subscribe(
-  //     data => {
-  //       this.toast.info("Vehicle set");
-  //       this.selectedJob = data;
-  //       this.pushBookedWorkers();
-  //     }
-  //   );
-  // }
-
-  // pickDriver(ele: any) {
-  //   this.transportService.pickDriver(ele.target.value, this.selectedJob.id ).subscribe(
-  //     data => {
-  //       this.toast.info("Driver saved");
-  //       this.selectedJob = data;
-  //       this.pushBookedWorkers();
-  //     }
-  //   );
-  // }
-
-  // pickTeamLeader(ele: any) {
-  //   this.transportService.pickTeamLeader(ele.target.value, this.selectedJob.id ).subscribe(
-  //     data => {
-  //       this.toast.info("Team leader selected");
-  //       this.selectedJob = data;
-  //       this.pushBookedWorkers();
-  //     }
-  //   );
-  // }
-
-
-  authorizeJob(form: UntypedFormGroup){
-    if(form.valid){
-      this.transportService.authorizeTransport(form.value).subscribe(
-        resp => {
-          this.modalService.dismissAll();
-          this.toast.success('Job authorized successfuly');
-          this.updated.emit(true);
-        }
-      );
-    }
-    else{
-      this.toast.warning('Missing Required Info.');
-    }
-  }
-
-
-
-
-
-  // approveJobApplication(id){
-  //   this.jobsService.approveAppliedJob(id).subscribe(data => {
-  //     this.toast.success("Approved");
-  //     this.pushBookedWorkers();
-  //    });
-  // }
-
-  // rejectJobApplication(id){
-  //   this.jobsService.rejectAppliedJob(id).subscribe(data => {this.toast.success("Rejected");
-  //   this.pushBookedWorkers();
-  //   });
-  // }
-
-  // removeBooking(id){
-  //   this.jobsService.rejectAppliedJob(id).subscribe(data => {
-  //     this.toast.success("Rejected");
-  //     this.pushBookedWorkers();
-  //    });
-  // }
 
   openModal(modal) {
     this.modalService.dismissAll();
@@ -451,168 +355,6 @@ export class TransportInfoModalComponent implements OnInit {
     this.modalService.dismissAll();
   };
 
-  // initForm(){
-  //   this.addForm = this.fb.group({
-  //     transportLegibleAgencyIds : [""],
-  //     pickupDirectorateId : [],
-  //     id : [],
-  //     version: [],
-  //     agencyId : [""],
-  //     clientId : [""],
-  //     dateTimeRequired : ["", Validators.required],
-  //     destination : ["", Validators.required],
-  //     destinationContactNumber : [""],
-  //     destinationPostCode : ["", Validators.required],
-  //     escortServiceRisk : [],
-  //     passengerAdditionalRisks : [],
-  //     wardEscort   : [""],
-  //     areStaffEscortingPatient   : ["",Validators.required],
-  //     patientMedication   : ["",Validators.required],
-  //     pmeds   : [""],
-  //     disclaimer   : ["", Validators.required],
-  //     isPassengerAwareOfTransport : ['', Validators.required],
-  //     passengerGender : ["", Validators.required],
-  //     physicalAggression : [],
-  //     verballyAggressive : [],
-  //     assaultStaffDesc : [""],
-  //     selfNeglect : [""],
-  //     selfNeglectDesc : [""],
-  //     selfHarmDesc : [""],
-  //     physicalAggressionDesc : [""],
-  //     verballyAggressiveDesc : [""],
-  //     absconsionRiskDesc : [""],
-  //     genderIssuesDesc : [""],
-  //     racialIssuesDesc : [""],
-  //     sexuallyInappropriateDesc : [""],
-  //     mentalHealthStatus : ["", Validators.required],
-  //     specialRequests : [],
-  //     patientName : ["", Validators.required],
-  //     sexuallyInappropriate : [],
-  //     selfHarm : [],
-  //     reasonsForRestrains : [],
-  //     reasonForTransport : ["",Validators.required],
-  //     passengerRequiresRestraints : ["", Validators.required],
-  //     pickupLocationContactNumber : [],
-  //     pickupPostCode : ["", Validators.required],
-  //     assaultStaff : [],
-  //     absconsionRisk: [],
-  //     otherRisks: [],
-  //     otherMobilityIssues: [],
-  //     mobilityIssues: [],
-  //     transportWorkerSpecList : this.fb.array([
-  //       this.fb.group({
-  //         assignmentCode : ["1", Validators.required],
-  //         gender : ["NO_PREFERENCE"],
-  //         numberOfStaff : ["0",Validators.required],
-  //      }),
-  //       this.fb.group({
-  //         assignmentCode : ["2", Validators.required],
-  //         gender : ["NO_PREFERENCE"],
-  //         numberOfStaff : ["0",Validators.required],
-  //      }),
-  //       this.fb.group({
-  //         assignmentCode : ["32", Validators.required],
-  //         gender : ["NO_PREFERENCE"],
-  //         numberOfStaff : ["0",Validators.required],
-  //      }),
-  //    ]),
-  //   mha:[],
-  //   pcaddress:["",Validators.required],
-  //   pcemail:["",[Validators.required,, Validators.email]],
-  //   pcbusiness:[],
-  //   pward:[],
-  //   pname:["",Validators.required],
-  //   pdob:["",Validators.required],
-  //   walk:["",Validators.required],
-  //   walkInfo:[""],
-  //   nhs:[],
-  //   diagnosis:[],
-  //   dname:[""],
-  //   dbusiness:[],
-  //   dward:[],
-  //   dcontact:[],
-  //   demail:[, Validators.email],
-  //   bpostCode:[],
-  //   genderIssues:[],
-  //   racialIssues:[],
-  //   medication:[],
-  //   physicalHealth:[],
-  //   rapidTranq:[],
-  //   infectionControl:[],
-  //   covid:[],
-  //   offerFood:[],
-  //   allergies:[],
-  //   submittedBy:[],
-  //   semail:["",Validators.required],
-  //   sphone:[],
-  //   porderNum:[],
-  //   sbsCode:[],
-  //   bname:["",Validators.required],
-  //   baddress:[],
-  //   binvoice:[],
-  //   bphone:[],
-  //   bemail:["",Validators.required, Validators.email],
-  //   authority:[],
-  //   });
-
-
-
-  //   this.formFromJson();
-  // }
-
-
-
-
-
-  // newClient( ){
-  //   if(this.clientform.valid)
-  //     this.clientService.createClient(this.clientform.value).subscribe(
-  //       resp => { this.toast.success('Client Added Successfully');}
-  //     );
-  //   else
-  //     this.toast.warning('Missing Required Info.');
-  // }
-
-
-
-
-  // formFromJson(){
-  //   if (this.selectedJob != null) {
-  //     this.addForm.patchValue(this.selectedJob);
-  //  }
-  // }
-
-  // acceptJob(saveClient){
-
-
-  //   if(this.selectedJob){
-  //     this.jobsService.acceptJob(this.selectedJob.id, this.agencyId).subscribe(
-  //       resp => {
-  //         this.updated.emit(true);
-  //         this.modalService.dismissAll();
-  //         this.toast.success('Job Accepted Successfully');
-  //       }
-  //     );
-  //   }
-  //   else{
-  //     this.toast.warning('Missing Required Info');
-  //   }
-
-
-  // }
-
-
-
-  onSubmit() {
-    if (this.addForm.valid) {
-      // Here, the form values will automatically populate the form controls
-      console.log('Form Submitted', this.addForm.value)
-    } else {
-      console.log('Form is invalid');
-    }
-  }
-
-  // Open the modal
 openSignatureModal(modal: any) {
   this.modalService.open(modal, { size: 'lg', centered: true }).result.then(
     (result) => {

@@ -1,4 +1,13 @@
+<<<<<<< Updated upstream
 
+=======
+:root {
+  --primarycustom: #010932;
+  --dangercustom: #e200e6;
+  --primarymaincustom: #010932;
+  --primaryaccentcustom: #85c2ff72;
+}
+>>>>>>> Stashed changes
 
 body{
   font-size: 14px !important;
@@ -175,6 +184,7 @@ table th:last-child{
   align-content: center;
 }
 
+
 .bg-custom-unselected {
   background-color: #dedede;
   padding: .2rem 1px .2rem 0;
@@ -281,7 +291,7 @@ textarea.form-control {
 
 .btn-danger {
   color: var(--dangercustom) !important;
-  background-color: var(--primaryaccentcustom) !important;
+  background-color: var(--dangeraccentcustom) !important;
   border-color: transparent !important;
 }
 
@@ -316,4 +326,36 @@ textarea.form-control {
 
 .badge{
   font-size: 75% !important;
+}
+
+/* Fuel SLider styling */
+
+/* Container styling */
+.fuel-slider-container {
+  max-width: 300px;
+  margin: 1rem auto;
+  position: relative;
+}
+
+/* Make the slider track fill a red→green gradient */
+.fuel-slider-container .mat-slider-track-fill {
+  background: linear-gradient(to right, red, orange, yellow, green);
+  height: 6px; /* thicker track */
+}
+
+/* Light gray background track */
+.fuel-slider-container .mat-slider-track-background {
+  background-color: #f3f3f3;
+  height: 6px;
+}
+
+/* Knob style */
+.fuel-slider-container .mat-slider-thumb {
+  background-color: #002e7d; /* e.g. deep blue */
+  border: 2px solid #fff;    /* white border circle */
+}
+
+/* Additional label styling */
+.fuel-slider-container .slider-scale {
+  font-size: 0.85rem;
 }

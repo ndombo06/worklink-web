@@ -88,9 +88,7 @@ export class VehicleBookingService {
     return this.http.get<any>(url, { params });
   }
 
-  //Complete Bookings
-
-  completeBooking(payload: any): Observable<any> {
+  returnVehicle(payload: any): Observable<any> {
     return this.http.put(`${this.base_url}/vehicle-booking//returnVehicle`, payload);
   }
 

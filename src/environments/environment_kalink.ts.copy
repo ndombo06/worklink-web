@@ -3,7 +3,7 @@
 // The list of file replacements can be found in `angular.json`.
 //
 export const environment = {
-  production: false,
+  production: true,
   // API_url: window["env"]["apiUrl"] || "default",
   // API_url2: window["env"]["apiUrl"] || "default",
   // debug: window["env"]["debug"] || false,
@@ -16,19 +16,14 @@ export const environment = {
   // baseUrl:'https://online.myworklink.uk', // dev server
 
 
-
-  // primarycustom : "#04459C",
-  // appName : "Worklink",
-  // dangercustom : "#FF008C",
-  // primarymaincustom : "#032755",
-  // primaryaccentcustom : "#04469c2e",
   isCarRental: true,
   currency: "$",
 
 
-  appName : "Karlink",
+  appName : "KarLink",
   primarycustom: "#082255",
   dangercustom: "#e76c1b",
+  dangerAccentCustom: "#ff6d612e",
   primarymaincustom: "#131f3a",
   primaryaccentcustom: "#04469c2e",
 

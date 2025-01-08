@@ -8,7 +8,7 @@ input:disabled {
 .eventClass a {
   background-color: #dda919 !important;
   color: #FFF !important;
-};
+}
 
 .bg-default{
   background-color: rgb(229, 229, 229);
@@ -63,7 +63,7 @@ input[type='radio']:checked:after {
 .eventClass a {
   background-color: #dda919 !important;
   color: #FFF !important;
-};
+}
 
 .bg-default{
   background-color: rgb(229, 229, 229);
