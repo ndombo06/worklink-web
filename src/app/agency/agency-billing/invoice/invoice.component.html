@@ -208,10 +208,10 @@
         </section>
 
         <div class="text-right hideMePrint">
-          <button *ngIf="invoiceItems?.published!=true && userType !='admin' &&invoiceItems?.invoiceStatus!='PAID'&&'UPDATE_WORKLINK_BILLING'| permission" class="btn btn-success my-2 ml-auto " (click)="openModalOnly(publishModal)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="invoiceItems?.published!=true && userType !='admin'&&!isCarRental &&invoiceItems?.invoiceStatus!='PAID'&&'UPDATE_WORKLINK_BILLING'| permission" class="btn btn-success my-2 ml-auto " (click)="openModalOnly(publishModal)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Publish To Client
           </button>
-          <button *ngIf="invoiceItems?.published!=true && userType =='admin' &&invoiceItems?.invoiceStatus!='PAID'&&'UPDATE_WORKLINK_BILLING'| permission" class="btn btn-success my-2 ml-auto " (click)="openModalOnly(publishModal)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="invoiceItems?.published!=true && userType =='admin'&&!isCarRental &&invoiceItems?.invoiceStatus!='PAID'&&'UPDATE_WORKLINK_BILLING'| permission" class="btn btn-success my-2 ml-auto " (click)="openModalOnly(publishModal)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Publish To Agency
           </button>
           <span class="dropdown mx-4">
@@ -258,7 +258,7 @@
           </div>
 
         </div>
-        <div class="text-left hideMePrint" *ngIf="invoiceItems?.invoiceStatus!='PAID'">
+        <div class="text-left hideMePrint" *ngIf="invoiceItems?.invoiceStatus!='PAID'&&!isCarRental">
           <button *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="btn btn-success my-2 ml-auto "  (click)="openModal2(addNew)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Add Payment
           </button>

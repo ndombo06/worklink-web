@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 })
 export class VehicleBookingService {
 
-    base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + '/worklink-api/api/v1';
 
 
   private baseUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency';
@@ -24,6 +24,11 @@ export class VehicleBookingService {
       searchCriteria: localStorage.getItem('searchCriteria') || '',
       status: localStorage.getItem('status') || '',
     };
+  }
+
+   // Fetch vehicle booking by ID
+   getVehicleBookingById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.base_url}/vehicle-booking/${id}`);
   }
 
   // Fetch vehicle bookings dynamically

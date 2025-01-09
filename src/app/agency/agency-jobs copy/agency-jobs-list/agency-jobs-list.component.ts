@@ -45,6 +45,9 @@ export class AgencyJobsListComponent implements OnInit {
   shiftsSummary: any;
   userType: string;
   link = environment.baseUrl+'/guest/transport/request/'+localStorage.getItem('agentId')+'#guest-land';
+  bookingDetails: any;
+  errorMessage: any;
+bookingId: any;
 
   constructor(
     private toast : ToastrService,
@@ -55,7 +58,7 @@ export class AgencyJobsListComponent implements OnInit {
     private authService: AuthService,
     private storageService: StorageService,
     private modalService: NgbModal,
-    private vehicleService: VehicleBookingService
+    private bookingService: VehicleBookingService
 
   ) {this.userType = authService.getUserType(); }
 
@@ -63,6 +66,21 @@ export class AgencyJobsListComponent implements OnInit {
     this.getStats();
 
   }
+
+
+  getBookingById(id: number): void {
+    this.bookingService.getVehicleBookingById(id).subscribe(
+      (response) => {
+        this.bookingDetails = response;
+        console.log('Booking Details:', this.bookingDetails);
+        this.errorMessage = null;
+      },
+      (error) => {
+        console.error('Error fetching booking details:', error);
+      }
+    );
+  }
+
 
 
   selectTab(ref) {
