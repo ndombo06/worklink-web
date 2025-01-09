@@ -39,7 +39,7 @@ export class RejectPopupComponent  {
     if(this.comment==null) return this.toast.warning("Enter comment")
     this.transportService.rejectVehicle(this.data.id, this.comment).subscribe(
       data => {
-        this.toast.success("Vehicle rejected");
+        this.toast.success("Vehicle disabled");
         this.onClose();
       }
     );
