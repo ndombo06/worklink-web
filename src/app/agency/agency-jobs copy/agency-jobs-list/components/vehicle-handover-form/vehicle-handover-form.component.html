@@ -9,7 +9,7 @@
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div class="col-7 d-flex justify-content-end align-items-center">
+      <div *ngIf="log.status === 'WAITINGAUTH'" class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
         <div class="d-flex align-items-center ">
           <p class="mb-0 ms-2">No smoking in car</p>
@@ -135,6 +135,12 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div  class="card-header">
+      <div *ngIf="log.status === 'COMPLETE'" class="bg-custom-danger text-white p-2">
+        <strong>Handover Information</strong>
       </div>
     </div>
 
@@ -419,7 +425,7 @@
     </div>
 
     <!-- Trigger Button -->
-  <div>
+  <div *ngIf="log.status === 'COMPLETE'">
     <div class="text-center mb-2">
       <button
       type="submit"

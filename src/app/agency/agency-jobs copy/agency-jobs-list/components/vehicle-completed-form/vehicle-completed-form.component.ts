@@ -43,6 +43,7 @@ export class VehicleCompletedComponent implements OnInit {
         // if (changes['transportStatus']) {
         //   this.fetchBookings();
         // }
+        console.log("Log Data:",this.log);
         console.log(this.transportStatus);
         this.vehicles = [];
         this.getVehicleBookingStatus();
