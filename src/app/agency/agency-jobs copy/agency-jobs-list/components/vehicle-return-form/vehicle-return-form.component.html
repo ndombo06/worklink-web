@@ -1,46 +1,38 @@
 <form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)">
   <div id="formContent" class="container mt-4">
-    <div  class="row align-items-center justify-content-between">
+    <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
-      <div class="col-6" *ngIf=" log?.status === 'BOOKED' ">
-        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+      <div class="col-5">
+        <h4 class="fw-bold" *ngIf="log.status === 'BOOKED'">Vehicle Condition Report Form - OUT</h4>
+        <h4 class="fw-bold" *ngIf="log.status === 'WAITINGAUTH'">Vehicle Condition Report Form - IN</h4>
+        <h4 class="fw-bold" *ngIf="log.status === 'COMPLETE'">Vehicle Condition Report Form</h4>
       </div>
-      <div class="col-6" *ngIf=" log?.status === 'WAITINGAUTH' ">
-        <h4 class="fw-bold">Vehicle Condition Report Form - IN</h4>
-      </div>
-      <div class="col-6" *ngIf=" log?.status === 'COMPLETE'">
-        <h4 class="fw-bold">Vehicle Condition Report Form</h4>
-      </div>
-
 
       <!-- Right Section: Icons and Logo -->
-      <div class="col-6 text-end d-flex justify-content-end align-items-center">
+      <div class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
-        <div class="d-flex align-items-center me-4">
-          <div class="text-center me-3">
-            <img
-              src="../../../../../../assets/images/Group 797.png"
-              alt="No Smoking"
-              class="img-fluid"
-            />
-            <small class="d-block">No smoking<br />in car</small>
-          </div>
-          <div class="text-center me-3">
-            <img
-              src="../../../../../../assets/images/Group 795.png"
-              alt="No Animals"
-              class="img-fluid"
-            />
-            <small class="d-block">No animals<br />in car</small>
-          </div>
+        <div class="d-flex align-items-center ">
+          <p class="mb-0 ms-2">No smoking in car</p>
+          <img
+            src="../../../../../../assets/images/Group 797.png"
+            alt="No Smoking"
+            class="img-fluid restriction-icon"
+          />
         </div>
-
+        <div class="d-flex align-items-center mx-3">
+          <p class="mb-0 ms-2">No animals in car</p>
+          <img
+            src="../../../../../../assets/images/Group 795.png"
+            alt="No Animals"
+            class="img-fluid restriction-icon"
+          />
+        </div>
         <!-- Company Logo -->
-        <div>
+        <div class="text-end">
           <img
             src="../../../../../../assets/images/Vector.png"
             alt="KarLink Logo"
-            class="img-fluid"
+            class="img-fluid logo"
           />
         </div>
       </div>
@@ -145,50 +137,77 @@
       </div>
     </div>
 
-    <div class="container mt-4">
+    <div class="row">
+      <div class="col-5">
+        <div class="fuel-container d-flex align-items-center justify-content-between">
+          <!-- Left Section: Fuel Level Label -->
+          <div class="fuel-label text-muted">
+            <span>Fuel level In</span>
+          </div>
 
-      <div class="row">
-
-        <div class="col-6">
-          <label for="fuelLevelOut">Fuel Level Out:  </label>
-            <mat-slider>
-                <input
-                  matSliderThumb
-                  type="range"
-
-                  [(ngModel)]="fuelLevelOut"
-                  name="fuelLevelOut"
-                  [min]="0"
-                  [max]="4"
-                  [step]="1"
-                />
-            </mat-slider>
+          <!-- Middle Section: Slider -->
+          <div class="slider-container text-center">
+            <p class="slider-text">Move slider</p>
+            <div class="slider-wrapper">
+              <input
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="1"
+                class="fuel-slider"
+                (input)="updateFuelLevel($event)"
+              />
+              <div class="slider-labels">
+                <span class="text-danger">E</span>
+                <span>1/4</span>
+                <span>1/2</span>
+                <span>3/4</span>
+                <span class="text-success">F</span>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="col-6" *ngIf="log.status === 'BOOKED'">
-          <span class="text-muted">
-            Fuel Type
-            <strong>{{ log.vehicle.fuelType }}</strong>
-          </span>
-        </div>
-
-        <div class="col-6" *ngIf="log.status === 'WAITINGAUTH'">
-          <label for="fuelLevelOut">Fuel Level In:  </label>
-            <mat-slider>
-                <input
-                  matSliderThumb
-                  type="range"
-
-                  [(ngModel)]="fuelLevelOut"
-                  name="fuelLevelOut"
-                  [min]="0"
-                  [max]="4"
-                  [step]="1"
-                />
-            </mat-slider>
-        </div>
-
       </div>
+
+      <div class="col-5">
+        <div class="fuel-container d-flex align-items-center justify-content-between">
+          <!-- Left Section: Fuel Level Label -->
+          <div class="fuel-label text-muted">
+            <span>Fuel level In</span>
+          </div>
+
+          <!-- Middle Section: Slider -->
+          <div class="slider-container text-center">
+            <p class="slider-text">Move slider</p>
+            <div class="slider-wrapper">
+              <input
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="1"
+                class="fuel-slider"
+                (input)="updateFuelLevel($event)"
+              />
+              <div class="slider-labels">
+                <span class="text-danger">E</span>
+                <span>1/4</span>
+                <span>1/2</span>
+                <span>3/4</span>
+                <span class="text-success">F</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-2">
+        <div class="fuel-type text-end">
+          <span>Fuel Type</span> <strong class="fuel-value">Petrol</strong>
+        </div>
+      </div>
+
     </div>
 
     <br>
@@ -231,69 +250,87 @@
 
       <!-- Vehicle Diagram Section -->
       <div class="row mb-4">
-        <div class="col-12 text-center">
+        <div class="image-container text-center">
             <img
               src="../../../../../../assets/images/vehicle damage mapping.jpg"
               alt="Vehicle Diagram"
-              class="img-fluid"
+              class="rotated-image"
             />
         </div>
       </div>
 
-      <div *ngIf="log.status === 'WAITINGAUTH'" class="card mb-4 ">
-        <div class="bg-custom-danger text-white p-2">
-          <strong>Damage Information</strong>
-        </div>
-        <div class="card-body">
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Area</th>
-                <th>Description</th>
-                <th>Charge</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>#123 - Diamond Cut/polished Alloy</td>
-                <td>Scratch/Scuff >2mm deep >20mm wide</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>#084 - Mirror Housing</td>
-                <td>Scratch/Scuff 25mm-75mm Paint Damage</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>#152 - Bonnet</td>
-                <td>Scratch/Scuff 40 - 75mm</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div class="col-12">
+        <div class="card mb-4">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Damage Information</strong>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Area</th>
+                  <th>Description</th>
+                  <th>Charge</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of damageItems; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>
+                    <input
+                      name="area{{i}}"
+                      type="text"
+                      [(ngModel)]="item.area"
+                      [ngModelOptions]="{ standalone: true }"
+                      class="form-control"
+                      placeholder="Enter area"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      name="description{{i}}"
+                      type="text"
+                      [(ngModel)]="item.description"
+                      [ngModelOptions]="{ standalone: true }"
+                      class="form-control"
+                      placeholder="Enter description"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      name="charge{{i}}"
+                      type="number"
+                      [(ngModel)]="item.charge"
+                      [ngModelOptions]="{ standalone: true }"
+                      class="form-control"
+                      placeholder="Enter charge"
+                    />
+                  </td>
+                  <td>
+                    <button
+                    type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="removeRow(i)"
+                    >
+                      &times;
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
 
-      <div class="col-md-6">
-        <label class="form-label">Damage Image URL</label>
-        <input
-          name="damageImage"
-          type="text"
-          [(ngModel)]="damageImage"
-          class="form-control"
-          placeholder="Enter damage image URL"
-        />
-      </div>
-
-      <!-- Disclaimer -->
-      <div class="row mt-2">
-        <div class="col-6">
-          <small class="text-muted">
-            In keeping with the industry standards, short term vehicle rental does not have a margin of
-            fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
-            the rental is the responsibility of the customer.
-          </small>
+            <!-- Add New Row Button -->
+            <button
+              type="button"
+              class="btn btn-success mt-2"
+              (click)="addRow()">
+              + Add Row
+            </button>
+          </div>
         </div>
       </div>
     </div>

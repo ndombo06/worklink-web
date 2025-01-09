@@ -20,6 +20,7 @@ export class VehicleHandOverComponent implements OnInit {
   @Input() dataFromParent!: string;
   @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
+
   currency = environment.currency;
 
   workers:any;
@@ -40,7 +41,6 @@ export class VehicleHandOverComponent implements OnInit {
   private drawing = false;
 
 
-  //Handover fields
 
   // Bind the form data
   fuelLevelOut: number = 1; // Default value at 1/4
@@ -60,6 +60,8 @@ export class VehicleHandOverComponent implements OnInit {
    mileageIn: number = 0;
    returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
    signatureIn: string = 'string'; // Placeholder, replace it with actual signature
+   fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
+  currentFuelLevel = '1/4';
 
 
 
@@ -80,6 +82,7 @@ export class VehicleHandOverComponent implements OnInit {
   ngOnInit(): void {
 
     console.log("Log Data:",this.log);
+
   }
 
 
@@ -90,14 +93,23 @@ export class VehicleHandOverComponent implements OnInit {
       return;
     }
 
+    const formData = {
+      checkoutItems: this.checkoutItems,
+      mileageOut: this.mileageOut,
+      damageItems: this.damageItems,
+      customerName: this.log.firstname,
+      vehicleDetails: this.log.vehicle,
+    };
+
+
     // Call the appropriate method based on the log's status
     switch (this.log?.status) {
       case 'BOOKED':
-        this.submitHandover();
+        this.submitHandover(formData);
         break;
 
       case 'WAITINGAUTH':
-        this.submitReturn();
+        this.submitReturn(formData);
         break;
 
       // case 'COMPLETE':
@@ -110,15 +122,21 @@ export class VehicleHandOverComponent implements OnInit {
     }
   }
 
+  updateFuelLevel(event: any): void {
+    const value = event.target.value;
+    this.currentFuelLevel = this.fuelLevels[value];
+    console.log(`Fuel level: ${this.currentFuelLevel}`);
+  }
 
 // Submit for "AVAILABLE" status
-private submitHandover() {
+private submitHandover(formData: any) {
   const data = {
-      checkoutItems: this.getCheckoutItems(),
-      damageImage: this.damageImage,
-      fuelOut: this.fuelLevelOut,
-      id: this.log?.id,  // Assuming a static ID or it can be dynamic
-      mileageOut:this.mileageOut
+    checkoutItems: formData.checkoutItems,
+    damageItems: formData.damageItems,
+    damageImage: this.damageImage,
+    fuelOut: this.fuelLevelOut,
+    id: this.log?.id,
+    mileageOut: formData.mileageOut,
   };
 
   this.bookingService.handoverVehicle(data).subscribe(
@@ -138,13 +156,14 @@ private submitHandover() {
   this.refresh();
 }
 
-private submitReturn(){
+private submitReturn(formData: any){
   const payload = {
     fuelIn: this.fuelIn,
     id: this.log.id,
     mileageIn: this.mileageIn,
-    returnItems: this.returnItems,
-    signatureIn: this.signatureIn
+    returnItems: formData.returnItems,
+    signatureIn: this.signatureIn,
+    damageItems: formData.damageItems, // Include the damage items
   };
 
   this.bookingService.returnVehicle(payload).subscribe(
@@ -296,14 +315,20 @@ private submitReturn(){
     }; // Reset checkboxes
     this.damageImage = ''; // Reset damage image URL
   }
+// Array to hold the table rows
+damageItems: { area: string; description: string; charge: number }[] = [
+  { area: '', description: '', charge: 0 },
+];
 
-  damageItems = [
-    { area: '#123 - Diamond Cut/polished Alloy', description: 'Scratch/Scuff >2mm deep >20mm wide', charge: 0 },
-    { area: '#084 - Mirror Housing', description: 'Scratch/Scuff 25mm-75mm Paint Damage', charge: 0 },
-    { area: '#152 - Bonnet', description: 'Scratch/Scuff 40 - 75mm', charge: 0 }
-  ];
+// Add a new empty row to the table
+addRow(): void {
+  this.damageItems.push({ area: '', description: '', charge: 0 });
+}
 
-
+// Remove a row from the table
+removeRow(index: number): void {
+  this.damageItems.splice(index, 1);
+}
 
   getFuelGradient() {
     // Gradual colors from Red to Green based on the fuel level
@@ -420,5 +445,4 @@ saveSignature(modal: any) {
   this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
   modal.close(); // Close the modal
 }
-
 }
