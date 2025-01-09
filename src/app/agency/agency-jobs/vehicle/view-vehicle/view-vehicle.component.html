@@ -6,16 +6,17 @@
           <div style="align-self: center;" class="col-md-4">
             <img style="max-width: 100%; max-height: 150px;" src="{{job?.mainPhoto}}" alt="vehicle" onerror="this.src='/assets/images/securetrans.jpg'" />
           </div>
-          <div *ngIf="userType=='admin' && job !=null" class=" p-2 my-4 col-md-4 ">
+          <div *ngIf="job !=null" class=" p-2 my-4 col-md-4 ">
             <h4>Status: {{job?.status=='AWAITING'? "PENDING APPROVAL": job?.status}}</h4>
-            <div class="mt-3">
-              <button *ngIf="job?.status=='AWAITING'" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
+            <h4 *ngIf="userType!='agency'">Vehicle Provider: {{ job.agency.name}}</h4>
+            <div *ngIf="userType=='admin'" class="mt-3">
+              <button *ngIf="['AWAITING', 'EDITED'].includes( job?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
                 Reject
               </button>
               <button *ngIf="!['AWAITING', 'REJECTED'].includes(job?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
                 Disable
               </button>
-              <button *ngIf="job?.status=='AWAITING'" type="submit" class="btn btn-sm btn-success" (click)="approveVehicle()">
+              <button *ngIf="['AWAITING', 'EDITED'].includes( job?.status)" type="submit" class="btn btn-sm btn-success" (click)="approveVehicle()">
                 Approve
               </button>
             </div>

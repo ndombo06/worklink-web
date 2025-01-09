@@ -10,6 +10,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { ChangeDetectorRef } from '@angular/core';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
     selector: 'app-photos-tab',
@@ -45,10 +46,11 @@ export class PhotosTabComponent implements OnChanges {
     private agencyService: AgencyService,
     private fb: UntypedFormBuilder,
     private router: Router,
+    private authService: AuthService,
     private compressImage: CompressImageService,
     private modalService: NgbModal,
     private cdr: ChangeDetectorRef // Added ChangeDetectorRef
-  ) { }
+  ) {     this.userType = authService.getUserType();}
 
   ngOnChanges(): void {}
 

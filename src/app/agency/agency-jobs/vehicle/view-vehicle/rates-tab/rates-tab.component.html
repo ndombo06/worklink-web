@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="updateVehicle()">
   <div class="d-flex">
     <h5>Rates</h5>
-    <button *ngIf="!form.enabled" type="button" class="btn-primary btn ml-auto" (click)="enableEdit()">Edit</button>
+    <button *ngIf="!form.enabled && userType =='agency'" type="button" class="btn-primary btn ml-auto" (click)="enableEdit()">Edit</button>
   </div>
   <div class="">
     <div class="">

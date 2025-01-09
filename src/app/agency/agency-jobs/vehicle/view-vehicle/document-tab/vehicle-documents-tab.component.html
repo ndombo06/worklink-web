@@ -1,7 +1,7 @@
 <div class="d-flex">
   <span><h5>Documents</h5></span>
   <span class="ml-auto">
-    <button class="btn btn-success" (click)="openModalFunction(document)">
+    <button *ngIf=" userType =='agency'" class="btn btn-success" (click)="openModalFunction(document)">
       Add New
   </button>
   </span>
@@ -94,7 +94,7 @@
                                       </div>
                                     </div>
                                     <div class="col-6">
-                                      
+
                                     </div>
                                 </div>
                                 <div align="right" class="mt-3">

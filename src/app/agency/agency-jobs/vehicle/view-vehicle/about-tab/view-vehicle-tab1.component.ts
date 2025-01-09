@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
@@ -19,6 +20,7 @@ export class AboutVehicleTabComponent implements OnChanges {
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
+  userType: any;
 
   constructor(
     private toast: ToastrService,
@@ -27,8 +29,9 @@ export class AboutVehicleTabComponent implements OnChanges {
     private agencyService: AgencyService,
     private fb: UntypedFormBuilder,
     private router: Router,
+    private authService: AuthService,
     private modalService: NgbModal
-  ) { }
+  ) {     this.userType = authService.getUserType();}
 
   ngOnChanges(): void {
     this.disableForm();
