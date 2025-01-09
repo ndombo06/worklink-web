@@ -62,6 +62,8 @@ export class InvoiceComponent implements OnInit {
   payee: any;
   invoice: any;
   groupedTrainings: any;
+  isCarRental = environment.isCarRental;
+
 
     constructor(
       private router: Router,

@@ -60,7 +60,8 @@ export class VehicleReturnComponent implements OnInit {
    mileageIn: number = 0;
    returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
    signatureIn: string = 'string'; // Placeholder, replace it with actual signature
-
+   fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
+   currentFuelLevel = '1/4';
 
 
 
@@ -82,6 +83,29 @@ export class VehicleReturnComponent implements OnInit {
     console.log("Log Data:",this.log);
   }
 
+
+
+// Array to hold the table rows
+damageItems: { area: string; description: string; charge: number }[] = [
+  { area: '', description: '', charge: 0 },
+];
+
+// Add a new empty row to the table
+addRow(): void {
+  this.damageItems.push({ area: '', description: '', charge: 0 });
+}
+
+// Remove a row from the table
+removeRow(index: number): void {
+  this.damageItems.splice(index, 1);
+}
+
+
+  updateFuelLevel(event: any): void {
+    const value = event.target.value;
+    this.currentFuelLevel = this.fuelLevels[value];
+    console.log(`Fuel level: ${this.currentFuelLevel}`);
+  }
 
   // Handle form submission
   handleSubmit(form: NgForm) {
@@ -297,11 +321,6 @@ private submitReturn(){
     this.damageImage = ''; // Reset damage image URL
   }
 
-  damageItems = [
-    { area: '#123 - Diamond Cut/polished Alloy', description: 'Scratch/Scuff >2mm deep >20mm wide', charge: 0 },
-    { area: '#084 - Mirror Housing', description: 'Scratch/Scuff 25mm-75mm Paint Damage', charge: 0 },
-    { area: '#152 - Bonnet', description: 'Scratch/Scuff 40 - 75mm', charge: 0 }
-  ];
 
 
 

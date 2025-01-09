@@ -32,6 +32,9 @@ export class JobsTableComponent implements OnChanges {
   vehicles: [];
   selectedVehicle: any;
   userType: any;
+  bookingDetails: any;
+  errorMessage: null;
+bookingId: any;
 
 
 
@@ -118,6 +121,19 @@ export class JobsTableComponent implements OnChanges {
     this.modalService.open(modalContent, { ariaLabelledBy: 'modal-basic-title', backdrop: true, centered: true });
   }
 
+
+  getBookingById(id: number): void {
+    this.bookingService.getVehicleBookingById(id).subscribe(
+      (response) => {
+        this.bookingDetails = response;
+        console.log('Booking Details:', this.bookingDetails);
+        this.errorMessage = null;
+      },
+      (error) => {
+        console.error('Error fetching booking details:', error);
+      }
+    );
+  }
 
   // // Refresh Data After Changes
   refreshPage(event: any): void {
