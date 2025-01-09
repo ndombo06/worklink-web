@@ -138,8 +138,8 @@
       </div>
     </div>
 
-    <div *ngIf="log.status === 'COMPLETE'" class="card-header">
-      <div class="bg-custom-danger text-white p-2">
+    <div  class="card-header">
+      <div *ngIf="log.status === 'COMPLETE'" class="bg-custom-danger text-white p-2">
         <strong>Handover Information</strong>
       </div>
     </div>
@@ -425,7 +425,7 @@
     </div>
 
     <!-- Trigger Button -->
-  <div>
+  <div *ngIf="log.status === 'COMPLETE'">
     <div class="text-center mb-2">
       <button
       type="submit"
