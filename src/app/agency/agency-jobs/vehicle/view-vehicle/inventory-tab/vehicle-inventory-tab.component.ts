@@ -41,6 +41,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
   selectedItem = '';
   dateInstalled;
   nextCheckDate;
+  Actions;
   selectedFile: File = null;
   http: any;
   inventoryPics = [];
@@ -119,6 +120,15 @@ export class VehicleInventoryTabComponent implements OnChanges {
     };
     this.inventoryService.updateInventory(newItem);
   }
+
+  deleteInventoryItem(item: any): void {
+    const index = this.job.inventory.indexOf(item);
+    if (index > -1) {
+      this.job.inventory.splice(index, 1);
+    }
+  }
+  
+  
 
   handlePageChange(event: string) {
     if (event === 'next') {
