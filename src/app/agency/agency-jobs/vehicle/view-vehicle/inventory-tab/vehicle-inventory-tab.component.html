@@ -1,6 +1,6 @@
   <div class="d-flex my-1">
     <span><h5>Inventory</h5></span>
-    <button class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory)">Add new</button>
+    <button  *ngIf=" userType =='agency'" class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory)">Add new</button>
   </div>
 
   <section class="">

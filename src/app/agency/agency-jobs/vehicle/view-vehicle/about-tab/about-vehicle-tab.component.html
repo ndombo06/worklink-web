@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="updateVehicle()">
     <div class="d-flex">
         <h5>Vehicle Details</h5>
-        <button *ngIf="!form.enabled"
+        <button *ngIf="!form.enabled && userType =='agency'"
             type="button"
             class="btn-primary btn ml-auto"
             (click)="enableEdit()"
@@ -73,7 +73,7 @@
                 <option value="PICKUP/BAKKIE">PICKUP/BAKKIE</option>
 
                 <option value="SPECIAL/LUXURY">SPECIAL/LUXURY</option>
-                
+
             </select>
             </div>
         </div>
@@ -173,7 +173,7 @@
             <button
                 type="submit"
                 class="btn btn-primary"
-                (click)="updateVehicle(); goNext()"
+                (click)="goNext()"
             >
                 Next
             </button>

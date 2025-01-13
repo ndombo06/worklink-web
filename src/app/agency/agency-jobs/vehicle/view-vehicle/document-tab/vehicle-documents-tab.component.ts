@@ -9,6 +9,7 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { DocumentService } from '../../../../../shared/services/document.service';
 import { HttpResponse } from '@angular/common/http';
 import { WorkerService } from 'src/app/shared/services/worker.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
     selector: 'app-vehicle-documents-tab',
@@ -54,8 +55,9 @@ export class VehicleTab2Component implements OnChanges {
     private router: Router,
     private modalService: NgbModal,
     private documentService: DocumentService,
-    private workerService: WorkerService
-  ) { }
+    private workerService: WorkerService,
+    private authService: AuthService,
+  ) {    this.userType = authService.getUserType(); }
 
   ngOnChanges(): void {
     this.documentService.currentDocument.subscribe(document => {
