@@ -6,6 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { take } from 'rxjs/operators';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { InventoryService } from 'src/app/shared/services/inventory.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
@@ -55,8 +56,9 @@ export class VehicleInventoryTabComponent implements OnChanges {
     private router: Router,
     private modalService: NgbModal,
     private inventoryService: InventoryService,
-    private compressImage: CompressImageService
-  ) { }
+    private compressImage: CompressImageService,
+    private authService: AuthService,
+  ) {     this.userType = authService.getUserType();}
 
   ngOnChanges(): void {
     console.log(this.job);

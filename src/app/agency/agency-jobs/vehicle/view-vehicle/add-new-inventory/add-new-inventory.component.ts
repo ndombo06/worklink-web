@@ -3,6 +3,7 @@ import { InventoryService } from 'src/app/shared/services/inventory.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { throwError } from 'rxjs';
+import { AuthService } from 'src/app/shared/services/auth.service';
 @Component({
     selector: 'app-add-new-inventory',
     templateUrl: './add-new-inventory.component.html',
@@ -10,14 +11,17 @@ import { throwError } from 'rxjs';
     standalone: false
 })
 export class AddNewInventoryComponent {
-  
+
   isModalOpen = false;
   items = ['PPE', 'Fire Extinguisher', 'J67 Spanner Kit', 'Jumpers', 'Warning Triangle'];
   selectedItem = '';
   selectedDate: string | null = null;
   selectedFile: File = null;
-  
-  constructor(private inventoryService: InventoryService,private http: HttpClient) {}
+  userType: any;
+
+  constructor(private inventoryService: InventoryService,private http: HttpClient,
+        private authService: AuthService,
+  ) {    this.userType = authService.getUserType();}
 
   ngOnInit() {
     this.inventoryService.currentInventory.subscribe(inventory => {
@@ -30,7 +34,7 @@ export class AddNewInventoryComponent {
 
   onFileSelected(event){
       this.selectedFile=<File> event.target.files[0];
-  
+
   }
   onUpload(){
     const fd = new FormData();

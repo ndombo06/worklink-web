@@ -9,7 +9,7 @@
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div class="col-7 d-flex justify-content-end align-items-center">
+      <div *ngIf="log.status === 'WAITINGAUTH'"  class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
         <div class="d-flex align-items-center ">
           <p class="mb-0 ms-2">No smoking in car</p>
@@ -41,8 +41,8 @@
 
     <div class="container mt-4">
       <!-- Customer and Vehicle Information Card -->
-      <div class="card bg-light p-3 mb-3">`
-        <div *ngIf="log" class="row">
+      <div *ngIf="log.status === 'WAITINGAUTH'"  class="card bg-light p-3 mb-3">`
+        <div class="row">
           <!-- Left Column -->
           <div class="col-md-6">
             <p class="mb-1">
@@ -491,15 +491,7 @@
 
     <!-- Trigger Button -->
   <div>
-    <div class="text-center mb-2" *ngIf=" log?.status === 'BOOKED' ">
-      <button
-      type="submit"
-      class="btn btn-primary"
-      *ngIf="log?.status === 'BOOKED'"
-      >
-      Dispatch
-    </button>
-    </div>
+
 
      <!-- Complete Booking Button -->
     <div class="text-center mb-2" *ngIf="log.status === 'WAITINGAUTH'">
