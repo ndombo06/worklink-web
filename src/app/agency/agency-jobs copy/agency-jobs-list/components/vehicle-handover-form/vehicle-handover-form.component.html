@@ -68,92 +68,40 @@
           </div>
         </div>
       </div>
-
       <!-- Check Out Items Card -->
-      <div class="card bg-light p-3">
-        <div class="row">
-          <!-- Left Section -->
-          <div class="col-md-3">
-            <p class="text-muted fw-light mb-0">Check out items</p>
-          </div>
-          <!-- Right Section -->
-          <div class="col-md-9">
-            <div class="row">
-              <!-- First Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
-                  <input
-                  type="checkbox"
-                  name="babySitter"
-                  [(ngModel)]="checkoutItems.babySitter"
-                  class="form-check-input" />
-                  <label for="babySitter" class="form-check-label">Baby sitter</label>
-                </div>
-                <div class="form-check">
-                  <input
-                  type="checkbox"
-                  name="spareWheel"
-                  [(ngModel)]="checkoutItems.spareWheel"
-                  class="form-check-input"/>
-
-                  <label for="spareWheel" class="form-check-label">Spare wheel</label>
-                </div>
-              </div>
-              <!-- Second Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
-                  <input
-                  name="spannerKit"
-                  type="checkbox"
-                  [(ngModel)]="checkoutItems.spannerKit"
-                  class="form-check-input"
-                />
-                  <label for="spannerKit" class="form-check-label">Spanner Kit</label>
-                </div>
-                <div class="form-check">
-                  <input
-                  name="emergencyTriangle"
-                  type="checkbox"
-                  [(ngModel)]="checkoutItems.emergencyTriangle"
-                  class="form-check-input"
-                />
-
-                <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
-                </div>
-              </div>
-              <!-- Third Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
-                  <input type="checkbox" name="item5" class="form-check-input" id="item5" />
-                  <label for="item5" class="form-check-label">Item 5</label>
-                </div>
-                <div class="form-check">
-                  <input type="checkbox" name="item6" class="form-check-input" id="item6" />
-                  <label for="item6" class="form-check-label">Item 6</label>
-                </div>
-              </div>
-            </div>
+      <div class="card bg-light p-3 text-muted">
+        <div class="row text-muted">
+          <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
+            <label>
+              <input
+                type="checkbox"
+                [value]="item.name"
+                (change)="onCheckboxChange($event, item)"
+                checked
+              />
+              {{ item.name }}
+            </label>
           </div>
         </div>
       </div>
     </div>
 
-    <div  class="card-header">
-      <div *ngIf="log.status === 'COMPLETE'" class="bg-custom-danger text-white p-2">
+    <div *ngIf="log.status === 'COMPLETE'"  class="card-header">
+      <div class="bg-custom-danger text-white p-2">
         <strong>Handover Information</strong>
       </div>
     </div>
 
     <div class="row">
       <div class="col">
-        <div class="fuel-container d-flex align-items-center justify-content-between">
+        <div class="row fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
-          <div class="fuel-label text-muted">
+          <div class="col-2 fuel-label text-muted">
             <span>Fuel level In</span>
           </div>
 
           <!-- Middle Section: Slider -->
-          <div class="slider-container text-center">
+          <div class=" col-6 slider-container text-center">
             <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
               <input
@@ -174,12 +122,10 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="col">
-        <div class="fuel-type text-end">
-          <span>Fuel Type</span> <strong class="fuel-value">Petrol</strong>
+          <div class=" col-2 fuel-type text-end">
+            <span>Fuel Type: </span> <strong class="fuel-value">Petrol</strong>
+          </div>
         </div>
       </div>
 
@@ -297,8 +243,7 @@
                   <tr>
                     <th>#</th>
                     <th>Area</th>
-                    <th>Description</th>
-                    <th>Charge</th>
+                    <th >Description</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -323,16 +268,6 @@
                         [ngModelOptions]="{ standalone: true }"
                         class="form-control"
                         placeholder="Enter description"
-                      />
-                    </td>
-                    <td>
-                      <input
-                        name="charge{{i}}"
-                        type="number"
-                        [(ngModel)]="item.charge"
-                        [ngModelOptions]="{ standalone: true }"
-                        class="form-control"
-                        placeholder="Enter charge"
                       />
                     </td>
                     <td>
@@ -401,11 +336,11 @@
 
         <div class="row mt-2">
           <div class="form-check">
-            <input type="checkbox" name="acknowledge"/>
-            <label for="acknowledge" class="form-check-label text-muted d-block text-center">
-              By dispatching I acknowledge that the customer has signed and agreed to
-              the terms and conditions
-            </label>
+              <input type="checkbox" name="acknowledge"/>
+              <label for="acknowledge" class="form-check-label text-muted d-block text-center">
+                By dispatching I acknowledge that the customer has signed and agreed to
+                the terms and conditions
+              </label>
           </div>
         </div>
       </div>
@@ -425,7 +360,7 @@
     </div>
 
     <!-- Trigger Button -->
-  <div *ngIf="log.status === 'COMPLETE'">
+  <div *ngIf="log.status === 'BOOKED'">
     <div class="text-center mb-2">
       <button
       type="submit"
