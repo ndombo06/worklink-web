@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,10 +19,10 @@ import { WorkerService } from 'src/app/shared/services/worker.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-    selector: 'app-vehicle-documents-tab',
-    templateUrl: './vehicle-documents-tab.component.html',
-    styleUrls: ['./vehicle-documents-tab.component.css'],
-    standalone: false
+  selector: 'app-vehicle-documents-tab',
+  templateUrl: './vehicle-documents-tab.component.html',
+  styleUrls: ['./vehicle-documents-tab.component.css'],
+  standalone: false,
 })
 export class VehicleTab2Component implements OnChanges {
   @Input('tabindex') tabindex: string;
@@ -38,7 +45,13 @@ export class VehicleTab2Component implements OnChanges {
   clients: any;
   searchCriteria: string = null;
   isModalOpen = false;
-  items = ['Registration book', 'Insurance', 'MOT Certificate', 'Other'];
+  items = [
+    'Registration book',
+    'Radio Licence',
+    'Insurance',
+    'Tax Certificate',
+    'Other',
+  ];
   selectedItem = '';
   selectedDate: string | null = null;
   selectedFile: File = null;
@@ -56,11 +69,13 @@ export class VehicleTab2Component implements OnChanges {
     private modalService: NgbModal,
     private documentService: DocumentService,
     private workerService: WorkerService,
-    private authService: AuthService,
-  ) {    this.userType = authService.getUserType(); }
+    private authService: AuthService
+  ) {
+    this.userType = authService.getUserType();
+  }
 
   ngOnChanges(): void {
-    this.documentService.currentDocument.subscribe(document => {
+    this.documentService.currentDocument.subscribe((document) => {
       if (document) {
         this.selectedItem = document.item;
         this.selectedDate = document.date;
@@ -70,34 +85,31 @@ export class VehicleTab2Component implements OnChanges {
     this.initForm();
   }
 
-  initForm(){
+  initForm() {
     this.vehicleDocumentForm = this.fb.group({
       documentId: [''],
       expiryDate: [''],
       files: [],
-      docName: [""],
+      docName: [''],
       vehicleId: [this.job.id],
-  });
-
+    });
   }
 
-  openModalFunction(content:any){
-    this.modalService.open(content,{centered: true, size: 'sm'});
+  openModalFunction(content: any) {
+    this.modalService.open(content, { centered: true, size: 'sm' });
   }
-
 
   onChange(event) {
     this.documentFile = event.target.files[0];
   }
 
-
-  closeModalFunction(){
+  closeModalFunction() {
     this.modalService.dismissAll();
   }
 
   nextTab() {
     console.log(this.tabindex);
-    this.tabindex = "inventory";
+    this.tabindex = 'inventory';
     // this.tabindex++;
     // if (this.tabindex > 4) this.tabindex = 4;
     this.tabindexO.emit(this.tabindex);
@@ -105,7 +117,7 @@ export class VehicleTab2Component implements OnChanges {
 
   prevTab() {
     console.log(this.tabindex);
-    this.tabindex = "about";
+    this.tabindex = 'about';
     // this.tabindex--;
     // if (this.tabindex < 1) this.tabindex = 1;
     this.tabindexO.emit(this.tabindex);
@@ -119,7 +131,6 @@ export class VehicleTab2Component implements OnChanges {
     }
   }
 
-
   goBack() {
     this.prevTab();
   }
@@ -128,66 +139,64 @@ export class VehicleTab2Component implements OnChanges {
     this.nextTab();
   }
 
+  onFileSelected(event) {
+    this.selectedFile = <File>event.target.files[0];
+  }
+  onUpload() {
+    const fd = new FormData();
+    fd.append('image', this.selectedFile, this.selectedFile.name);
+    this.http
+      .post(
+        'https://angularbyprocademy-dbe68-default-rtdb.firebaseio.com/products.json',
+        fd
+      )
+      .subscribe((res) => {
+        console.log(res);
+      });
+  }
 
-  onFileSelected(event){
-    this.selectedFile=<File> event.target.files[0];
+  openModal() {
+    this.isModalOpen = true;
+  }
 
-}
-onUpload(){
-  const fd = new FormData();
-  fd.append('image', this.selectedFile, this.selectedFile.name);
-  this.http.post('https://angularbyprocademy-dbe68-default-rtdb.firebaseio.com/products.json',fd)
-  .subscribe(res => {
-    console.log(res);
-  });
-}
+  closeModal() {
+    this.isModalOpen = false;
+    this.resetForm();
+  }
 
-openModal() {
-  this.isModalOpen = true;
-}
+  resetForm() {
+    this.selectedItem = '';
+    this.selectedDate = null;
+  }
 
-closeModal() {
-  this.isModalOpen = false;
-  this.resetForm();
-}
+  openDoc(url) {
+    this.workerService.getContentTpye(url).subscribe((res) => {
+      if (res.headers.get('Content-Type') != 'application/pdf') {
+        return window.open(url);
+      } else {
+        this.viewDoc(url);
+      }
+    });
+  }
 
-resetForm() {
-  this.selectedItem = '';
-  this.selectedDate = null;
-}
+  viewDoc(url) {
+    this.workerService.downloadPDF(url).subscribe((res) => {
+      console.log(res);
+      if (res == null) window.open(url, '_blank');
+      const fileURL = URL.createObjectURL(res);
+      window.open(fileURL, '_blank');
+    });
+  }
 
-
-openDoc(url){
-  this.workerService.getContentTpye(url).subscribe(res => {
-    if(res.headers.get('Content-Type')!='application/pdf') {
-      return window.open(url);
-    }else{
-      this.viewDoc(url);
-    }
-  });
-}
-
-viewDoc(url){
-  this.workerService.downloadPDF(url).subscribe(res => {
-    console.log(res);
-    if(res==null)
-      window.open(url, '_blank');
-    const fileURL = URL.createObjectURL(res);
-    window.open(fileURL, '_blank');
-  });
-}
-
-
-onSubmit() {
-  this.transporService.saveDocument(this.documentFile, this.vehicleDocumentForm ).subscribe(
-    event => {
-      if(event instanceof HttpResponse) {
-      };
-      this.toast.info("Sucessfully uploaded.");
-      this.modalService.dismissAll();
-      this.tabindexO.emit(this.tabindex);
-    }
-  );
-}
-
+  onSubmit() {
+    this.transporService
+      .saveDocument(this.documentFile, this.vehicleDocumentForm)
+      .subscribe((event) => {
+        if (event instanceof HttpResponse) {
+        }
+        this.toast.info('Sucessfully uploaded.');
+        this.modalService.dismissAll();
+        this.tabindexO.emit(this.tabindex);
+      });
+  }
 }
