@@ -43,7 +43,7 @@ export class VehicleComponent implements OnInit {
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
-  carModels = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
+  carMakes = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
 
   constructor(
     private shiftsService: ShiftService,
