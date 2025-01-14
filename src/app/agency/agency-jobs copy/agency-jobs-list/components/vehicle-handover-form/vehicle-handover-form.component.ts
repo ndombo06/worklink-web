@@ -8,6 +8,7 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
+import { VehicleService } from '../../../../../shared/services/vehicle-service';
 
 @Component({
     selector: 'vehicle-handover-modal',
@@ -63,6 +64,12 @@ export class VehicleHandOverComponent implements OnInit {
    fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
   currentFuelLevel = '1/4';
 
+  vehicle: any;
+
+  inventory: any[] = [];
+  selectedItems: any[] = []; // To track selected items
+
+
 
 
 
@@ -70,6 +77,7 @@ export class VehicleHandOverComponent implements OnInit {
 
     private storageService: StorageService,
     private transportService: TransportService,
+    private vehicleService: VehicleService,
     private toast: ToastrService,
     private modalService: NgbModal,
     private workerService: WorkerService,
@@ -83,6 +91,35 @@ export class VehicleHandOverComponent implements OnInit {
 
     console.log("Log Data:",this.log);
 
+    const vehicleId = 14; // Replace with dynamic ID if needed
+    this.vehicleService.getVehicleById(vehicleId).subscribe({
+      next: (data) => {
+        // Add a `selected` property to each inventory item
+        this.inventory = data.inventory.map((item: any) => ({
+          ...item,
+          selected: false // Initialize as not selected
+        }));
+        console.log('Inventory Items:', this.inventory);
+      },
+      error: (err) => {
+        console.error('Error fetching inventory items:', err);
+      }
+    });
+
+
+
+  }
+
+  onCheckboxChange(event: any, item: any) {
+    // Update the `selected` property based on the checkbox state
+    item.selected = event.target.checked;
+
+    // Log selected inventory for debugging
+    const selectedItems = this.inventory
+      .filter((inv: any) => inv.selected) // Filter selected items
+      .map((inv: any) => inv.name); // Extract names
+
+    console.log('Selected Items:', selectedItems);
   }
 
 
@@ -93,12 +130,19 @@ export class VehicleHandOverComponent implements OnInit {
       return;
     }
 
+    // Transform selected inventory items into a comma-separated string
+  const checkoutItems = this.inventory
+  .filter((item: any) => item.selected) // Only include selected items
+  .map((item: any) => item.name) // Extract names
+  .join(', '); // Convert to comma-separated string
+
+
     const formData = {
-      checkoutItems: this.checkoutItems,
-      mileageOut: this.mileageOut,
-      damageItems: this.damageItems,
-      customerName: this.log.firstname,
-      vehicleDetails: this.log.vehicle,
+      checkoutItems: checkoutItems, // E.g., "Fire Extinguisher, Baby Seater"
+      damageImage: 'urlofimage', // Replace with actual image logic
+      fuelOut: this.fuelLevelOut,
+      id: 11, // Replace with dynamic ID if needed
+      mileageOut: this.mileageOut
     };
 
 
@@ -132,7 +176,7 @@ export class VehicleHandOverComponent implements OnInit {
 private submitHandover(formData: any) {
   const data = {
     checkoutItems: formData.checkoutItems,
-    damageItems: formData.damageItems,
+    // damageItems: formData.damageItems,
     damageImage: this.damageImage,
     fuelOut: this.fuelLevelOut,
     id: this.log?.id,
@@ -445,4 +489,8 @@ saveSignature(modal: any) {
   this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
   modal.close(); // Close the modal
 }
+
+// Check Out ITems coming from the server
+
+
 }

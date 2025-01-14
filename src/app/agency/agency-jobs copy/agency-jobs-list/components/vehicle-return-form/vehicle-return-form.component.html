@@ -62,7 +62,7 @@
           <div class="col-md-6 text-end">
             <p class="mb-0">
               <strong>Booking ID:</strong>
-              <span class="fw-bold">{{log.vehicle?.engineNumber}}</span>
+              <span class="fw-bold">{{log.id}}</span>
             </p>
           </div>
         </div>
@@ -78,58 +78,15 @@
           <!-- Right Section -->
           <div class="col-md-9">
             <div class="row">
-              <!-- First Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
+              <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
+                <label>
                   <input
-                  type="checkbox"
-                  name="babySitter"
-                  [(ngModel)]="checkoutItems.babySitter"
-                  class="form-check-input" />
-                  <label for="babySitter" class="form-check-label">Baby sitter</label>
-                </div>
-                <div class="form-check">
-                  <input
-                  type="checkbox"
-                  name="spareWheel"
-                  [(ngModel)]="checkoutItems.spareWheel"
-                  class="form-check-input"/>
-
-                  <label for="spareWheel" class="form-check-label">Spare wheel</label>
-                </div>
-              </div>
-              <!-- Second Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
-                  <input
-                  name="spannerKit"
-                  type="checkbox"
-                  [(ngModel)]="checkoutItems.spannerKit"
-                  class="form-check-input"
-                />
-                  <label for="spannerKit" class="form-check-label">Spanner Kit</label>
-                </div>
-                <div class="form-check">
-                  <input
-                  name="emergencyTriangle"
-                  type="checkbox"
-                  [(ngModel)]="checkoutItems.emergencyTriangle"
-                  class="form-check-input"
-                />
-
-                <label for="emergencyTriangle" class="form-check-label">Emergency Triangle</label>
-                </div>
-              </div>
-              <!-- Third Column -->
-              <div class="col-md-4">
-                <div class="form-check mb-2">
-                  <input type="checkbox" name="item5" class="form-check-input" id="item5" />
-                  <label for="item5" class="form-check-label">Item 5</label>
-                </div>
-                <div class="form-check">
-                  <input type="checkbox" name="item6" class="form-check-input" id="item6" />
-                  <label for="item6" class="form-check-label">Item 6</label>
-                </div>
+                    type="checkbox"
+                    [value]="item.name"
+                    (change)="onCheckboxChange($event, item)"
+                  />
+                  {{ item.name }}
+                </label>
               </div>
             </div>
           </div>
@@ -138,7 +95,40 @@
     </div>
 
     <div class="row">
-      <div class="col-5">
+      <div class="col-4">
+        <div class="fuel-container d-flex align-items-center justify-content-between">
+          <!-- Left Section: Fuel Level Label -->
+          <div class="fuel-label text-muted">
+            <span>Fuel level Out</span>
+          </div>
+
+          <!-- Middle Section: Slider -->
+          <div class="slider-container text-center">
+            <p class="slider-text">Move slider</p>
+            <div class="slider-wrapper">
+              <input
+                disabled
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                [value]="fuelLevelOut"
+                class="fuel-slider disabled-field"
+                (input)="updateFuelLevel($event)"
+              />
+              <div class="slider-labels">
+                <span class="text-danger">E</span>
+                <span>1/4</span>
+                <span>1/2</span>
+                <span>3/4</span>
+                <span class="text-success">F</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-4">
         <div class="fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
           <div class="fuel-label text-muted">
@@ -170,39 +160,7 @@
         </div>
       </div>
 
-      <div class="col-5">
-        <div class="fuel-container d-flex align-items-center justify-content-between">
-          <!-- Left Section: Fuel Level Label -->
-          <div class="fuel-label text-muted">
-            <span>Fuel level In</span>
-          </div>
-
-          <!-- Middle Section: Slider -->
-          <div class="slider-container text-center">
-            <p class="slider-text">Move slider</p>
-            <div class="slider-wrapper">
-              <input
-                type="range"
-                min="0"
-                max="4"
-                step="1"
-                value="1"
-                class="fuel-slider"
-                (input)="updateFuelLevel($event)"
-              />
-              <div class="slider-labels">
-                <span class="text-danger">E</span>
-                <span>1/4</span>
-                <span>1/2</span>
-                <span>3/4</span>
-                <span class="text-success">F</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-2">
+      <div class="col-4">
         <div class="fuel-type text-end">
           <span>Fuel Type</span> <strong class="fuel-value">Petrol</strong>
         </div>
@@ -216,17 +174,19 @@
     <div class="">
       <!-- Mileage Input Section -->
       <div class="row">
-        <div class="col-6">
+        <div class="col-md-3">
           <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
           <input
           name="mileageOut"
           type="number"
           [(ngModel)]="mileageOut"
-          class="form-control"
-          placeholder="Enter mileage"
+          class="form-control disabled-field"
+          placeholder={{mileageOut}}
+          disabled
           />
         </div>
-        <div class="col" *ngIf="log.status === 'WAITINGAUTH'" >
+        <div class="col-6"></div>
+        <div class="col-md-3" *ngIf="log.status === 'WAITINGAUTH'" >
           <label for="mileageOut" class="form-label fw-light text-muted">Return MileAge:</label>
           <input
           name="mileageIn"

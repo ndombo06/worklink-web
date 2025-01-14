@@ -94,11 +94,11 @@ export class VehicleBookingService {
   }
 
   returnVehicle(payload: any): Observable<any> {
-    return this.http.put(`${this.base_url}/vehicle-booking//returnVehicle`, payload);
+    return this.http.put(`${this.base_url}/vehicle-booking/returnVehicle`, payload);
   }
 
   handoverVehicle(data: any): Observable<any> {
-    return this.http.put(`${this.base_url}/vehicle-booking//handover`, data);
+    return this.http.put(`${this.base_url}/vehicle-booking/handover`, data);
   }
 
 

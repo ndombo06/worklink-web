@@ -518,4 +518,35 @@ button {
   padding: 10px 20px;
 }
 
+.checkbox-display {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between the checkbox and the text */
+  color: grey; /* Greyed-out text */
+  cursor: not-allowed; /* Indicates non-editable */
+}
 
+.checkbox-icon {
+  width: 16px;
+  height: 16px;
+  border: 1px solid grey;
+  border-radius: 3px;
+  background-color: lightgrey;
+  position: relative;
+}
+
+.checkbox-icon::after {
+  content: '✔'; /* Checkmark for a selected checkbox */
+  color: grey;
+  font-size: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.disabled-field {
+  background-color: #e9ecef; /* Light grey background */
+  color: #6c757d; /* Dark grey text */
+  cursor: not-allowed; /* Show disabled cursor */
+}
