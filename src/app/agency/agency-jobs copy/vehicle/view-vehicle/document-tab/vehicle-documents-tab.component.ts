@@ -126,7 +126,12 @@ export class VehicleTab2Component implements OnChanges {
     this.nextTab();
   }
 
-
+  deleteDocument(document: any): void {
+    const index = this.job.documents.indexOf(document);
+    if (index > -1) {
+      this.job.documents.splice(index, 1); 
+    }
+  }
   onFileSelected(event){
     this.selectedFile=<File> event.target.files[0];
 
