@@ -308,14 +308,10 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <!-- <label>Descriptio</label> -->
-                                    <input
-                                        type="text"
-                                        maxlength="255"
-                                        formControlName="model"
-                                        placeholder="Vehicle Model"
-                                        class="form-control"
-                                    />
+                                    <select class="form-control" formControlName="model" placeholder="">
+                                      <option value="" disabled>Vehicle Model</option>
+                                      <option *ngFor="let m of carModels" [value]="m">{{m}}</option>
+                                   </select>
                                 </div>
                             </div>
                             <div class="col-md-4">

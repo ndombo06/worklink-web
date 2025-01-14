@@ -24,13 +24,10 @@
             </div>
             <div class="form-group col-6 col-sm-3 col-md-2">
                 <label>Model</label>
-                <input
-                    type="text"
-                    formControlName="model"
-                    maxlength="255"
-                    placeholder="Vehicle Model"
-                    class="form-control"
-                />
+                <select class="form-control" formControlName="model" placeholder="">
+                  <option value="" disabled>Vehicle Model</option>
+                  <option *ngFor="let m of carModels" [value]="m">{{m}}</option>
+               </select>
             </div>
             <div class="form-group col-6 col-sm-3 col-md-2">
                 <label>Colour</label>
