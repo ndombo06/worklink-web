@@ -1,6 +1,11 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import {
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -14,19 +19,17 @@ declare var $: any;
 declare var $: any;
 
 @Component({
-    selector: 'app-vehicle',
-    templateUrl: './vehicle.component.html',
-    styleUrls: ['./vehicle.component.css'],
-    standalone: false
+  selector: 'app-vehicle',
+  templateUrl: './vehicle.component.html',
+  styleUrls: ['./vehicle.component.css'],
+  standalone: false,
 })
 export class VehicleComponent implements OnInit {
-
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
 
-  locationFilter:number = null;
-
+  locationFilter: number = null;
 
   addForm: UntypedFormGroup;
   editForm: UntypedFormGroup;
@@ -38,12 +41,20 @@ export class VehicleComponent implements OnInit {
   first: boolean;
   last: boolean;
 
-  locationId:number = null;
+  locationId: number = null;
   userType: string;
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
-  carMakes = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
+  carMakes = [
+    'Toyota',
+    'Honda',
+    'Nissan',
+    'Mercedes-Benz',
+    'BMW',
+    'VolksWagen',
+    'Lexus',
+  ];
 
   constructor(
     private shiftsService: ShiftService,
@@ -56,126 +67,123 @@ export class VehicleComponent implements OnInit {
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
-   }
+  }
 
   ngOnInit(): void {
     this.getVehicles();
     this.getLocations();
 
     this.editForm = this.fb.group({
-      id: 0
+      id: 0,
     });
-
   }
 
-
-  formInit(modal){
+  formInit(modal) {
     this.addForm = this.fb.group({
       agency: this.fb.group({
-        id:[ this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required]
+        id: [
+          this.storageService.decrypt(localStorage.getItem('agentId')),
+          Validators.required,
+        ],
       }),
-      name:['', Validators.required],
-      notes:[''],
-      status:['AVAILABLE'],
-      stock:[''],
-      model:['', Validators.required],
-      regno:[''],
-      version:[''],
+      name: ['', Validators.required],
+      notes: [''],
+      status: ['AVAILABLE'],
+      stock: [''],
+      model: ['', Validators.required],
+      regno: [''],
+      version: [''],
       color: [''],
     });
 
     this.openModal(modal);
   }
 
-  formInitRental(modal){
+  formInitRental(modal) {
     this.addForm = this.fb.group({
       agency: this.fb.group({
-        id:[ this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required]
+        id: [
+          this.storageService.decrypt(localStorage.getItem('agentId')),
+          Validators.required,
+        ],
       }),
-      name:['', Validators.required],
-      notes:[''],
-      status:['AVAILABLE'],
-      stock:[''],
-      model:[''],
-      regno:[''],
-      version:[''],
+      name: ['', Validators.required],
+      notes: [''],
+      status: ['AVAILABLE'],
+      stock: [''],
+      model: [''],
+      regno: [''],
+      version: [''],
       color: [''],
-      capacity:[''],
+      capacity: [''],
 
-      carType:[''],
-      doors:[''],
-      engineNumber:[''],
-      engineSize:[''],
-      forRental:[true],
-      fuelType:[''],
-      locationId:['', Validators.required],
+      carType: [''],
+      doors: [''],
+      engineNumber: [''],
+      engineSize: [''],
+      forRental: [true],
+      fuelType: [''],
+      locationId: ['', Validators.required],
       location: this.fb.group({
-        id:['', Validators.required]
+        id: ['', Validators.required],
       }),
-      mainPhoto:[''],
-      maxAge:[''],
-      depositAmt:[''],
-      airConditioning:[false],
-      maxDailyMileage:[''],
-      minAge:[''],
-      seats:[''],
-      trackerId:[''],
-      transmissionType:['', Validators.required],
-      type:[''],
+      mainPhoto: [''],
+      maxAge: [''],
+      depositAmt: [''],
+      airConditioning: [false],
+      maxDailyMileage: [''],
+      minAge: [''],
+      seats: [''],
+      trackerId: [''],
+      transmissionType: ['', Validators.required],
+      type: [''],
       vehicleRates: this.fb.array([
         this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["MTF"],
-          desc : ["Mon - Fri"],
-       }),
+          rate: ['', Validators.required],
+          weekDay: ['MTF'],
+          desc: ['Mon - Fri'],
+        }),
         this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["SUN"],
-          desc : ["Sun"],
-       }),
+          rate: ['', Validators.required],
+          weekDay: ['SUN'],
+          desc: ['Sun'],
+        }),
         this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["SAT"],
-          desc : ["Sat"],
-       }),
-
-     ]),
-
+          rate: ['', Validators.required],
+          weekDay: ['SAT'],
+          desc: ['Sat'],
+        }),
+      ]),
     });
 
-
     let y = {
-
       "capacity:[''],": 0,
-      "carType:[''],": "string",
-      "color:[''],": "string",
+      "carType:[''],": 'string',
+      "color:[''],": 'string',
       "doors:[''],": 0,
-      "engineNumber:[''],": "string",
-      "engineSize:[''],": "string",
+      "engineNumber:[''],": 'string',
+      "engineSize:[''],": 'string',
       "forRental:[''],": true,
-      "fuelType:[''],": "PETROL",
-      "mainPhoto:[''],": "string",
+      "fuelType:[''],": 'PETROL',
+      "mainPhoto:[''],": 'string',
       "maxAge:[''],": 0,
       "maxDailyMileage:[''],": 0,
       "minAge:[''],": 0,
       "seats:[''],": 0,
-      "trackerId:[''],": "string",
-      "transmissionType:[''],": "AUTO",
-      "type:[''],": "SUV",
+      "trackerId:[''],": 'string',
+      "transmissionType:[''],": 'AUTO',
+      "type:[''],": 'SUV',
       "vehicleRates:[''],": [
         {
-          "createdDate": "yyyy-MM-dd",
-          "id": 0,
-          "lastModifiedDate": "yyyy-MM-dd",
-          "rate": 0,
-          "version": 0,
-          "weekDay": "MONDAY"
-        }
-      ]
-    }
-
-
-
+          createdDate: 'yyyy-MM-dd',
+          id: 0,
+          lastModifiedDate: 'yyyy-MM-dd',
+          rate: 0,
+          version: 0,
+          weekDay: 'MONDAY',
+        },
+      ],
+    };
 
     this.openModal(modal);
   }
@@ -189,125 +197,133 @@ export class VehicleComponent implements OnInit {
   }
 
   handlePageChange(event) {
-
-    if(event == 'next'){
+    if (event == 'next') {
       this.page += 1;
-    }
-    else if(event == 'prev' && this.page != 1){
+    } else if (event == 'prev' && this.page != 1) {
       this.page -= 1;
     }
 
     this.getVehicles();
   }
 
-  getVehicles(){
-    this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId')),'VEHICLE',this.searchCriteria, this.page - 1, this.pageSize).subscribe(
-      data => {
+  getVehicles() {
+    this.assetService
+      .getAgencyAssets(
+        this.storageService.decrypt(localStorage.getItem('agentId')),
+        'VEHICLE',
+        this.searchCriteria,
+        this.page - 1,
+        this.pageSize
+      )
+      .subscribe((data) => {
         this.totalItems = data.totalElements;
         this.first = data.first;
         this.last = data.last;
 
-        if(this.page * this.pageSize > data.totalElements){
+        if (this.page * this.pageSize > data.totalElements) {
           this.showin = data.totalElements;
-        }
-        else{
+        } else {
           this.showin = this.page * this.pageSize;
         }
 
         let array = data.content;
-        array.sort(function(a, b){
-            if(a.name < b.name) { return -1; }
-            if(a.name > b.name) { return 1; }
-            return 0;
-        })
+        array.sort(function (a, b) {
+          if (a.name < b.name) {
+            return -1;
+          }
+          if (a.name > b.name) {
+            return 1;
+          }
+          return 0;
+        });
 
         this.vehicles = array;
-      }
-    );
+      });
   }
 
-  getLocations(){
-    this.shiftsService.getPaginatedShiftLocations(this.page - 1, 1000).subscribe(
-      data => {
+  getLocations() {
+    this.shiftsService
+      .getPaginatedShiftLocations(this.page - 1, 1000)
+      .subscribe((data) => {
         this.locations = data.content;
         console.log(this.locations);
-      }
-    );
+      });
   }
 
   openModal(modal) {
-    this.modalService.open(modal, {centered: true});
+    this.modalService.open(modal, { centered: true });
   }
 
-
-  createVehicle(form: UntypedFormGroup){
+  createVehicle(form: UntypedFormGroup) {
     console.table(form.value);
     form.patchValue({
-      location: {id: form.value.locationId}
-    })
+      location: { id: form.value.locationId },
+    });
 
-    if(form.valid){
-      this.assetService.createAsset(form.value).subscribe(
-        resp => {
-          this.modalService.dismissAll();
-          this.getVehicles();
-          this.toast.success('Vehicle Added Successfully');
-        }
-      );
-    }
-    else{
+    if (form.valid) {
+      this.assetService.createAsset(form.value).subscribe((resp) => {
+        this.modalService.dismissAll();
+        this.getVehicles();
+        this.toast.success('Vehicle Added Successfully');
+      });
+    } else {
       this.toast.warning('Missing Required Info');
     }
   }
 
-  updateDirectorate(form: UntypedFormGroup){
+  updateDirectorate(form: UntypedFormGroup) {
     console.log(form.value);
 
-    if(form.valid){
-      this.shiftsService.updateShiftDirectorate(form.value).subscribe(
-        resp => {
+    if (form.valid) {
+      this.shiftsService
+        .updateShiftDirectorate(form.value)
+        .subscribe((resp) => {
           // console.table(resp);
           this.modalService.dismissAll();
           this.getVehicles();
           this.toast.success('Directorate Updated Successfully');
-        }
-      );
-    }
-    else{
+        });
+    } else {
       this.toast.warning('Missing Required Info');
     }
   }
 
-  loadDirectorate(ref, modal, edit){
-    if(ref){
-      this.vehicles.forEach(r => {
-        if(r.id == ref){
+  loadDirectorate(ref, modal, edit) {
+    if (ref) {
+      this.vehicles.forEach((r) => {
+        if (r.id == ref) {
           this.selectedDirectorate = r;
         }
       });
 
-      if(edit && this.selectedDirectorate){
+      if (edit && this.selectedDirectorate) {
         this.editForm = this.fb.group({
           id: [this.selectedDirectorate.id, Validators.required],
-          locationId: [this.getLocationId(this.selectedDirectorate.location), Validators.required],
+          locationId: [
+            this.getLocationId(this.selectedDirectorate.location),
+            Validators.required,
+          ],
           name: [this.selectedDirectorate.name, Validators.required],
           postCode: [this.selectedDirectorate.postCode, Validators.required],
-          phoneNumber: [this.selectedDirectorate.phoneNumber, Validators.required],
+          phoneNumber: [
+            this.selectedDirectorate.phoneNumber,
+            Validators.required,
+          ],
         });
       }
     }
 
-    if(modal){
+    if (modal) {
       this.openModal(modal);
     }
   }
 
-  getLocationId(ref){
+  getLocationId(ref) {
     let lid;
 
-    if(ref){
-      this.locations?.forEach(r => {
-        if(r.name == ref){
+    if (ref) {
+      this.locations?.forEach((r) => {
+        if (r.name == ref) {
           lid = r.id;
         }
       });
@@ -315,6 +331,4 @@ export class VehicleComponent implements OnInit {
 
     return lid;
   }
-
 }
-
