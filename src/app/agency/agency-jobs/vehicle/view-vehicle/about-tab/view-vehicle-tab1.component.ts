@@ -22,7 +22,7 @@ export class AboutVehicleTabComponent implements OnChanges {
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
   userType: any;
-  carModels = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
+  carMakes = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
 
 
   page = 1;
