@@ -4,12 +4,11 @@
       <!-- Left Section: Title -->
       <div class="col-5">
         <h4 class="fw-bold" *ngIf="log.status === 'BOOKED'">Vehicle Condition Report Form - OUT</h4>
-        <h4 class="fw-bold" *ngIf="log.status === 'WAITINGAUTH'">Vehicle Condition Report Form - IN</h4>
-        <h4 class="fw-bold" *ngIf="log.status === 'COMPLETE'">Vehicle Condition Report Form</h4>
+
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div *ngIf="log.status === 'WAITINGAUTH'" class="col-7 d-flex justify-content-end align-items-center">
+      <div *ngIf="log.status === 'BOOKED'" class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
         <div class="d-flex align-items-center ">
           <p class="mb-0 ms-2">No smoking in car</p>
@@ -84,6 +83,21 @@
           </div>
         </div>
       </div>
+
+      <div class="row gy-2">
+        <div *ngFor="let item of inventory" class="col-auto">
+          <label class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [value]="item.name"
+              (change)="onCheckboxChange($event, item)"
+            />
+            <span class="form-check-label">{{ item.name }}</span>
+          </label>
+        </div>
+      </div>
+
     </div>
 
 
@@ -186,7 +200,7 @@
           </div>
           <div class="card-body">
             <p class="text-muted">
-              By signing this document, you agree that the rental agent has made you
+              By signing this document, you agree that the rental agentby has made you
               aware of your contracted excess / liability for the duration of your hire
               and presented available waiver reduction options which enabled you to make
               an informed decision before driving. You understand in the event of a
@@ -331,8 +345,7 @@
           <div class="form-check">
               <input type="checkbox" name="acknowledge"/>
               <label for="acknowledge" class="form-check-label text-muted d-block text-center">
-                By dispatching I acknowledge that the customer has signed and agreed to
-                the terms and conditions
+                By signing this document, you agree to the terms and conditions of car rental via KarLink.
               </label>
           </div>
         </div>

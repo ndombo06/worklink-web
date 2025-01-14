@@ -95,17 +95,23 @@ export class VehicleReturnComponent implements OnChanges {
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        // Add a `selected` property to each inventory item
-        this.inventory = data.inventory.map((item: any) => ({
+        const uniqueInventory = data.inventory.filter(
+          (item, index, self) =>
+            index === self.findIndex((t) => t.name === item.name)
+        );
+
+        this.inventory = uniqueInventory.map((item: any) => ({
           ...item,
           selected: false // Initialize as not selected
         }));
-        console.log('Inventory Items:', this.inventory);
+
+        console.log('Deduplicated Inventory Items:', this.inventory);
       },
       error: (err) => {
         console.error('Error fetching inventory items:', err);
       }
     });
+
 
   }
 
