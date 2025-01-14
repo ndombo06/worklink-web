@@ -16,7 +16,7 @@ import { DeepCleaningLogComponent } from './agency-logs-list/components/create-d
 import { VehicleComponent } from './vehicle/vehicle.component';
 import { AddNewInventoryComponent } from './vehicle/view-vehicle/add-new-inventory/add-new-inventory.component';
 import { TransportInfoModalComponent } from './agency-jobs-list/components/info-modal/transport-info-modal';
-import {DriverInfoModalComponent} from './agency-logs-list/components/info-modal/driver-info-modal';
+import { DriverInfoModalComponent } from './agency-logs-list/components/info-modal/driver-info-modal';
 import { CreateTransportJobComponent } from 'src/app/client/transport/create-transport-job/create-transport-job.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { DeleteTransportModalComponent } from './agency-jobs-list/components/delete-transport/delete-transport-modal';
@@ -30,14 +30,14 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
-import { VehicleLocationsTabComponent } from './vehicle/view-vehicle/locations/locations.component';
+
 
 
 @NgModule({
   declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, CreateTransportJobComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, RejectPopupComponent,VehicleLocationsTabComponent],
+       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, RejectPopupComponent],
   imports: [
     CommonModule,
     JobsRoutingModule,
@@ -47,7 +47,7 @@ import { VehicleLocationsTabComponent } from './vehicle/view-vehicle/locations/l
     PipesModule,
     NgSelectModule,
     NgbModule, // Import NgbModule
-   ],
+  ],
   exports: [
     TransportInfoModalComponent,
     DeleteTransportModalComponent,
@@ -56,10 +56,12 @@ import { VehicleLocationsTabComponent } from './vehicle/view-vehicle/locations/l
     AboutVehicleTabComponent,
     RatesTabComponent,
     DriverInfoModalComponent,
-     VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component,
+    VehicleTab2Component,
+    VehicleInventoryTabComponent,
+    VehicleTab4Component,
     JobsTableComponent,
-    CreateTransportJobComponent
+    CreateTransportJobComponent,
   ],
-  providers: [DatePipe]
+  providers: [DatePipe],
 })
-export class AgencyJobsModule { }
+export class AgencyJobsModule {}

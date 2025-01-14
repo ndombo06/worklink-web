@@ -92,6 +92,14 @@ export class TransportService {
   }
 
 
+  enableVehicle(ref): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle/enable/${ref}`, {});
+  }
+  disableVehicle(ref): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle/disable/${ref}`, {});
+  }
+
+
   rejectVehicle(ref,comment): Observable<any> {
     return this.http.put(`${this.base_url}/vehicle/reject/${ref}`, {comment: comment});
   }

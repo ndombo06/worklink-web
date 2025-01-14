@@ -248,6 +248,7 @@ export class VehicleComponent implements OnInit {
 
   createVehicle(form: UntypedFormGroup){
     console.table(form.value);
+
     if(form.valid){
       this.assetService.createAsset(form.value).subscribe(
         resp => {

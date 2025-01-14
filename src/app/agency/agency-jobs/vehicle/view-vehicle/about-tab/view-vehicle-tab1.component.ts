@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 
@@ -21,6 +22,16 @@ export class AboutVehicleTabComponent implements OnChanges {
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
   userType: any;
+  carMakes = ["Toyota","Honda","Nissan","Mercedes-Benz", "BMW", "VolksWagen", "Lexus"];
+
+
+  page = 1;
+  pageSize = 20;
+  totalItems = 0;
+  showin = 0;
+  first: boolean;
+  last: boolean;
+  locations:any;
 
   constructor(
     private toast: ToastrService,
@@ -28,13 +39,15 @@ export class AboutVehicleTabComponent implements OnChanges {
     private storageService: StorageService,
     private agencyService: AgencyService,
     private fb: UntypedFormBuilder,
+    private shiftsService: ShiftService,
     private router: Router,
     private authService: AuthService,
     private modalService: NgbModal
-  ) {     this.userType = authService.getUserType();}
+  ) {     this.userType = authService.getUserType();    this.getLocations();}
 
   ngOnChanges(): void {
     this.disableForm();
+    console.log(this.form.value)
   }
 
   enableEdit() {
@@ -66,12 +79,25 @@ export class AboutVehicleTabComponent implements OnChanges {
     // this.formO.emit(this.form);
   }
 
+  getLocations(){
+    this.shiftsService.getPaginatedShiftLocations(this.page - 1, 1000).subscribe(
+      data => {
+        this.locations = data.content;
+        console.log(this.locations);
+      }
+    );
+  }
+
   updateVehicle() {
     this.form.patchValue({
-      agency: {id: this.form.value.agency.id }
+      agency: {id: this.form.value.agency.id },
+      location: {id: this.form.value.locationId}
     })
     this.transportService.updateVehicle(this.form.value).subscribe(
-      data => { this.toast.success("Info updated"); }
+      data => { this.toast.success("Info updated");
+            this.tabindexO.emit(this.tabindex);
+            this.formO.emit(this.form);
+      }
     );
   }
 
