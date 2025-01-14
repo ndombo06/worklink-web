@@ -545,3 +545,9 @@ button {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+.disabled-field {
+  background-color: #e9ecef; /* Light grey background */
+  color: #6c757d; /* Dark grey text */
+  cursor: not-allowed; /* Show disabled cursor */
+}

@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
+import { VehicleService } from 'src/app/shared/services/vehicle-service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
 
@@ -32,6 +33,9 @@ export class VehicleReturnComponent implements OnInit {
   agencyId: any;
   viewFullDetails: boolean = false;
   mileage: number | null = null;
+
+  inventory: any[] = [];
+
 
   //Signature fields
 
@@ -71,6 +75,7 @@ export class VehicleReturnComponent implements OnInit {
     private transportService: TransportService,
     private toast: ToastrService,
     private modalService: NgbModal,
+    private vehicleService: VehicleService,
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
    ) {
@@ -81,9 +86,39 @@ export class VehicleReturnComponent implements OnInit {
   ngOnInit(): void {
 
     console.log("Log Data:",this.log);
+    console.log('Inventory Items: ', this.inventory);
+
+
+    const vehicleId = 14; // Replace with dynamic ID if needed
+    this.vehicleService.getVehicleById(vehicleId).subscribe({
+      next: (data) => {
+        // Add a `selected` property to each inventory item
+        this.inventory = data.inventory.map((item: any) => ({
+          ...item,
+          selected: false // Initialize as not selected
+        }));
+        console.log('Inventory Items:', this.inventory);
+      },
+      error: (err) => {
+        console.error('Error fetching inventory items:', err);
+      }
+    });
+
   }
 
 
+
+  onCheckboxChange(event: any, item: any) {
+    // Update the `selected` property based on the checkbox state
+    item.selected = event.target.checked;
+
+    // Log selected inventory for debugging
+    const selectedItems = this.inventory
+      .filter((inv: any) => inv.selected) // Filter selected items
+      .map((inv: any) => inv.name); // Extract names
+
+    console.log('Selected Items:', selectedItems);
+  }
 
 // Array to hold the table rows
 damageItems: { area: string; description: string; charge: number }[] = [
@@ -114,14 +149,47 @@ removeRow(index: number): void {
       return;
     }
 
+
+    // Transform selected inventory items into a comma-separated string
+  const checkoutItems = this.inventory
+  .filter((item: any) => item.selected) // Only include selected items
+  .map((item: any) => item.name) // Extract names
+  .join(', '); // Convert to comma-separated string
+
+
+
+
+  // const formData = {
+  //   checkoutItems: checkoutItems, // E.g., "Fire Extinguisher, Baby Seater"
+  //   damageImage: 'urlofimage', // Replace with actual image logic
+  //   fuelOut: this.fuelLevelOut,
+  //   id: 11, // Replace with dynamic ID if needed
+  //   mileageOut: this.mileageOut
+  // };
+
+  // "fuelIn": 0,
+  // "id": 0,
+  // "mileageIn": 0,
+  // "returnItems": "string",
+  // "signatureIn": "string"
+
+
+  const returnData = {
+    fuelIn: this.fuelIn,
+    id: 0,
+    mileageIn: this.mileageIn,
+    returnItems: checkoutItems,
+    signatureIn: this.signatureIn,
+  }
+
     // Call the appropriate method based on the log's status
     switch (this.log?.status) {
-      case 'BOOKED':
-        this.submitHandover();
-        break;
+      // case 'BOOKED':
+      //   this.submitHandover(formData);
+      //   break;
 
       case 'WAITINGAUTH':
-        this.submitReturn();
+        this.submitReturn(returnData);
         break;
 
       // case 'COMPLETE':
@@ -135,39 +203,40 @@ removeRow(index: number): void {
   }
 
 
-// Submit for "AVAILABLE" status
-private submitHandover() {
-  const data = {
-      checkoutItems: this.getCheckoutItems(),
-      damageImage: this.damageImage,
-      fuelOut: this.fuelLevelOut,
-      id: this.log?.id,  // Assuming a static ID or it can be dynamic
-      mileageOut:this.mileageOut
-  };
+// // Submit for "AVAILABLE" status
+// private submitHandover(formData: any) {
+//   const data = {
+//     checkoutItems: formData.checkoutItems,
+//     // damageItems: formData.damageItems,
+//     damageImage: this.damageImage,
+//     fuelOut: this.fuelLevelOut,
+//     id: this.log?.id,
+//     mileageOut: formData.mileageOut,
+//   };
 
-  this.bookingService.handoverVehicle(data).subscribe(
-    (response) => {
-      console.log('Vehicle returned:', response);
-      this.toast.success('Vehicle marked as returned!');
-      this.updated.emit(true);
-      this.refresh();
-    },
-    (error) => {
-      console.log('Failed to mark:', error);
-      this.toast.error('Failed to mark vehicle as returned.');
-    }
-  );
+//   this.bookingService.returnVehicle(data).subscribe(
+//     (response) => {
+//       console.log('Vehicle Complete:', response);
+//       this.toast.success('Vehicle marked as Complete!');
+//       this.updated.emit(true);
+//       this.refresh();
+//     },
+//     (error) => {
+//       console.log('Failed to mark:', error);
+//       this.toast.error('Failed to mark vehicle as complete.');
+//     }
+//   );
 
-  this.closeModal();
-  this.refresh();
-}
+//   this.closeModal();
+//   this.refresh();
+// }
 
-private submitReturn(){
+private submitReturn(returnData:any){
   const payload = {
     fuelIn: this.fuelIn,
     id: this.log.id,
     mileageIn: this.mileageIn,
-    returnItems: this.returnItems,
+    returnItems: returnData.returnItems,
     signatureIn: this.signatureIn
   };
 
@@ -186,87 +255,6 @@ private submitReturn(){
   this.refresh();
 
 }
-
-
-// Submit for "COMPLETE" status
-// private submitCompleteBooking() {
-//   const data = {
-//     id: this.log?.id,
-//     mileageOut: this.mileageOut,
-//     fuelLevelOut: this.fuelLevelOut
-//   };
-
-//   this.bookingService.completeBooking(data).subscribe(
-//     (response) => {
-//       this.toastr.success('Booking successfully completed!');
-//     },
-//     (error) => {
-//       this.toastr.error('Failed to complete booking.');
-//     }
-//   );
-// }
-
-
-  // // Method to handle the Complete Booking button click
-  // completeBooking() {
-  //   const payload = {
-  //     fuelIn: this.fuelIn,
-  //     id: this.log.id,
-  //     mileageIn: this.mileageIn,
-  //     returnItems: this.returnItems,
-  //     signatureIn: this.signatureIn
-  //   };
-
-  //     this.bookingService.completeBooking(payload).subscribe(
-  //       (response) => {
-  //         console.log('Booking Completed:', response);
-  //         this.toast.success('Booking completed successfully!');
-  //       },
-  //       (error) => {
-  //         console.error('Error completing booking:', error);
-  //         this.toast.error('There was an error completing the booking!');
-  //       }
-  //     );
-
-  //     this.closeModal();
-  //     this.refresh();
-  // }
-
-  // // Method to handle form submission
-  // submitForm() {
-  //   const formData = {
-  //     checkoutItems: this.getCheckoutItems(),
-  //     damageImage: this.damageImage,
-  //     fuelOut: this.fuelLevelOut,
-  //     id: this.log.id,  // Assuming a static ID or it can be dynamic
-  //     mileageOut:this.mileageOut
-  //   };
-
-  //   this.bookingService.handoverVehicle(formData).subscribe(
-  //     (response) => {
-  //       console.log('Form submitted successfully', response);
-  //       this.toast.success('Form submitted successfully!');
-  //     },
-  //     (error) => {
-  //       console.error('Error submitting form', error);
-  //       this.toast.error('Error submitting the form!');
-  //     }
-  //   );
-
-  //   this.closeModal();
-  //   this.refresh();
-  // }
-
-   // Method to gather the selected checkout items
-   getCheckoutItems() {
-    const items = [];
-    if (this.checkoutItems.babySitter) items.push('baby sitter');
-    if (this.checkoutItems.spareWheel) items.push('spare wheel');
-    if (this.checkoutItems.spannerKit) items.push('spanner kit');
-    if (this.checkoutItems.emergencyTriangle) items.push('emergency triangle');
-    return items.join(', ');
-  }
-
 
     // Method for downloading the form as PDF
     downloadPDF() {
