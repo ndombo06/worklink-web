@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, TemplateRef } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import jsPDF from 'jspdf';
+import html2pdf from 'html2pdf.js';
 import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
@@ -137,22 +137,17 @@ export class VehicleCompletedComponent implements OnInit {
 
 
     // Method for downloading the form as PDF
-    downloadPDF() {
-      const doc = new jsPDF();
-      const formContent = document.getElementById('formContent'); // Get the form content to be captured
+    downloadPDF(): void {
+      const element = document.getElementById('formContent'); // The element you want to capture
+      const options = {
+        margin: 1,
+        filename: 'vehicle-condition-report.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+      };
 
-      if (formContent) {
-        // Convert HTML to canvas (if needed for complex content)
-        doc.html(formContent, {
-          callback: (doc) => {
-            doc.save('vehicle-condition-report.pdf'); // Download the PDF with a name
-          },
-          x: 10,
-          y: 10
-        });
-      }
-      this.closeModal();
-    // this.refresh();
+      html2pdf().set(options).from(element).save();
     }
 
     // Method to print the form
