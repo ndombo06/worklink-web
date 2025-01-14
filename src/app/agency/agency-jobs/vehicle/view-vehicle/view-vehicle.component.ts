@@ -24,6 +24,7 @@ vehicleForm: UntypedFormGroup;
   vehicle: any;
   userType: any;
 comment: any;
+job: any;
 
 
 constructor(

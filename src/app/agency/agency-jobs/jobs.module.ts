@@ -30,6 +30,7 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
+import { VehicleLocationsTabComponent } from './vehicle/view-vehicle/locations/locations.component';
 
 
 
@@ -37,7 +38,7 @@ import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject
   declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, CreateTransportJobComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, RejectPopupComponent],
+       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, RejectPopupComponent, VehicleLocationsTabComponent],
   imports: [
     CommonModule,
     JobsRoutingModule,

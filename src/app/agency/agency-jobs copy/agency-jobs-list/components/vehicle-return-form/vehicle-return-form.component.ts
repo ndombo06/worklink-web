@@ -21,6 +21,14 @@ export class VehicleReturnComponent implements OnChanges {
   @Input() dataFromParent!: string;
   @Input() log: any;
   @Output() updated = new EventEmitter<boolean>();
+
+  rating = {
+    returnedOnTime: null,
+    goodCondition: null,
+    followedTerms: null,
+    rentAgain: null,
+    comment: ''
+  };
   currency = environment.currency;
 
   workers:any;
@@ -434,6 +442,17 @@ clearSignature() {
 saveSignature(modal: any) {
   const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
   this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
+  modal.close(); // Close the modal
+}
+
+
+
+setRating(field: string, value: boolean) {
+  this.rating[field] = value;
+}
+
+submitRating(modal: any) {
+  console.log('Customer Rating:', this.rating);
   modal.close(); // Close the modal
 }
 
