@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChange, SimpleChanges, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -16,7 +16,7 @@ import { environment } from 'src/environments/environment';
     styleUrls: ['./vehicle-return-form.component.css'],
     standalone: false
 })
-export class VehicleReturnComponent implements OnChanges {
+export class VehicleReturnComponent implements OnInit {
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
   @Input() log: any;
@@ -83,35 +83,26 @@ export class VehicleReturnComponent implements OnChanges {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
    }
 
-  ngOnChanges(changes: SimpleChanges): void {
+  ngOnInit(): void {
 
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
 
-    if (changes['log']) {
-      console.log('Return Modal Log:', changes['log'].currentValue);
-    }
 
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        const uniqueInventory = data.inventory.filter(
-          (item, index, self) =>
-            index === self.findIndex((t) => t.name === item.name)
-        );
-
-        this.inventory = uniqueInventory.map((item: any) => ({
+        // Add a `selected` property to each inventory item
+        this.inventory = data.inventory.map((item: any) => ({
           ...item,
           selected: false // Initialize as not selected
         }));
-
-        console.log('Deduplicated Inventory Items:', this.inventory);
+        console.log('Inventory Items:', this.inventory);
       },
       error: (err) => {
         console.error('Error fetching inventory items:', err);
       }
     });
-
 
   }
 

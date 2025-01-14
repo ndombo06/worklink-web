@@ -54,8 +54,7 @@ constructor(
       location: this.fb.group({
         id:['', Validators.required]
       }),
-      doors: [''],
-      seats: [''],
+
       model: [''],
       color: [''],
       carType: [''],
