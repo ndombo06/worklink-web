@@ -40,7 +40,7 @@
 
     <hr/>
 
-    <div  *ngIf="log.status === 'WAITINGAUTH'" class="container mt-4">
+    <div  *ngIf="log.status === 'BOOKED'" class="container mt-4">
       <!-- Customer and Vehicle Information Card -->
       <div  class="card bg-light p-3 mb-3">`
         <div *ngIf="log" class="row">
@@ -69,7 +69,7 @@
         </div>
       </div>
       <!-- Check Out Items Card -->
-      <div  class="card bg-light p-3 text-muted">
+      <div *ngIf="log.status === 'BOOKED'"  class="card bg-light p-3 text-muted">
         <div class="row text-muted">
           <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
             <label>
@@ -90,12 +90,10 @@
     <div class="row">
       <div class="col">
         <div class="row fuel-container d-flex align-items-center justify-content-between">
-          <!-- Left Section: Fuel Level Label -->
           <div class="col-2 fuel-label text-muted">
             <span>Fuel level Out</span>
           </div>
 
-          <!-- Middle Section: Slider -->
           <div   class=" col-6 slider-container text-center">
             <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
