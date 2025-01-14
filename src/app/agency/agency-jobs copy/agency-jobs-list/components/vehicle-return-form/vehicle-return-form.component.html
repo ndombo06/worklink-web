@@ -69,7 +69,7 @@
       </div>
 
       <!-- Check Out Items Card -->
-      <div class="card bg-light p-3">
+      <div *ngIf="log.status === 'WAITINGAUTH' || 'COMPLETE'" class="card bg-light p-3">
         <div class="row">
           <!-- Left Section -->
           <div class="col-md-3">

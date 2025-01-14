@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, TemplateRef } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -16,7 +16,7 @@ import { VehicleService } from '../../../../../shared/services/vehicle-service';
     styleUrls: ['./vehicle-handover-form.component.css'],
     standalone: false
 })
-export class VehicleHandOverComponent implements OnInit {
+export class VehicleHandOverComponent implements OnChanges {
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
   @Input() log: any = {}; // Initialize with a default value
@@ -87,7 +87,7 @@ export class VehicleHandOverComponent implements OnInit {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
    }
 
-  ngOnInit(): void {
+  ngOnChanges(changes: SimpleChanges): void {
 
     console.log("Log Data:",this.log);
 
@@ -106,7 +106,9 @@ export class VehicleHandOverComponent implements OnInit {
       }
     });
 
-
+    if (changes['log']) {
+      console.log('Handover Modal Log:', changes['log'].currentValue);
+    }
 
   }
 

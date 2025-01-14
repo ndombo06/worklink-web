@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChange, SimpleChanges, TemplateRef } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -16,7 +16,7 @@ import { environment } from 'src/environments/environment';
     styleUrls: ['./vehicle-return-form.component.css'],
     standalone: false
 })
-export class VehicleReturnComponent implements OnInit {
+export class VehicleReturnComponent implements OnChanges {
   @Input('teamLeaderView') teamLeaderView = false ;
   @Input() dataFromParent!: string;
   @Input() log: any;
@@ -83,11 +83,14 @@ export class VehicleReturnComponent implements OnInit {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
    }
 
-  ngOnInit(): void {
+  ngOnChanges(changes: SimpleChanges): void {
 
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
 
+    if (changes['log']) {
+      console.log('Return Modal Log:', changes['log'].currentValue);
+    }
 
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({

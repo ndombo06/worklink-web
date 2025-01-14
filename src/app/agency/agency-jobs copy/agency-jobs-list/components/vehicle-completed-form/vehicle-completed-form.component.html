@@ -1,16 +1,120 @@
-<div>
 
-  <vehicle-handover-modal
-  [log]="vehicles"
-  ></vehicle-handover-modal>
+<div class="container mt-4">
+  <!-- Customer and Vehicle Information Card -->
+  <div *ngIf="log.status === 'COMPLETE'"  class="card bg-light p-3 mb-3">`
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <p class="mb-1">
+          <strong>Customer:</strong>
+          <span class="fw-bold">{{ log.firstname}}</span>
+        </p>
+        <p class="mb-1">
+          <strong>Reg Number:</strong>
+          <span class="text-muted">{{ log.vehicle?.regno}}</span>
+        </p>
+        <p class="mb-0">
+          <strong>Vehicle Type:</strong>
+          <span class="fw-bold">{{ log.vehicle?.type}}</span>
+        </p>
+      </div>
+      <!-- Right Column -->
+      <div class="col-md-6 text-end">
+        <p class="mb-0">
+          <strong>Booking ID:</strong>
+          <span class="fw-bold">{{log.id}}</span>
+        </p>
+      </div>
+    </div>
+  </div>
 
+  <!-- Check Out Items Card -->
+  <div class="card bg-light p-3">
+    <div class="row">
+      <!-- Left Section -->
+      <div class="col-md-3">
+        <p class="text-muted fw-light mb-0">Check out items</p>
+      </div>
+      <!-- Right Section -->
+      <div class="col-md-9">
+        <div class="row">
+          <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
+            <label>
+              <input
+                type="checkbox"
+                [value]="item.name"
+                (change)="onCheckboxChange($event, item)"
+              />
+              {{ item.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card-header">
+  <div class="bg-custom-danger text-white p-2">
+    <strong>HandOver Information</strong>
+  </div>
+</div>
+<div *ngIf="vehicleDetails">
+  <!-- Handover Modal -->
+  <vehicle-handover-modal *ngIf="vehicleDetails" [log]="vehicleDetails"></vehicle-handover-modal>
+
+  <!-- Return Information -->
   <div class="card-header">
     <div class="bg-custom-danger text-white p-2">
       <strong>Return Information</strong>
     </div>
   </div>
-  <vehicle-return-modal
-   [log]="vehicles"
-   >
-  </vehicle-return-modal>
+
+  <!-- Return Modal -->
+  <vehicle-return-modal *ngIf="vehicleDetails" [log]="vehicleDetails"></vehicle-return-modal>
 </div>
+
+<!-- Loading State -->
+<div *ngIf="!vehicleDetails" class="text-center">
+  <p>Loading vehicle details...</p>
+</div>
+
+<!-- Booking Vehicles -->
+<div *ngIf="bookingVehicles.length > 0" class="mt-4">
+  <h5>Booking Vehicles</h5>
+  <ul>
+    <li *ngFor="let vehicle of bookingVehicles">
+      {{ vehicle.name }} - {{ vehicle.regno }}
+    </li>
+  </ul>
+</div>
+
+<div class="row">
+  <div class="col">
+  </div>
+  <div class="row">
+    <div class="col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
+      <button
+      type="button"
+      class="btn btn-primary"
+      *ngIf="log?.status === 'COMPLETE'"
+      (click)="downloadPDF()"
+      >
+      Download Pdf
+    </button>
+    </div>
+
+    <div class=" col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
+      <button
+      type="button"
+      class="btn btn-primary"
+      (click)="printReport()"
+      >
+      Print Report
+    </button>
+    </div>
+  </div>
+
+
+ </div>
+
