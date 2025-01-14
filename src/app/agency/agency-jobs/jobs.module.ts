@@ -30,6 +30,7 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
+import { VehicleLocationsTabComponent } from './vehicle/view-vehicle/locations/locations.component';
 import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
 
 @NgModule({
@@ -70,6 +71,7 @@ import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/ve
   exports: [
     TransportInfoModalComponent,
     DeleteTransportModalComponent,
+    VehicleLocationsTabComponent,
     PhotosTabComponent,
     AboutVehicleTabComponent,
     RatesTabComponent,
