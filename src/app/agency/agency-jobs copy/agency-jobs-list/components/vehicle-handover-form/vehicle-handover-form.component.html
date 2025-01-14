@@ -68,34 +68,30 @@
         </div>
       </div>
       <!-- Check Out Items Card -->
-      <div *ngIf="log.status === 'BOOKED'"  class="card bg-light p-3 text-muted">
-        <div class="row text-muted">
-          <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
-            <label>
-              <input
-                type="checkbox"
-                [value]="item.name"
-                (change)="onCheckboxChange($event, item)"
-                checked
-              />
-              {{ item.name }}
-            </label>
-          </div>
-        </div>
-      </div>
 
-      <div class="row gy-2">
-        <div *ngFor="let item of inventory" class="col-auto">
-          <label class="form-check">
-            <input
-              type="checkbox"
-              class="form-check-input"
-              [value]="item.name"
-              (change)="onCheckboxChange($event, item)"
-            />
-            <span class="form-check-label">{{ item.name }}</span>
-          </label>
+      <div *ngIf="log.status === 'BOOKED'"  class="card bg-light p-3 text-muted">
+        <div class="row gy-2">
+          <div class="col-4">
+            <label >Check Out Items</label>
+          </div>
+          <div class="col">
+            <div *ngFor="let item of inventory" class="col-auto">
+              <label class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [value]="item.name"
+                  (change)="onCheckboxChange($event, item)"
+                  checked
+                  disabled
+                />
+                <span class="form-check-label">{{ item.name }}</span>
+              </label>
+            </div>
+          </div>
+
         </div>
+
       </div>
 
     </div>
@@ -178,7 +174,7 @@
         </div>
       </div>
       <!-- Disclaimer -->
-      <div class="row mt-2">
+      <div class="row mt-2 align align-items-center">
         <div class="text-center">
           <strong class="fw-bold">
             In keeping with the industry standards, short term vehicle rental does not have a margin of
@@ -200,39 +196,13 @@
           </div>
           <div class="card-body">
             <p class="text-muted">
-              By signing this document, you agree that the rental agentby has made you
-              aware of your contracted excess / liability for the duration of your hire
-              and presented available waiver reduction options which enabled you to make
-              an informed decision before driving. You understand in the event of a
-              change in condition (regardless of fault) to the vehicle during your hire,
-              you may be charged in line with the terms of the excess stated on your
-              rental agreement contract.
-            </p>
-            <p class="text-muted">
-              You have been instructed to inspect the vehicle and to take photographs to
-              show any change of condition, or anything you are unsure of. You should
-              take as long as you wish to complete your inspection of both the exterior
-              (including wheels and tyres) and interior of the vehicle. You should ensure
-              you are satisfied with the condition of the vehicle before you drive away
-              from the location in line with the damage thresholds (details overleaf).
-              Any discrepancies must be emailed to the location immediately:
-              <a href="mailto:report@karlink.uk" class="text-primary">report&#64;karlink.uk</a>.
-            </p>
-            <p class="text-muted">
-              Any/all Penalty Charge Notices (PCNs) received from the duration of your
-              hire will attract an admin charge of {{currency}}68. This does NOT include payment for
-              the fine. We advise all customers to read your guidance overleaf,
-              especially if they are unfamiliar with the London area and/or planning to
-              use tolls during their trip. Our information is provided to help you avoid
-              PCN charges.
-            </p>
-            <p class="text-muted">
-              In the event of any damage to the vehicle, you must contact the Accident
-              Management Line on
-              <span class="fw-bold text-danger">08444148408</span>
-              within 2 hours of the incident. If you fail to call, you will become fully
-              liable for all costs related to the damage/accident for all vehicles
-              involved irrespective of any waiver products purchased from Kar-Link.
+              By signing this document, you agree to the terms and conditions of car rental via KarLink.
+              It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
+              or anything you are unsure of. You should take as long as you wish to complete your inspection
+              of both the exterior (including wheels and tyres) and interior of the vehicle.
+              You should ensure you are satisfied with the condition of the vehicle before you drive away
+               from the location in line with the damage thresholds Any discrepancies must be emailed immediately
+               to: <a href="support@karlink.uk" class="text-primary">support&#64;karlink.uk</a>. We advise all customers to read Important Hirer Information below.
             </p>
           </div>
         </div>

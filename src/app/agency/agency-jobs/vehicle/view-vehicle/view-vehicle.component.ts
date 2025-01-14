@@ -50,8 +50,8 @@ constructor(
       status: [''],
       type: [''],
       agency: [''],
-
-
+      doors: [''],
+      seats: [''],
       model: [''],
       color: [''],
       carType: [''],

@@ -551,3 +551,30 @@ button {
   color: #6c757d; /* Dark grey text */
   cursor: not-allowed; /* Show disabled cursor */
 }
+/* Page break */
+.page-break {
+  page-break-before: always; /* Forces a page break for printing */
+  break-before: page;        /* Modern browsers compatibility */
+  background-color: transparent; /* Transparent background */
+  height: 1px; /* Minimal height */
+  margin: 0;   /* Avoid extra spacing */
+  visibility: hidden; /* Hide the visual element */
+}
+
+/* New page styling */
+.new-page {
+  background-color: #ffffff; /* White background for the new page */
+  padding: 20px;
+}
+
+/* Print-specific styles */
+@media print {
+  .page-break {
+    display: block; /* Ensure the page break is effective */
+  }
+
+  .new-page {
+    background-color: #ffffff; /* Ensure a white background in print */
+    page-break-before: always; /* Force a new page */
+  }
+}

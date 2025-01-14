@@ -69,28 +69,29 @@
       </div>
 
       <!-- Check Out Items Card -->
-      <div *ngIf="log.status === 'WAITINGAUTH' || 'COMPLETE'" class="card bg-light p-3">
-        <div class="row">
-          <!-- Left Section -->
-          <div class="col-md-3">
-            <p class="text-muted fw-light mb-0">Check out items</p>
+      <div *ngIf="log.status === 'WAITINGAUTH'"  class="card bg-light p-3 text-muted">
+        <div class="row gy-2">
+          <div class="col-4">
+            <label >Check Out Items</label>
           </div>
-          <!-- Right Section -->
-          <div class="col-md-9">
-            <div class="row">
-              <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
-                <label>
-                  <input
-                    type="checkbox"
-                    [value]="item.name"
-                    (change)="onCheckboxChange($event, item)"
-                  />
-                  {{ item.name }}
-                </label>
-              </div>
+          <div class="col">
+            <div *ngFor="let item of inventory" class="col-auto">
+              <label class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [value]="item.name"
+                  (change)="onCheckboxChange($event, item)"
+                  checked
+                  disabled
+                />
+                <span class="form-check-label">{{ item.name }}</span>
+              </label>
             </div>
           </div>
+
         </div>
+
       </div>
     </div>
 
@@ -490,17 +491,76 @@
       </div>
     </div>
 
-
    </div>
+   <div class="container mt-4">
+    <!-- Page Break -->
+    <div style="background-color: rgba(0, 0, 0, 0.1); height: 20px; margin: 20px 0;"></div>
 
-    <!-- <div class="text-center mt-4">
-      <button type="submit" class="btn btn-primary">Submit Form</button>
-    </div> -->
+    <!-- New Page Title -->
+    <div class="text-center my-4">
+      <h2>Important Hirer Information</h2>
+    </div>
+
+    <!-- Information Content -->
+    <div class="bg-light p-4 rounded">
+      <h5>During your hire</h5>
+      <p>
+        In the event of a road traffic accident, or any incident of vehicle damage, you must inform the vehicle provider IMMEDIATELY. Reporting any accident within 2 hours of incident is a contractual requirement and failure to do so may result in increased hirer costs and forfeiture of deposit.
+      </p>
+
+      <h5>Breakdown / Mechanical Issues</h5>
+      <p>
+        If you experience a breakdown, follow the guidelines from the vehicle provider or inform them if you have your own roadside assistance cover.
+      </p>
+
+      <h5>Vehicle Recovery</h5>
+      <p>
+        Should the hire vehicle need recovering, the hirer is liable for costs if recovery is needed as a result of an accident, negligence, or driver misuse.
+      </p>
+
+      <!-- Add more sections as needed -->
+      <h5>Lost Key</h5>
+      <p>
+        If the vehicle key is lost during hire, hirers are liable for a lost key charge as specified by the vehicle provider.
+      </p>
+
+      <h5>Rental Extension</h5>
+      <p>
+        To request an extension, contact the vehicle provider directly. Karlink terms and conditions will not be applicable for any extensions granted outside the scope of Karlink service provisions.
+      </p>
+
+      <!-- Divider for terms -->
+      <hr class="my-4" />
+
+      <h2 class="text-center">Hire Terms and Conditions</h2>
+
+      <h5>1. Rental Period</h5>
+      <p>
+        You hire the vehicle for the rental period shown in the agreement. The lessor may agree to extend this rental period. Karlink advises such extensions to be processed via the Karlink website to continue coverage under these terms and conditions.
+      </p>
+
+      <h5>2. Your Responsibilities</h5>
+      <p>
+        (a) You must look after the vehicle and its keys. You must always lock the vehicle when not using it and use any security devices supplied.
+      </p>
+
+      <!-- Add more points and sections -->
+      <h5>6. Towing</h5>
+      <p>
+        You or any other authorized driver must not use the vehicle for towing unless given written permission by the lessor.
+      </p>
+
+      <hr class="my-4" />
+
+      <h5>Last Updated</h5>
+      <p>2 January 2025</p>
+    </div>
   </div>
+
   </div>
+</div>
+
 </form>
-
-
 <ng-template #signatureModal let-modal>
   <div class="modal-header">
     <h5 class="modal-title">Customer Signature</h5>
