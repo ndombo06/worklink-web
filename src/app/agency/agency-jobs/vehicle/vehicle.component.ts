@@ -38,6 +38,7 @@ export class VehicleComponent implements OnInit {
   first: boolean;
   last: boolean;
 
+  locationId:number = null;
   userType: string;
   clients: any;
   searchCriteria: string = null;
@@ -58,6 +59,7 @@ export class VehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicles();
+    this.getLocations();
 
     this.editForm = this.fb.group({
       id: 0
@@ -105,6 +107,10 @@ export class VehicleComponent implements OnInit {
       engineSize:[''],
       forRental:[true],
       fuelType:[''],
+      locationId:['', Validators.required],
+      location: this.fb.group({
+        id:['', Validators.required]
+      }),
       mainPhoto:[''],
       maxAge:[''],
       depositAmt:[''],
@@ -232,25 +238,13 @@ export class VehicleComponent implements OnInit {
     this.modalService.open(modal, {centered: true});
   }
 
-  deleteDirectorate(){
-
-    if(this.selectedDirectorate.id){
-      this.shiftsService.deleteShiftDirectorate(this.selectedDirectorate.id).subscribe(
-        resp => {
-          // console.table(resp);
-          this.modalService.dismissAll();
-          this.getVehicles();
-          this.toast.success('Directorate Deleted Successfully');
-        }
-      );
-    }
-    else{
-      this.toast.warning('Missing Required Info');
-    }
-  }
 
   createVehicle(form: UntypedFormGroup){
     console.table(form.value);
+    form.patchValue({
+      location: {id: form.value.locationId}
+    })
+
     if(form.valid){
       this.assetService.createAsset(form.value).subscribe(
         resp => {

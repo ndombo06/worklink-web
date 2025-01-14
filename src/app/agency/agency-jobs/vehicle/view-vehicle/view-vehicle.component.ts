@@ -19,9 +19,9 @@ import { MatDialog } from '@angular/material/dialog';
 export class ViewVehicleComponent implements OnInit {
 
 selectedTab: String = "about";
-logForm: UntypedFormGroup;
-  transportId: any;
-  job: any;
+vehicleForm: UntypedFormGroup;
+  vehicleId: any;
+  vehicle: any;
   userType: any;
 comment: any;
 
@@ -39,9 +39,9 @@ constructor(
   private modalService: NgbModal
 ) {
   this.activateRoute.params.subscribe((params) => {
-    this.transportId = params["id"];
-    this.logForm = this.fb.group({
-      id: [this.transportId],
+    this.vehicleId = params["id"];
+    this.vehicleForm = this.fb.group({
+      id: [this.vehicleId],
       name: [''],
       notes: [''],
       regno: [''],
@@ -50,7 +50,10 @@ constructor(
       status: [''],
       type: [''],
       agency: [''],
-
+      locationId:['', Validators.required],
+      location: this.fb.group({
+        id:['', Validators.required]
+      }),
 
       model: [''],
       color: [''],
@@ -91,26 +94,29 @@ constructor(
 
 
   ngOnInit(): void {
-    this.getJob();
+    this.getVehicle();
   }
 
   openPopup(): void {
     this.dialog.open(RejectPopupComponent, {
-      data: this.job
+      data: this.vehicle
     });
   }
 
-  getJob(){
-    this.transportService.findVehicleById(this.transportId).subscribe(
+  getVehicle(){
+    this.transportService.findVehicleById(this.vehicleId).subscribe(
       data => {
-        this.job = data;
-        this.logForm.patchValue(data);
+        this.vehicle = data;
+        this.vehicleForm.patchValue(data);
+        this.vehicleForm.patchValue({
+          locationId: data.location.id
+        })
       }
     );
   }
 
   approveVehicle(){
-    this.transportService.approveVehicle(this.transportId).subscribe(
+    this.transportService.approveVehicle(this.vehicleId).subscribe(
       data => {
         this.toast.success("Vehicle approved");
         this.ngOnInit();
@@ -118,6 +124,24 @@ constructor(
     );
   }
 
+
+  enableVehicle(){
+    this.transportService.enableVehicle(this.vehicleId).subscribe(
+      data => {
+        this.toast.success("Vehicle approved");
+        this.ngOnInit();
+      }
+    );
+  }
+
+  disableVehicle(){
+    this.transportService.disableVehicle(this.vehicleId).subscribe(
+      data => {
+        this.toast.success("Vehicle approved");
+        this.ngOnInit();
+      }
+    );
+  }
 
   openModal(modal){
     this.modalService.open(modal, {centered: true, size: 'md'});
@@ -127,8 +151,8 @@ constructor(
     this.selectedTab = arg0;
   }
   updateTab($event){
-    this.selectedTab  = $event;
-    this.getJob();
+    if($event!=null)this.selectedTab  = $event;
+    this.getVehicle();
 
   }
 

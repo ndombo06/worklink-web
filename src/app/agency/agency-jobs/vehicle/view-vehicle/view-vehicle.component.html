@@ -4,36 +4,44 @@
       <div class="container-fluid">
         <div class="btn-group row">
           <div style="align-self: center;" class="col-md-4">
-            <img style="max-width: 100%; max-height: 150px;" src="{{job?.mainPhoto}}" alt="vehicle" onerror="this.src='/assets/images/securetrans.jpg'" />
+            <img style="max-width: 100%; max-height: 150px;" src="{{vehicle?.mainPhoto}}" alt="vehicle" onerror="this.src='/assets/images/securetrans.jpg'" />
           </div>
-          <div *ngIf="job !=null" class=" p-2 my-4 col-md-4 ">
-            <h4>Status: {{job?.status=='AWAITING'? "PENDING APPROVAL": job?.status}}</h4>
-            <h4 *ngIf="userType!='agency'">Vehicle Provider: {{ job.agency.name}}</h4>
+          <div *ngIf="vehicle !=null" class=" p-2 my-4 col-md-4 ">
+            <h4>Status: {{vehicle?.status=='AWAITING'? "PENDING APPROVAL": vehicle?.status}}</h4>
+            <h4 *ngIf="userType!='agency'">Vehicle Provider: {{ vehicle.agency.name}}</h4>
             <div *ngIf="userType=='admin'" class="mt-3">
-              <button *ngIf="['AWAITING', 'EDITED'].includes( job?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
+              <button *ngIf="['AWAITING', 'EDITED'].includes( vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
                 Reject
               </button>
-              <button *ngIf="!['AWAITING', 'REJECTED'].includes(job?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
+              <button *ngIf="!['AWAITING', 'REJECTED', 'EDITED'].includes(vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
                 Disable
               </button>
-              <button *ngIf="['AWAITING', 'EDITED'].includes( job?.status)" type="submit" class="btn btn-sm btn-success" (click)="approveVehicle()">
+              <button *ngIf="['AWAITING', 'EDITED'].includes( vehicle?.status)" type="submit" class="btn btn-sm btn-success" (click)="approveVehicle()">
                 Approve
+              </button>
+            </div>
+            <div *ngIf="userType=='agency'" class="mt-3">
+              <button *ngIf="['DISABLED'].includes( vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="enableVehicle()"    >
+                Enable
+              </button>
+              <button *ngIf="['AVAILABLE'].includes( vehicle?.status)" type="submit" class="btn btn-sm btn-success" (click)="disableVehicle()">
+                Disable
               </button>
             </div>
           </div>
           <div class=" p-4 my-4 card bg-grey col-lg-8                                                                                                                                     col-md-10 col-sm-12">
             <div class="row">
               <div class="col-md-4">
-                <b>{{job?.name}} {{job?.model}}</b><br>
-                {{job?.regno}}
+                <b>{{vehicle?.name}} {{vehicle?.model}}</b><br>
+                {{vehicle?.regno}}
               </div>
               <div class="col-md-4">
                 <b>Current Mileage</b><br>
-                {{job?.mileage}} Miles
+                {{vehicle?.mileage}} Miles
               </div>
               <div class="col-md-4">
                 <b>Total Jobs</b><br>
-                {{job?.jobCount}}
+                {{vehicle?.jobCount}}
               </div>
             </div>
           </div>
@@ -72,8 +80,8 @@
 
           <app-about-vehicle-tab
           *ngIf="selectedTab=='about'"
-          [form]="logForm"
-          [job]="job"
+          [form]="vehicleForm"
+          [job]="vehicle"
           [tabindex]="selectedTab"
           (tabindexO)="updateTab($event)"
           ></app-about-vehicle-tab>
@@ -81,8 +89,8 @@
 
           <app-rates-tab
           *ngIf="selectedTab=='rates'"
-          [form]="logForm"
-          [job]="job"
+          [form]="vehicleForm"
+          [job]="vehicle"
           [tabindex]="selectedTab"
           (tabindexO)="updateTab($event)"
           ></app-rates-tab>
@@ -90,7 +98,7 @@
 
           <app-vehicle-documents-tab
           *ngIf="selectedTab=='docs'"
-          [job]="job"
+          [job]="vehicle"
           [tabindex]="selectedTab"
           (tabindexO)="updateTab($event)"
           ></app-vehicle-documents-tab>
@@ -100,7 +108,7 @@
 
             <app-vehicle-inventory-tab
             *ngIf="selectedTab=='inventory'"
-            [job]="job"
+            [job]="vehicle"
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"
             ></app-vehicle-inventory-tab>
@@ -108,7 +116,7 @@
 
             <app-view-vehicle-tab4
             *ngIf="selectedTab=='logs'"
-          [job]="job"
+          [job]="vehicle"
           [tabindex]="selectedTab"
           (tabindexO)="updateTab($event)"
             ></app-view-vehicle-tab4>
@@ -116,8 +124,8 @@
 
             <app-photos-tab
             *ngIf="selectedTab=='photos'"
-          [form]="logForm"
-          [job]="job"
+          [form]="vehicleForm"
+          [job]="vehicle"
           [tabindex]="selectedTab"
           (tabindexO)="updateTab($event)"
             ></app-photos-tab>

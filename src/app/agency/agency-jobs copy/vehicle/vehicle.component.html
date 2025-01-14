@@ -282,25 +282,6 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <select
-                                        formControlName="locationId"
-                                        disabled
-                                        class="form-control"
-                                    >
-                                        <option value="" selected disabled>
-                                            Select Location
-                                        </option>
-                                        <option
-                                            *ngFor="let l of locations"
-                                            value="{{ l.id }}"
-                                        >
-                                            {{ l.name }}
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
                                     <input
                                         type="text"
                                         maxlength="255"
@@ -395,15 +376,15 @@
                                         Vehicle Type
                                     </option>
                                     <option value = "ALL">ALL</option>
-                    
+
                                     <option value="SUV">SUV</option>
-                    
+
                                     <option value="HATCHBACK">HATCHBACK</option>
-                    
+
                                     <option value="MPV">MPV</option>
-                    
+
                                     <option value="PICKUP/BAKKIE">PICKUP/BAKKIE</option>
-                    
+
                                     <option value="SPECIAL/LUXURY">SPECIAL/LUXURY</option>
                                     </select>
                                 </div>
@@ -532,6 +513,14 @@
                                             Hydrogen
                                         </option>
                                     </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                  <select formControlName="locationId" class="form-control">
+                                    <option value="" selected disabled>Select Location</option>
+                                    <option *ngFor="let l of locations;" value="{{l.id}}">{{l.name}}</option>
+                                  </select>
                                 </div>
                             </div>
                             <div class="col-md-4">
