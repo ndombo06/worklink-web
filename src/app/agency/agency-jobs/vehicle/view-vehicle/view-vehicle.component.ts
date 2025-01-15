@@ -101,9 +101,12 @@ constructor(
   }
 
   openPopup(): void {
-    this.dialog.open(RejectPopupComponent, {
+    const dialogRef = this.dialog.open(RejectPopupComponent, {
       data: this.vehicle
     });
+
+    dialogRef.afterClosed().subscribe(result => { this.ngOnInit(); });
+
   }
 
   getVehicle(){
