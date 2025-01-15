@@ -550,3 +550,45 @@ button {
   color: #6c757d; /* Dark grey text */
   cursor: not-allowed; /* Show disabled cursor */
 }
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+.comment-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-color: #007bff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+}
+
+.comment-input {
+  position: absolute;
+  z-index: 101;
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.comment-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.comment-card {
+  border-left: 3px solid #007bff;
+  margin-bottom: 10px;
+}

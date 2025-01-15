@@ -477,7 +477,7 @@
         <p *ngIf="locationId != null">
           https://mykarlink.com/vehicles/search?location={{ locationId }}
         </p>
-        <button class="btn btn-success" *ngIf="locationId != null" (click)="copyDynamicLink(locationId)">
+        <button class="btn btn-success" *ngIf="locationId != null" (click)="copyDynamicLink(locationId, modal)">
           Copy Link
         </button>
         <p *ngIf="locationId == null">Pick a location</p>

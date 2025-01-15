@@ -52,7 +52,7 @@
                         <th>Phone</th>
                         <th>Email</th>
                         <!-- <th>Status</th> -->
-                        <th *ngIf="userType == 'admin'">Actions</th>
+                        <!-- <th *ngIf="userType == 'admin'">Actions</th> -->
                     </tr>
                 </thead>
                 <tbody>
@@ -75,7 +75,7 @@
                 <i class="fa fa-square text-danger-custom" title="Inactive"></i>
               </span>
             </td> -->
-                        <td *ngIf="userType == 'admin'">
+                        <!-- <td *ngIf="userType == 'admin'">
                             <span
                                 class="mr-3 text-primary-custom pointer"
                                 *ngIf="userType != 'admin'"
@@ -91,7 +91,7 @@
                             >
                                 <i class="fa fa-pencil-alt" title="edit"></i>
                             </span>
-                            <!-- <span class="text-danger-custom pointer mr-3" (click)="deactivateAgent(a.agencyId)" *ngIf="userType == 'admin' && a.status == 'ACTIVE'">
+                            <span class="text-danger-custom pointer mr-3" (click)="deactivateAgent(a.agencyId)" *ngIf="userType == 'admin' && a.status == 'ACTIVE'">
                 <i class="fa fa-lock"></i>
               </span>
               <span class="text-success pointer mr-3" (click)="activateAgent(a.agencyId)" *ngIf="userType == 'admin' && a.status == 'INACTIVE'">
@@ -99,8 +99,8 @@
               </span> -->
                             <!-- <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, a.agencyId)" *ngIf="userType == 'admin'">
                 <i class="fa fa-users-cog"></i>
-              </span> -->
-                        </td>
+              </span>
+                        </td> -->
                     </tr>
                 </tbody>
             </table>

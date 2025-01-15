@@ -9,7 +9,8 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
 import { VehicleService } from '../../../../../shared/services/vehicle-service';
-
+import { CommentService } from 'src/app/shared/services/comment.service';
+import { Comment } from 'src/app/shared/services/types';
 @Component({
     selector: 'vehicle-handover-modal',
     templateUrl: './vehicle-handover-form.component.html',
@@ -68,6 +69,10 @@ export class VehicleHandOverComponent implements OnInit {
 
   inventory: any[] = [];
   selectedItems: any[] = []; // To track selected items
+  comments: Comment[] = [];
+  newCommentPosition: { x: number, y: number } | null = null;
+  newCommentText: string = '';
+  selectedComment: Comment | null = null;
 
 
 
@@ -82,6 +87,7 @@ export class VehicleHandOverComponent implements OnInit {
     private modalService: NgbModal,
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
+    private commentService: CommentService,
    ) {
     //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -90,6 +96,10 @@ export class VehicleHandOverComponent implements OnInit {
   ngOnInit(): void {
 
     console.log("Log Data:",this.log);
+
+    this.commentService.comments$.subscribe(comments => {
+      this.comments = comments;
+    });
 
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
@@ -491,6 +501,43 @@ saveSignature(modal: any) {
 }
 
 // Check Out ITems coming from the server
+
+
+handleImageClick(event: MouseEvent) {
+  if (event.target instanceof HTMLImageElement) {
+    const rect = event.target.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    this.newCommentPosition = { x, y };
+    event.stopPropagation();
+  }
+}
+
+addComment() {
+  if (this.newCommentPosition && this.newCommentText.trim()) {
+    this.commentService.addComment(
+      this.newCommentPosition.x,
+      this.newCommentPosition.y,
+      this.newCommentText
+    );
+    this.cancelNewComment();
+  }
+}
+
+cancelNewComment() {
+  this.newCommentPosition = null;
+  this.newCommentText = '';
+}
+
+selectComment(comment: Comment, event: Event) {
+  event.stopPropagation();
+  this.selectedComment = comment;
+}
+
+deleteComment(id: number) {
+  this.commentService.deleteComment(id);
+}
 
 
 }
