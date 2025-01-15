@@ -127,13 +127,12 @@
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
-        <label>Location</label>
-        <select formControlName="locationId" disabled class="form-control">
-          <option disabled>Select Location</option>
-          <option *ngFor="let l of locations" value="{{ l.id }}">
-            {{ l.city ?? l.name }}, {{ l.country }}
-          </option>
-        </select>
+        <label for="location">Location</label>
+        <app-location-selector
+          formControlName="locationId"
+          id="location"
+          [locations]="locations"
+        />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
         <label>Address</label>
