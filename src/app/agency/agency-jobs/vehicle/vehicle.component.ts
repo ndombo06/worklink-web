@@ -361,6 +361,8 @@ export class VehicleComponent implements OnInit {
     } else {
       this.toast.warning('No location selected!');
     }
+    this.locationId = null; // Reset locationId or any other fields as needed
+
   }
 
 
