@@ -71,9 +71,6 @@
           <div class="col-4 col-md-2 pointer " (click)="selectTab('photos')"
             [ngClass]="{'bg-custom-danger': selectedTab == 'photos','bg-custom-unselected': selectedTab != 'photos'}">Photos
           </div>
-          <div class="col-4 col-md-2 pointer " (click)="selectTab('locations')"
-          [ngClass]="{'bg-custom-danger': selectedTab == 'inventory','bg-custom-unselected': selectedTab != 'inventory'}">Locations
-        </div>
         </div>
 
 
@@ -117,13 +114,6 @@
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"
             ></app-vehicle-inventory-tab>
-
-            <app-vehicle-locations-tab
-            *ngIf="selectedTab=='locations'"
-            [job]="job"
-            [tabindex]="selectedTab"
-            (tabindexO)="updateTab($event)"
-            ></app-vehicle-locations-tab>
 
 
             <app-view-vehicle-tab4
