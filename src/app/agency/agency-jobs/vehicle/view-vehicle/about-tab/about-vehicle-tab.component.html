@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="updateVehicle()">
+<form  let [formGroup]="form" (ngSubmit)="updateVehicle()">
   <div class="d-flex">
     <h5>Vehicle Details</h5>
     <button
@@ -167,7 +167,7 @@
           type="text"
           formControlName="doors"
           maxlength="255"
-          placeholder="doors"
+          placeholder=this.doors
           class="form-control"
         />
       </div>

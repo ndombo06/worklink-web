@@ -13,21 +13,15 @@
     <div class="container-fluid">
       <div class="row">
         <!-- Filters -->
-        <div class="col-2">
-          <select name="" class="form-control" [(ngModel)]="clientFilter">
-            <option value="" selected disabled>Id</option>
-            <option *ngFor="let c of clients" [value]="c.id">{{ c.name }}</option>
-          </select>
-        </div>
 
-        <!-- <div class="form-group">
-          <label for="bookingId">Enter Booking ID:</label>
+        <div class="form-group col-3">
+          <!-- <label for="bookingId">Enter Reg No:</label> -->
           <input
             type="number"
             id="bookingId"
             [(ngModel)]="bookingId"
             class="form-control"
-            placeholder="Enter ID"
+            placeholder="Enter Reg No"
           />
           <button
             class="btn btn-primary mt-2"
@@ -35,7 +29,7 @@
           >
             Fetch Booking
           </button>
-        </div> -->
+        </div>
         <div class="col-2">
           <select name="" class="form-control" [(ngModel)]="clientFilter">
             <option value="" selected disabled>Booking Id</option>

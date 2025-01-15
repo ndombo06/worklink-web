@@ -49,6 +49,7 @@
             Share Link
           </button>
         </span>
+
       </div>
     </div>
   </div>
@@ -480,8 +481,12 @@
         <p *ngIf="locationId != null">
           https://mykarlink.uk/vehicles/search?location={{ locationId }}
         </p>
+        <button class="btn btn-success" (click)="copyDynamicLink(locationId)">
+          Copy Link
+        </button>
         <p *ngIf="locationId == null">Pick a location</p>
       </div>
+
     </div>
   </div>
 </ng-template>

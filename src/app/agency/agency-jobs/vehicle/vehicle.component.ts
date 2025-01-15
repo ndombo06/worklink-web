@@ -25,6 +25,8 @@ declare var $: any;
   standalone: false,
 })
 export class VehicleComponent implements OnInit {
+  vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
+
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
@@ -331,4 +333,35 @@ export class VehicleComponent implements OnInit {
 
     return lid;
   }
+
+
+  copyToClipboard(link: string): void {
+    navigator.clipboard.writeText(link).then(
+      () => {
+        this.toast.success('Link copied to clipboard!');
+      },
+      (err) => {
+        this.toast.error('Failed to copy link!');
+      }
+    );
+  }
+
+  copyDynamicLink(locationId: number): void {
+    if (locationId != null) {
+      const link = `https://mykarlink.uk/vehicles/search?location=${locationId}`;
+      navigator.clipboard.writeText(link).then(
+        () => {
+          this.toast.success('Link copied to clipboard!');
+        },
+        (err) => {
+          this.toast.error('Failed to copy link!');
+          console.error('Clipboard copy failed:', err);
+        }
+      );
+    } else {
+      this.toast.warning('No location selected!');
+    }
+  }
+
+
 }
