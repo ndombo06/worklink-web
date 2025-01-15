@@ -348,7 +348,7 @@ export class VehicleComponent implements OnInit {
 
   copyDynamicLink(locationId: number): void {
     if (locationId != null) {
-      const link = `https://mykarlink.uk/vehicles/search?location=${locationId}`;
+      const link = `https://mykarlink.com/vehicles/search?location=${locationId}`;
       navigator.clipboard.writeText(link).then(
         () => {
           this.toast.success('Link copied to clipboard!');
