@@ -84,7 +84,7 @@ export class TransportService {
 
 
   findVehicleById(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/asset/${ref}`);
+    return this.http.get(`${this.base_url}/vehicle/${ref}`);
   }
 
   approveVehicle(ref): Observable<any> {
@@ -160,7 +160,7 @@ export class TransportService {
     formData.append('dateInstalled', dateInstalled);
     formData.append('nextCheckDate', nextCheckDate);
 
-    return this.http.post(`${this.base_url}/asset/addons/inventory`, formData);
+    return this.http.post(`${this.base_url}/vehicle/addons/inventory`, formData);
   }
 
 
@@ -174,7 +174,7 @@ export class TransportService {
     }
     formData.append('vehicleId', vehicleId);
 
-    return this.http.post(`${this.base_url}/asset/addons/photo`, formData);
+    return this.http.post(`${this.base_url}/vehicle/addons/photo`, formData);
   }
 
 
@@ -187,7 +187,7 @@ export class TransportService {
     formData.append('vehicleId', form.value.vehicleId);
     formData.append('expiryDate', form.value.expiryDate);
 
-    return this.http.post(`${this.base_url}/asset/addons/document`, formData);
+    return this.http.post(`${this.base_url}/vehicle/addons/document`, formData);
   }
 
   newBookTransport(transport, worker): Observable<any> {
@@ -195,11 +195,11 @@ export class TransportService {
   }
 
   setMain(id): Observable<any> {
-    return this.http.put(`${this.base_url}/asset/addons/set-main-photo/${id}`, null);
+    return this.http.put(`${this.base_url}/vehicle/addons/set-main-photo/${id}`, null);
   }
 
   deletePhoto(id): Observable<any> {
-    return this.http.delete(`${this.base_url}/asset/addons/photo/${id}`);
+    return this.http.delete(`${this.base_url}/vehicle/addons/photo/${id}`);
   }
 
 
@@ -208,7 +208,7 @@ export class TransportService {
   }
 
   getVehicleLogs(vehiceId: number, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/asset/${vehiceId}/APPROVED/${page}/${size}`);
+    return this.http.get(`${this.base_url}/vehicle/${vehiceId}/APPROVED/${page}/${size}`);
   }
 
   getTransportApplicants(transportId): Observable<any> {

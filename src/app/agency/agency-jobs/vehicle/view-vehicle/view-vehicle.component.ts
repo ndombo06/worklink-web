@@ -101,9 +101,12 @@ constructor(
   }
 
   openPopup(): void {
-    this.dialog.open(RejectPopupComponent, {
+    const dialogRef = this.dialog.open(RejectPopupComponent, {
       data: this.vehicle
     });
+
+    dialogRef.afterClosed().subscribe(result => { this.ngOnInit(); });
+
   }
 
   getVehicle(){
@@ -131,7 +134,7 @@ constructor(
   enableVehicle(){
     this.transportService.enableVehicle(this.vehicleId).subscribe(
       data => {
-        this.toast.success("Vehicle approved");
+        this.toast.success("Vehicle enabled");
         this.ngOnInit();
       }
     );
@@ -140,7 +143,7 @@ constructor(
   disableVehicle(){
     this.transportService.disableVehicle(this.vehicleId).subscribe(
       data => {
-        this.toast.success("Vehicle approved");
+        this.toast.success("Vehicle disabled");
         this.ngOnInit();
       }
     );

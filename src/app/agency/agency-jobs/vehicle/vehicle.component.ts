@@ -6,7 +6,7 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
@@ -346,7 +346,7 @@ export class VehicleComponent implements OnInit {
     );
   }
 
-  copyDynamicLink(locationId: number): void {
+  copyDynamicLink(locationId: number,modal: NgbModalRef): void {
     if (locationId != null) {
       const link = `https://mykarlink.com/vehicles/search?location=${locationId}`;
       navigator.clipboard.writeText(link).then(
@@ -361,6 +361,9 @@ export class VehicleComponent implements OnInit {
     } else {
       this.toast.warning('No location selected!');
     }
+    this.locationId = null; // Reset locationId or any other fields as needed
+        // Close the modal
+    modal.close();
   }
 
 
