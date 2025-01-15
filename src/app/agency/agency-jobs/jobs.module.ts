@@ -31,6 +31,7 @@ import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.co
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
 import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
+import { LocationSelectorComponent } from './vehicle/location-selector/location-selector.component';
 
 @NgModule({
   declarations: [
@@ -56,6 +57,7 @@ import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/ve
     AddNewInventoryComponent,
     RejectPopupComponent,
     VehicleMakeSelectorComponent,
+    LocationSelectorComponent,
   ],
   imports: [
     CommonModule,
