@@ -4,14 +4,8 @@ import {
   forwardRef,
   ElementRef,
   HostListener,
-  Optional,
-  Host,
 } from '@angular/core';
-import {
-  NG_VALUE_ACCESSOR,
-  ControlValueAccessor,
-  FormGroupDirective,
-} from '@angular/forms';
+import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
 export interface Location {
   id: number;
@@ -43,7 +37,9 @@ export interface Location {
         class="form-control mb-2"
         [id]="id"
         [value]="selectedLocationDisplay"
-        [disabled]="disabled || formDisabled"
+        [class.disabled]="disabled"
+        [attr.disabled]="disabled ? '' : null"
+        [placeholder]="placeholder"
         readonly
         (click)="toggleSearch()"
       />
@@ -76,12 +72,36 @@ export interface Location {
   `,
   styles: [
     `
-      .search-container {
-        z-index: 1000;
-      }
       .dropdown-menu {
         max-height: 200px;
         overflow-y: auto;
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin-top: 0;
+      }
+
+      .dropdown-item:hover {
+        background-color: #e9ecef;
+        cursor: pointer;
+      }
+
+      .form-group {
+        position: relative;
+      }
+
+      .search-container {
+        z-index: 1000;
+      }
+
+      .form-control {
+        background-color: #fff;
+        cursor: pointer;
+      }
+
+      .form-control.disabled {
+        background-color: #e9ecef;
+        cursor: not-allowed;
       }
     `,
   ],
@@ -91,30 +111,22 @@ export class LocationSelectorComponent implements ControlValueAccessor {
   @Input() id: string =
     'location-combobox-' + Math.random().toString(36).substring(2);
   @Input() searchPlaceholder: string = 'Search locations...';
+  @Input() placeholder: string = '';
 
   filteredLocations: Location[] = [];
   searchText: string = '';
   selectedLocationDisplay: string = '';
   selectedLocationId: number | null = null;
   isSearching: boolean = false;
-  disabled = false;
-  formDisabled = false;
+  @Input() disabled = false;
 
   private onChange: (value: number | null) => void = () => {};
   private onTouched: () => void = () => {};
 
-  constructor(
-    private elementRef: ElementRef,
-    @Optional() @Host() private formGroupDirective: FormGroupDirective
-  ) {}
+  constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
     this.filteredLocations = this.locations;
-    this.formDisabled = this.formGroupDirective?.disabled ?? false;
-
-    this.formGroupDirective?.statusChanges?.subscribe((status) => {
-      this.formDisabled = status === 'DISABLED';
-    });
   }
 
   @HostListener('document:click', ['$event'])
@@ -147,7 +159,7 @@ export class LocationSelectorComponent implements ControlValueAccessor {
   }
 
   toggleSearch() {
-    if (this.disabled || this.formDisabled) return;
+    if (this.disabled) return;
 
     this.isSearching = !this.isSearching;
     if (this.isSearching) {
@@ -182,7 +194,7 @@ export class LocationSelectorComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState(isDisabled: boolean): void {
+  setDisabledState?(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
 }
