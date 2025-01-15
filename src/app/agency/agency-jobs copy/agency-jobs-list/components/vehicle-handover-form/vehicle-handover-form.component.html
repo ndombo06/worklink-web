@@ -158,15 +158,70 @@
 
       <br>
 
+      <div class="container mt-4">
+        <div class="row mt-4">
+          <div class="col-md-8">
+            <div class="image-container" (click)="handleImageClick($event)">
+              <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
+                   class="img-fluid"
+                   alt="Landscape">
 
-      <!-- Vehicle Diagram Section -->
-      <div class="row mb-4">
-        <div class="image-container text-center">
-            <img
-              src="../../../../../../assets/images/vehicle damage mapping.jpg"
-              alt="Vehicle Diagram"
-              class="rotated-image"
-            />
+              <!-- Comment Markers -->
+              <div *ngFor="let comment of comments"
+                   class="comment-marker"
+                   [style.left.px]="comment.x"
+                   [style.top.px]="comment.y"
+                   (click)="selectComment(comment, $event)">
+                {{comments.indexOf(comment) + 1}}
+              </div>
+
+              <!-- New Comment Input -->
+              <div *ngIf="newCommentPosition"
+                   class="comment-input"
+                   [style.left.px]="newCommentPosition.x + 20"
+                   [style.top.px]="newCommentPosition.y">
+                <div class="form-group">
+                  <textarea [(ngModel)]="newCommentText"
+                          name="newCommentText"
+                           class="form-control"
+                           placeholder="Add your comment..."
+                           rows="3"></textarea>
+                </div>
+                <button type="button" (click)="addComment()"
+                        class="btn btn-primary btn-sm mr-2">
+                  Add Comment
+                </button>
+                <button (click)="cancelNewComment()"
+                        class="btn btn-secondary btn-sm">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-header">
+              <div class="bg-custom-danger text-white p-2">
+                <strong>Damage Information</strong>
+              </div>
+            </div>
+            <div class="comment-list">
+              <div *ngFor="let comment of comments; let i = index"
+                   class="card comment-card p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                  <strong>Comment #{{i + 1}}</strong>
+                  <button class="btn btn-danger btn-sm"
+                          (click)="deleteComment(comment.id)">
+                    ×
+                  </button>
+                </div>
+                <p class="mb-1">{{comment.text}}</p>
+                <small class="text-muted">
+                  {{comment.timestamp | date:'short'}}
+                </small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <!-- Disclaimer -->
@@ -184,113 +239,21 @@
     <div class="container mt-4">
       <!-- Vehicle Handover Agreement Section -->
       <div class="row">
-        <div class="col-6">
+        <div class="col-12">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
               <strong>Vehicle Handover Agreement</strong>
-              <strong>Damage Information</strong>
             </div>
           </div>
           <div class="card-body">
             <p class="text-muted">
-              By signing this document, you agree that the rental agent has made you
-              aware of your contracted excess / liability for the duration of your hire
-              and presented available waiver reduction options which enabled you to make
-              an informed decision before driving. You understand in the event of a
-              change in condition (regardless of fault) to the vehicle during your hire,
-              you may be charged in line with the terms of the excess stated on your
-              rental agreement contract.
+              By signing this document, you agree to the terms and conditions of car rental via KarLink.
+              It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
+               or anything you are unsure of. You should take as long as you wish to complete your inspection of both the exterior
+               (including wheels and tyres) and interior of the vehicle. You should ensure you are satisfied with the condition of the
+               vehicle before you drive away from the location in line with the damage thresholds Any discrepancies must be emailed immediately to:
+                <a href="mailto:support@karlink.uk">support&#64;karlink.uk.</a>
             </p>
-            <p class="text-muted">
-              You have been instructed to inspect the vehicle and to take photographs to
-              show any change of condition, or anything you are unsure of. You should
-              take as long as you wish to complete your inspection of both the exterior
-              (including wheels and tyres) and interior of the vehicle. You should ensure
-              you are satisfied with the condition of the vehicle before you drive away
-              from the location in line with the damage thresholds (details overleaf).
-              Any discrepancies must be emailed to the location immediately:
-              <a href="mailto:report@karlink.uk" class="text-primary">report&#64;karlink.uk</a>.
-            </p>
-            <p class="text-muted">
-              Any/all Penalty Charge Notices (PCNs) received from the duration of your
-              hire will attract an admin charge of {{currency}}68. This does NOT include payment for
-              the fine. We advise all customers to read your guidance overleaf,
-              especially if they are unfamiliar with the London area and/or planning to
-              use tolls during their trip. Our information is provided to help you avoid
-              PCN charges.
-            </p>
-            <p class="text-muted">
-              In the event of any damage to the vehicle, you must contact the Accident
-              Management Line on
-              <span class="fw-bold text-danger">08444148408</span>
-              within 2 hours of the incident. If you fail to call, you will become fully
-              liable for all costs related to the damage/accident for all vehicles
-              involved irrespective of any waiver products purchased from Kar-Link.
-            </p>
-          </div>
-        </div>
-
-        <div class="col-6">
-          <div class="card mb-4">
-            <div class="card-header">
-              <div class="bg-custom-danger text-white p-2">
-                <strong>Damage Information</strong>
-              </div>
-            </div>
-            <div class="card-body">
-              <table class="table table-bordered">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Area</th>
-                    <th >Description</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of damageItems; let i = index">
-                    <td>{{ i + 1 }}</td>
-                    <td>
-                      <input
-                        name="area{{i}}"
-                        type="text"
-                        [(ngModel)]="item.area"
-                        [ngModelOptions]="{ standalone: true }"
-                        class="form-control"
-                        placeholder="Enter area"
-                      />
-                    </td>
-                    <td>
-                      <input
-                        name="description{{i}}"
-                        type="text"
-                        [(ngModel)]="item.description"
-                        [ngModelOptions]="{ standalone: true }"
-                        class="form-control"
-                        placeholder="Enter description"
-                      />
-                    </td>
-                    <td>
-                      <button
-                      type="button"
-                        class="btn btn-danger btn-sm"
-                        (click)="removeRow(i)"
-                      >
-                        &times;
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <!-- Add New Row Button -->
-              <button
-                type="button"
-                class="btn btn-success mt-2"
-                (click)="addRow()">
-                + Add Row
-              </button>
-            </div>
           </div>
         </div>
       </div>
