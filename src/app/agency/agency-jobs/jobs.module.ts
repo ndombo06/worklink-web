@@ -30,14 +30,33 @@ import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pi
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
-
-
+import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
 
 @NgModule({
-  declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
-     JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, CreateTransportJobComponent, ViewVehicleComponent, AboutVehicleTabComponent,
-     VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, RejectPopupComponent],
+  declarations: [
+    AgencyJobsListComponent,
+    AgencyLogsListComponent,
+    TransportInfoModalComponent,
+    DriverInfoModalComponent,
+    DeleteTransportModalComponent,
+    JobsTableComponent,
+    RatesTabComponent,
+    LogsTableComponent,
+    DeepCleaningLogComponent,
+    VehicleComponent,
+    CreateTransportJobComponent,
+    ViewVehicleComponent,
+    AboutVehicleTabComponent,
+    VehicleTab2Component,
+    VehicleInventoryTabComponent,
+    VehicleTab4Component,
+    PhotosTabComponent,
+    JobsFilterPipe,
+    SafeUrlPipe,
+    AddNewInventoryComponent,
+    RejectPopupComponent,
+    VehicleMakeSelectorComponent,
+  ],
   imports: [
     CommonModule,
     JobsRoutingModule,

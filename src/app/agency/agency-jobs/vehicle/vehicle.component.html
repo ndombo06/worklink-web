@@ -245,10 +245,10 @@
                   >
                     <option value="" disabled>Vehicle Type</option>
                     <option value="SUV">SUV</option>
-                    <option value="PICKUP_BAKKIE">PICK-UP/BAKKIE</option>
+                    <option value="PICKUP">PICK-UP/BAKKIE</option>
                     <option value="HATCHBACK">HATCHBACK</option>
                     <option value="MPV">MPV</option>
-                    <option value="SPECIAL_LUXURY">SPECIAL/LUXURY</option>
+                    <option value="SPECIAL">SPECIAL/LUXURY</option>
                   </select>
                 </div>
               </div>
@@ -479,7 +479,7 @@
       </div>
       <div class="mt-3">
         <p *ngIf="locationId != null">
-          https://mykarlink.uk/vehicles/search?location={{ locationId }}
+          https://mykarlink.com/vehicles/search?location={{ locationId }}
         </p>
         <button class="btn btn-success" (click)="copyDynamicLink(locationId)">
           Copy Link

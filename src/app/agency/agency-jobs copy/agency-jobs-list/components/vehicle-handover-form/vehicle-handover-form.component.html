@@ -4,11 +4,12 @@
       <!-- Left Section: Title -->
       <div class="col-5">
         <h4 class="fw-bold" *ngIf="log.status === 'BOOKED'">Vehicle Condition Report Form - OUT</h4>
-
+        <h4 class="fw-bold" *ngIf="log.status === 'WAITINGAUTH'">Vehicle Condition Report Form - IN</h4>
+        <h4 class="fw-bold" *ngIf="log.status === 'COMPLETE'">Vehicle Condition Report Form</h4>
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div *ngIf="log.status === 'BOOKED'" class="col-7 d-flex justify-content-end align-items-center">
+      <div *ngIf="log.status === 'WAITINGAUTH'" class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
         <div class="d-flex align-items-center ">
           <p class="mb-0 ms-2">No smoking in car</p>
@@ -39,9 +40,9 @@
 
     <hr/>
 
-    <div  *ngIf="log.status === 'BOOKED'" class="container mt-4">
+    <div class="container mt-4">
       <!-- Customer and Vehicle Information Card -->
-      <div  class="card bg-light p-3 mb-3">`
+      <div class="card bg-light p-3 mb-3">`
         <div *ngIf="log" class="row">
           <!-- Left Column -->
           <div class="col-md-6">
@@ -68,43 +69,39 @@
         </div>
       </div>
       <!-- Check Out Items Card -->
-
-      <div *ngIf="log.status === 'BOOKED'"  class="card bg-light p-3 text-muted">
-        <div class="row gy-2">
-          <div class="col-4">
-            <label >Check Out Items</label>
+      <div class="card bg-light p-3 text-muted">
+        <div class="row text-muted">
+          <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
+            <label>
+              <input
+                type="checkbox"
+                [value]="item.name"
+                (change)="onCheckboxChange($event, item)"
+                checked
+              />
+              {{ item.name }}
+            </label>
           </div>
-          <div class="col">
-            <div *ngFor="let item of inventory" class="col-auto">
-              <label class="form-check">
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  [value]="item.name"
-                  (change)="onCheckboxChange($event, item)"
-                  checked
-                  disabled
-                />
-                <span class="form-check-label">{{ item.name }}</span>
-              </label>
-            </div>
-          </div>
-
         </div>
-
       </div>
-
     </div>
 
+    <div *ngIf="log.status === 'COMPLETE'"  class="card-header">
+      <div class="bg-custom-danger text-white p-2">
+        <strong>Handover Information</strong>
+      </div>
+    </div>
 
     <div class="row">
       <div class="col">
         <div class="row fuel-container d-flex align-items-center justify-content-between">
+          <!-- Left Section: Fuel Level Label -->
           <div class="col-2 fuel-label text-muted">
-            <span>Fuel level Out</span>
+            <span>Fuel level In</span>
           </div>
 
-          <div   class=" col-6 slider-container text-center">
+          <!-- Middle Section: Slider -->
+          <div class=" col-6 slider-container text-center">
             <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
               <input
@@ -115,8 +112,7 @@
                 value="1"
                 class="fuel-slider"
                 (input)="updateFuelLevel($event)"
-                [disabled]="log.status === 'COMPLETE'"
-                />
+              />
               <div class="slider-labels">
                 <span class="text-danger">E</span>
                 <span>1/4</span>
@@ -174,7 +170,7 @@
         </div>
       </div>
       <!-- Disclaimer -->
-      <div class="row mt-2 align align-items-center">
+      <div class="row mt-2">
         <div class="text-center">
           <strong class="fw-bold">
             In keeping with the industry standards, short term vehicle rental does not have a margin of
@@ -192,17 +188,44 @@
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
               <strong>Vehicle Handover Agreement</strong>
+              <strong>Damage Information</strong>
             </div>
           </div>
           <div class="card-body">
             <p class="text-muted">
-              By signing this document, you agree to the terms and conditions of car rental via KarLink.
-              It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
-              or anything you are unsure of. You should take as long as you wish to complete your inspection
-              of both the exterior (including wheels and tyres) and interior of the vehicle.
-              You should ensure you are satisfied with the condition of the vehicle before you drive away
-               from the location in line with the damage thresholds Any discrepancies must be emailed immediately
-               to: <a href="support@karlink.uk" class="text-primary">support&#64;karlink.uk</a>. We advise all customers to read Important Hirer Information below.
+              By signing this document, you agree that the rental agent has made you
+              aware of your contracted excess / liability for the duration of your hire
+              and presented available waiver reduction options which enabled you to make
+              an informed decision before driving. You understand in the event of a
+              change in condition (regardless of fault) to the vehicle during your hire,
+              you may be charged in line with the terms of the excess stated on your
+              rental agreement contract.
+            </p>
+            <p class="text-muted">
+              You have been instructed to inspect the vehicle and to take photographs to
+              show any change of condition, or anything you are unsure of. You should
+              take as long as you wish to complete your inspection of both the exterior
+              (including wheels and tyres) and interior of the vehicle. You should ensure
+              you are satisfied with the condition of the vehicle before you drive away
+              from the location in line with the damage thresholds (details overleaf).
+              Any discrepancies must be emailed to the location immediately:
+              <a href="mailto:report@karlink.uk" class="text-primary">report&#64;karlink.uk</a>.
+            </p>
+            <p class="text-muted">
+              Any/all Penalty Charge Notices (PCNs) received from the duration of your
+              hire will attract an admin charge of {{currency}}68. This does NOT include payment for
+              the fine. We advise all customers to read your guidance overleaf,
+              especially if they are unfamiliar with the London area and/or planning to
+              use tolls during their trip. Our information is provided to help you avoid
+              PCN charges.
+            </p>
+            <p class="text-muted">
+              In the event of any damage to the vehicle, you must contact the Accident
+              Management Line on
+              <span class="fw-bold text-danger">08444148408</span>
+              within 2 hours of the incident. If you fail to call, you will become fully
+              liable for all costs related to the damage/accident for all vehicles
+              involved irrespective of any waiver products purchased from Kar-Link.
             </p>
           </div>
         </div>
@@ -315,7 +338,8 @@
           <div class="form-check">
               <input type="checkbox" name="acknowledge"/>
               <label for="acknowledge" class="form-check-label text-muted d-block text-center">
-                By signing this document, you agree to the terms and conditions of car rental via KarLink.
+                By dispatching I acknowledge that the customer has signed and agreed to
+                the terms and conditions
               </label>
           </div>
         </div>
