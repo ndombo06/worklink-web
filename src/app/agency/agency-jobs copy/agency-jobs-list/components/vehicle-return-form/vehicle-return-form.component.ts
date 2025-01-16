@@ -54,6 +54,10 @@ export class VehicleReturnComponent implements OnInit {
     newCommentText: string = '';
     selectedComment: Comment | null = null;
 
+    today: Date = new Date(); // Add today property
+
+
+
 
 
 
