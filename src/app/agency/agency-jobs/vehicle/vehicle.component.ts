@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
@@ -34,6 +35,8 @@ export class VehicleComponent implements OnInit {
   locationFilter: number = null;
 
   addForm: UntypedFormGroup;
+  private maxDailyMileage$ = new Subscription();
+
   editForm: UntypedFormGroup;
 
   page = 1;
@@ -80,6 +83,10 @@ export class VehicleComponent implements OnInit {
     this.editForm = this.fb.group({
       id: 0,
     });
+  }
+
+  ngOnDestroy() {
+    this.maxDailyMileage$.unsubscribe();
   }
 
   formInit(modal) {
@@ -136,6 +143,7 @@ export class VehicleComponent implements OnInit {
       depositAmt: [''],
       airConditioning: [false],
       maxDailyMileage: [''],
+      excessMileageRate: [''],
       minAge: [''],
       seats: [''],
       trackerId: [''],
@@ -172,6 +180,7 @@ export class VehicleComponent implements OnInit {
       "mainPhoto:[''],": 'string',
       "maxAge:[''],": 0,
       "maxDailyMileage:[''],": 0,
+      "excessMileageRate:[''],": 0,
       "minAge:[''],": 0,
       "seats:[''],": 0,
       "trackerId:[''],": 'string',
@@ -188,6 +197,20 @@ export class VehicleComponent implements OnInit {
         },
       ],
     };
+
+    // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
+    const maxDailyMileageControl = this.addForm.get('maxDailyMileage');
+    if (maxDailyMileageControl) {
+      this.maxDailyMileage$.add(
+        maxDailyMileageControl.valueChanges.subscribe((value) => {
+          if (value === '') {
+            this.addForm.patchValue({
+              excessMileageRate: 0,
+            });
+          }
+        })
+      );
+    }
 
     this.openModal(modal);
   }
@@ -336,7 +359,6 @@ export class VehicleComponent implements OnInit {
     return lid;
   }
 
-
   copyToClipboard(link: string): void {
     navigator.clipboard.writeText(link).then(
       () => {
@@ -348,8 +370,7 @@ export class VehicleComponent implements OnInit {
     );
   }
 
-  copyDynamicLink(locationId: number,modal: NgbModalRef): void {
-    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+  copyDynamicLink(locationId: number, modal: NgbModalRef): void {
     if (locationId != null) {
       const link = ` https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
       navigator.clipboard.writeText(link).then(
@@ -365,9 +386,7 @@ export class VehicleComponent implements OnInit {
       this.toast.warning('No location selected!');
     }
     this.locationId = null; // Reset locationId or any other fields as needed
-        // Close the modal
+    // Close the modal
     modal.close();
   }
-
-
 }
