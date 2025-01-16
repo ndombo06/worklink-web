@@ -43,6 +43,11 @@ export class VehicleReturnComponent implements OnInit {
   mileage: number | null = null;
 
   inventory: any[] = [];
+  sliderValue = 0;
+
+  submitted = false;
+
+
 
 
   //Signature fields
@@ -100,17 +105,25 @@ export class VehicleReturnComponent implements OnInit {
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        // Add a `selected` property to each inventory item
-        this.inventory = data.inventory.map((item: any) => ({
+        // Remove duplicate inventory items by using a Set
+        const uniqueInventory = data.inventory.filter(
+          (item: any, index: number, self: any[]) =>
+            index === self.findIndex((i) => i.name === item.name)
+        );
+
+        // Add a `selected` property to each unique inventory item
+        this.inventory = uniqueInventory.map((item: any) => ({
           ...item,
-          selected: false // Initialize as not selected
+          selected: false, // Initialize as not selected
         }));
-        console.log('Inventory Items:', this.inventory);
+
+        console.log('Unique Inventory Items:', this.inventory);
       },
       error: (err) => {
         console.error('Error fetching inventory items:', err);
-      }
+      },
     });
+
 
   }
 
@@ -127,6 +140,13 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log('Selected Items:', selectedItems);
   }
+
+
+updateSliderValue(event: Event) {
+  this.sliderValue = parseInt((event.target as HTMLInputElement).value);
+  this.submitted = false;
+}
+
 
 // Array to hold the table rows
 damageItems: { area: string; description: string; charge: number }[] = [

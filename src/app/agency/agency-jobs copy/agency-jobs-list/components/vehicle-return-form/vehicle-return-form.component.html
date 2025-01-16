@@ -93,7 +93,6 @@
         </div>
       </div>
     </div>
-
     <div class="row">
       <div class="col-4">
         <div class="fuel-container d-flex align-items-center justify-content-between">
@@ -110,11 +109,12 @@
                 disabled
                 type="range"
                 min="0"
-                max="4"
+                max="3"
                 step="1"
-                [value]="fuelLevelOut"
-                class="fuel-slider disabled-field"
-                (input)="updateFuelLevel($event)"
+                id="fractionSlider"
+                [value]="sliderValue"
+                class="fuel-slider"
+                (input)="updateSliderValue($event)"
               />
               <div class="slider-labels">
                 <span class="text-danger">E</span>
@@ -142,18 +142,18 @@
               <input
                 type="range"
                 min="0"
-                max="4"
+                max="3"
                 step="1"
-                value="1"
+                id="fractionSlider"
+                [value]="sliderValue"
                 class="fuel-slider"
-                (input)="updateFuelLevel($event)"
+                (input)="updateSliderValue($event)"
               />
               <div class="slider-labels">
-                <span class="text-danger">E</span>
+                <span class="text-danger">0</span>
                 <span>1/4</span>
                 <span>1/2</span>
-                <span>3/4</span>
-                <span class="text-success">F</span>
+                <span class="text-success">1</span>
               </div>
             </div>
           </div>

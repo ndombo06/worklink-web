@@ -237,6 +237,17 @@ table th:last-child{
   border-color: var(--primarycustom) !important;
 }
 
+.btn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
 .modal-header .close {
   font-size: 1.5rem !important;
   font-weight: 700 !important;
@@ -270,6 +281,10 @@ table th:last-child{
 .form-control{
   height: calc(1.75rem + 2px) !important;
   font-size: 14px !important;
+}
+
+#formContent {
+  position: relative;
 }
 
 textarea.form-control {
