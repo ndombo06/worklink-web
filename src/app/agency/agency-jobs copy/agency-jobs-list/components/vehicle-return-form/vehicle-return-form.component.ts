@@ -34,6 +34,9 @@ export class VehicleReturnComponent implements OnInit {
 
   workers:any;
   // vehicles: any;
+  start: any;
+  end: any;
+
   bookedWorkers=[];
   userType: any;
   riskDoc: any;
@@ -117,6 +120,11 @@ export class VehicleReturnComponent implements OnInit {
     console.log('Inventory Items: ', this.inventory);
     console.log('Fuel leveli Out Items: ', this.log.fuelOut);
 
+    const start = this.log.start;
+    const end = this.log.end;
+
+
+
 
     // Ensure log and fuelOut are defined before assigning
    // Example condition: Disable the slider if log.status is 'complete'
@@ -164,6 +172,7 @@ export class VehicleReturnComponent implements OnInit {
 
 
 
+
   onCheckboxChange(event: any, item: any) {
     // Update the `selected` property based on the checkbox state
     item.selected = event.target.checked;
@@ -175,6 +184,8 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log('Selected Items:', selectedItems);
   }
+
+
 
   getData() {
     return {
