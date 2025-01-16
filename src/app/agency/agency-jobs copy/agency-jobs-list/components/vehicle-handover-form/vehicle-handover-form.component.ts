@@ -75,7 +75,7 @@ export class VehicleHandOverComponent implements OnInit {
   newCommentPosition: { x: number, y: number } | null = null;
   newCommentText: string = '';
   selectedComment: Comment | null = null;
-  sliderValue = 0;
+  sliderValueIn = 0;
   submitted = false;
   acknowledgeTerms: boolean = false;
   isSubmitting: boolean = false;
@@ -103,14 +103,14 @@ export class VehicleHandOverComponent implements OnInit {
 
   ngOnInit(): void {
 
-    console.log("Log Data:",this.log);
+    console.log("Log Data:",this.log.id);
 
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
     });
 
-    const vehicleId = 14; // Replace with dynamic ID if needed
+    const vehicleId = this.log.id; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
         // Remove duplicate inventory items by using a Set
@@ -556,13 +556,13 @@ deleteComment(id: number) {
   this.commentService.deleteComment(id);
 }
 
-updateSliderValue(event: Event) {
-  this.sliderValue = parseInt((event.target as HTMLInputElement).value);
+updateSliderValueIn(event: Event) {
+  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
 
 getFractionDisplay(): number {
-  switch(this.sliderValue) {
+  switch(this.sliderValueIn) {
     case 0:
       return 0;
     case 1:

@@ -43,7 +43,8 @@ export class VehicleReturnComponent implements OnInit {
   mileage: number | null = null;
 
   inventory: any[] = [];
-  sliderValue = 0;
+  sliderValueIn = 0;
+  sliderValueOut= 0;
 
   submitted = false;
 
@@ -143,7 +144,12 @@ export class VehicleReturnComponent implements OnInit {
 
 
 updateSliderValue(event: Event) {
-  this.sliderValue = parseInt((event.target as HTMLInputElement).value);
+  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
+  this.submitted = false;
+}
+
+updateSliderValueOut(event: Event) {
+  this.sliderValueOut = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
 
@@ -227,6 +233,21 @@ removeRow(index: number): void {
       default:
         this.toast.error('Unknown status. Cannot submit the form.');
         break;
+    }
+  }
+
+  getFractionDisplay(): number {
+    switch(this.sliderValueOut) {
+      case 0:
+        return 0;
+      case 1:
+        return 1/4;
+      case 2:
+        return 1/2;
+      case 3:
+        return 1;
+      default:
+        return 0;
     }
   }
 
