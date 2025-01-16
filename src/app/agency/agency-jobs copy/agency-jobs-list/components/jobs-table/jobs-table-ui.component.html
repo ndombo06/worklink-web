@@ -16,7 +16,7 @@
   <tbody>
       <tr  *ngFor="let log of vehicles">
         <td>{{ log.id }}</td>
-        <td>{{log.vehicle.createdDate | date:'dd/MM/yyyy'}}</td>
+        <td>{{ log?.start ? (log.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
         <td>{{ log.vehicle.name + ' ' + log.vehicle.model }}</td>
         <td>{{ log.vehicle.regno }}</td>
         <td>{{log.daysHired}}</td>
