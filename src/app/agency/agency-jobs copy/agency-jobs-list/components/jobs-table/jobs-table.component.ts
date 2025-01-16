@@ -58,21 +58,67 @@ bookingId: any;
     this.getVehicleBookingStatus();
    }
 
-   getVehicleBookingStatus(){
-    this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
-      data => {
-        this.totalItems = data.totalElements;
-        this.first = data.first;
-        this.last = data.last;
-        if(this.page * this.pageSize > data.totalElements)
-          this.showin = data.totalElements;
-        else
-          this.showin = this.page * this.pageSize;
-        this.vehicles = data.content;
-        console.log(this.vehicles);
-      }
-    );
+  //  getVehicleBookingStatus(){
+  //   this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
+  //     data => {
+  //       this.totalItems = data.totalElements;
+  //       this.first = data.first;
+  //       this.last = data.last;
+  //       if(this.page * this.pageSize > data.totalElements)
+  //         this.showin = data.totalElements;
+  //       else
+  //         this.showin = this.page * this.pageSize;
+  //       this.vehicles = data.content;
+  //       console.log('Vehicles inside the api:',this.vehicles)
+  //     }
+  //   );
+  // }
+
+  getVehicleBookingStatus() {
+    this.bookingService.getAgencyLogsByStatus(
+      this.transportStatus,
+      this.storageService.decrypt(localStorage.getItem('agentId')),
+      this.page - 1,
+      this.pageSize,
+      null,
+      null,
+      null,
+      null
+    ).subscribe(data => {
+      this.totalItems = data.totalElements;
+      this.first = data.first;
+      this.last = data.last;
+
+      if (this.page * this.pageSize > data.totalElements)
+        this.showin = data.totalElements;
+      else
+        this.showin = this.page * this.pageSize;
+
+      // Assign vehicles and calculate days hired
+      this.vehicles = data.content.map(vehicle => {
+        // Calculate days hired
+        vehicle.daysHired = this.calculateDaysHired(vehicle.start, vehicle.end);
+        return vehicle;
+      });
+
+      console.log('Vehicles with days hired:', this.vehicles);
+    });
   }
+
+  // Helper function to calculate days hired
+  calculateDaysHired(start: string, end: string): number {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+
+    // Calculate difference in time (milliseconds)
+    const differenceInTime = endDate.getTime() - startDate.getTime();
+
+    // Convert milliseconds to days
+    const differenceInDays = differenceInTime / (1000 * 3600 * 24);
+
+    return Math.ceil(differenceInDays); // Round up to include partial days as full days
+  }
+
 
   //   // Fetch records filtered by transportStatus
   //   fetchBookings(): void {

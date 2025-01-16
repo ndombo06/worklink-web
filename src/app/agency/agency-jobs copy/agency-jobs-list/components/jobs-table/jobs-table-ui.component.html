@@ -19,7 +19,7 @@
         <td>{{log.vehicle.createdDate | date:'dd/MM/yyyy'}}</td>
         <td>{{ log.vehicle.name + ' ' + log.vehicle.model }}</td>
         <td>{{ log.vehicle.regno }}</td>
-        <td>{{log.vehicle.stock}}</td>
+        <td>{{log.daysHired}}</td>
         <td>{{log.vehicle.depositAmt}}</td>
         <td>
               <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'BOOKED'" (click)="viewDetails(log, vehicleHandOver)">

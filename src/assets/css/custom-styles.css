@@ -760,3 +760,25 @@ button {
 label {
   margin-right: 10px;
 }
+
+
+input[type='range']:disabled {
+  background-color: #e0e0e0; /* Light grey background */
+  cursor: not-allowed; /* Prevent interaction */
+  opacity: 0.6; /* Reduced opacity for a "disabled" look */
+}
+
+input[type='range']:disabled::-webkit-slider-thumb {
+  background-color: #b0b0b0; /* Grey color for the thumb */
+  cursor: not-allowed;
+}
+
+input[type='range']:disabled::-moz-range-thumb {
+  background-color: #b0b0b0; /* Grey color for the thumb */
+  cursor: not-allowed;
+}
+
+input[type='range']:disabled::-ms-thumb {
+  background-color: #b0b0b0; /* Grey color for the thumb */
+  cursor: not-allowed;
+}

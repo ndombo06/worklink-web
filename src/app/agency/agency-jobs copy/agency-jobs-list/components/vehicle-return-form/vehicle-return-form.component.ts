@@ -34,6 +34,9 @@ export class VehicleReturnComponent implements OnInit {
 
   workers:any;
   // vehicles: any;
+  start: any;
+  end: any;
+
   bookedWorkers=[];
   userType: any;
   riskDoc: any;
@@ -91,6 +94,9 @@ export class VehicleReturnComponent implements OnInit {
    fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
    currentFuelLevel = '1/4';
 
+   isSliderDisabled = false; // Default state: editable
+
+
 
 
   constructor(
@@ -112,6 +118,24 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
+    console.log('Fuel leveli Out Items: ', this.log.fuelOut);
+
+    const start = this.log.start;
+    const end = this.log.end;
+
+
+
+
+    // Ensure log and fuelOut are defined before assigning
+   // Example condition: Disable the slider if log.status is 'complete'
+   if (this.log && this.log.status === 'WAITINGAUTH') {
+    this.isSliderDisabled = true; // Disable the slider
+  }
+
+  // Initialize sliderValueOut from log.fuelOut if available
+  if (this.log && typeof this.log.fuelOut !== 'undefined') {
+    this.sliderValueOut = this.log.fuelOut;
+  }
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
@@ -148,6 +172,7 @@ export class VehicleReturnComponent implements OnInit {
 
 
 
+
   onCheckboxChange(event: any, item: any) {
     // Update the `selected` property based on the checkbox state
     item.selected = event.target.checked;
@@ -161,7 +186,16 @@ export class VehicleReturnComponent implements OnInit {
   }
 
 
-updateSliderValue(event: Event) {
+
+  getData() {
+    return {
+      mileageIn: this.log?.mileageIn,
+      fuelLevelIn: this.log?.fuelLevelIn,
+    };
+  }
+
+
+updateSliderValueIn(event: Event) {
   this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
@@ -259,11 +293,25 @@ removeRow(index: number): void {
       case 0:
         return 0;
       case 1:
-        return 1/4;
-      case 2:
-        return 1/2;
-      case 3:
         return 1;
+      case 2:
+        return 2;
+      case 3:
+        return 3;
+      case 4:
+        return 4;
+      case 5:
+        return 5;
+      case 6:
+        return 6;
+      case 7:
+        return 7;
+      case 8:
+        return 8;
+      case 9:
+        return 9;
+      case 10:
+        return 10;
       default:
         return 0;
     }
@@ -300,7 +348,7 @@ removeRow(index: number): void {
 
 private submitReturn(returnData:any){
   const payload = {
-    fuelIn: this.fuelIn,
+    fuelIn: this.getFractionDisplay(),
     id: this.log.id,
     mileageIn: this.mileageIn,
     returnItems: returnData.returnItems,
@@ -310,7 +358,7 @@ private submitReturn(returnData:any){
   this.bookingService.returnVehicle(payload).subscribe(
     (response) => {
       console.log('Booking Completed:', response);
-      this.toast.success('Booking completed successfully!');
+      this.toast.success('Booking dispatched successfully!');
     },
     (error) => {
       console.error('Error completing booking:', error);
