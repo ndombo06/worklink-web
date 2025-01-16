@@ -20,7 +20,7 @@ export class VehicleService {
    * @returns Observable of vehicle details
    */
   getVehicleById(id: number): Observable<any> {
-    const url = `${this.base_url}/vehicle/${id}`;
+    const url = `${this.base_url}/vehicle-booking/${id}`;
     return this.http.get<any>(url);
   }
 }

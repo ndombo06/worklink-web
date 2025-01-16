@@ -113,24 +113,30 @@ export class VehicleHandOverComponent implements OnInit {
     const vehicleId = this.log.id; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        // Remove duplicate inventory items by using a Set
-        const uniqueInventory = data.inventory.filter(
-          (item: any, index: number, self: any[]) =>
-            index === self.findIndex((i) => i.name === item.name)
-        );
+        console.log('Vehicle Data:', data); // Log data for debugging
 
-        // Add a `selected` property to each unique inventory item
-        this.inventory = uniqueInventory.map((item: any) => ({
-          ...item,
-          selected: false, // Initialize as not selected
-        }));
+        if (data.inventory && Array.isArray(data.inventory)) {
+          const uniqueInventory = data.inventory.filter(
+            (item: any, index: number, self: any[]) =>
+              index === self.findIndex((i) => i.name === item.name)
+          );
 
-        console.log('Unique Inventory Items:', this.inventory);
+          this.inventory = uniqueInventory.map((item: any) => ({
+            ...item,
+            selected: false, // Initialize as not selected
+          }));
+
+          console.log('Unique Inventory Items:', this.inventory);
+        } else {
+          console.error('No inventory data found for vehicle');
+        }
       },
       error: (err) => {
-        console.error('Error fetching inventory items:', err);
+        console.error('Error fetching vehicle data:', err);
       },
     });
+
+
 
 
 
