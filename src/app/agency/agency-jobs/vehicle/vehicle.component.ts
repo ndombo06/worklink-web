@@ -47,10 +47,12 @@ export class VehicleComponent implements OnInit {
   last: boolean;
 
   locationId: number = null;
+  agencyId: number = null;
   userType: string;
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
+
   carMakes = [
     'Toyota',
     'Honda',
@@ -369,8 +371,11 @@ export class VehicleComponent implements OnInit {
   }
 
   copyDynamicLink(locationId: number, modal: NgbModalRef): void {
+    this.agencyId = this.storageService.decrypt(
+      localStorage.getItem('agentId')
+    );
     if (locationId != null) {
-      const link = `https://mykarlink.com/vehicles/search?location=${locationId}`;
+      const link = ` https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
       navigator.clipboard.writeText(link).then(
         () => {
           this.toast.success('Link copied to clipboard!');
