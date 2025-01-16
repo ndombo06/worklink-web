@@ -97,6 +97,21 @@ export class ViewVehicleComponent implements OnInit {
           }),
         ]),
       });
+
+      // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
+      const maxDailyMileageControl = this.vehicleForm.get('maxDailyMileage');
+      if (maxDailyMileageControl) {
+        this.maxDailyMileage$.add(
+          maxDailyMileageControl.valueChanges.subscribe((value) => {
+            if (value === 0) {
+              this.vehicleForm.patchValue({
+                excessMileageRate: 0,
+              });
+            }
+          })
+        );
+      }
+
       this.userType = authService.getUserType();
     });
   }
