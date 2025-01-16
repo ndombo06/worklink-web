@@ -9,8 +9,6 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { VehicleService } from 'src/app/shared/services/vehicle-service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
-import { CommentService } from 'src/app/shared/services/comment.service';
-import { Comment } from 'src/app/shared/services/types';
 
 @Component({
     selector: 'vehicle-return-modal',
@@ -82,12 +80,6 @@ export class VehicleReturnComponent implements OnInit {
    signatureIn: string = 'string'; // Placeholder, replace it with actual signature
    fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
    currentFuelLevel = '1/4';
-   comments: Comment[] = [];
-  newCommentPosition: { x: number, y: number } | null = null;
-  newCommentText: string = '';
-  selectedComment: Comment | null = null;
-  today: Date = new Date(); // Add today property
-
 
 
 
@@ -100,8 +92,6 @@ export class VehicleReturnComponent implements OnInit {
     private vehicleService: VehicleService,
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
-    private commentService: CommentService,
-
    ) {
     //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -113,7 +103,7 @@ export class VehicleReturnComponent implements OnInit {
     console.log('Inventory Items: ', this.inventory);
 
 
-    const vehicleId = this.log.id; // Replace with dynamic ID if needed
+    const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
         // Remove duplicate inventory items by using a Set
@@ -496,43 +486,6 @@ setRating(field: string, value: boolean) {
 submitRating(modal: any) {
   console.log('Customer Rating:', this.rating);
   modal.close(); // Close the modal
-}
-
-
-addComment() {
-  if (this.newCommentPosition && this.newCommentText.trim()) {
-    this.commentService.addComment(
-      this.newCommentPosition.x,
-      this.newCommentPosition.y,
-      this.newCommentText
-    );
-    this.cancelNewComment();
-  }
-}
-
-cancelNewComment() {
-  this.newCommentPosition = null;
-  this.newCommentText = '';
-}
-
-selectComment(comment: Comment, event: Event) {
-  event.stopPropagation();
-  this.selectedComment = comment;
-}
-
-deleteComment(id: number) {
-  this.commentService.deleteComment(id);
-}
-
-handleImageClick(event: MouseEvent) {
-  if (event.target instanceof HTMLImageElement) {
-    const rect = event.target.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    this.newCommentPosition = { x, y };
-    event.stopPropagation();
-  }
 }
 
 }

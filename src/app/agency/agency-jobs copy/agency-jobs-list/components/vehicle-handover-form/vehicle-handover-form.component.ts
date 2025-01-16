@@ -154,7 +154,6 @@ onCheckboxChange(event: any, item: any) {
   handleSubmit(form: NgForm) {
     if (!form.valid) {
       this.toast.error('Please complete all required fields.');
-
       return;
     }
 
@@ -168,7 +167,7 @@ onCheckboxChange(event: any, item: any) {
     const formData = {
       checkoutItems: checkoutItems, // E.g., "Fire Extinguisher, Baby Seater"
       damageImage: 'urlofimage', // Replace with actual image logic
-      fuelOut: this.getFractionDisplay(),
+      fuelOut: this.fuelLevelOut,
       id: 11, // Replace with dynamic ID if needed
       mileageOut: this.mileageOut
     };
@@ -178,7 +177,6 @@ onCheckboxChange(event: any, item: any) {
     switch (this.log?.status) {
       case 'BOOKED':
         this.submitHandover(formData);
-        console.log('Fuel Out:', formData.fuelOut)
         break;
 
       case 'WAITINGAUTH':
