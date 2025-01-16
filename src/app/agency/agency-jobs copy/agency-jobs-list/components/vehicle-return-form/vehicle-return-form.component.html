@@ -178,6 +178,8 @@
                 [value]="sliderValueOut"
                 class="fuel-slider"
                 (input)="updateSliderValueOut($event)"
+                [disabled]="isSliderDisabled"
+
               />
               <div class="slider-labels">
                 <span class="text-danger">0</span>
@@ -217,7 +219,7 @@
                 [value]="sliderValueIn"
                 class="fuel-slider"
                 (input)="updateSliderValueIn($event)"
-              />
+                />
               <div class="slider-labels">
                 <span class="text-danger">0</span>
                 <span>1</span>

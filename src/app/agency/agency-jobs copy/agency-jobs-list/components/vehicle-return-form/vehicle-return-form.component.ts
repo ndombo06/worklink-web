@@ -91,6 +91,9 @@ export class VehicleReturnComponent implements OnInit {
    fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
    currentFuelLevel = '1/4';
 
+   isSliderDisabled = false; // Default state: editable
+
+
 
 
   constructor(
@@ -116,11 +119,14 @@ export class VehicleReturnComponent implements OnInit {
 
 
     // Ensure log and fuelOut are defined before assigning
+   // Example condition: Disable the slider if log.status is 'complete'
+   if (this.log && this.log.status === 'WAITINGAUTH') {
+    this.isSliderDisabled = true; // Disable the slider
+  }
+
+  // Initialize sliderValueOut from log.fuelOut if available
   if (this.log && typeof this.log.fuelOut !== 'undefined') {
-    this.sliderValueOut = this.log.fuelOut; // Set slider value to fuelOut
-  } else {
-    console.warn('FuelOut is undefined, defaulting to 0.');
-    this.sliderValueOut = 0; // Default to 0 if not provided
+    this.sliderValueOut = this.log.fuelOut;
   }
 
     this.commentService.comments$.subscribe(comments => {
