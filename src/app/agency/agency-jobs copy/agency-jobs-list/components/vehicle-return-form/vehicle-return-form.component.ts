@@ -3,7 +3,8 @@ import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
-import { StorageService } from 'src/app/shared/services/storage.service';
+import { CommentService } from 'src/app/shared/services/comment.service';
+import { Comment } from 'src/app/shared/services/types';import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { VehicleService } from 'src/app/shared/services/vehicle-service';
@@ -47,6 +48,11 @@ export class VehicleReturnComponent implements OnInit {
   sliderValueOut= 0;
 
   submitted = false;
+
+  comments: Comment[] = [];
+    newCommentPosition: { x: number, y: number } | null = null;
+    newCommentText: string = '';
+    selectedComment: Comment | null = null;
 
 
 
@@ -92,6 +98,7 @@ export class VehicleReturnComponent implements OnInit {
     private vehicleService: VehicleService,
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
+    private commentService: CommentService
    ) {
     //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -101,6 +108,11 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
+
+    this.commentService.comments$.subscribe(comments => {
+      this.comments = comments;
+    });
+
 
 
     const vehicleId = 14; // Replace with dynamic ID if needed
@@ -487,5 +499,44 @@ submitRating(modal: any) {
   console.log('Customer Rating:', this.rating);
   modal.close(); // Close the modal
 }
+
+
+
+handleImageClick(event: MouseEvent) {
+  if (event.target instanceof HTMLImageElement) {
+    const rect = event.target.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    this.newCommentPosition = { x, y };
+    event.stopPropagation();
+  }
+}
+
+addComment() {
+  if (this.newCommentPosition && this.newCommentText.trim()) {
+    this.commentService.addComment(
+      this.newCommentPosition.x,
+      this.newCommentPosition.y,
+      this.newCommentText
+    );
+    this.cancelNewComment();
+  }
+}
+
+cancelNewComment() {
+  this.newCommentPosition = null;
+  this.newCommentText = '';
+}
+
+selectComment(comment: Comment, event: Event) {
+  event.stopPropagation();
+  this.selectedComment = comment;
+}
+
+deleteComment(id: number) {
+  this.commentService.deleteComment(id);
+}
+
 
 }
