@@ -101,7 +101,7 @@ export class ViewVehicleComponent implements OnInit {
       if (maxDailyMileageControl) {
         this.maxDailyMileage$.add(
           maxDailyMileageControl.valueChanges.subscribe((value) => {
-            if (value === '') {
+            if (value === 0) {
               this.vehicleForm.patchValue({
                 excessMileageRate: 0,
               });
