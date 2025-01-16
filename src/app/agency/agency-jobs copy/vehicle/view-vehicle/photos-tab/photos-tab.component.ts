@@ -10,6 +10,8 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { ChangeDetectorRef } from '@angular/core';
+import { NgxImageCompressService } from 'ngx-image-compress';
+import imageCompression from 'browser-image-compression';
 
 @Component({
     selector: 'app-photos-tab',
@@ -37,10 +39,12 @@ export class PhotosTabComponent implements OnChanges {
   directorates: any;
   pics = [];
   selectedImage: any;
+  selectedFile: File;
 
   constructor(
     private toast: ToastrService,
     private transporService: TransportService,
+    private imageCompress: NgxImageCompressService,
     private storageService: StorageService,
     private agencyService: AgencyService,
     private fb: UntypedFormBuilder,
@@ -70,33 +74,38 @@ export class PhotosTabComponent implements OnChanges {
     this.formO.emit(this.form);
   }
 
-  onChange(event) {
-    console.log(event.target.files);
 
 
-    let done = false;
-
-    for (let i = 0; i < event.target.files.length; i++) {
-      let image = event.target.files[i];
-
-      console.log(`Image size before compressed: ${image.size} bytes.`);
-      this.compressImage.compress(image)
-        .pipe(take(1))
-        .subscribe(compressedImage => {
-          this.pics = [];
-          console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
-          this.pics.push(compressedImage);
-          console.log(this.pics);
-          this.submitInventories();
-
-          // Trigger change detection after adding the image
-          this.cdr.detectChanges();
-        });
-    }
 
 
-    this.ngOnChanges();
-  }
+
+  // onChange(event) {
+  //   console.log(event.target.files);
+
+
+  //   let done = false;
+
+  //   for (let i = 0; i < event.target.files.length; i++) {
+  //     let image = event.target.files[i];
+
+  //     console.log(`Image size before compressed: ${image.size} bytes.`);
+  //     this.compressImage.compress(image)
+  //       .pipe(take(1))
+  //       .subscribe(compressedImage => {
+  //         this.pics = [];
+  //         console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
+  //         this.pics.push(compressedImage);
+  //         console.log(this.pics);
+  //         this.submitInventories();
+
+  //         // Trigger change detection after adding the image
+  //         this.cdr.detectChanges();
+  //       });
+  //   }
+
+
+  //   this.ngOnChanges();
+  // }
 
   submitInventories() {
     this.transporService.uploadVehicleImage(this.pics, this.job.id).subscribe(
