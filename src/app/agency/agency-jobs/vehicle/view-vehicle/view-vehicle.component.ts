@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
- import { ActivatedRoute, Router } from '@angular/router';
+import {
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -10,157 +14,164 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'app-view-vehicle',
-    templateUrl: './view-vehicle.component.html',
-    standalone: false
+  selector: 'app-view-vehicle',
+  templateUrl: './view-vehicle.component.html',
+  standalone: false,
 })
 export class ViewVehicleComponent implements OnInit {
-
-selectedTab: String = "about";
-vehicleForm: UntypedFormGroup;
+  selectedTab: String = 'about';
+  vehicleForm: UntypedFormGroup;
   vehicleId: any;
   vehicle: any;
   userType: any;
-comment: any;
-job: any;
+  comment: any;
+  job: any;
 
+  private maxDailyMileage$ = new Subscription();
 
-constructor(
-  private toast: ToastrService,
-  private usersService: UsersService,
-  private storageService: StorageService,
-  private transportService: TransportService,
-  private fb: UntypedFormBuilder,
-  private router: Router,
-  public dialog: MatDialog,
-  private authService: AuthService,
-  private activateRoute: ActivatedRoute,
-  private modalService: NgbModal
-) {
-  this.activateRoute.params.subscribe((params) => {
-    this.vehicleId = params["id"];
-    this.vehicleForm = this.fb.group({
-      id: [this.vehicleId],
-      name: [''],
-      notes: [''],
-      regno: [''],
-      description: [''],
-      stock: [''],
-      status: [''],
-      type: [''],
-      agency: [''],
-      locationId:['', Validators.required],
-      location: this.fb.group({
-        id:['', Validators.required]
-      }),
+  constructor(
+    private toast: ToastrService,
+    private usersService: UsersService,
+    private storageService: StorageService,
+    private transportService: TransportService,
+    private fb: UntypedFormBuilder,
+    private router: Router,
+    public dialog: MatDialog,
+    private authService: AuthService,
+    private activateRoute: ActivatedRoute,
+    private modalService: NgbModal
+  ) {
+    this.activateRoute.params.subscribe((params) => {
+      this.vehicleId = params['id'];
+      this.vehicleForm = this.fb.group({
+        id: [this.vehicleId],
+        name: [''],
+        notes: [''],
+        regno: [''],
+        description: [''],
+        stock: [''],
+        status: [''],
+        type: [''],
+        agency: [''],
+        locationId: ['', Validators.required],
+        location: this.fb.group({
+          id: ['', Validators.required],
+        }),
 
-      doors: [''],
-      seats: [''],
-      model: [''],
-      color: [''],
-      carType: [''],
-      engineNumber: [''],
-      engineSize: [''],
-      trackerId: [''],
-      contactPerson: [''],
-      contactPhone: [''],
-      contactAddress: [''],
-      depositAmt: [''],
-      maxDailyMileage: [''],
-      mileageRate: [''],
-      hourlyRate: [''],
-      vehicleRates: this.fb.array([
-        this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["MTF"],
-          desc : ["Mon - Fri"],
-       }),
-        this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["SUN"],
-          desc : ["Sun"],
-       }),
-        this.fb.group({
-          rate : ["", Validators.required],
-          weekDay : ["SAT"],
-          desc : ["Sat"],
-       }),
-      ]),
+        doors: [''],
+        seats: [''],
+        model: [''],
+        color: [''],
+        carType: [''],
+        engineNumber: [''],
+        engineSize: [''],
+        trackerId: [''],
+        contactPerson: [''],
+        contactPhone: [''],
+        contactAddress: [''],
+        depositAmt: [''],
+        maxDailyMileage: [''],
+        excessMileageRate: [''],
+        mileageRate: [''],
+        hourlyRate: [''],
+        vehicleRates: this.fb.array([
+          this.fb.group({
+            rate: ['', Validators.required],
+            weekDay: ['MTF'],
+            desc: ['Mon - Fri'],
+          }),
+          this.fb.group({
+            rate: ['', Validators.required],
+            weekDay: ['SUN'],
+            desc: ['Sun'],
+          }),
+          this.fb.group({
+            rate: ['', Validators.required],
+            weekDay: ['SAT'],
+            desc: ['Sat'],
+          }),
+        ]),
+      });
 
+      // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
+      const maxDailyMileageControl = this.vehicleForm.get('maxDailyMileage');
+      if (maxDailyMileageControl) {
+        this.maxDailyMileage$.add(
+          maxDailyMileageControl.valueChanges.subscribe((value) => {
+            if (value === '') {
+              this.vehicleForm.patchValue({
+                excessMileageRate: 0,
+              });
+            }
+          })
+        );
+      }
+
+      this.userType = authService.getUserType();
     });
-    this.userType = authService.getUserType();
-  });
-}
-
-
+  }
 
   ngOnInit(): void {
     this.getVehicle();
   }
 
+  ngOnDestroy() {
+    this.maxDailyMileage$.unsubscribe();
+  }
+
   openPopup(): void {
     const dialogRef = this.dialog.open(RejectPopupComponent, {
-      data: this.vehicle
+      data: this.vehicle,
     });
 
-    dialogRef.afterClosed().subscribe(result => { this.ngOnInit(); });
-
+    dialogRef.afterClosed().subscribe((result) => {
+      this.ngOnInit();
+    });
   }
 
-  getVehicle(){
-    this.transportService.findVehicleById(this.vehicleId).subscribe(
-      data => {
-        this.vehicle = data;
-        this.vehicleForm.patchValue(data);
-        this.vehicleForm.patchValue({
-          locationId: data.location.id
-        })
-      }
-    );
+  getVehicle() {
+    this.transportService.findVehicleById(this.vehicleId).subscribe((data) => {
+      this.vehicle = data;
+      this.vehicleForm.patchValue(data);
+      this.vehicleForm.patchValue({
+        locationId: data.location.id,
+      });
+    });
   }
 
-  approveVehicle(){
-    this.transportService.approveVehicle(this.vehicleId).subscribe(
-      data => {
-        this.toast.success("Vehicle approved");
-        this.ngOnInit();
-      }
-    );
+  approveVehicle() {
+    this.transportService.approveVehicle(this.vehicleId).subscribe((data) => {
+      this.toast.success('Vehicle approved');
+      this.ngOnInit();
+    });
   }
 
-
-  enableVehicle(){
-    this.transportService.enableVehicle(this.vehicleId).subscribe(
-      data => {
-        this.toast.success("Vehicle enabled");
-        this.ngOnInit();
-      }
-    );
+  enableVehicle() {
+    this.transportService.enableVehicle(this.vehicleId).subscribe((data) => {
+      this.toast.success('Vehicle enabled');
+      this.ngOnInit();
+    });
   }
 
-  disableVehicle(){
-    this.transportService.disableVehicle(this.vehicleId).subscribe(
-      data => {
-        this.toast.success("Vehicle disabled");
-        this.ngOnInit();
-      }
-    );
+  disableVehicle() {
+    this.transportService.disableVehicle(this.vehicleId).subscribe((data) => {
+      this.toast.success('Vehicle disabled');
+      this.ngOnInit();
+    });
   }
 
-  openModal(modal){
-    this.modalService.open(modal, {centered: true, size: 'md'});
+  openModal(modal) {
+    this.modalService.open(modal, { centered: true, size: 'md' });
   }
 
   selectTab(arg0: string) {
     this.selectedTab = arg0;
   }
-  updateTab($event){
-    if($event!=null)this.selectedTab  = $event;
+  updateTab($event) {
+    if ($event != null) this.selectedTab = $event;
     this.getVehicle();
-
   }
-
 }
-
