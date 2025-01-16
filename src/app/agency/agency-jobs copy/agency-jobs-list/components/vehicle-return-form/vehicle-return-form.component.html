@@ -337,13 +337,15 @@
 
 
 
-        <div class="row mt-2">
-          <div class="form-check">
-            <input type="checkbox" name="acknowledge"/>
-            <label for="acknowledge" class="form-check-label text-muted d-block text-center">
-              By dispatching I acknowledge that the customer has signed and agreed to
-              the terms and conditions
-            </label>
+
+        <div class="card mt-2">
+          <div class="card-body text-center">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="acknowledgeTerms" name="acknowledgeTerms"/>
+              <label for="acknowledgeTerms" class="form-check-label">
+                By dispatching, I acknowledge that the customer has signed and agreed to
+                the terms and conditions
+              </label>
           </div>
         </div>
       </div>
@@ -353,13 +355,6 @@
 
 
       <!-- Dev Note -->
-      <div class="text-muted text-center">
-        <small>
-          Dev note: At dispatch, a form will be automatically emailed to customer:
-          Accident damage and report form, in-hire terms and conditions,
-          <a href="#" class="text-primary">see form example</a>
-        </small>
-      </div>
     </div>
 
     <!-- Trigger Button -->
@@ -409,6 +404,7 @@
     <!-- <div class="text-center mt-4">
       <button type="submit" class="btn btn-primary">Submit Form</button>
     </div> -->
+  </div>
   </div>
 </form>
 
