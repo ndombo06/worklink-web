@@ -141,7 +141,7 @@ export class VehicleComponent implements OnInit {
       depositAmt: [''],
       airConditioning: [false],
       maxDailyMileage: [''],
-      excessMileageCharge: [''],
+      excessMileageRate: [''],
       minAge: [''],
       seats: [''],
       trackerId: [''],
@@ -178,7 +178,7 @@ export class VehicleComponent implements OnInit {
       "mainPhoto:[''],": 'string',
       "maxAge:[''],": 0,
       "maxDailyMileage:[''],": 0,
-      "excessMileageCharge:[''],": 0,
+      "excessMileageRate:[''],": 0,
       "minAge:[''],": 0,
       "seats:[''],": 0,
       "trackerId:[''],": 'string',
@@ -203,7 +203,7 @@ export class VehicleComponent implements OnInit {
         maxDailyMileageControl.valueChanges.subscribe((value) => {
           if (value === '') {
             this.addForm.patchValue({
-              excessMileageCharge: 0,
+              excessMileageRate: 0,
             });
           }
         })

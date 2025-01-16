@@ -428,13 +428,13 @@
                   class="col-md-4"
                   *ngIf="addForm.get('maxDailyMileage')?.value !== ''"
                 >
-                  <h4>Excess Mileage Charge</h4>
+                  <h4>Excess Mileage Rate</h4>
                   <div class="form-group">
                     <input
                       type="number"
                       class="form-control"
                       id="excessCharge"
-                      formControlName="excessMileageCharge"
+                      formControlName="excessMileageRate"
                       min="0"
                       step="0.01"
                       placeholder="0"

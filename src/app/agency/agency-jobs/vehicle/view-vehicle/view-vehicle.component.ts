@@ -14,6 +14,7 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-view-vehicle',
@@ -28,6 +29,8 @@ export class ViewVehicleComponent implements OnInit {
   userType: any;
   comment: any;
   job: any;
+
+  private maxDailyMileage$ = new Subscription();
 
   constructor(
     private toast: ToastrService,
@@ -71,6 +74,7 @@ export class ViewVehicleComponent implements OnInit {
         contactAddress: [''],
         depositAmt: [''],
         maxDailyMileage: [''],
+        excessMileageRate: [''],
         mileageRate: [''],
         hourlyRate: [''],
         vehicleRates: this.fb.array([
@@ -91,12 +95,31 @@ export class ViewVehicleComponent implements OnInit {
           }),
         ]),
       });
+
+      // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
+      const maxDailyMileageControl = this.vehicleForm.get('maxDailyMileage');
+      if (maxDailyMileageControl) {
+        this.maxDailyMileage$.add(
+          maxDailyMileageControl.valueChanges.subscribe((value) => {
+            if (value === '') {
+              this.vehicleForm.patchValue({
+                excessMileageRate: 0,
+              });
+            }
+          })
+        );
+      }
+
       this.userType = authService.getUserType();
     });
   }
 
   ngOnInit(): void {
     this.getVehicle();
+  }
+
+  ngOnDestroy() {
+    this.maxDailyMileage$.unsubscribe();
   }
 
   openPopup(): void {
