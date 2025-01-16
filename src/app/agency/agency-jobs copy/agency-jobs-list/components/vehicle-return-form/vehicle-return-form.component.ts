@@ -74,6 +74,7 @@ export class VehicleReturnComponent implements OnInit {
   fuelLevelOut: number = 1; // Default value at 1/4
   fuelLevelIn: number = 1; // Default value at 1/4
   mileageOut: number =0;
+  mileageIn: number= 0;
   checkoutItems = {
     babySitter: false,
     spareWheel: false,
@@ -85,7 +86,6 @@ export class VehicleReturnComponent implements OnInit {
 
    // Initialize necessary form data properties for return
    fuelIn: number = 0;
-   mileageIn: number = 0;
    returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
    signatureIn: string = 'string'; // Placeholder, replace it with actual signature
    fuelLevels = ['E', '1/4', '1/2', '3/4', 'F'];
@@ -119,10 +119,12 @@ export class VehicleReturnComponent implements OnInit {
 
 
 
-    const vehicleId = 14; // Replace with dynamic ID if needed
+    const vehicleId = this.log.id; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
         // Remove duplicate inventory items by using a Set
+        this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
+        console.log('Mileage Out:', this.mileageOut); // Debug log
         const uniqueInventory = data.inventory.filter(
           (item: any, index: number, self: any[]) =>
             index === self.findIndex((i) => i.name === item.name)
