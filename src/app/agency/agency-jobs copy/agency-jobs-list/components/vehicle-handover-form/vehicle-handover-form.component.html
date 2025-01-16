@@ -42,32 +42,93 @@
 
     <div class="container mt-4">
       <!-- Customer and Vehicle Information Card -->
-      <div class="card bg-light p-3 mb-3">`
-        <div *ngIf="log" class="row">
-          <!-- Left Column -->
-          <div class="col-md-6">
+
+      <div class="card bg-light p-3 mb-3">
+        <div class="row">
+
+          <div class="col-4">
             <p class="mb-1">
-              <strong>Customer:</strong>
+              <strong>Name:</strong>
               <span class="fw-bold">{{ log.firstname}}</span>
             </p>
+
+          </div>
+          <div class="col-3">
             <p class="mb-1">
-              <strong>Reg Number:</strong>
-              <span class="text-muted">{{ log.vehicle?.regno}}</span>
+              <strong>Surname:</strong>
+              <span class="fw-bold">{{ log.surname}}</span>
             </p>
+
+          </div>
+          <div class="col-3">
+            <p class="mb-1">
+              <strong>Email:</strong>
+              <span class="fw-bold">{{ log.email}}</span>
+            </p>
+          </div>
+
+
+
+        </div>
+
+        <div class="row">
+          <div class="col-4">
+            <p class="mb-0">
+              <strong>Name</strong>
+              <span class="fw-bold">{{log.id}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
+            <p class="mb-0">
+              <strong>Booking ID:</strong>
+              <span class="fw-bold">{{log.id}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
+            <p class="mb-0">
+              <strong>Booking Start Date:</strong>
+              <span class="fw-bold">{{log.start}}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-4">
+            <p class="mb-0">
+              <strong>Booking End Date:</strong>
+              <span class="fw-bold">{{log.end}}</span>
+            </p>
+
+          </div>
+          <div class="col-3">
+            <p class="mb-1">
+              <strong>Contact Number:</strong>
+              <span class="fw-bold">{{ log.phone}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
             <p class="mb-0">
               <strong>Vehicle Type:</strong>
               <span class="fw-bold">{{ log.vehicle?.type}}</span>
             </p>
           </div>
-          <!-- Right Column -->
-          <div class="col-md-6 text-end">
-            <p class="mb-0">
-              <strong>Booking ID:</strong>
-              <span class="fw-bold">{{log.id}}</span>
-            </p>
-          </div>
+
+        </div>
+
+        <div class="row">
+          <p class="mb-1">
+            <strong>Reg Number:</strong>
+            <span class="text-muted">{{ log.vehicle?.regno}}</span>
+          </p>
         </div>
       </div>
+
       <!-- Check Out Items Card -->
       <div class="card bg-light p-3 text-muted">
         <div class="row">
