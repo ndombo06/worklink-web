@@ -58,6 +58,9 @@ constructor(
 
       doors: [''],
       seats: [''],
+      transmissionType: [''],
+      airConditioning: [''],
+      fuelType: [''],
       model: [''],
       color: [''],
       carType: [''],
