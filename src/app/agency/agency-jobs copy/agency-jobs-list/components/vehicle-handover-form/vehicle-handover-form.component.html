@@ -9,7 +9,7 @@
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div *ngIf="log.status === 'WAITINGAUTH'" class="col-7 d-flex justify-content-end align-items-center">
+      <div *ngIf="log.status === 'BOOKED'" class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
         <div class="d-flex align-items-center ">
           <p class="mb-0 ms-2">No smoking in car</p>
@@ -42,48 +42,130 @@
 
     <div class="container mt-4">
       <!-- Customer and Vehicle Information Card -->
-      <div class="card bg-light p-3 mb-3">`
-        <div *ngIf="log" class="row">
-          <!-- Left Column -->
-          <div class="col-md-6">
+
+      <div class="card bg-light p-3 mb-3">
+        <div class="row">
+
+          <div class="col-4">
             <p class="mb-1">
-              <strong>Customer:</strong>
+              <strong>Name:</strong>
               <span class="fw-bold">{{ log.firstname}}</span>
             </p>
+
+          </div>
+          <div class="col-3">
             <p class="mb-1">
-              <strong>Reg Number:</strong>
-              <span class="text-muted">{{ log.vehicle?.regno}}</span>
+              <strong>Surname:</strong>
+              <span class="fw-bold">{{ log.surname}}</span>
             </p>
+
+          </div>
+          <div class="col-3">
+            <p class="mb-1">
+              <strong>Email:</strong>
+              <span class="fw-bold">{{ log.email}}</span>
+            </p>
+          </div>
+
+
+
+        </div>
+
+        <br>
+        <div class="row">
+          <div class="col-4">
+            <p class="mb-0">
+              <strong>Name</strong>
+              <span class="fw-bold">{{log.id}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
+            <p class="mb-0">
+              <strong>Booking ID:</strong>
+              <span class="fw-bold">{{log.id}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
+            <p class="mb-0">
+              <strong>Booking Start Date:</strong>
+              <span class="fw-bold">{{log.start}}</span>
+            </p>
+          </div>
+        </div>
+        <br>
+
+        <div class="row">
+          <div class="col-4">
+            <p class="mb-0">
+              <strong>Booking End Date:</strong>
+              <span class="fw-bold">{{log.end}}</span>
+            </p>
+
+          </div>
+          <div class="col-3">
+            <p class="mb-1">
+              <strong>Contact Number:</strong>
+              <span class="fw-bold">{{ log.phone}}</span>
+            </p>
+
+          </div>
+
+          <div class="col-3">
             <p class="mb-0">
               <strong>Vehicle Type:</strong>
               <span class="fw-bold">{{ log.vehicle?.type}}</span>
             </p>
           </div>
-          <!-- Right Column -->
-          <div class="col-md-6 text-end">
-            <p class="mb-0">
-              <strong>Booking ID:</strong>
-              <span class="fw-bold">{{log.id}}</span>
+
+        </div>
+        <br>
+
+        <div class="row">
+          <div class="col-4">
+            <p class="mb-1">
+              <strong>Reg Number:</strong>
+              <span class="text-muted">{{ log.vehicle?.regno}}</span>
             </p>
           </div>
         </div>
       </div>
+
       <!-- Check Out Items Card -->
       <div class="card bg-light p-3 text-muted">
-        <div class="row text-muted">
-          <div *ngFor="let item of inventory" class="d-flex flex-column gap-3" style="display: flex; align-items: center; gap: 10px;">
-            <label>
-              <input
-                type="checkbox"
-                [value]="item.name"
-                (change)="onCheckboxChange($event, item)"
-                checked
-              />
-              {{ item.name }}
-            </label>
+        <div class="row">
+          <div class="col-md-4">
+            <h5>Check Out Items</h5>
           </div>
+          <div class="col-md-8">
+            <div class="d-flex flex-wrap gap-3">
+              <div
+              *ngFor="let item of inventory"
+              class="d-flex flex-column align-items-center mb-3"
+            >
+              <label>
+                <input
+                  type="checkbox"
+                  [value]="item.name"
+                  (change)="onCheckboxChange($event, item)"
+                  [checked]="item.selected"
+                  [checked]="true"
+                  disabled
+
+                />
+                {{ item.name }}
+              </label>
+            </div>
+            </div>
+
+          </div>
+
         </div>
       </div>
+
     </div>
 
     <div *ngIf="log.status === 'COMPLETE'"  class="card-header">
@@ -107,18 +189,18 @@
               <input
                 type="range"
                 min="0"
-                max="4"
+                max="3"
                 step="1"
-                value="1"
+                id="fractionSlider"
+                [value]="sliderValueIn"
                 class="fuel-slider"
-                (input)="updateFuelLevel($event)"
+                (input)="updateSliderValueIn($event)"
               />
               <div class="slider-labels">
-                <span class="text-danger">E</span>
+                <span class="text-danger">0</span>
                 <span>1/4</span>
                 <span>1/2</span>
-                <span>3/4</span>
-                <span class="text-success">F</span>
+                <span class="text-success">1</span>
               </div>
             </div>
           </div>
@@ -159,12 +241,12 @@
       <br>
 
       <div class="container mt-4">
-        <div class="row mt-4">
-          <div class="col-md-8">
-            <div class="image-container" (click)="handleImageClick($event)">
+        <div class="row mt-4 justify-content center">
+          <div class="col-md-12 d-flex justify-content-center align-items-center">
+            <div class="image-container text-center position relative" (click)="handleImageClick($event)">
               <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
                    class="img-fluid"
-                   alt="Landscape">
+                   class=" img-fluid centered-image rotated-image ">
 
               <!-- Comment Markers -->
               <div *ngFor="let comment of comments"
@@ -198,30 +280,6 @@
               </div>
             </div>
           </div>
-
-          <div class="col-md-4">
-            <div class="card-header">
-              <div class="bg-custom-danger text-white p-2">
-                <strong>Damage Information</strong>
-              </div>
-            </div>
-            <div class="comment-list">
-              <div *ngFor="let comment of comments; let i = index"
-                   class="card comment-card p-2 mb-2">
-                <div class="d-flex justify-content-between">
-                  <strong>Comment #{{i + 1}}</strong>
-                  <button class="btn btn-danger btn-sm"
-                          (click)="deleteComment(comment.id)">
-                    ×
-                  </button>
-                </div>
-                <p class="mb-1">{{comment.text}}</p>
-                <small class="text-muted">
-                  {{comment.timestamp | date:'short'}}
-                </small>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
       <!-- Disclaimer -->
@@ -238,8 +296,8 @@
 
     <div class="container mt-4">
       <!-- Vehicle Handover Agreement Section -->
-      <div class="row">
-        <div class="col-12">
+      <div class="row" *ngIf="log.status === 'BOOKED'">
+        <div class="col-6">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
               <strong>Vehicle Handover Agreement</strong>
@@ -256,6 +314,31 @@
             </p>
           </div>
         </div>
+
+        <div class="col-6">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Damage Information</strong>
+            </div>
+          </div>
+          <div class="comment-list">
+            <div *ngFor="let comment of comments; let i = index"
+                 class="card comment-card p-2 mb-2">
+              <div class="d-flex justify-content-between">
+                <strong>Comment #{{i + 1}}</strong>
+                <button class="btn btn-danger btn-sm"
+                        (click)="deleteComment(comment.id)">
+                  ×
+                </button>
+              </div>
+              <p class="mb-1">{{comment.text}}</p>
+              <small class="text-muted">
+                {{comment.timestamp | date:'short'}}
+              </small>
+            </div>
+          </div>
+        </div>
+
       </div>
 
 
@@ -265,11 +348,12 @@
         <div class="row">
           <div class="col">
             <label class="fw-bold">Date:</label>
-            <p>06/12/2024</p>
+            <p> {{today | date}}</p>
+
           </div>
           <div class="col">
             <label class="fw-bold">Customer:</label>
-            <p>Vin Petrol</p>
+            <p>{{log.firstname}}</p>
           </div>
           <div class="col">
             <small>Tap to sign</small>
@@ -291,35 +375,26 @@
         </div>
         <div class="row">
           <div class="col text-center">
-            <label for="staffMember" class="form-label fw-bold">Staff Member:</label>
+            <label for="staffMember" class="form-label fw-bold">Hirer/Customer:</label>
+            <p>{{log.firstname}}</p>
           </div>
         </div>
 
 
 
-        <div class="row mt-2">
-          <div class="form-check">
-              <input type="checkbox" name="acknowledge"/>
-              <label for="acknowledge" class="form-check-label text-muted d-block text-center">
-                By dispatching I acknowledge that the customer has signed and agreed to
+        <div class="card mt-2">
+          <div class="card-body text-center">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="acknowledgeTerms" name="acknowledgeTerms"/>
+              <label for="acknowledgeTerms" class="form-check-label">
+                By dispatching, I acknowledge that the customer has signed and agreed to
                 the terms and conditions
               </label>
           </div>
         </div>
       </div>
-
-      <!-- Dispatch Button -->
-
-
-
-      <!-- Dev Note -->
-      <div class="text-muted text-center">
-        <small>
-          Dev note: At dispatch, a form will be automatically emailed to customer:
-          Accident damage and report form, in-hire terms and conditions,
-          <a href="#" class="text-primary">see form example</a>
-        </small>
       </div>
+
     </div>
 
     <!-- Trigger Button -->
@@ -328,8 +403,9 @@
       <button
       type="submit"
       class="btn btn-primary btn-lg px-5 py-2"
+      [disabled]="!statusForm.valid"
       >
-      Dispatch
+        Dispatch
     </button>
     </div>
   </div>

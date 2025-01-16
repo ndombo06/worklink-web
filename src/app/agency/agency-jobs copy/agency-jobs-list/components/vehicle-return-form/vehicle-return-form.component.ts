@@ -3,7 +3,8 @@ import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
-import { StorageService } from 'src/app/shared/services/storage.service';
+import { CommentService } from 'src/app/shared/services/comment.service';
+import { Comment } from 'src/app/shared/services/types';import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { VehicleService } from 'src/app/shared/services/vehicle-service';
@@ -43,6 +44,21 @@ export class VehicleReturnComponent implements OnInit {
   mileage: number | null = null;
 
   inventory: any[] = [];
+  sliderValueIn = 0;
+  sliderValueOut= 0;
+
+  submitted = false;
+
+  comments: Comment[] = [];
+    newCommentPosition: { x: number, y: number } | null = null;
+    newCommentText: string = '';
+    selectedComment: Comment | null = null;
+
+    today: Date = new Date(); // Add today property
+
+
+
+
 
 
   //Signature fields
@@ -86,6 +102,7 @@ export class VehicleReturnComponent implements OnInit {
     private vehicleService: VehicleService,
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
+    private commentService: CommentService
    ) {
     //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -96,21 +113,34 @@ export class VehicleReturnComponent implements OnInit {
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
 
+    this.commentService.comments$.subscribe(comments => {
+      this.comments = comments;
+    });
+
+
 
     const vehicleId = 14; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        // Add a `selected` property to each inventory item
-        this.inventory = data.inventory.map((item: any) => ({
+        // Remove duplicate inventory items by using a Set
+        const uniqueInventory = data.inventory.filter(
+          (item: any, index: number, self: any[]) =>
+            index === self.findIndex((i) => i.name === item.name)
+        );
+
+        // Add a `selected` property to each unique inventory item
+        this.inventory = uniqueInventory.map((item: any) => ({
           ...item,
-          selected: false // Initialize as not selected
+          selected: false, // Initialize as not selected
         }));
-        console.log('Inventory Items:', this.inventory);
+
+        console.log('Unique Inventory Items:', this.inventory);
       },
       error: (err) => {
         console.error('Error fetching inventory items:', err);
-      }
+      },
     });
+
 
   }
 
@@ -127,6 +157,18 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log('Selected Items:', selectedItems);
   }
+
+
+updateSliderValue(event: Event) {
+  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
+  this.submitted = false;
+}
+
+updateSliderValueOut(event: Event) {
+  this.sliderValueOut = parseInt((event.target as HTMLInputElement).value);
+  this.submitted = false;
+}
+
 
 // Array to hold the table rows
 damageItems: { area: string; description: string; charge: number }[] = [
@@ -207,6 +249,21 @@ removeRow(index: number): void {
       default:
         this.toast.error('Unknown status. Cannot submit the form.');
         break;
+    }
+  }
+
+  getFractionDisplay(): number {
+    switch(this.sliderValueOut) {
+      case 0:
+        return 0;
+      case 1:
+        return 1/4;
+      case 2:
+        return 1/2;
+      case 3:
+        return 1;
+      default:
+        return 0;
     }
   }
 
@@ -446,5 +503,44 @@ submitRating(modal: any) {
   console.log('Customer Rating:', this.rating);
   modal.close(); // Close the modal
 }
+
+
+
+handleImageClick(event: MouseEvent) {
+  if (event.target instanceof HTMLImageElement) {
+    const rect = event.target.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    this.newCommentPosition = { x, y };
+    event.stopPropagation();
+  }
+}
+
+addComment() {
+  if (this.newCommentPosition && this.newCommentText.trim()) {
+    this.commentService.addComment(
+      this.newCommentPosition.x,
+      this.newCommentPosition.y,
+      this.newCommentText
+    );
+    this.cancelNewComment();
+  }
+}
+
+cancelNewComment() {
+  this.newCommentPosition = null;
+  this.newCommentText = '';
+}
+
+selectComment(comment: Comment, event: Event) {
+  event.stopPropagation();
+  this.selectedComment = comment;
+}
+
+deleteComment(id: number) {
+  this.commentService.deleteComment(id);
+}
+
 
 }

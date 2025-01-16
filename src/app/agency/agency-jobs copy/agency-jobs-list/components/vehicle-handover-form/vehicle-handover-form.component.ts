@@ -35,6 +35,8 @@ export class VehicleHandOverComponent implements OnInit {
   agencyId: any;
   viewFullDetails: boolean = false;
   mileage: number | null = null;
+  today: Date = new Date(); // Add today property
+
 
   //Signature fields
 
@@ -73,6 +75,12 @@ export class VehicleHandOverComponent implements OnInit {
   newCommentPosition: { x: number, y: number } | null = null;
   newCommentText: string = '';
   selectedComment: Comment | null = null;
+  sliderValueIn = 0;
+  submitted = false;
+  acknowledgeTerms: boolean = false;
+  isSubmitting: boolean = false;
+
+
 
 
 
@@ -95,43 +103,58 @@ export class VehicleHandOverComponent implements OnInit {
 
   ngOnInit(): void {
 
-    console.log("Log Data:",this.log);
+    console.log("Log Data:",this.log.id);
+
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
     });
 
-    const vehicleId = 14; // Replace with dynamic ID if needed
+    const vehicleId = this.log.id; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        // Add a `selected` property to each inventory item
-        this.inventory = data.inventory.map((item: any) => ({
-          ...item,
-          selected: false // Initialize as not selected
-        }));
-        console.log('Inventory Items:', this.inventory);
+        console.log('Vehicle Data:', data); // Log data for debugging
+
+        if (data.inventory && Array.isArray(data.inventory)) {
+          const uniqueInventory = data.inventory.filter(
+            (item: any, index: number, self: any[]) =>
+              index === self.findIndex((i) => i.name === item.name)
+          );
+
+          this.inventory = uniqueInventory.map((item: any) => ({
+            ...item,
+            selected: false, // Initialize as not selected
+          }));
+
+          console.log('Unique Inventory Items:', this.inventory);
+        } else {
+          console.error('No inventory data found for vehicle');
+        }
       },
       error: (err) => {
-        console.error('Error fetching inventory items:', err);
-      }
+        console.error('Error fetching vehicle data:', err);
+      },
     });
 
 
 
+
+
   }
 
-  onCheckboxChange(event: any, item: any) {
-    // Update the `selected` property based on the checkbox state
-    item.selected = event.target.checked;
 
-    // Log selected inventory for debugging
-    const selectedItems = this.inventory
-      .filter((inv: any) => inv.selected) // Filter selected items
-      .map((inv: any) => inv.name); // Extract names
+// Handle checkbox changes
+onCheckboxChange(event: any, item: any) {
+  // Update the `selected` property based on the checkbox state
+  item.selected = event.target.checked;
 
-    console.log('Selected Items:', selectedItems);
-  }
+  // Log selected inventory for debugging
+  const selectedItems = this.inventory
+    .filter((inv: any) => inv.selected) // Filter selected items
+    .map((inv: any) => inv.name); // Extract names
 
+  console.log('Selected Items:', selectedItems);
+}
 
   // Handle form submission
   handleSubmit(form: NgForm) {
@@ -188,7 +211,7 @@ private submitHandover(formData: any) {
     checkoutItems: formData.checkoutItems,
     // damageItems: formData.damageItems,
     damageImage: this.damageImage,
-    fuelOut: this.fuelLevelOut,
+    fuelOut: this.getFractionDisplay(),
     id: this.log?.id,
     mileageOut: formData.mileageOut,
   };
@@ -196,13 +219,13 @@ private submitHandover(formData: any) {
   this.bookingService.handoverVehicle(data).subscribe(
     (response) => {
       console.log('Vehicle returned:', response);
-      this.toast.success('Vehicle marked as returned!');
+      this.toast.success('Vehicle marked as dispatched!');
       this.updated.emit(true);
       this.refresh();
     },
     (error) => {
       console.log('Failed to mark:', error);
-      this.toast.error('Failed to mark vehicle as returned.');
+      this.toast.error('Failed to mark vehicle as dispatched.');
     }
   );
 
@@ -537,6 +560,34 @@ selectComment(comment: Comment, event: Event) {
 
 deleteComment(id: number) {
   this.commentService.deleteComment(id);
+}
+
+updateSliderValueIn(event: Event) {
+  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
+  this.submitted = false;
+}
+
+getFractionDisplay(): number {
+  switch(this.sliderValueIn) {
+    case 0:
+      return 0;
+    case 1:
+      return 1/4;
+    case 2:
+      return 1/2;
+    case 3:
+      return 1;
+    default:
+      return 0;
+  }
+}
+
+submitFraction() {
+  this.submitted = true;
+  const payload = {
+    fraction: this.getFractionDisplay()
+  };
+  console.log('Submitting fraction:', payload);
 }
 
 

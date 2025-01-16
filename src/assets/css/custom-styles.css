@@ -237,6 +237,17 @@ table th:last-child{
   border-color: var(--primarycustom) !important;
 }
 
+.btn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
 .modal-header .close {
   font-size: 1.5rem !important;
   font-weight: 700 !important;
@@ -270,6 +281,10 @@ table th:last-child{
 .form-control{
   height: calc(1.75rem + 2px) !important;
   font-size: 14px !important;
+}
+
+#formContent {
+  position: relative;
 }
 
 textarea.form-control {
@@ -418,6 +433,11 @@ textarea.form-control {
 .slider-container {
   width: 60%;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  gap: 8px;
 }
 
 .slider-text {
@@ -464,6 +484,70 @@ textarea.form-control {
   font-size: 12px;
   margin-top: 5px;
 }
+/* muted content */
+
+/* Container Styling */
+.slider-container-muted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  gap: 8px;
+}
+
+/* Slider Text Styling */
+.slider-text-muted{
+  font-size: 14px;
+  color: #6c757d; /* Muted text color */
+  margin-bottom: 8px;
+}
+
+/* Slider Wrapper */
+.slider-wrapper-muted {
+  width: 100%;
+  position: relative;
+}
+
+/* Slider Styling */
+.fuel-slider-muted{
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, #ddd, #ddd); /* Gray background */
+  border-radius: 5px;
+  outline: none;
+  cursor: not-allowed; /* Disabled state cursor */
+}
+
+/* Thumb Styling */
+.fuel-slider::-webkit-slider-thumb-muted {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  background: #000; /* Black thumb */
+  border-radius: 50%;
+  cursor: not-allowed; /* Disabled cursor */
+}
+
+.fuel-slider::-moz-range-thumb-muted{
+  width: 15px;
+  height: 15px;
+  background: #000; /* Black thumb */
+  border-radius: 50%;
+  cursor: not-allowed; /* Disabled cursor */
+}
+
+/* Slider Labels */
+.slider-labels-muted{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+  margin-top: 4px;
+  color: #6c757d; /* Muted text color */
+}
+
 
 /* Vehicle Diagram Css*/
 
@@ -474,12 +558,12 @@ textarea.form-control {
   align-items: center;
   margin: 20px 0;
 }
-
+/*
 .rotated-image {
-  width: auto; /* Adjust as needed */
-  height: auto; /* Adjust as needed */
-  transform: rotate(90deg); /* Rotates the image clockwise by 90 degrees */
-}
+  width: auto;
+  height: auto;
+  transform: rotate(90deg);
+} */
 
 
 .btn-sm {
@@ -552,6 +636,87 @@ button {
 }
 
 @import 'bootstrap/dist/css/bootstrap.min.css';
+/*
+.comment-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-color: #007bff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+} */
+/*
+.comment-input {
+  position: absolute;
+  z-index: 101;
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+} */
+/*
+.comment-list {
+  max-height: 300px;
+  overflow-y: auto;
+} */
+/*
+.image-container {
+  position: relative;
+  display: inline-block;
+} */
+/*
+.comment-card {
+  border-left: 3px solid #007bff;
+  margin-bottom: 10px;
+} */
+/*
+.image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+} */
+/*
+.centered-image {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+} */
+.rotated-image {
+  transform: rotate(90deg);
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+ .image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.centered-image {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+}
 
 .comment-marker {
   position: absolute;
@@ -575,7 +740,7 @@ button {
   background: white;
   padding: 10px;
   border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .comment-list {
@@ -583,12 +748,15 @@ button {
   overflow-y: auto;
 }
 
-.image-container {
-  position: relative;
-  display: inline-block;
-}
-
 .comment-card {
   border-left: 3px solid #007bff;
   margin-bottom: 10px;
+}
+
+.card {
+  font-size: 14px;
+}
+
+label {
+  margin-right: 10px;
 }
