@@ -123,6 +123,8 @@ export class VehicleReturnComponent implements OnInit {
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
         // Remove duplicate inventory items by using a Set
+        this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
+        console.log('Mileage Out:', this.mileageOut); // Debug log
         const uniqueInventory = data.inventory.filter(
           (item: any, index: number, self: any[]) =>
             index === self.findIndex((i) => i.name === item.name)
