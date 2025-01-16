@@ -176,8 +176,9 @@
           type="text"
           maxlength="255"
           formControlName="fuelType"
-          placeholder="fuelType"
+          [placeholder]="vehicleForm.get('fuelType')?.value ? 'Fuel Type' : ''" class="form-control"
           class="form-control"
+          disabled
         />
       </div>
     </div>
@@ -192,8 +193,8 @@
           type="text"
           formControlName="airConditioning"
           maxlength="255"
-          placeholder="airConditioning"
-          class="form-control"
+          [placeholder]="vehicleForm.get('airConditioning')?.value ? 'Air Conditioning' : ''"          class="form-control"
+          disabled
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
@@ -202,8 +203,9 @@
           type="text"
           formControlName="transmissionType"
           maxlength="255"
-          placeholder="transmissionType"
+          [placeholder]="vehicleForm.get('transmissionType')?.value ? 'Transsmission Type' : ''"          class="form-control"
           class="form-control"
+          disabled
         />
       </div>
     </div>
