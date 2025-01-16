@@ -112,6 +112,16 @@ export class VehicleReturnComponent implements OnInit {
 
     console.log("Log Data:",this.log);
     console.log('Inventory Items: ', this.inventory);
+    console.log('Fuel leveli Out Items: ', this.log.fuelOut);
+
+
+    // Ensure log and fuelOut are defined before assigning
+  if (this.log && typeof this.log.fuelOut !== 'undefined') {
+    this.sliderValueOut = this.log.fuelOut; // Set slider value to fuelOut
+  } else {
+    console.warn('FuelOut is undefined, defaulting to 0.');
+    this.sliderValueOut = 0; // Default to 0 if not provided
+  }
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
@@ -160,8 +170,15 @@ export class VehicleReturnComponent implements OnInit {
     console.log('Selected Items:', selectedItems);
   }
 
+  getData() {
+    return {
+      mileageIn: this.log?.mileageIn,
+      fuelLevelIn: this.log?.fuelLevelIn,
+    };
+  }
 
-updateSliderValue(event: Event) {
+
+updateSliderValueIn(event: Event) {
   this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
@@ -259,11 +276,25 @@ removeRow(index: number): void {
       case 0:
         return 0;
       case 1:
-        return 1/4;
-      case 2:
-        return 1/2;
-      case 3:
         return 1;
+      case 2:
+        return 2;
+      case 3:
+        return 3;
+      case 4:
+        return 4;
+      case 5:
+        return 5;
+      case 6:
+        return 6;
+      case 7:
+        return 7;
+      case 8:
+        return 8;
+      case 9:
+        return 9;
+      case 10:
+        return 10;
       default:
         return 0;
     }
@@ -300,7 +331,7 @@ removeRow(index: number): void {
 
 private submitReturn(returnData:any){
   const payload = {
-    fuelIn: this.fuelIn,
+    fuelIn: this.getFractionDisplay(),
     id: this.log.id,
     mileageIn: this.mileageIn,
     returnItems: returnData.returnItems,

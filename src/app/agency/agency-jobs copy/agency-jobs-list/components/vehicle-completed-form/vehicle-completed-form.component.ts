@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, TemplateRef } from '@angular/core';
+import { Component, ViewChild , Input, OnInit, Output, SimpleChanges, TemplateRef } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -8,6 +8,8 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { environment } from 'src/environments/environment';
+import { VehicleReturnComponent } from '../vehicle-return-form/vehicle-return-form.component';
+import { VehicleHandOverComponent } from '../vehicle-handover-form/vehicle-handover-form.component';
 
 @Component({
     selector: 'vehicle-complete-modal',
@@ -17,8 +19,10 @@ import { environment } from 'src/environments/environment';
 })
 export class VehicleCompletedComponent implements OnInit {
   @Input('transportStatus') transportStatus = '';
-  @Input() log: any;
-  @Output() updated = new EventEmitter<boolean>();
+  // @Output() updated = new EventEmitter<boolean>();
+
+  @Input() log: any; // Input for log data
+
 
   selectedVehicle: any;
   vehicles: [];
@@ -30,6 +34,8 @@ export class VehicleCompletedComponent implements OnInit {
   showin: any;
   bookingDetails: any;
   errorMessage: null;
+  handoverData: any = {};
+  returnData: any = {};
 
 
   constructor(
@@ -47,6 +53,8 @@ export class VehicleCompletedComponent implements OnInit {
         console.log(this.transportStatus);
         this.vehicles = [];
         this.getVehicleBookingStatus();
+
+
 
        }
 
