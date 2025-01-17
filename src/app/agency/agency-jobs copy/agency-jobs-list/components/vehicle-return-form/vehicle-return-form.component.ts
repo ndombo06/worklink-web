@@ -151,10 +151,19 @@ export class VehicleReturnComponent implements OnInit {
         // Remove duplicate inventory items by using a Set
         this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
         console.log('Mileage Out:', this.mileageOut); // Debug log
-        this.vehicleInventories = data.vehicle.vehicleInventories.map((item: any) => ({
-          ...item,
-          selected: false // Add a selected property for checkbox tracking
-        }));
+        // Check if vehicleInventories exists in the API response
+        if (data.vehicle?.vehicleInventories) {
+          // Process inventories to include the 'selected' field
+          this.vehicleInventories = data.vehicle.vehicleInventories.map(
+            (inventory) => ({
+              ...inventory,
+              selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
+          );
+
+          // Log the inventories for debugging
+          console.log('Processed Vehicle Inventories:', this.vehicleInventories);
+        }
 
       },
       error: (error: any) => {
@@ -163,6 +172,14 @@ export class VehicleReturnComponent implements OnInit {
     });
 
 
+
+
+  }
+
+  // Example logic to determine which items are checked (replace with your backend logic)
+  isChecked(itemName: string): boolean {
+    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+    return preCheckedItems.includes(itemName);
   }
 
 
