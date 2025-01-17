@@ -1,0 +1,16 @@
+.card h6 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.card .form-check-label {
+  font-size: 14px;
+}
+
+.page-break {
+  page-break-before: always; /* Ensures a page break before this element in print */
+  height: 0; /* Avoid unnecessary spacing */
+  margin: 0;
+  padding: 0;
+}

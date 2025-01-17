@@ -77,9 +77,8 @@ export class VehicleBookingService {
       })
     );
   }
-
-  getAgencyLogsByStatus(status,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
-    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?status=${status}`);
+  getAgencyLogsByStatus(statuses,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
+    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
 }
 
   getVehicleBookingsByStatus(status: string): Observable<any> {

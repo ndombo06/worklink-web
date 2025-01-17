@@ -96,6 +96,8 @@ export class VehicleReturnComponent implements OnInit {
 
    isSliderDisabled = false; // Default state: editable
 
+   vehicleInventories: any[] = []; // Placeholder for fetched inventories
+
 
 
 
@@ -149,40 +151,43 @@ export class VehicleReturnComponent implements OnInit {
         // Remove duplicate inventory items by using a Set
         this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
         console.log('Mileage Out:', this.mileageOut); // Debug log
-        const uniqueInventory = data.inventory.filter(
-          (item: any, index: number, self: any[]) =>
-            index === self.findIndex((i) => i.name === item.name)
-        );
+        // Check if vehicleInventories exists in the API response
+        if (data.vehicle?.vehicleInventories) {
+          // Process inventories to include the 'selected' field
+          this.vehicleInventories = data.vehicle.vehicleInventories.map(
+            (inventory) => ({
+              ...inventory,
+              selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
+          );
 
-        // Add a `selected` property to each unique inventory item
-        this.inventory = uniqueInventory.map((item: any) => ({
-          ...item,
-          selected: false, // Initialize as not selected
-        }));
+          // Log the inventories for debugging
+          console.log('Processed Vehicle Inventories:', this.vehicleInventories);
+        }
 
-        console.log('Unique Inventory Items:', this.inventory);
       },
-      error: (err) => {
-        console.error('Error fetching inventory items:', err);
-      },
+      error: (error: any) => {
+        console.error('Error fetching vehicle data:', error);
+      }
     });
 
 
+
+
+  }
+
+  // Example logic to determine which items are checked (replace with your backend logic)
+  isChecked(itemName: string): boolean {
+    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+    return preCheckedItems.includes(itemName);
   }
 
 
 
 
-  onCheckboxChange(event: any, item: any) {
-    // Update the `selected` property based on the checkbox state
-    item.selected = event.target.checked;
-
-    // Log selected inventory for debugging
-    const selectedItems = this.inventory
-      .filter((inv: any) => inv.selected) // Filter selected items
-      .map((inv: any) => inv.name); // Extract names
-
-    console.log('Selected Items:', selectedItems);
+  onCheckboxChange(event: any, item: any): void {
+    item.selected = event.target.checked; // Update the selected property
+    console.log(`${item.name} is ${item.selected ? 'checked' : 'unchecked'}`);
   }
 
 

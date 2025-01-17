@@ -782,3 +782,14 @@ input[type='range']:disabled::-ms-thumb {
   background-color: #b0b0b0; /* Grey color for the thumb */
   cursor: not-allowed;
 }
+.page-break {
+  page-break-before: always; /* Ensures a page break before this element in print */
+  height: 0; /* Avoid unnecessary spacing */
+  margin: 0;
+  padding: 0;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
