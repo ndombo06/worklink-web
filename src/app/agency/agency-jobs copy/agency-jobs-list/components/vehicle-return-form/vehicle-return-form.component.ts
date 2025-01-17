@@ -31,6 +31,7 @@ export class VehicleReturnComponent implements OnInit {
     comment: ''
   };
   currency = environment.currency;
+  handoverSummary: any; // To store data emitted by the child component
 
   workers:any;
   // vehicles: any;
@@ -172,8 +173,12 @@ export class VehicleReturnComponent implements OnInit {
     });
 
 
+  }
 
 
+  handleHandoverData(data: any): void {
+    console.log('Received handover data:', data); // Log the received data
+    this.handoverSummary = data; // Update the state with the received data
   }
 
   // Example logic to determine which items are checked (replace with your backend logic)
