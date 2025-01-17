@@ -152,7 +152,7 @@
         <div class="row fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
           <div class="col-2 fuel-label text-muted">
-            <span>Fuel level In</span>
+            <span>Fuel level Out</span>
           </div>
 
           <!-- Middle Section: Slider -->
@@ -165,9 +165,9 @@
                 max="10"
                 step="1"
                 id="fractionSlider"
-                [value]="sliderValueIn"
+                [value]="sliderValueOut"
                 class="fuel-slider"
-                (input)="updateSliderValueIn($event)"
+                (input)="updateSliderValueOut($event)"
               />
               <div class="slider-labels">
                 <span class="text-danger">0</span>

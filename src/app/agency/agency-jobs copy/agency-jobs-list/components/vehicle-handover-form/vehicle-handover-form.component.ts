@@ -70,9 +70,10 @@ export class VehicleHandOverComponent implements OnInit {
   newCommentPosition: { x: number, y: number } | null = null;
   newCommentText: string = '';
   selectedComment: Comment | null = null;
-  sliderValueIn = 0;
+  sliderValueOut = 0;
   submitted = false;
   isSubmitting: boolean = false;
+  isSliderDisabled = false; // Default state: editable
 
 
 
@@ -99,6 +100,15 @@ export class VehicleHandOverComponent implements OnInit {
   ngOnInit(): void {
 
     console.log("Log Data:",this.log.id);
+ // Example condition: Disable the slider if log.status is 'complete'
+ if (this.log && this.log.status === 'WAITINGUTH') {
+  this.isSliderDisabled = true; // Disable the slider
+}
+
+// Initialize sliderValueOut from log.fuelOut if available
+if (this.log && typeof this.log.fuelOut !== 'undefined') {
+  this.sliderValueOut = this.log.fuelOut;
+}
 
     this.emitHandoverData(); // Emit initial data when the component loads
 
@@ -618,13 +628,13 @@ deleteComment(id: number) {
   this.commentService.deleteComment(id);
 }
 
-updateSliderValueIn(event: Event) {
-  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
+updateSliderValueOut(event: Event) {
+  this.sliderValueOut = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
 
 getFractionDisplay(): number {
-  switch(this.sliderValueIn) {
+  switch(this.sliderValueOut) {
     case 0:
       return 0;
     case 1:
