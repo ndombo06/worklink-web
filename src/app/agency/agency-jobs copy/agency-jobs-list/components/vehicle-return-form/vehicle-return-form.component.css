@@ -1,0 +1,9 @@
+.card h6 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.card .form-check-label {
+  font-size: 14px;
+}
