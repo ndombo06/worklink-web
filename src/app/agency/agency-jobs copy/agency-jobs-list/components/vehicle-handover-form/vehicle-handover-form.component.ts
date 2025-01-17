@@ -99,6 +99,10 @@ export class VehicleHandOverComponent implements OnInit {
 
   ngOnInit(): void {
 
+    if (this.log.status === 'WAITINGAUTH') {
+      this.acknowledgeTerms = true;
+    }
+
     console.log("Log Data:",this.log.id);
  // Example condition: Disable the slider if log.status is 'complete'
  if (this.log && this.log.status === 'WAITINGUTH') {
@@ -157,24 +161,27 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
   }
 
   emitHandoverData(): void {
-    const data = {
-      fuelLevelOut: this.fuelLevelOut,
-      mileageOut: this.mileageOut,
-      inventory: this.inventory,
-    };
-    this.handoverData.emit(data); // Emit the data to the parent component
+    if (this.log.vehicle?.vehicleInventories) {
+      this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
+        (inventory) => ({
+          ...inventory,
+          selected: this.isChecked(inventory.name), // Logic to determine checked status
+        })
+      );
+
+      const data = {
+        fuelLevelOut: this.log.fuelOut,
+        mileageOut: this.log.mileageOut,
+        inventory: this.vehicleInventories,
+        signature: this.savedSignature, // Include the savedSignature
+
+      };
+      this.handoverData.emit(data);
+      // // Log the inventories for debugging
+    }
+
   }
 
-
-
-getData() {
-  return {
-    mileageOut: this.log?.mileageOut,
-    fuelLevelOut: this.log?.fuelLevelOut,
-  };
-}
-
-  // Handle form submission
   handleSubmit(form: NgForm) {
 
     if (form.valid) {
