@@ -279,27 +279,27 @@
 
               <div class="col-md-4">
                 <div class="form-group">
-                  <input
-                    type="text"
-                    maxlength="255"
-                    formControlName="seats"
-                    placeholder="seats"
-                    class="form-control"
-                  />
+                  <app-doors-selector
+                  [selectedDoor]="selectedDoor"
+                  (doorSelected)="onDoorSelected($event)"
+                ></app-doors-selector>
                 </div>
               </div>
 
+
               <div class="col-md-4">
                 <div class="form-group">
-                  <input
-                    type="text"
-                    maxlength="255"
-                    formControlName="doors"
-                    placeholder="doors"
-                    class="form-control"
-                  />
+                  <app-seats-selector
+                  [selectedSeat]="selectedSeat"
+                  (seatSelected)="onSeatSelected($event)"
+                ></app-seats-selector>
+
                 </div>
               </div>
+
+
+
+
               <div class="col-md-4">
                 <div class="form-group">
                   <input
@@ -353,7 +353,7 @@
                     type="text"
                     maxlength="255"
                     formControlName="engineSize"
-                    placeholder="Capacity"
+                    placeholder="Engine Capacity"
                     class="form-control"
                   />
                 </div>

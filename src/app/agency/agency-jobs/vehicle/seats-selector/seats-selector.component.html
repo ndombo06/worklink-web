@@ -1,0 +1,39 @@
+<div class="form-group position-relative">
+  <input
+    type="text"
+    class="form-control mb-2"
+    [class.disabled]="disabled"
+    [attr.disabled]="disabled ? '' : null"
+    id="selectedSeat"
+    [value]="selectedSeat"
+    readonly
+    (click)="toggleSearch()"
+    placeholder="Select Seat"
+  />
+
+  <div
+    *ngIf="isSearching"
+    class="search-container position-absolute w-100 bg-white border rounded shadow-sm"
+  >
+    <div class="p-2">
+      <input
+        type="text"
+        class="form-control"
+        [ngModel]="searchText"
+        (ngModelChange)="onSearch($event)"
+        (blur)="onBlur()"
+        placeholder="Search seat..."
+        #searchInput
+      />
+    </div>
+    <div class="dropdown-menu d-block w-100 position-relative border-0">
+      <a
+        class="dropdown-item"
+        *ngFor="let seat of filteredSeats"
+        (click)="selectSeat(seat)"
+      >
+        {{ seat }}
+      </a>
+    </div>
+  </div>
+</div>
