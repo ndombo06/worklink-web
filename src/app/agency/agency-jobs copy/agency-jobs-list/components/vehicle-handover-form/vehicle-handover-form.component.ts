@@ -23,6 +23,7 @@ export class VehicleHandOverComponent implements OnInit {
   @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
   @Input() inventory: any[];
+  @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
 
   currency = environment.currency;
 
@@ -99,6 +100,7 @@ export class VehicleHandOverComponent implements OnInit {
 
     console.log("Log Data:",this.log.id);
 
+    this.emitHandoverData(); // Emit initial data when the component loads
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
@@ -144,6 +146,17 @@ export class VehicleHandOverComponent implements OnInit {
     return preCheckedItems.includes(itemName);
   }
 
+  emitHandoverData(): void {
+    const data = {
+      fuelLevelOut: this.fuelLevelOut,
+      mileageOut: this.mileageOut,
+      inventory: this.inventory,
+    };
+    this.handoverData.emit(data); // Emit the data to the parent component
+  }
+
+
+
 getData() {
   return {
     mileageOut: this.log?.mileageOut,
@@ -153,6 +166,10 @@ getData() {
 
   // Handle form submission
   handleSubmit(form: NgForm) {
+
+    if (form.valid) {
+      this.emitHandoverData(); // Emit updated data on form submission
+    }
 
      // Check if acknowledgment terms are checked
   if (!this.acknowledgeTerms) {
