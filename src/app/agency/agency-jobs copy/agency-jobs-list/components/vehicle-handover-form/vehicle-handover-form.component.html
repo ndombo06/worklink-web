@@ -1,15 +1,14 @@
-<form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)">
-  <div id="formContent" class="container mt-4">
+<form  #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'WAITINGAUTH'">
+  <div   id="formContent" class="container mt-4">
     <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
       <div class="col-5">
-        <h4 class="fw-bold" *ngIf="log.status === 'BOOKED'">Vehicle Condition Report Form - OUT</h4>
-        <h4 class="fw-bold" *ngIf="log.status === 'WAITINGAUTH'">Vehicle Condition Report Form - IN</h4>
-        <h4 class="fw-bold" *ngIf="log.status === 'COMPLETE'">Vehicle Condition Report Form</h4>
+        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div *ngIf="log.status === 'BOOKED'" class="col-7 d-flex justify-content-end align-items-center">
+      <div class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
 
 
@@ -57,7 +56,7 @@
         <div class="row">
           <!-- Booking Details Section -->
           <div class="col-md-4">
-            <h6 class="text-primary mb-3">Booking Details</h6>
+            <h6 class="text-core-blue mb-3">Booking Details</h6>
             <p class="mb-1">
               <strong>Booking ID:</strong>
               <span class="fw-bold">{{ log.id }}</span>
@@ -74,7 +73,7 @@
 
           <!-- Hirer Details Section -->
           <div class="col-md-4">
-            <h6 class="text-primary mb-3">Hirer Details</h6>
+            <h6 class="text-core-blue mb-3">Hirer Details</h6>
             <p class="mb-1">
               <strong>Name:</strong>
               <span class="fw-bold">{{ log.firstname }}</span>
@@ -95,7 +94,7 @@
 
           <!-- Vehicle Details Section -->
           <div class="col-md-4">
-            <h6 class="text-primary mb-3">Vehicle Details</h6>
+            <h6 class="text-core-blue mb-3">Vehicle Details</h6>
             <p class="mb-1">
               <strong>Vehicle Type:</strong>
               <span class="fw-bold">{{ log.vehicle?.type }}</span>
@@ -392,6 +391,7 @@
     </div>
   </div>
   </div>
+
 </form>
 
 
