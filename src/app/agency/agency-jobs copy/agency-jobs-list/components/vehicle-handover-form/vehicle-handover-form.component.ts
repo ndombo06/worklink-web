@@ -22,6 +22,7 @@ export class VehicleHandOverComponent implements OnInit {
   @Input() dataFromParent!: string;
   @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
+  @Input() inventory: any[];
 
   currency = environment.currency;
 
@@ -69,7 +70,6 @@ export class VehicleHandOverComponent implements OnInit {
 
   vehicle: any;
 
-  inventory: any[] = [];
   selectedItems: any[] = []; // To track selected items
   comments: Comment[] = [];
   newCommentPosition: { x: number, y: number } | null = null;
