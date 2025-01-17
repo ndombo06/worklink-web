@@ -32,7 +32,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
 import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
 import { LocationSelectorComponent } from './vehicle/location-selector/location-selector.component';
-
+import { DoorSelectorComponent } from './vehicle/doors-selector/doors-selector.component';
+import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.component';
 @NgModule({
   declarations: [
     AgencyJobsListComponent,
@@ -58,6 +59,8 @@ import { LocationSelectorComponent } from './vehicle/location-selector/location-
     RejectPopupComponent,
     VehicleMakeSelectorComponent,
     LocationSelectorComponent,
+    DoorSelectorComponent,
+    SeatSelectorComponent
   ],
   imports: [
     CommonModule,
@@ -81,6 +84,8 @@ import { LocationSelectorComponent } from './vehicle/location-selector/location-
     VehicleTab4Component,
     JobsTableComponent,
     CreateTransportJobComponent,
+    DoorSelectorComponent,
+    SeatSelectorComponent,
   ],
   providers: [DatePipe],
 })

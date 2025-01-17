@@ -63,6 +63,11 @@ export class VehicleComponent implements OnInit {
     'Lexus',
   ];
 
+  selectedDoor: string = '';
+  selectedSeat: string = '';
+
+
+
   constructor(
     private shiftsService: ShiftService,
     private toast: ToastrService,
@@ -87,6 +92,15 @@ export class VehicleComponent implements OnInit {
 
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
+  }
+
+  onDoorSelected(door: string) {
+    console.log('Selected Door:', door);
+    this.selectedDoor = door;
+  }
+  onSeatSelected(seat: string) {
+    console.log('Selected Seat:', seat);
+    this.selectedSeat = seat;
   }
 
   formInit(modal) {
