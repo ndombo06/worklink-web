@@ -593,6 +593,7 @@ clearSignature() {
 saveSignature(modal: any) {
   const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
   this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
+  console.log(this.savedSignature),
   modal.close(); // Close the modal
 }
 
