@@ -128,7 +128,7 @@ export class TransportService {
   }
 
   updateVehicle(data): Observable<any> {
-    return this.http.put(`${this.base_url}/asset`, data);
+    return this.http.put(`${this.base_url}/vehicle`, data);
   }
 
   updateVehicleRates(data): Observable<any> {
