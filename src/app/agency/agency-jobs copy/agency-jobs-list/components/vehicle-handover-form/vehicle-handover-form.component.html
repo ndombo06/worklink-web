@@ -1,4 +1,4 @@
-<form  #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'WAITINGAUTH'">
+<form  #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'WAITINGAUTH' || log.status === 'COMPLETE'">
   <div   id="formContent" class="container mt-4">
     <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
@@ -10,9 +10,6 @@
       <!-- Right Section: Icons and Logo -->
       <div class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
-
-
-        <!-- Company Logo -->
          <div class="row">
           <div class="col">
             <div class="d-flex align-items-center ">
@@ -109,34 +106,33 @@
 
 
       <!-- Check Out Items Card -->
-      <div class="card bg-light p-3 text-muted">
+      <div class="card bg-light p-3 mb-3">
         <div class="row">
-          <div class="col-md-4">
-            <h5>Check Out Items</h5>
+          <!-- Side Heading -->
+          <div class="col-md-2 text-end pe-3 border-end">
+            <h6 class="text-muted text-uppercase">Check out items</h6>
           </div>
-          <div class="col-md-8">
-            <div class="d-flex flex-wrap gap-3">
+
+          <!-- Inventory Items -->
+          <div class="col-md-10">
+            <div class="d-flex flex-wrap">
               <div
-              *ngFor="let item of inventory"
-              class="d-flex flex-column align-items-center mb-3"
-            >
-              <label>
+                *ngFor="let item of vehicleInventories"
+                class="form-check me-3 mb-2"
+              >
                 <input
                   type="checkbox"
-                  [value]="item.name"
-                  (change)="onCheckboxChange($event, item)"
-                  [checked]="item.selected"
-                  [checked]="true"
+                  class="form-check-input"
+                  [id]="'inventory' + item.id"
+                  checked
                   disabled
-
                 />
-                {{ item.name }}
-              </label>
+                <label class="form-check-label" [for]="'inventory' + item.id">
+                  {{ item.name }}
+                </label>
+              </div>
             </div>
-            </div>
-
           </div>
-
         </div>
       </div>
 
@@ -153,7 +149,7 @@
         <div class="row fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
           <div class="col-2 fuel-label text-muted">
-            <span>Fuel level In</span>
+            <span>Fuel level Out</span>
           </div>
 
           <!-- Middle Section: Slider -->
@@ -166,9 +162,9 @@
                 max="10"
                 step="1"
                 id="fractionSlider"
-                [value]="sliderValueIn"
+                [value]="sliderValueOut"
                 class="fuel-slider"
-                (input)="updateSliderValueIn($event)"
+                (input)="updateSliderValueOut($event)"
               />
               <div class="slider-labels">
                 <span class="text-danger">0</span>
@@ -196,25 +192,27 @@
     <br>
     <br>
 
-    <div class="">
-      <!-- Mileage Input Section -->
-      <div class="row">
-        <div class="col-3">
-          <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
-          <input
-          name="mileageOut"
-          type="number"
-          [(ngModel)]="mileageOut"
-          class="form-control"
-          placeholder="Enter mileage"
-          />
-        </div>
-        <div class="col d-flex align-items-center">
-          <span class="text-muted ms-2">
-            &#9432; The hirer is responsible for all fuel used once leaving our branch
-          </span>
+    <div class="row">
+      <div class="col">
+        <div class="row fuel-container d-flex align-items-center justify-content-between">
+          <div class="col-3">
+            <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
+            <input
+            name="mileageOut"
+            type="number"
+            [(ngModel)]="mileageOut"
+            class="form-control"
+            placeholder="Enter mileage"
+            />
+          </div>
+          <div class="col d-flex align-items-center">
+            <span class="text-muted ms-2">
+              &#9432; The hirer is responsible for all fuel used once leaving our branch
+            </span>
+          </div>
         </div>
       </div>
+      <!-- Mileage Input Section -->
       <br>
 
 
@@ -264,9 +262,13 @@
         </div>
       </div>
       <!-- Disclaimer -->
-      <div class="row mt-2">
-        <div class="text-center">
-          <strong class="fw-bold">
+
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="row fuel-container d-flex align-items-center justify-content-between">
+          <strong >
             In keeping with the industry standards, short term vehicle rental does not have a margin of
             fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
             the rental is the responsibility of the customer.
@@ -333,10 +335,6 @@
 
           </div>
           <div class="col">
-            <label class="fw-bold">Customer:</label>
-            <p>{{log.firstname}}</p>
-          </div>
-          <div class="col">
             <small>Tap to sign</small>
             <div
             class="border border-dark rounded p-3"
@@ -349,15 +347,21 @@
           <div class="col">
             <p>
               For the customer to agree that the above report is a true record of the
-              received condition and has understood the vehicle handover agreement
-              terms.
+              received condition and has understood <a href="">the vehicle handover agreement
+                terms.</a>
             </p>
           </div>
         </div>
         <div class="row">
-          <div class="col text-center">
-            <label for="staffMember" class="form-label fw-bold">Hirer/Customer:</label>
-            <p>{{log.firstname}}</p>
+          <div class="col">
+
+          </div>
+          <div class="col">
+            <label class="form-label fw-bold">Hirer/Customer:</label>
+            <p>{{log.firstname}} {{log.surname}}</p>
+          </div>
+          <div class="col">
+
           </div>
         </div>
 
@@ -366,7 +370,13 @@
         <div class="card mt-2">
           <div class="card-body text-center">
             <div class="form-check">
-              <input type="checkbox" class="form-check-input" id="acknowledgeTerms" name="acknowledgeTerms"/>
+              <input
+              type="checkbox"
+              class="form-check-input"
+              id="acknowledgeTerms"
+              name="acknowledgeTerms"
+              [(ngModel)]="acknowledgeTerms"
+              />
               <label for="acknowledgeTerms" class="form-check-label">
                 By dispatching, I acknowledge that the customer has signed and agreed to
                 the terms and conditions
@@ -384,7 +394,7 @@
       <button
       type="submit"
       class="btn btn-primary btn-lg px-5 py-2"
-      [disabled]="!statusForm.valid"
+      [disabled]="!acknowledgeTerms"
       >
         Dispatch
     </button>

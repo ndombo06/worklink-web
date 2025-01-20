@@ -697,8 +697,8 @@ button {
   transform: rotate(90deg);
   display: block;
   margin: auto;
-  max-width: 100%;
-  max-height: 100%;
+  /* max-width: 100%;
+  max-height: 100%; */
 }
 
  .image-container {
@@ -706,8 +706,8 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 100%;
+  /* width: 100%;
+  height: 100%; */
 }
 
 .centered-image {
@@ -783,13 +783,22 @@ input[type='range']:disabled::-ms-thumb {
   cursor: not-allowed;
 }
 .page-break {
-  page-break-before: always; /* Ensures a page break before this element in print */
-  height: 0; /* Avoid unnecessary spacing */
+  page-break-before: always; /* Forces the start of a new page */
+  height: 0; /* Avoid unnecessary space */
   margin: 0;
   padding: 0;
+  border: none; /* No visible line */
 }
 
 .disabled {
   pointer-events: none;
   opacity: 0.6;
 }
+
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+
