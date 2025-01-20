@@ -23,6 +23,7 @@ export class VehicleHandOverComponent implements OnInit {
   @Input() log: any = {}; // Initialize with a default value
   @Output() updated = new EventEmitter<boolean>();
   @Input() inventory: any[];
+  @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
 
   currency = environment.currency;
 
@@ -37,17 +38,11 @@ export class VehicleHandOverComponent implements OnInit {
   viewFullDetails: boolean = false;
   mileage: number | null = null;
   today: Date = new Date(); // Add today property
-
-
-  //Signature fields
-
+  vehicleInventories: any[] = []; // Placeholder for fetched inventories
+  acknowledgeTerms: boolean = false;
   savedSignature: string | null = null; // Holds the saved signature (data URL)
   private canvasContext: CanvasRenderingContext2D | null = null;
   private drawing = false;
-
-
-
-  // Bind the form data
   fuelLevelOut: number = 1; // Default value at 1/4
   fuelLevelIn: number = 1; // Default value at 1/4
   mileageOut: number =0;
@@ -75,10 +70,10 @@ export class VehicleHandOverComponent implements OnInit {
   newCommentPosition: { x: number, y: number } | null = null;
   newCommentText: string = '';
   selectedComment: Comment | null = null;
-  sliderValueIn = 0;
+  sliderValueOut = 0;
   submitted = false;
-  acknowledgeTerms: boolean = false;
   isSubmitting: boolean = false;
+  isSliderDisabled = false; // Default state: editable
 
 
 
@@ -96,6 +91,7 @@ export class VehicleHandOverComponent implements OnInit {
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
     private commentService: CommentService,
+
    ) {
     //this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -103,8 +99,22 @@ export class VehicleHandOverComponent implements OnInit {
 
   ngOnInit(): void {
 
-    console.log("Log Data:",this.log.id);
+    if (this.log.status === 'WAITINGAUTH') {
+      this.acknowledgeTerms = true;
+    }
 
+    console.log("Log Data:",this.log.id);
+ // Example condition: Disable the slider if log.status is 'complete'
+ if (this.log && this.log.status === 'WAITINGUTH') {
+  this.isSliderDisabled = true; // Disable the slider
+}
+
+// Initialize sliderValueOut from log.fuelOut if available
+if (this.log && typeof this.log.fuelOut !== 'undefined') {
+  this.sliderValueOut = this.log.fuelOut;
+}
+
+    this.emitHandoverData(); // Emit initial data when the component loads
 
     this.commentService.comments$.subscribe(comments => {
       this.comments = comments;
@@ -113,27 +123,27 @@ export class VehicleHandOverComponent implements OnInit {
     const vehicleId = this.log.id; // Replace with dynamic ID if needed
     this.vehicleService.getVehicleById(vehicleId).subscribe({
       next: (data) => {
-        console.log('Vehicle Data:', data); // Log data for debugging
-
-        if (data.inventory && Array.isArray(data.inventory)) {
-          const uniqueInventory = data.inventory.filter(
-            (item: any, index: number, self: any[]) =>
-              index === self.findIndex((i) => i.name === item.name)
+        // Remove duplicate inventory items by using a Set
+        this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
+        console.log('Mileage Out:', this.mileageOut); // Debug log
+        // Check if vehicleInventories exists in the API response
+        if (data.vehicle?.vehicleInventories) {
+          // Process inventories to include the 'selected' field
+          this.vehicleInventories = data.vehicle.vehicleInventories.map(
+            (inventory) => ({
+              ...inventory,
+              selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
           );
 
-          this.inventory = uniqueInventory.map((item: any) => ({
-            ...item,
-            selected: false, // Initialize as not selected
-          }));
-
-          console.log('Unique Inventory Items:', this.inventory);
-        } else {
-          console.error('No inventory data found for vehicle');
+          // Log the inventories for debugging
+          console.log('Processed Vehicle Inventories:', this.vehicleInventories);
         }
+
       },
-      error: (err) => {
-        console.error('Error fetching vehicle data:', err);
-      },
+      error: (error: any) => {
+        console.error('Error fetching vehicle data:', error);
+      }
     });
 
 
@@ -143,43 +153,54 @@ export class VehicleHandOverComponent implements OnInit {
   }
 
 
-// Handle checkbox changes
-onCheckboxChange(event: any, item: any) {
-  // Update the `selected` property based on the checkbox state
-  item.selected = event.target.checked;
 
-  // Log selected inventory for debugging
-  const selectedItems = this.inventory
-    .filter((inv: any) => inv.selected) // Filter selected items
-    .map((inv: any) => inv.name); // Extract names
+  // Example logic to determine which items are checked (replace with your backend logic)
+  isChecked(itemName: string): boolean {
+    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+    return preCheckedItems.includes(itemName);
+  }
 
-  console.log('Selected Items:', selectedItems);
-}
+  emitHandoverData(): void {
+    if (this.log.vehicle?.vehicleInventories) {
+      this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
+        (inventory) => ({
+          ...inventory,
+          selected: this.isChecked(inventory.name), // Logic to determine checked status
+        })
+      );
 
-getData() {
-  return {
-    mileageOut: this.log?.mileageOut,
-    fuelLevelOut: this.log?.fuelLevelOut,
-  };
-}
+      const data = {
+        fuelLevelOut: this.log.fuelOut,
+        mileageOut: this.log.mileageOut,
+        inventory: this.vehicleInventories,
+        signature: this.savedSignature, // Include the savedSignature
 
-  // Handle form submission
+      };
+      this.handoverData.emit(data);
+      // // Log the inventories for debugging
+    }
+
+  }
+
   handleSubmit(form: NgForm) {
+
+    if (form.valid) {
+      this.emitHandoverData(); // Emit updated data on form submission
+    }
+
+     // Check if acknowledgment terms are checked
+  if (!this.acknowledgeTerms) {
+    this.toast.error('You must acknowledge the terms and conditions before dispatching.');
+    return;
+  }
+
     if (!form.valid) {
       this.toast.error('Please complete all required fields.');
       return;
     }
 
-    // Transform selected inventory items into a comma-separated string
-  const checkoutItems = this.inventory
-  .filter((item: any) => item.selected) // Only include selected items
-  .map((item: any) => item.name) // Extract names
-  .join(', '); // Convert to comma-separated string
-
-
     const formData = {
-      checkoutItems: checkoutItems, // E.g., "Fire Extinguisher, Baby Seater"
-      damageImage: 'urlofimage', // Replace with actual image logic
+      // damageImage: 'urlofimage', // Replace with actual image logic
       fuelOut: this.fuelLevelOut,
       id: 11, // Replace with dynamic ID if needed
       mileageOut: this.mileageOut
@@ -213,16 +234,59 @@ getData() {
   }
 
 // Submit for "AVAILABLE" status
-private submitHandover(formData: any) {
+// private submitHandover(formData: any) {
+//   const data = {
+//     checkoutItems: formData.checkoutItems,
+//     // damageItems: formData.damageItems,
+//     damageImage: this.damageImage,
+//     fuelOut: this.getFractionDisplay(),
+//     id: this.log?.id,
+//     mileageOut: formData.mileageOut,
+//   };
+
+//   this.bookingService.handoverVehicle(data).subscribe(
+//     (response) => {
+//       console.log('Vehicle returned:', response);
+//       this.toast.success('Vehicle marked as dispatched!');
+//       this.updated.emit(true);
+//       this.refresh();
+//     },
+//     (error) => {
+//       console.log('Failed to mark:', error);
+//       this.toast.error('Failed to mark vehicle as dispatched.');
+//     }
+//   );
+
+//   this.closeModal();
+// }
+
+submitHandover(formData: any) {
+
+
+  // if (!this.damageImage) {
+  //   this.toast.error('Damage image is required.');
+  //   return;
+  // }
+
+  if (!this.getFractionDisplay()) {
+    this.toast.error('Fuel out level is required.');
+    return;
+  }
+
+  if (!formData.mileageOut || formData.mileageOut <= 0) {
+    this.toast.error('Mileage out is required and must be greater than 0.');
+    return;
+  }
+
+  // If validation passes, prepare the payload
   const data = {
-    checkoutItems: formData.checkoutItems,
-    // damageItems: formData.damageItems,
-    damageImage: this.damageImage,
+    // damageImage: this.damageImage,
     fuelOut: this.getFractionDisplay(),
     id: this.log?.id,
     mileageOut: formData.mileageOut,
   };
 
+  // Call the API to hand over the vehicle
   this.bookingService.handoverVehicle(data).subscribe(
     (response) => {
       console.log('Vehicle returned:', response);
@@ -236,9 +300,10 @@ private submitHandover(formData: any) {
     }
   );
 
+  // Close the modal
   this.closeModal();
-  this.refresh();
 }
+
 
 private submitReturn(formData: any){
   const payload = {
@@ -262,9 +327,10 @@ private submitReturn(formData: any){
   );
 
   this.closeModal();
-  this.refresh();
 
 }
+
+
 
 
 // Submit for "COMPLETE" status
@@ -527,6 +593,7 @@ clearSignature() {
 saveSignature(modal: any) {
   const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
   this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
+  console.log(this.savedSignature),
   modal.close(); // Close the modal
 }
 
@@ -569,13 +636,13 @@ deleteComment(id: number) {
   this.commentService.deleteComment(id);
 }
 
-updateSliderValueIn(event: Event) {
-  this.sliderValueIn = parseInt((event.target as HTMLInputElement).value);
+updateSliderValueOut(event: Event) {
+  this.sliderValueOut = parseInt((event.target as HTMLInputElement).value);
   this.submitted = false;
 }
 
 getFractionDisplay(): number {
-  switch(this.sliderValueIn) {
+  switch(this.sliderValueOut) {
     case 0:
       return 0;
     case 1:
