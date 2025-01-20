@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR, FormBuilder, FormGroup} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
@@ -98,12 +98,17 @@ export class VehicleReturnComponent implements OnInit {
    isSliderDisabled = false; // Default state: editable
 
    vehicleInventories: any[] = []; // Placeholder for fetched inventories
+vehicleProvider: any;
+form: FormGroup;
+isEditable: boolean = true;
+acknowledgeTerms: boolean = false;
+
 
 
 
 
   constructor(
-
+    private fb: FormBuilder,
     private storageService: StorageService,
     private transportService: TransportService,
     private toast: ToastrService,
@@ -171,9 +176,25 @@ export class VehicleReturnComponent implements OnInit {
         console.error('Error fetching vehicle data:', error);
       }
     });
+       // Initialize the form
+       this.form = this.fb.group({
+        vehicleProvider: [''] // Initial value for the input
+      });
 
 
   }
+
+  toggleEditVehicleProvider() {
+    if (this.isEditable) {
+      // Save data (you can add your save logic here)
+      const providerName = this.form.get('vehicleProvider')?.value;
+      console.log('Saved Name:', providerName);
+    }
+    // Toggle the isEditable state
+    this.isEditable = !this.isEditable;
+  }
+
+
 
 
   handleHandoverData(data: any): void {
@@ -282,7 +303,7 @@ removeRow(index: number): void {
     switch (this.log?.status) {
       // case 'BOOKED':
       //   this.submitHandover(formData);
-      //   break;
+      //   break;s
 
       case 'WAITINGAUTH':
         this.submitReturn(returnData);
@@ -357,6 +378,11 @@ removeRow(index: number): void {
 // }
 
 private submitReturn(returnData:any){
+  if (!this.acknowledgeTerms) {
+    this.toast.error('You must acknowledge the terms and conditions before dispatching.');
+    return;
+  }
+
   const payload = {
     fuelIn: this.getFractionDisplay(),
     id: this.log.id,
@@ -368,7 +394,7 @@ private submitReturn(returnData:any){
   this.bookingService.returnVehicle(payload).subscribe(
     (response) => {
       console.log('Booking Completed:', response);
-      this.toast.success('Booking dispatched successfully!');
+      this.toast.success('Booking Returned successfully!');
     },
     (error) => {
       console.error('Error completing booking:', error);
@@ -379,6 +405,11 @@ private submitReturn(returnData:any){
   this.closeModal();
   this.refresh();
 
+}
+
+
+toggleEdit(comment: any) {
+  comment.editable = !comment.editable; // Toggle editable state
 }
 
     // Method for downloading the form as PDF
