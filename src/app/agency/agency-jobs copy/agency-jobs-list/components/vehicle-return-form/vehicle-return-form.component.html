@@ -10,7 +10,7 @@
 <br>
 <div class="page-break"></div>
 
-<form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)">
+<form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'COMPLETE'">
 
   <div id="formContent" class="container mt-4">
     <div class="row align-items-center justify-content-between">
@@ -20,7 +20,7 @@
       </div>
 
       <!-- Right Section: Icons and Logo -->
-      <div *ngIf="log.status === 'WAITINGAUTH'"  class="col-7 d-flex justify-content-end align-items-center">
+      <div class="col-7 d-flex justify-content-end align-items-center">
         <!-- Restriction Icons -->
           <div class="col">
             <div class="d-flex align-items-center ">
@@ -132,8 +132,6 @@
                   type="checkbox"
                   class="form-check-input"
                   [id]="'inventory' + item.id"
-                  [checked]="item.selected"
-                  disabled
                 />
                 <label class="form-check-label" [for]="'inventory' + item.id">
                   {{ item.name }}
@@ -143,52 +141,17 @@
           </div>
         </div>
       </div>
-
-      <div class="card bg-light p-3 mb-3">
-        <div class="row">
-          <!-- Side Heading -->
-          <div class="col-md-2 text-end pe-3 border-end">
-            <h6 class="text-muted text-uppercase">Check out items</h6>
-          </div>
-
-          <!-- Dynamic Inventory List -->
-          <div class="col-md-10">
-            <div class="d-flex flex-column">
-              <div
-                *ngFor="let item of vehicleInventories"
-                class="form-check"
-              >
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  [id]="'inventory' + item.id"
-                  [checked]="item.selected"
-                  disabled
-                />
-                <label
-                  class="form-check-label"
-                  [for]="'inventory' + item.id"
-                >
-                  {{ item.name }}
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
     </div>
     <div class="row">
-      <div class="col-4">
+      <div class="col-6">
         <div class="fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
-          <div class="fuel-label text-muted">
+          <div class=" col fuel-label text-muted">
             <span>Fuel level Out</span>
           </div>
 
           <!-- Middle Section: Slider -->
-          <div class="col-6 slider-container text-center">
+          <div class="col slider-container text-center">
             <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
               <input
@@ -221,7 +184,7 @@
         </div>
       </div>
 
-      <div class="col-4">
+      <div class="col-6">
         <div class="fuel-container d-flex align-items-center justify-content-between">
           <!-- Left Section: Fuel Level Label -->
           <div class="fuel-label text-muted">
@@ -259,11 +222,17 @@
           </div>
         </div>
       </div>
-
-      <div class="col-4">
-        <div class="fuel-type text-end">
-          <span>Fuel Type</span> <strong class="fuel-value">Petrol</strong>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="fuel-container d-flex align-items-center justify-content-between">
+          <div class="col">
+            <div class="fuel-type text-end">
+              <span>Fuel Type:  </span> <strong class="fuel-value">{{log.vehicle.fuelType}}</strong>
+            </div>
+          </div>
         </div>
+
       </div>
 
     </div>
@@ -271,39 +240,28 @@
     <br>
     <br>
 
-    <div class="">
+    <div class="row">
       <!-- Mileage Input Section -->
-      <div class="row">
-        <div class="col-md-3">
-          <label for="mileageOut" class="form-label fw-light text-muted">Mileage out</label>
-          <input
-          name="mileageOut"
-          type="number"
-          [(ngModel)]="mileageOut"
-          class="form-control disabled-field"
-          placeholder={{mileageOut}}
-          disabled
-          />
-        </div>
-        <div class="col-6"></div>
-        <div class="col-md-3" *ngIf="log.status === 'WAITINGAUTH'" >
-          <label for="mileageOut" class="form-label fw-light text-muted">Return MileAge:</label>
-          <input
-          name="mileageIn"
-          type="number"
-          [(ngModel)]="mileageIn"
-          class="form-control"
-          placeholder="Enter mileage"
-          />
+      <div class="col">
+        <div class="row fuel-container d-flex align-items-center justify-content-between">
+          <div class="col-3">
+            <label for="mileageOut" class="form-label fw-light text-muted">Mileage In</label>
+            <input
+            name="mileageIn"
+            type="number"
+            [(ngModel)]="mileageOut"
+            class="form-control"
+            placeholder="Enter mileage"
+            />
+          </div>
+          <div class="col d-flex align-items-center">
+            <span class="text-muted ms-2">
+              &#9432; The hirer is responsible for all fuel used once leaving our branch
+            </span>
+          </div>
         </div>
       </div>
       <br>
-
-      <div class="col-md-9 d-flex align-items-center">
-        <span class="text-muted ms-2">
-          &#9432; The hirer is responsible for all fuel used once leaving our branch
-        </span>
-      </div>
 
       <br>
 
@@ -314,7 +272,7 @@
             <div class="image-container text-center position relative" (click)="handleImageClick($event)">
               <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
                    class="img-fluid"
-                   class=" img-fluid centered-image rotated-image ">
+                   class="img-fluid centered-image rotated-image ">
 
               <!-- Comment Markers -->
               <div *ngFor="let comment of comments"
@@ -351,16 +309,19 @@
         </div>
       </div>
  <!-- Disclaimer -->
-      <div class="row mt-2">
-        <div class="text-center">
-          <strong class="fw-bold">
-            In keeping with the industry standards, short term vehicle rental does not have a margin of
-            fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
-            the rental is the responsibility of the customer.
-          </strong>
+        <div class="row">
+          <div class="col">
+            <div class="row fuel-container d-flex align-items-center justify-content-between">
+              <div class="col">
+                <strong >
+                  In keeping with the industry standards, short term vehicle rental does not have a margin of
+                  fair wear and tear for damage. Therefore, any change to the condition of the vehicle during
+                  the rental is the responsibility of the customer.
+                </strong>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-
       </div>
 
       <!-- Vehicle Diagram Section -->
@@ -378,20 +339,58 @@
               <strong>Damage Information</strong>
             </div>
           </div>
-          <div class="comment-list">
-            <div *ngFor="let comment of comments; let i = index"
-                 class="card comment-card p-2 mb-2">
-              <div class="d-flex justify-content-between">
-                <strong>Comment #{{i + 1}}</strong>
-                <button class="btn btn-danger btn-sm"
-                        (click)="deleteComment(comment.id)">
-                  ×
-                </button>
+          <div class="row">
+            <div class="col">
+              <h5 for="area"># Area</h5>
+
+            </div>
+            <div class="col comment-list">
+              <h5 for="comments">Comments</h5>
+              <div *ngFor="let comment of comments; let i = index"
+                   class="card comment-card p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                  <strong>Comment #{{i + 1}}</strong>
+                  <button class="btn btn-danger btn-sm"
+                          (click)="deleteComment(comment.id)">
+                    ×
+                  </button>
+                </div>
+                <p class="mb-1">{{comment.text}}</p>
+                <small class="text-muted">
+                  {{comment.timestamp | date:'short'}}
+                </small>
               </div>
-              <p class="mb-1">{{comment.text}}</p>
-              <small class="text-muted">
-                {{comment.timestamp | date:'short'}}
-              </small>
+            </div>
+
+            <!-- <div class="col">
+              <h5  for="charge">Charge</h5>
+            </div> -->
+
+              <!-- Charge Column -->
+            <div class="col">
+              <h5>Charge</h5>
+              <!-- Display the charge field only if there are comments -->
+              <div *ngIf="comments.length > 0">
+                <div *ngFor="let comment of comments; let i = index" class="mb-2">
+                  <label for="charge-{{ i }}" class="form-label">Charge for Comment #{{ i + 1 }}</label>
+                  <div class="d-flex align-items-center">
+                    <input
+                      type="number"
+                      class="form-control me-2"
+                      id="charge-{{ i }}"
+                      [(ngModel)]="comment.charge"
+                      [readonly]="!comment.editable"
+                      placeholder="Enter charge"
+                    />
+                    <button
+                    type="button"
+                      class="btn btn-sm btn-primary"
+                      (click)="toggleEdit(comment)"
+                      [innerText]="comment.editable ? 'Save' : 'Edit'"
+                    ></button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -407,10 +406,6 @@
           <div class="col">
             <label class="fw-bold">Date:</label>
             <p> {{today | date}}</p>
-          </div>
-          <div class="col">
-            <label class="fw-bold">Customer:</label>
-            <p>{{log.firstname}}</p>
           </div>
           <div class="col">
             <small>Tap to sign</small>
@@ -431,9 +426,32 @@
           </div>
         </div>
         <div class="row">
-          <div class="col text-center">
-            <label for="staffMember" class="form-label fw-bold">Staff Member:{{log.firstname}}</label>
+          <div class="col"></div>
+          <div class="col ">
+            <!-- <label for="staffMember" class="form-label fw-bold">Staff Member:{{log.firstname}}</label> -->
+            <div [formGroup]= "form" class="form-group">
+              <label for="vehicleProvider">Vehicle Provider Name</label>
+              <div class="d-flex align-items-center">
+                <input
+                  type="text"
+                  id="vehicleProvider"
+                  maxlength="255"
+                  formControlName="vehicleProvider"
+                  placeholder="Enter your name"
+                  class="form-control me-2"
+                  [readonly]="!isEditable"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  (click)="toggleEditVehicleProvider()"
+                  [innerText]="isEditable ? 'Save' : 'Edit'"
+                ></button>
+              </div>
+            </div>
+
           </div>
+          <div class="col"></div>
         </div>
 
 
@@ -442,10 +460,16 @@
         <div class="card mt-2">
           <div class="card-body text-center">
             <div class="form-check">
-              <input type="checkbox" class="form-check-input" id="acknowledgeTerms" name="acknowledgeTerms"/>
+              <input
+              type="checkbox"
+              class="form-check-input"
+              id="acknowledgeTerms"
+              name="acknowledgeTerms"
+              [(ngModel)]="acknowledgeTerms"
+
+              />
               <label for="acknowledgeTerms" class="form-check-label">
-                By dispatching, I acknowledge that the customer has signed and agreed to
-                the terms and conditions
+                I acknowledge and accept the condition the vehicle has been returned in
               </label>
           </div>
         </div>
@@ -473,34 +497,6 @@
     </button>
     </div>
 
-   <div class="row">
-    <div class="col">
-    </div>
-    <div class="row">
-      <div class="col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
-        <button
-        type="button"
-        class="btn btn-primary"
-        *ngIf="log?.status === 'COMPLETE'"
-        (click)="downloadPDF()"
-        >
-        Download Pdf
-      </button>
-      </div>
-
-      <div class=" col text-center mb-2" *ngIf="log.status === 'COMPLETE'">
-        <button
-        type="button"
-        class="btn btn-primary"
-        (click)="printReport()"
-        >
-        Print Report
-      </button>
-      </div>
-    </div>
-
-
-   </div>
 
     <!-- <div class="text-center mt-4">
       <button type="submit" class="btn btn-primary">Submit Form</button>
@@ -797,7 +793,7 @@
 
 
 <ng-template #signatureModal let-modal>
-  <div class="modal-header">
+  <div  class="modal-body">
     <h5 class="modal-title">Customer Signature</h5>
     <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
   </div>
@@ -805,10 +801,10 @@
     <div class="border p-2" style="height: 200px;">
       <canvas id="signatureCanvas" width="500" height="200" style="border:1px solid #000;"></canvas>
     </div>
-  </div>
-  <div class="modal-footer">
-    <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
-    <button class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
+    <div class="modal-footer">
+      <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
+      <button class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
+    </div>
   </div>
 </ng-template>
 
