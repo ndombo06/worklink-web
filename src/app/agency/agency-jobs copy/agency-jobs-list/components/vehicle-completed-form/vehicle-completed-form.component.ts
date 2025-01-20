@@ -46,16 +46,8 @@ export class VehicleCompletedComponent implements OnInit {
     ) {}
 
     ngOnInit(): void {
-        // if (changes['transportStatus']) {
-        //   this.fetchBookings();
-        // }
         console.log("Log Data:",this.log);
-        console.log(this.transportStatus);
-        this.vehicles = [];
-        this.getVehicleBookingStatus();
-
-
-
+        console.log("Booking Status:", this.log.status)
        }
 
        downloadPDF() {
@@ -87,23 +79,6 @@ export class VehicleCompletedComponent implements OnInit {
 
              this.closeModal();
            }
-
-
-       getVehicleBookingStatus(){
-        this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
-          data => {
-            this.totalItems = data.totalElements;
-            this.first = data.first;
-            this.last = data.last;
-            if(this.page * this.pageSize > data.totalElements)
-              this.showin = data.totalElements;
-            else
-              this.showin = this.page * this.pageSize;
-            this.vehicles = data.content;
-            console.log(this.vehicles);
-          }
-        );
-      }
       closeModal() {
         this.modalService.dismissAll(); // This closes the modal
       }
