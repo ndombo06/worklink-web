@@ -96,6 +96,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     })
     this.transportService.updateVehicle(this.form.value).subscribe(
       data => { this.toast.success("Info updated");
+        this.disableForm();
             this.tabindexO.emit(this.tabindex);
             this.formO.emit(this.form);
       }
