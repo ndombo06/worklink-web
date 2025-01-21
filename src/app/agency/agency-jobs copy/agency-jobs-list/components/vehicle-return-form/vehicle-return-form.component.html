@@ -1,58 +1,43 @@
-<vehicle-handover-modal
-[log]="log"
-[inventory]="vehicleInventories"
-(handoverData)="handleHandoverData($event)"
-
->
-</vehicle-handover-modal>
-
-<br>
-<br>
-<div class="page-break"></div>
-
 <form #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'COMPLETE'">
 
   <div id="formContent" class="container mt-4">
     <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
       <div class="col-5">
-        <h4 class="fw-bold">Vehicle Condition Report Form - IN</h4>
+        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+
       </div>
 
-      <!-- Right Section: Icons and Logo -->
-      <div class="col-7 d-flex justify-content-end align-items-center">
-        <!-- Restriction Icons -->
-          <div class="col">
-            <div class="d-flex align-items-center ">
-              <p class="mb-0 ms-2">No smoking in car</p>
-              <img
-                src="../../../../../../assets/images/Group 797.png"
-                alt="No Smoking"
-                class="img-fluid restriction-icon"
-              />
-            </div>
-          </div>
-          <div class="col">
-            <div class="d-flex align-items-center">
-              <img
-                src="../../../../../../assets/images/Vector.png"
-                alt="KarLink Logo"
-                class="img-fluid logo"
-              />
-            </div>
+      <div class="col-2">
+        <div class="d-flex mx-auto align-items-center">
+          <img
+            src="../../../../../../assets/images/Vector.png"
+            alt="KarLink Logo"
+            class="img-fluid logo"
+          />
+        </div>
+      </div>
+      <div class="col">
+        <div class="d-flex align-items-center mr-4 ">
+          <img
+            src="../../../../../../assets/images/Group 797.png"
+            alt="No Smoking"
+            class="img-fluid restriction-icon"
+          />
+        </div>
+        <p class="mb-0 ms-2">No smoking in car</p>
+      </div>
 
-          </div>
-          <div class="col">
-            <div class="d-flex align-items-center mx-3">
-              <p class="mb-0 ms-2">No animals in car</p>
-              <img
-              src="../../../../../../assets/images/Group 795.png"
-              alt="No Animals"
-              class="img-fluid restriction-icon"
-            />
-            </div>
-          </div>
-         </div>
+      <div class="col">
+        <div class="d-flex align-items-center">
+          <img
+          src="../../../../../../assets/images/Group 795.png"
+          alt="No Animals"
+          class="img-fluid restriction-icon"
+        />
+        </div>
+        <p class="mb-0 ms-2">No animals in car</p>
+      </div>
     </div>
     <hr/>
 
@@ -64,16 +49,17 @@
           <div class="col-md-4">
             <h6 class="text-core-blue mb-3">Booking Details</h6>
             <p class="mb-1">
-              <strong>Booking ID:</strong>
-              <span class="fw-bold">{{ log.id }}</span>
+              <strong>Booking ID: </strong>
+
+              <span class="fw-bold">{{ log.id}}</span>
             </p>
             <p class="mb-1">
-              <strong>Booking Start Date:</strong>
-              <span class="fw-bold">{{ log.start }}</span>
+              <strong>Booking Start Date:  </strong>
+              <span class="fw-bold">{{ log.start | date }}</span>
             </p>
             <p class="mb-1">
-              <strong>Booking End Date:</strong>
-              <span class="fw-bold">{{ log.end }}</span>
+              <strong>Booking End Date:  </strong>
+              <span class="fw-bold">{{ log.end | date}}</span>
             </p>
           </div>
 
@@ -81,19 +67,16 @@
           <div class="col-md-4">
             <h6 class="text-core-blue mb-3">Hirer Details</h6>
             <p class="mb-1">
-              <strong>Name:</strong>
-              <span class="fw-bold">{{ log.firstname }}</span>
+              <strong>Name:  </strong>
+              <span class="fw-bold">{{log.firstname}} {{log.surname}}</span>
+
             </p>
             <p class="mb-1">
-              <strong>Surname:</strong>
-              <span class="fw-bold">{{ log.surname }}</span>
-            </p>
-            <p class="mb-1">
-              <strong>Email:</strong>
+              <strong>Email:  </strong>
               <span class="fw-bold">{{ log.email }}</span>
             </p>
             <p class="mb-1">
-              <strong>Contact Number:</strong>
+              <strong>Contact Number:  </strong>
               <span class="fw-bold">{{ log.phone }}</span>
             </p>
           </div>
@@ -102,23 +85,28 @@
           <div class="col-md-4">
             <h6 class="text-core-blue mb-3">Vehicle Details</h6>
             <p class="mb-1">
-              <strong>Vehicle Type:</strong>
+              <strong>Vehicle Make:  </strong>
+              <span class="fw-bold">{{ log.vehicle?.model }}</span>
+            </p>
+            <p class="mb-1">
+              <strong>Vehicle Type:  </strong>
               <span class="fw-bold">{{ log.vehicle?.type }}</span>
             </p>
             <p class="mb-1">
-              <strong>Reg Number:</strong>
+              <strong>Reg Number:  </strong>
               <span class="fw-bold">{{ log.vehicle?.regno }}</span>
             </p>
           </div>
         </div>
       </div>
 
+
       <!-- Check Out Items Card -->
       <div class="card bg-light p-3 mb-3">
         <div class="row">
           <!-- Side Heading -->
           <div class="col-md-2 text-end pe-3 border-end">
-            <h6 class="text-muted text-uppercase">Check out items</h6>
+            <h6 class="text-muted">Check out items</h6>
           </div>
 
           <!-- Inventory Items -->
@@ -132,6 +120,8 @@
                   type="checkbox"
                   class="form-check-input"
                   [id]="'inventory' + item.id"
+                  checked
+                  disabled
                 />
                 <label class="form-check-label" [for]="'inventory' + item.id">
                   {{ item.name }}
@@ -141,7 +131,9 @@
           </div>
         </div>
       </div>
+
     </div>
+
     <div class="row">
       <div class="col-6">
         <div class="fuel-container d-flex align-items-center justify-content-between">
@@ -245,19 +237,30 @@
       <div class="col">
         <div class="row fuel-container d-flex align-items-center justify-content-between">
           <div class="col-3">
-            <label for="mileageOut" class="form-label fw-light text-muted">Mileage In</label>
+            <label for="mileageOut" class="form-label fw-light text-muted">Mileage Out</label>
             <input
             name="mileageIn"
             type="number"
             [(ngModel)]="mileageOut"
             class="form-control"
             placeholder="Enter mileage"
+            disabled
             />
           </div>
           <div class="col d-flex align-items-center">
             <span class="text-muted ms-2">
               &#9432; The hirer is responsible for all fuel used once leaving our branch
             </span>
+          </div>
+          <div class="col-3">
+            <label for="mileageIn" class="form-label fw-light text-muted">Mileage In</label>
+            <input
+            name="mileageIn"
+            type="number"
+            [(ngModel)]="mileageIn"
+            class="form-control"
+            placeholder="Enter mileage"
+            />
           </div>
         </div>
       </div>
@@ -266,46 +269,40 @@
       <br>
 
       <!-- hjkk -->
-      <div class="container mt-4">
-        <div class="row mt-4 justify-content center">
-          <div class="col-md-12 d-flex justify-content-center align-items-center">
-            <div class="image-container text-center position relative" (click)="handleImageClick($event)">
-              <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
-                   class="img-fluid"
-                   class="img-fluid centered-image rotated-image ">
+      <div class="image-container text-center position relative" (click)="handleImageClick($event)">
+        <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
+             class="img-fluid"
+             class="img-fluid centered-image rotated-image ">
 
-              <!-- Comment Markers -->
-              <div *ngFor="let comment of comments"
-                   class="comment-marker"
-                   [style.left.px]="comment.x"
-                   [style.top.px]="comment.y"
-                   (click)="selectComment(comment, $event)">
-                {{comments.indexOf(comment) + 1}}
-              </div>
+        <!-- Comment Markers -->
+        <div *ngFor="let comment of comments"
+             class="comment-marker"
+             [style.left.px]="comment.x"
+             [style.top.px]="comment.y"
+             (click)="selectComment(comment, $event)">
+          {{comments.indexOf(comment) + 1}}
+        </div>
 
-              <!-- New Comment Input -->
-              <div *ngIf="newCommentPosition"
-                   class="comment-input"
-                   [style.left.px]="newCommentPosition.x + 20"
-                   [style.top.px]="newCommentPosition.y">
-                <div class="form-group">
-                  <textarea [(ngModel)]="newCommentText"
-                          name="newCommentText"
-                           class="form-control"
-                           placeholder="Add your comment..."
-                           rows="3"></textarea>
-                </div>
-                <button type="button" (click)="addComment()"
-                        class="btn btn-primary btn-sm mr-2">
-                  Add Comment
-                </button>
-                <button (click)="cancelNewComment()"
-                        class="btn btn-secondary btn-sm">
-                  Cancel
-                </button>
-              </div>
-            </div>
+        <!-- New Comment Input -->
+        <div *ngIf="newCommentPosition"
+             class="comment-input"
+             [style.left.px]="newCommentPosition.x + 20"
+             [style.top.px]="newCommentPosition.y">
+          <div class="form-group">
+            <textarea [(ngModel)]="newCommentText"
+                    name="newCommentText"
+                     class="form-control"
+                     placeholder="Add your comment..."
+                     rows="3"></textarea>
           </div>
+          <button type="button" (click)="addComment()"
+                  class="btn btn-primary btn-sm mr-2">
+            Add Comment
+          </button>
+          <button (click)="cancelNewComment()"
+                  class="btn btn-secondary btn-sm">
+            Cancel
+          </button>
         </div>
       </div>
  <!-- Disclaimer -->
@@ -323,29 +320,52 @@
           </div>
         </div>
       </div>
-
-      <!-- Vehicle Diagram Section -->
-
     </div>
 
     <div class="container mt-4">
-      <!-- Vehicle Handover Agreement Section -->
       <div class="row">
-
-
         <div class="col-12">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
-              <strong>Damage Information</strong>
+              <strong>Recorded Damage Information</strong>
+            </div>
+          </div>
+          <div class="comment-list">
+            <div *ngFor="let comment of comments; let i = index"
+                 class="card comment-card p-2 mb-2">
+              <div class="d-flex justify-content-between">
+                <strong>Comment #{{i + 1}}</strong>
+                <button class="btn btn-danger btn-sm"
+                        (click)="deleteComment(comment.id)">
+                  ×
+                </button>
+              </div>
+              <p class="mb-1">{{comment.text}}</p>
+              <small class="text-muted">
+                {{comment.timestamp | date:'short'}}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br>
+      <br>
+      <br>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>New Damage Information(if applicable)</strong>
             </div>
           </div>
           <div class="row">
             <div class="col">
-              <h5 for="area"># Area</h5>
+              <h6 for="area"># Area</h6>
 
             </div>
             <div class="col comment-list">
-              <h5 for="comments">Comments</h5>
+              <h6 for="comments">Comments</h6>
               <div *ngFor="let comment of comments; let i = index"
                    class="card comment-card p-2 mb-2">
                 <div class="d-flex justify-content-between">
@@ -368,7 +388,7 @@
 
               <!-- Charge Column -->
             <div class="col">
-              <h5>Charge</h5>
+              <h6>Charge</h6>
               <!-- Display the charge field only if there are comments -->
               <div *ngIf="comments.length > 0">
                 <div *ngFor="let comment of comments; let i = index" class="mb-2">
@@ -397,32 +417,69 @@
 
       </div>
 
-<br>
-<br>
+      <br>
+      <br>
 
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
         <div class="row">
-          <div class="col">
-            <label class="fw-bold">Date:</label>
-            <p> {{today | date}}</p>
+          <div class="col-5">
+            <div class="row">
+              <div class="col">
+                <label class="fw-bold">Date:</label>
+                <p> {{today | date}}</p>
+              </div>
+              <div class="col">
+                  <small>Tap to sign</small>
+                    <div
+                      class="border border-dark rounded p-3"
+                      style="cursor: pointer; height: 100px;"
+                      (click)="openSignatureModal(signatureModal)"
+                      >
+                      <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
+                    </div>
+              </div>
+            </div>
           </div>
-          <div class="col">
-            <small>Tap to sign</small>
-            <div
-            class="border border-dark rounded p-3"
-            style="cursor: pointer; height: 100px;"
-            (click)="openSignatureModal(signatureModal)"
-            >
-            <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
+
+          <div>
+            <svg width="2" height="250">
+              <line x1="0" y1="0" x2="0" y2="250" style="stroke:black;stroke-width:2" />
+            </svg>
           </div>
+
+          <div class="col-5">
+            <div class="row">
+              <div class="col">
+                <label class="fw-bold">Date:</label>
+                <p> {{today | date}}</p>
+              </div>
+              <div class="col">
+                <small>Tap to sign</small>
+                <div
+                class="border border-dark rounded p-3"
+                style="cursor: pointer; height: 100px;"
+                (click)="openSignatureModal(signatureModal)"
+                >
+                <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
+               </div>
+            </div>
           </div>
+        </div>
+
+      </div>
+
+        <div class="row">
           <div class="col">
-            <p>
-              For the customer to agree that the above report is a true record of the
-              received condition and has understood the vehicle handover agreement
-              terms.
-            </p>
+            <div class="row  fuel-container d-flex align-items-center justify-content-betwee">
+              <div class="col">
+                <p>
+                  For the customer to agree that the above report is a true record of the
+                  received condition and has understood the vehicle handover agreement
+                  terms.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
         <div class="row">
