@@ -1,4 +1,4 @@
-<form  let [formGroup]="form" (ngSubmit)="updateVehicle()">
+<form let [formGroup]="form" (ngSubmit)="updateVehicle()">
   <div class="d-flex">
     <h5>Vehicle Details</h5>
     <button
@@ -51,17 +51,11 @@
         <label>Vehicle Type</label>
         <select class="form-control" formControlName="type" placeholder="">
           <option value="" disabled>Vehicle Type</option>
-          <option value="ALL">ALL</option>
-
           <option value="SUV">SUV</option>
-
+          <option value="PICKUP">PICK-UP/BAKKIE</option>
           <option value="HATCHBACK">HATCHBACK</option>
-
           <option value="MPV">MPV</option>
-
-          <option value="PICKUP/BAKKIE">PICKUP/BAKKIE</option>
-
-          <option value="SPECIAL/LUXURY">SPECIAL/LUXURY</option>
+          <option value="SPECIAL">SPECIAL/LUXURY</option>
         </select>
       </div>
     </div>
@@ -96,7 +90,6 @@
           formControlName="fuelType"
           placeholder="fuel Type"
           class="form-control"
-
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
@@ -107,7 +100,6 @@
           maxlength="255"
           placeholder="Air Conditioning"
           class="form-control"
-
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">

@@ -6,7 +6,6 @@ import {
   forwardRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { selectedSeats } from './seats-selector';
 
 @Component({
   selector: 'app-seats-selector',
@@ -22,7 +21,7 @@ import { selectedSeats } from './seats-selector';
   ],
 })
 export class SeatSelectorComponent implements ControlValueAccessor {
-  seats: string[] = selectedSeats; // Replace vehicleMakes with selectedSeats
+  seats: string[] = Array.from({ length: 35 }, (_, i) => (i + 1).toString()); // Replace vehicleMakes with selectedSeats
   filteredSeats: string[] = this.seats;
   searchText: string = '';
   @Input() label?: string;
@@ -58,7 +57,8 @@ export class SeatSelectorComponent implements ControlValueAccessor {
     }, 200);
   }
 
-  selectSeat(seat: string) { // Replace selectMake with selectSeat
+  selectSeat(seat: string) {
+    // Replace selectMake with selectSeat
     this.selectedSeat = seat;
     this.seatSelected.emit(seat); // Replace makeSelected.emit with seatSelected.emit
     this.onChange(seat);
