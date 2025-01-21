@@ -7,7 +7,6 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class VehicleService {
-  private baseUrl = 'http://94.72.116.223:8380/api/v1/vehicle';
 
   base_url: string = environment.API_url + '/worklink-api/api/v1';
 
