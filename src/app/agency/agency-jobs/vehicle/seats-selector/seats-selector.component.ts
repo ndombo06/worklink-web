@@ -26,9 +26,9 @@ export class SeatSelectorComponent implements ControlValueAccessor {
   searchText: string = '';
   @Input() label?: string;
   @Input() cssClass?: string;
-  @Input() selectedSeat: string = ''; // Replace selectedMake with selectedSeat
+  @Input() selectedSeat: string = '';
   @Input() disabled = false;
-  @Output() seatSelected = new EventEmitter<string>(); // Replace makeSelected with seatSelected
+  @Output() seatSelected = new EventEmitter<string>();
   isSearching: boolean = false;
 
   onChange: any = () => {};
@@ -39,7 +39,7 @@ export class SeatSelectorComponent implements ControlValueAccessor {
   }
 
   writeValue(value: string): void {
-    this.selectedSeat = value; // Update for selectedSeat
+    this.selectedSeat = value;
   }
 
   registerOnChange(fn: any): void {
@@ -58,9 +58,8 @@ export class SeatSelectorComponent implements ControlValueAccessor {
   }
 
   selectSeat(seat: string) {
-    // Replace selectMake with selectSeat
     this.selectedSeat = seat;
-    this.seatSelected.emit(seat); // Replace makeSelected.emit with seatSelected.emit
+    this.seatSelected.emit(seat);
     this.onChange(seat);
     this.onTouch();
     this.searchText = '';
@@ -82,7 +81,7 @@ export class SeatSelectorComponent implements ControlValueAccessor {
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(
-            'input[placeholder="Search seat..."]'
+            'input[placeholder="Search number of seats..."]'
           )
           ?.focus();
       });
