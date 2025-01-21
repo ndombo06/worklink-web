@@ -557,13 +557,9 @@ textarea.form-control {
   justify-content: center;
   align-items: center;
   margin: 20px 0;
+  height: 742px;
+  position: relative;
 }
-/*
-.rotated-image {
-  width: auto;
-  height: auto;
-  transform: rotate(90deg);
-} */
 
 
 .btn-sm {
@@ -667,52 +663,23 @@ button {
   overflow-y: auto;
 } */
 /*
-.image-container {
-  position: relative;
-  display: inline-block;
-} */
 /*
 .comment-card {
   border-left: 3px solid #007bff;
   margin-bottom: 10px;
 } */
-/*
-.image-container {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-} */
-/*
-.centered-image {
-  display: block;
-  margin: auto;
-  max-width: 100%;
-  max-height: 100%;
-  position: relative;
-} */
+
+
 .rotated-image {
   transform: rotate(90deg);
   display: block;
-  margin: auto;
-  /* max-width: 100%;
-  max-height: 100%; */
+
 }
 
- .image-container {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* width: 100%;
-  height: 100%; */
-}
+
 
 .centered-image {
   display: block;
-  margin: auto;
   max-width: 100%;
   max-height: 100%;
   position: relative;

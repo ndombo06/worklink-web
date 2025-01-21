@@ -215,46 +215,40 @@
 
       <br>
 
-      <div class="container mt-4">
-        <div class="row mt-4 justify-content center">
-          <div class="col-md-12 d-flex justify-content-center align-items-center">
-            <div class="image-container text-center position relative" (click)="handleImageClick($event)">
-              <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
-                   class="img-fluid"
-                   class=" img-fluid centered-image rotated-image ">
+      <div class="image-container text-center position relative" (click)="handleImageClick($event)">
+        <img src="../../../../../../assets/images/vehicle damage mapping.jpg"
+             class="img-fluid"
+             class=" img-fluid">
 
-              <!-- Comment Markers -->
-              <div *ngFor="let comment of comments"
-                   class="comment-marker"
-                   [style.left.px]="comment.x"
-                   [style.top.px]="comment.y"
-                   (click)="selectComment(comment, $event)">
-                {{comments.indexOf(comment) + 1}}
-              </div>
+        <!-- Comment Markers -->
+        <div *ngFor="let comment of comments"
+             class="comment-marker"
+             [style.left.px]="comment.x"
+             [style.top.px]="comment.y"
+             (click)="selectComment(comment, $event)">
+          {{comments.indexOf(comment) + 1}}
+        </div>
 
-              <!-- New Comment Input -->
-              <div *ngIf="newCommentPosition"
-                   class="comment-input"
-                   [style.left.px]="newCommentPosition.x + 20"
-                   [style.top.px]="newCommentPosition.y">
-                <div class="form-group">
-                  <textarea [(ngModel)]="newCommentText"
-                          name="newCommentText"
-                           class="form-control"
-                           placeholder="Add your comment..."
-                           rows="3"></textarea>
-                </div>
-                <button type="button" (click)="addComment()"
-                        class="btn btn-primary btn-sm mr-2">
-                  Add Comment
-                </button>
-                <button (click)="cancelNewComment()"
-                        class="btn btn-secondary btn-sm">
-                  Cancel
-                </button>
-              </div>
-            </div>
+        <!-- New Comment Input -->
+        <div *ngIf="newCommentPosition"
+             class="comment-input"
+             [style.left.px]="newCommentPosition.x + 20"
+             [style.top.px]="newCommentPosition.y">
+          <div class="form-group">
+            <textarea [(ngModel)]="newCommentText"
+                    name="newCommentText"
+                     class="form-control"
+                     placeholder="Add your comment..."
+                     rows="3"></textarea>
           </div>
+          <button type="button" (click)="addComment()"
+                  class="btn btn-primary btn-sm mr-2">
+            Add Comment
+          </button>
+          <button (click)="cancelNewComment()"
+                  class="btn btn-secondary btn-sm">
+            Cancel
+          </button>
         </div>
       </div>
       <!-- Disclaimer -->
