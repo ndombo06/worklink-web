@@ -10,9 +10,6 @@ export class VehicleBookingService {
 
   base_url: string = environment.API_url + '/worklink-api/api/v1';
 
-
-  private baseUrl = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency';
-
   constructor(private http: HttpClient) {}
 
   // Fetch parameters from localStorage
@@ -34,7 +31,7 @@ export class VehicleBookingService {
   // Fetch vehicle bookings dynamically
   getVehicleBookings(): Observable<any> {
     const params = this.getParamsFromStorage();
-    let url = `${this.baseUrl}/${params.agencyId}/${params.page}/${params.size}`;
+    let url = `${this.base_url}/${params.agencyId}/${params.page}/${params.size}`;
 
     // Append query parameters dynamically
     const queryParams: any = {};
@@ -54,7 +51,7 @@ export class VehicleBookingService {
 
     const requests = statuses.map((status) => {
       const params = new HttpParams().set('status', status);
-      const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+      const url = `${this.base_url}/${agencyId}/${page}/${size}`;
       return this.http.get<any>(url, { params }).pipe(
         map((response) => ({
           status,
@@ -77,9 +74,8 @@ export class VehicleBookingService {
       })
     );
   }
-
-  getAgencyLogsByStatus(status,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
-    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?status=${status}`);
+  getAgencyLogsByStatus(statuses,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
+    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
 }
 
   getVehicleBookingsByStatus(status: string): Observable<any> {
@@ -87,7 +83,7 @@ export class VehicleBookingService {
     const page = '1'; // Default page
     const size = '25'; // Default page size
 
-    const url = `${this.baseUrl}/${agencyId}/${page}/${size}`;
+    const url = `${this.base_url}/${agencyId}/${page}/${size}`;
     const params = { status }; // Pass status as query parameter
 
     return this.http.get<any>(url, { params });

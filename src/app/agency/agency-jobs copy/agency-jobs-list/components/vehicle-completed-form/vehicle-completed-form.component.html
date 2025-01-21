@@ -1,17 +1,31 @@
-<div>
 
-  <vehicle-handover-modal
-  [log]="vehicles"
-  ></vehicle-handover-modal>
-
-  <div class="card-header">
-    <div class="bg-custom-danger text-white p-2">
-      <strong>Return Information</strong>
-    </div>
-  </div>
   <vehicle-return-modal
-   [log]="vehicles"
+   [log]="log"
    >
   </vehicle-return-modal>
-</div>
+  <div class="row">
+    <div class="col">
+      <div class="row">
+        <div class="col-6">
+          <button
+          type="button"
+          class="btn btn-primary"
+          (click)="downloadPDF()"
+          >
+          Download Pdf
+        </button>
+      </div>
+
+      <div class="col-6 text-end" >
+        <button
+        type="button"
+        class="btn btn-primary"
+        (click)="printReport()"
+        >
+        Print Report
+      </button>
+      </div>
+      </div>
+    </div>
+   </div>
 

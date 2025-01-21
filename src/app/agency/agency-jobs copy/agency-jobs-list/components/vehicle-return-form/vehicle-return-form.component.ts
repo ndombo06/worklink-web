@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR, FormBuilder, FormGroup} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
@@ -31,6 +31,7 @@ export class VehicleReturnComponent implements OnInit {
     comment: ''
   };
   currency = environment.currency;
+  handoverSummary: any; // To store data emitted by the child component
 
   workers:any;
   // vehicles: any;
@@ -96,11 +97,20 @@ export class VehicleReturnComponent implements OnInit {
 
    isSliderDisabled = false; // Default state: editable
 
+   vehicleInventories: any[] = []; // Placeholder for fetched inventories
+vehicleProvider: any;
+form: FormGroup;
+isEditable: boolean = true;
+acknowledgeTerms: boolean = false;
+isDisabled: boolean = true; // Set this to `true` to disable the div
+
+
+
 
 
 
   constructor(
-
+    private fb: FormBuilder,
     private storageService: StorageService,
     private transportService: TransportService,
     private toast: ToastrService,
@@ -149,40 +159,63 @@ export class VehicleReturnComponent implements OnInit {
         // Remove duplicate inventory items by using a Set
         this.mileageOut = data.mileageOut; // Assuming `mileageOut` is part of the API response
         console.log('Mileage Out:', this.mileageOut); // Debug log
-        const uniqueInventory = data.inventory.filter(
-          (item: any, index: number, self: any[]) =>
-            index === self.findIndex((i) => i.name === item.name)
-        );
+        // Check if vehicleInventories exists in the API response
+        if (data.vehicle?.vehicleInventories) {
+          // Process inventories to include the 'selected' field
+          this.vehicleInventories = data.vehicle.vehicleInventories.map(
+            (inventory) => ({
+              ...inventory,
+              selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
+          );
 
-        // Add a `selected` property to each unique inventory item
-        this.inventory = uniqueInventory.map((item: any) => ({
-          ...item,
-          selected: false, // Initialize as not selected
-        }));
+          // Log the inventories for debugging
+          console.log('Processed Vehicle Inventories:', this.vehicleInventories);
+        }
 
-        console.log('Unique Inventory Items:', this.inventory);
       },
-      error: (err) => {
-        console.error('Error fetching inventory items:', err);
-      },
+      error: (error: any) => {
+        console.error('Error fetching vehicle data:', error);
+      }
     });
+       // Initialize the form
+       this.form = this.fb.group({
+        vehicleProvider: [''] // Initial value for the input
+      });
 
 
+  }
+
+  toggleEditVehicleProvider() {
+    if (this.isEditable) {
+      // Save data (you can add your save logic here)
+      const providerName = this.form.get('vehicleProvider')?.value;
+      console.log('Saved Name:', providerName);
+    }
+    // Toggle the isEditable state
+    this.isEditable = !this.isEditable;
   }
 
 
 
 
-  onCheckboxChange(event: any, item: any) {
-    // Update the `selected` property based on the checkbox state
-    item.selected = event.target.checked;
+  handleHandoverData(data: any): void {
+    console.log('Received handover data:', data); // Log the received data
+    this.handoverSummary = data; // Update the state with the received data
+  }
 
-    // Log selected inventory for debugging
-    const selectedItems = this.inventory
-      .filter((inv: any) => inv.selected) // Filter selected items
-      .map((inv: any) => inv.name); // Extract names
+  // Example logic to determine which items are checked (replace with your backend logic)
+  isChecked(itemName: string): boolean {
+    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+    return preCheckedItems.includes(itemName);
+  }
 
-    console.log('Selected Items:', selectedItems);
+
+
+
+  onCheckboxChange(event: any, item: any): void {
+    item.selected = event.target.checked; // Update the selected property
+    console.log(`${item.name} is ${item.selected ? 'checked' : 'unchecked'}`);
   }
 
 
@@ -272,7 +305,7 @@ removeRow(index: number): void {
     switch (this.log?.status) {
       // case 'BOOKED':
       //   this.submitHandover(formData);
-      //   break;
+      //   break;s
 
       case 'WAITINGAUTH':
         this.submitReturn(returnData);
@@ -347,6 +380,11 @@ removeRow(index: number): void {
 // }
 
 private submitReturn(returnData:any){
+  if (!this.acknowledgeTerms) {
+    this.toast.error('You must acknowledge the terms and conditions before dispatching.');
+    return;
+  }
+
   const payload = {
     fuelIn: this.getFractionDisplay(),
     id: this.log.id,
@@ -358,7 +396,7 @@ private submitReturn(returnData:any){
   this.bookingService.returnVehicle(payload).subscribe(
     (response) => {
       console.log('Booking Completed:', response);
-      this.toast.success('Booking dispatched successfully!');
+      this.toast.success('Booking Returned successfully!');
     },
     (error) => {
       console.error('Error completing booking:', error);
@@ -369,6 +407,11 @@ private submitReturn(returnData:any){
   this.closeModal();
   this.refresh();
 
+}
+
+
+toggleEdit(comment: any) {
+  comment.editable = !comment.editable; // Toggle editable state
 }
 
     // Method for downloading the form as PDF

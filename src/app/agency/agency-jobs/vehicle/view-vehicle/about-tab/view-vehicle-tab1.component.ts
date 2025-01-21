@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { ControlContainer, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { ControlContainer, FormGroup, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -17,6 +17,7 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 export class AboutVehicleTabComponent implements OnChanges {
 
   @Input('form') form: UntypedFormGroup;
+  @Input() vehicleForm: FormGroup; // Receive vehicleForm as input
   @Input('job') job: any;
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
@@ -95,6 +96,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     })
     this.transportService.updateVehicle(this.form.value).subscribe(
       data => { this.toast.success("Info updated");
+        this.disableForm();
             this.tabindexO.emit(this.tabindex);
             this.formO.emit(this.form);
       }

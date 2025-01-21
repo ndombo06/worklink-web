@@ -46,33 +46,40 @@ export class VehicleCompletedComponent implements OnInit {
     ) {}
 
     ngOnInit(): void {
-        // if (changes['transportStatus']) {
-        //   this.fetchBookings();
-        // }
         console.log("Log Data:",this.log);
-        console.log(this.transportStatus);
-        this.vehicles = [];
-        this.getVehicleBookingStatus();
-
-
-
+        console.log("Booking Status:", this.log.status)
        }
 
+       downloadPDF() {
+             const doc = new jsPDF();
+             const formContent = document.getElementById('formContent'); // Get the form content to be captured
 
-       getVehicleBookingStatus(){
-        this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
-          data => {
-            this.totalItems = data.totalElements;
-            this.first = data.first;
-            this.last = data.last;
-            if(this.page * this.pageSize > data.totalElements)
-              this.showin = data.totalElements;
-            else
-              this.showin = this.page * this.pageSize;
-            this.vehicles = data.content;
-            console.log(this.vehicles);
-          }
-        );
+             if (formContent) {
+               // Convert HTML to canvas (if needed for complex content)
+               doc.html(formContent, {
+                 callback: (doc) => {
+                   doc.save('vehicle-condition-report.pdf'); // Download the PDF with a name
+                 },
+                 x: 10,
+                 y: 10
+               });
+             }
+             this.closeModal();
+           }
+
+           // Method to print the form
+           printReport() {
+             const formContent = document.getElementById('formContent'); // Get the form content to be printed
+             if (formContent) {
+               const printWindow = window.open('', '_blank');
+               printWindow?.document.write(formContent.innerHTML);
+               printWindow?.document.close();
+               printWindow?.print(); // Open the print dialog
+             }
+
+             this.closeModal();
+           }
+      closeModal() {
+        this.modalService.dismissAll(); // This closes the modal
       }
-
 }

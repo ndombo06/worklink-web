@@ -47,10 +47,12 @@ export class VehicleComponent implements OnInit {
   last: boolean;
 
   locationId: number = null;
+  agencyId: number=null;
   userType: string;
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
+
   carMakes = [
     'Toyota',
     'Honda',
@@ -60,6 +62,11 @@ export class VehicleComponent implements OnInit {
     'VolksWagen',
     'Lexus',
   ];
+
+  selectedDoor: string = '';
+  selectedSeat: string = '';
+
+
 
   constructor(
     private shiftsService: ShiftService,
@@ -85,6 +92,15 @@ export class VehicleComponent implements OnInit {
 
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
+  }
+
+  onDoorSelected(door: string) {
+    console.log('Selected Door:', door);
+    this.selectedDoor = door;
+  }
+  onSeatSelected(seat: string) {
+    console.log('Selected Seat:', seat);
+    this.selectedSeat = seat;
   }
 
   formInit(modal) {
@@ -370,7 +386,7 @@ export class VehicleComponent implements OnInit {
 
   copyDynamicLink(locationId: number, modal: NgbModalRef): void {
     if (locationId != null) {
-      const link = `https://mykarlink.com/vehicles/search?location=${locationId}`;
+      const link = ` https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
       navigator.clipboard.writeText(link).then(
         () => {
           this.toast.success('Link copied to clipboard!');
