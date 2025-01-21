@@ -8,7 +8,7 @@
     [value]="selectedDoor"
     readonly
     (click)="toggleSearch()"
-    placeholder="Select Door"
+    placeholder="Number of doors"
   />
 
   <div
@@ -22,7 +22,7 @@
         [ngModel]="searchText"
         (ngModelChange)="onSearch($event)"
         (blur)="onBlur()"
-        placeholder="Search door..."
+        placeholder="Search number of doors..."
         #searchInput
       />
     </div>
