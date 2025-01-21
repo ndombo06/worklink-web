@@ -82,7 +82,7 @@ export class DoorSelectorComponent implements ControlValueAccessor {
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(
-            'input[placeholder="Search door..."]'
+            'input[placeholder="Search number of doors..."]'
           )
           ?.focus();
       });
