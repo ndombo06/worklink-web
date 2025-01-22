@@ -374,29 +374,34 @@
 
     <div class="container mt-4">
       <!-- Vehicle Handover Agreement Section -->
-      <div class="row" *ngIf="log.status === 'BOOKED'">
-        <div class="col-6">
-          <div class="card-header">
-            <div class="bg-custom-danger text-white p-2">
-              <strong>Vehicle Handover Agreement</strong>
+      <div class="row">
+          <div class="col-6">
+            <div class="card-header">
+              <div class="bg-custom-danger text-white p-2">
+                <strong>Recorded Damage Information</strong>
+              </div>
+            </div>
+            <div class="comment-list">
+              <div *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <p>
+                    <strong>Area Number: </strong> {{ damage.area }}
+                  </p>
+                </div>
+                <p class="mb-1">
+                  <strong>Description:  </strong> {{ damage.description }}
+                </p>
+                <p>
+                  <strong>Charge:  </strong> {{ damage.charge }}
+                </p>
+              </div>
             </div>
           </div>
-          <div class="card-body">
-            <p class="text-muted">
-              By signing this document, you agree to the terms and conditions of car rental via KarLink.
-              It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
-               or anything you are unsure of. You should take as long as you wish to complete your inspection of both the exterior
-               (including wheels and tyres) and interior of the vehicle. You should ensure you are satisfied with the condition of the
-               vehicle before you drive away from the location in line with the damage thresholds Any discrepancies must be emailed immediately to:
-                <a href="mailto:support@karlink.uk">support&#64;karlink.uk.</a>
-            </p>
-          </div>
-        </div>
 
         <div class="col-6">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
-              <strong>Damage Information</strong>
+              <strong>New Damage Information(if applicable)</strong>
             </div>
           </div>
           <div class="comment-list">
@@ -421,47 +426,75 @@
 
       </div>
 
+      <br>
+      <br>
+      <br>
+      <div>
 
+      </div>
 
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
-        <div class="row">
-          <div class="col">
-            <label class="fw-bold">Date:</label>
-            <p> {{today | date}}</p>
-
+        <div class="row align-items-stretch">
+          <!-- Signature Out -->
+          <div class="col-5 d-flex flex-column">
+            <h6>Signature Out</h6>
+            <div class="border border-dark rounded p-3 flex-grow-1">
+              <img
+                *ngIf="log.signatureOut"
+                [src]="log.signatureOut"
+                alt="Signature Out"
+                class="img-fluid"
+              />
+              <p *ngIf="!log.signatureOut" class="text-muted">No signature available</p>
+            </div>
           </div>
-          <div class="col">
+
+          <!-- Center Vertical Line -->
+          <div class="col-2 d-flex justify-content-center">
+            <svg width="2" height="100%">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="100%"
+                style="stroke: black; stroke-width: 2"
+              />
+            </svg>
+          </div>
+
+          <!-- Signature In -->
+          <div class="col-5 d-flex flex-column">
             <small>Tap to sign</small>
             <div
-            class="border border-dark rounded p-3"
-            style=" cursor: pointer; height: 100px;"
-            (click)="openSignatureModal(signatureModal)"
+              class="border border-dark rounded p-3 flex-grow-1"
+              style="cursor: pointer;"
+              (click)="openSignatureModal(signatureModal)"
             >
-            <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
+              <img
+                *ngIf="savedSignature"
+                [src]="savedSignature"
+                alt="Signature Preview"
+                class="img-fluid"
+              />
+              <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
+
+            </div>
+            <div class="row">
+              <label class="form-label fw-bold">Hirer/Customer:</label>
+              <p>{{log.firstname}} {{log.surname}}</p>
+            </div>
           </div>
-          </div>
+          <div></div>
+          <!-- Agreement Text -->
           <div class="col">
             <p>
-              For the customer to agree that the above report is a true record of the
+              For the vehicle provider to agree that the above report is a true record of the
               received condition and has understood <a href="">the vehicle handover agreement
                 terms.</a>
             </p>
           </div>
         </div>
-        <div class="row">
-          <div class="col">
-
-          </div>
-          <div class="col">
-            <label class="form-label fw-bold">Hirer/Customer:</label>
-            <p>{{log.firstname}} {{log.surname}}</p>
-          </div>
-          <div class="col">
-
-          </div>
-        </div>
-
 
 
         <div class="card mt-2">
@@ -475,8 +508,8 @@
               formControlName="acknowledgeTerms"
               />
               <label for="acknowledgeTerms" class="form-check-label">
-                By dispatching, I acknowledge that the customer has signed and agreed to
-                the terms and conditions
+                I acknowledge and accept the condition the vehicle has been
+                returned in
               </label>
           </div>
         </div>
@@ -486,17 +519,18 @@
     </div>
 
     <!-- Trigger Button -->
-  <div *ngIf="log.status === 'BOOKED'">
-    <div class="text-center mb-2">
-      <button
-      type="submit"
-      class="btn btn-primary btn-lg px-5 py-2"
-      [disabled]="!returnForm.get('acknowledgeTerms')?.value"
-      >
-        Dispatch
-    </button>
-    </div>
-  </div>
+      <div >
+        <div class="text-center mb-2">
+          <button
+          type="submit"
+          class="btn btn-primary btn-lg px-5 py-2"
+          [disabled]="!returnForm.get('acknowledgeTerms')?.value"
+          >
+          Complete vehicle check
+
+        </button>
+        </div>
+      </div>
   </div>
 
 </form>

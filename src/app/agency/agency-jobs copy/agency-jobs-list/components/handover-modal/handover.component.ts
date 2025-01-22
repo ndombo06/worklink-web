@@ -189,7 +189,7 @@ updateDamageInfoOut(): void {
     this.damageInfoOut.push(
       this.fb.group({
         area: [comment.id, Validators.required], // Comment ID as area
-        charge: ['', Validators.required], // Placeholder for charge
+        charge: ['To be determined by the return form', Validators.required], // Placeholder for charge
         description: [comment.text, Validators.required], // Comment text as description
       })
     );
@@ -318,6 +318,10 @@ initializeCanvas(): void {
     console.error('Failed to get canvas context.');
     return;
   }
+
+  // Set the canvas background to white
+  this.canvasContext.fillStyle = 'white';
+  this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
 
   // Attach event listeners for drawing
   canvas.addEventListener('mousedown', this.startDrawing.bind(this));

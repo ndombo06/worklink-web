@@ -31,6 +31,8 @@ export class ReturnComponent implements OnInit {
   vehicleInventories: any;
   isSliderDisabled = false; // Default state: editable
   today: Date = new Date(); // Add today property
+  acknowledgeTerms: boolean = false;
+
 
 
   constructor(
@@ -288,6 +290,10 @@ updateSliderValueIn(event: Event) {
       return;
     }
 
+    // Set the canvas background to white
+    this.canvasContext.fillStyle = 'white';
+    this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+
     // Attach event listeners for drawing
     canvas.addEventListener('mousedown', this.startDrawing.bind(this));
     canvas.addEventListener('mousemove', this.draw.bind(this));
@@ -346,6 +352,7 @@ updateSliderValueIn(event: Event) {
       this.bookingService.uploadSignature(formData).subscribe({
         next: (response) => {
           if (response && response.fileUrl) {
+            this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
             this.returnForm.get('signatureIn')?.setValue(response.fileUrl);
             console.log('Signature URL saved:', response.fileUrl);
             this.toast.success('Signature saved and uploaded successfully!');
@@ -404,7 +411,6 @@ updateSliderValueIn(event: Event) {
   resetForm(): void {
     this.returnForm.reset();
     this.damageInfoIn.clear();
-    this.savedSignature = null;
     this.comments = [];
     this.newCommentText = '';
     this.newCommentPosition = null;
