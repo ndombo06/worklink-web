@@ -32,7 +32,7 @@ export class HandOverComponent implements OnInit {
 
   comments: Comment[] = []; // Holds the list of comments
   newCommentPosition: { x: number; y: number } | null = null;
-  newCommentText = '';
+  newCommentText: string = '';
   selectedComment: Comment | null = null;
 
   savedSignature: string | null = null; // To store the signature as a data URL
@@ -257,27 +257,26 @@ handleImageClick(event: MouseEvent) {
 //   }
 // }
 
-
 addComment(): void {
-  if (this.newCommentPosition && this.newCommentText.trim()) {
-    const newComment: Comment = {
-      id: this.comments.length + 1, // Generate a unique ID
-      x: this.newCommentPosition.x,
-      y: this.newCommentPosition.y,
-      text: this.newCommentText.trim(),
-      timestamp: new Date(),
-    };
-
-    // Add the comment to the service
-    this.commentService.addComment(
-      newComment.x,
-      newComment.y,
-      newComment.text
-    );
-
-    this.newCommentText = '';
-    this.newCommentPosition = null;
+  if (!this.newCommentPosition || !this.newCommentText.trim()) {
+    this.toast.error('Please provide a valid comment and position.');
+    return;
   }
+
+  const newComment = {
+    id: this.comments.length + 1,
+    x: this.newCommentPosition.x,
+    y: this.newCommentPosition.y,
+    text: this.newCommentText.trim(),
+    timestamp: new Date(),
+  };
+
+  this.comments.push(newComment);
+
+  this.newCommentText = '';
+  this.newCommentPosition = null;
+
+  this.toast.success('Comment added successfully.');
 }
 
 
@@ -291,10 +290,8 @@ selectComment(comment: Comment, event: Event) {
   this.selectedComment = comment;
 }
 
-deleteComment(id: number): void {
-  this.commentService.deleteComment(id); // Remove the comment from the service
-  this.updateDamageInfoOut(); // Update the `damageInfoOut` FormArray
-  this.toast.success('Comment deleted successfully');
+deleteComment(id: number) {
+  this.commentService.deleteComment(id);
 }
 
 openSignatureModal(modal: any): void {
@@ -381,14 +378,26 @@ clearSignature(): void {
   this.canvasContext.clearRect(0, 0, this.signatureCanvasRef.nativeElement.width, this.signatureCanvasRef.nativeElement.height);
 }
 
-saveSignature(): void {
-  const canvas = this.signatureCanvasRef.nativeElement;
-  this.savedSignature = canvas.toDataURL('image/png'); // Convert canvas to image data URL
-  console.log('Signature Saved:', this.savedSignature);
+saveSignature(modal): void {
+  if (!this.signatureCanvasRef) {
+    this.toast.error('Signature canvas is not initialized.');
+    return;
+  }
 
-  // Close the modal
-  this.closeModal();
+  const canvas = this.signatureCanvasRef.nativeElement;
+  this.savedSignature = canvas.toDataURL('image/png'); // Save the signature as a data URL
+
+  // Set the value of the signatureOut field in the form
+  this.vehicleForm.get('signatureOut')?.setValue(this.savedSignature);
+
+  console.log('Signature Saved:', this.savedSignature);
+  console.log('Signature Out (form control):', this.vehicleForm.get('signatureOut')?.value);
+
+  this.toast.success('Signature saved successfully!');
+  modal.close();
 }
+
+
 
 // handleSubmit(): void {
 
