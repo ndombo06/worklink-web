@@ -34,14 +34,14 @@ export class AboutVehicleTabComponent implements OnChanges {
   @Output() tabindexO = new EventEmitter<string>();
   userType: any;
   private editableFields = [
+    'id',
     'airConditioning',
-    'engineNumber',
-    'engineSize',
     'trackerId',
     'contactPerson',
     'contactPhone',
     'locationId',
     'contactAddress',
+    'agency',
   ];
   page = 1;
   pageSize = 20;
@@ -68,7 +68,6 @@ export class AboutVehicleTabComponent implements OnChanges {
 
   ngOnChanges(): void {
     this.disableForm();
-    console.log(this.form.value);
   }
 
   enableEdit() {
@@ -95,13 +94,11 @@ export class AboutVehicleTabComponent implements OnChanges {
   ngOnInit(): void {}
 
   nextTab() {
-    console.log(this.tabindex);
     this.tabindex = 'docs';
     // ++this.tabindex;
     // if(this.tabindex > 4) this.tabindex = 4;
     this.tabindexO.emit(this.tabindex);
     this.formO.emit(this.form);
-    // console.log();
   }
 
   prevTab() {
@@ -116,7 +113,6 @@ export class AboutVehicleTabComponent implements OnChanges {
       .getPaginatedShiftLocations(this.page - 1, 1000)
       .subscribe((data) => {
         this.locations = data.content;
-        console.log(this.locations);
       });
   }
 
@@ -125,6 +121,7 @@ export class AboutVehicleTabComponent implements OnChanges {
       agency: { id: this.form.value.agency.id },
       location: { id: this.form.value.locationId },
     });
+
     this.transportService.updateVehicle(this.form.value).subscribe((data) => {
       this.toast.success('Info updated');
       this.disableForm();

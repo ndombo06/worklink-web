@@ -137,6 +137,7 @@ export class ViewVehicleComponent implements OnInit {
   getVehicle() {
     this.transportService.findVehicleById(this.vehicleId).subscribe((data) => {
       this.vehicle = data;
+      console.log(data.agency);
       this.vehicleForm.patchValue(data);
       this.vehicleForm.patchValue({
         locationId: data.location.id,
