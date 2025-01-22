@@ -15,6 +15,7 @@ import { UsersService } from 'src/app/shared/services/users.service';
 import { RejectPopupComponent } from './reject-popup/reject-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
+import { ShiftService } from 'src/app/shared/services/shift.service';
 
 @Component({
   selector: 'app-view-vehicle',
@@ -29,6 +30,8 @@ export class ViewVehicleComponent implements OnInit {
   userType: any;
   comment: any;
   job: any;
+  locations: any;
+  showExcessMileageRate = false;
 
   private maxDailyMileage$ = new Subscription();
 
@@ -42,7 +45,8 @@ export class ViewVehicleComponent implements OnInit {
     public dialog: MatDialog,
     private authService: AuthService,
     private activateRoute: ActivatedRoute,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private shiftsService: ShiftService
   ) {
     this.activateRoute.params.subscribe((params) => {
       this.vehicleId = params['id'];
@@ -104,10 +108,13 @@ export class ViewVehicleComponent implements OnInit {
       if (maxDailyMileageControl) {
         this.maxDailyMileage$.add(
           maxDailyMileageControl.valueChanges.subscribe((value) => {
-            if (value === 0) {
+            if (value === 0 || value === '0') {
+              this.showExcessMileageRate = false;
               this.vehicleForm.patchValue({
                 excessMileageRate: 0,
               });
+            } else {
+              this.showExcessMileageRate = true;
             }
           })
         );
@@ -119,6 +126,13 @@ export class ViewVehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicle();
+    this.getLocations();
+  }
+
+  getLocations() {
+    this.shiftsService.getPaginatedShiftLocations(0, 1000).subscribe((data) => {
+      this.locations = data.content;
+    });
   }
 
   ngOnDestroy() {
@@ -138,6 +152,7 @@ export class ViewVehicleComponent implements OnInit {
   getVehicle() {
     this.transportService.findVehicleById(this.vehicleId).subscribe((data) => {
       this.vehicle = data;
+      console.log(data.agency);
       this.vehicleForm.patchValue(data);
       this.vehicleForm.patchValue({
         locationId: data.location.id,

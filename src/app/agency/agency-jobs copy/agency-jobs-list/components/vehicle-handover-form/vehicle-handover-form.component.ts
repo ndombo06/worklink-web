@@ -43,19 +43,12 @@ export class VehicleHandOverComponent implements OnInit {
   savedSignature: string | null = null; // Holds the saved signature (data URL)
   private canvasContext: CanvasRenderingContext2D | null = null;
   private drawing = false;
+
   fuelLevelOut: number = 1; // Default value at 1/4
   fuelLevelIn: number = 1; // Default value at 1/4
   mileageOut: number =0;
-  checkoutItems = {
-    babySitter: false,
-    spareWheel: false,
-    spannerKit: false,
-    emergencyTriangle: false
-  };
-
   damageImage: string;  // The URL of the damage image
-
-   // Initialize necessary form data properties for return
+  damageImageIn: string;
    fuelIn: number = 0;
    mileageIn: number = 0;
    returnItems: string = 'string'; // Placeholder, you can replace it with actual return items
@@ -74,6 +67,20 @@ export class VehicleHandOverComponent implements OnInit {
   submitted = false;
   isSubmitting: boolean = false;
   isSliderDisabled = false; // Default state: editable
+
+    formData = {
+    fuelOut: this.sliderValueOut,
+    mileageOut: this.mileageOut,
+    signatureOut: '',
+    damageInfoOut: [
+      {
+        area: 0, // Corresponds to Comment ID
+        charge: '', // Charge for the damage
+        description: '', // Corresponds to Comment text
+      }
+    ],
+    id: this.log.id, // Replace with actual ID logic
+  };
 
 
 
@@ -103,7 +110,11 @@ export class VehicleHandOverComponent implements OnInit {
       this.acknowledgeTerms = true;
     }
 
-    console.log("Log Data:",this.log.id);
+    if (this.log.status === 'WAITINGAUTH') {
+      this.acknowledgeTerms = true;
+    }
+
+    console.log("Log Data:",this.log);
  // Example condition: Disable the slider if log.status is 'complete'
  if (this.log && this.log.status === 'WAITINGUTH') {
   this.isSliderDisabled = true; // Disable the slider
@@ -146,11 +157,9 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
       }
     });
 
-
-
-
-
   }
+
+
 
 
 
@@ -175,6 +184,7 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
         inventory: this.vehicleInventories,
         signature: this.savedSignature, // Include the savedSignature
 
+
       };
       this.handoverData.emit(data);
       // // Log the inventories for debugging
@@ -186,6 +196,7 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
 
     if (form.valid) {
       this.emitHandoverData(); // Emit updated data on form submission
+
     }
 
      // Check if acknowledgment terms are checked
@@ -199,22 +210,24 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
       return;
     }
 
-    const formData = {
-      // damageImage: 'urlofimage', // Replace with actual image logic
-      fuelOut: this.fuelLevelOut,
-      id: 11, // Replace with dynamic ID if needed
-      mileageOut: this.mileageOut
-    };
+    // const formData = {
+    //   damageImage: '', // Replace with actual image logic
+    //   fuelOut: 0,
+    //   id: 11, // Replace with dynamic ID if needed
+    //   mileageOut: 0,
+    //   signatureOut: '',
 
+
+    // };
 
     // Call the appropriate method based on the log's status
     switch (this.log?.status) {
       case 'BOOKED':
-        this.submitHandover(formData);
+        this.submitHandover(this.formData);
         break;
 
       case 'WAITINGAUTH':
-        this.submitReturn(formData);
+        this.submitReturn(this.formData);
         break;
 
       // case 'COMPLETE':
@@ -226,6 +239,20 @@ if (this.log && typeof this.log.fuelOut !== 'undefined') {
         break;
     }
   }
+
+  addDamage() {
+    this.formData.damageInfoOut.push({
+      area: 0,
+      charge: '',
+      description: '',
+    });
+  }
+
+  removeDamage(index: number) {
+    this.formData.damageInfoOut.splice(index, 1);
+  }
+
+
 
   updateFuelLevel(event: any): void {
     const value = event.target.value;
@@ -279,15 +306,15 @@ submitHandover(formData: any) {
   }
 
   // If validation passes, prepare the payload
-  const data = {
-    // damageImage: this.damageImage,
-    fuelOut: this.getFractionDisplay(),
-    id: this.log?.id,
-    mileageOut: formData.mileageOut,
-  };
+  // const data = {
+  //   damageImage: this.damageImage,
+  //   fuelOut: this.getFractionDisplay(),
+  //   id: this.log?.id,
+  //   mileageOut: formData.mileageOut,
+  // };
 
   // Call the API to hand over the vehicle
-  this.bookingService.handoverVehicle(data).subscribe(
+  this.bookingService.handoverVehicle(this.formData).subscribe(
     (response) => {
       console.log('Vehicle returned:', response);
       this.toast.success('Vehicle marked as dispatched!');
@@ -403,14 +430,7 @@ private submitReturn(formData: any){
   // }
 
    // Method to gather the selected checkout items
-   getCheckoutItems() {
-    const items = [];
-    if (this.checkoutItems.babySitter) items.push('baby sitter');
-    if (this.checkoutItems.spareWheel) items.push('spare wheel');
-    if (this.checkoutItems.spannerKit) items.push('spanner kit');
-    if (this.checkoutItems.emergencyTriangle) items.push('emergency triangle');
-    return items.join(', ');
-  }
+
 
 
     // Method for downloading the form as PDF
@@ -457,12 +477,6 @@ private submitReturn(formData: any){
   refresh() {
     this.fuelLevelOut = 1; // Reset fuel level slider
     this.mileageOut = 0; // Reset mileage input
-    this.checkoutItems = {
-      babySitter: false,
-      spareWheel: false,
-      spannerKit: false,
-      emergencyTriangle: false
-    }; // Reset checkboxes
     this.damageImage = ''; // Reset damage image URL
   }
 // Array to hold the table rows
@@ -592,13 +606,21 @@ clearSignature() {
 // Save signature
 saveSignature(modal: any) {
   const canvas = document.getElementById('signatureCanvas') as HTMLCanvasElement;
-  this.savedSignature = canvas.toDataURL('image/png'); // Save as data URL
-  console.log(this.savedSignature),
+  if (canvas) {
+    this.formData.signatureOut = canvas.toDataURL();
+  }
+  console.log('Image Url:',this.formData.signatureOut),
   modal.close(); // Close the modal
 }
 
-// Check Out ITems coming from the server
-
+// Updates damageInfoOut based on existing comments
+updateDamageInfoOut(): void {
+  this.formData.damageInfoOut = this.comments.map((comment) => ({
+    area: comment.id, // Use Comment ID as the area
+    charge: '', // This would be manually filled in later
+    description: comment.text // Use Comment text as the description
+  }));
+}
 
 handleImageClick(event: MouseEvent) {
   if (event.target instanceof HTMLImageElement) {
@@ -611,14 +633,36 @@ handleImageClick(event: MouseEvent) {
   }
 }
 
-addComment() {
+// addComment() {
+//   if (this.newCommentPosition && this.newCommentText.trim()) {
+//     this.commentService.addComment(
+//       this.newCommentPosition.x,
+//       this.newCommentPosition.y,
+//       this.newCommentText
+//     );
+//     this.cancelNewComment();
+//   }
+// }
+
+addComment(): void {
   if (this.newCommentPosition && this.newCommentText.trim()) {
+    const newComment: Comment = {
+      id: this.comments.length + 1, // Generate a unique ID
+      x: this.newCommentPosition.x,
+      y: this.newCommentPosition.y,
+      text: this.newCommentText.trim(),
+      timestamp: new Date(),
+    };
+
+    // Add the comment to the service
     this.commentService.addComment(
-      this.newCommentPosition.x,
-      this.newCommentPosition.y,
-      this.newCommentText
+      newComment.x,
+      newComment.y,
+      newComment.text
     );
-    this.cancelNewComment();
+
+    this.newCommentText = '';
+    this.newCommentPosition = null;
   }
 }
 

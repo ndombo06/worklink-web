@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  OnInit,
-  Input,
-  OnChanges,
-  Output,
-} from '@angular/core';
+import { Component, EventEmitter, OnInit, Input, Output } from '@angular/core';
 import {
   ControlContainer,
   UntypedFormBuilder,
@@ -32,6 +25,7 @@ import { environment } from 'src/environments/environment';
 export class RatesTabComponent implements OnInit {
   @Input('form') form: UntypedFormGroup;
   @Input('job') job: any;
+  @Input('showExcessMileageRate') showExcessMileageRate: boolean;
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
@@ -40,9 +34,7 @@ export class RatesTabComponent implements OnInit {
   locations: any;
   selectedDirectorate: any;
   currency = environment.currency;
-
   locationFilter: number = null;
-
   editForm: UntypedFormGroup;
 
   page = 1;

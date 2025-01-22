@@ -3,141 +3,207 @@
     <div class="bg-modal card-body">
       <div class="container-fluid">
         <div class="btn-group row">
-          <div style="align-self: center;" class="col-md-4">
-            <img style="max-width: 100%; max-height: 150px;" src="{{vehicle?.mainPhoto}}" alt="vehicle" onerror="this.src='/assets/images/securetrans.jpg'" />
+          <div style="align-self: center" class="col-md-4">
+            <img
+              style="max-width: 100%; max-height: 150px"
+              src="{{ vehicle?.mainPhoto }}"
+              alt="vehicle"
+              onerror="this.src='/assets/images/securetrans.jpg'"
+            />
           </div>
-          <div *ngIf="vehicle !=null" class=" p-2 my-4 col-md-4 ">
-            <h4>Status: {{vehicle?.status=='AWAITING'? "PENDING APPROVAL": vehicle?.status}}</h4>
-            <h4 *ngIf="userType!='agency'">Vehicle Provider: {{ vehicle.agency.name}}</h4>
-            <div *ngIf="userType=='admin'" class="mt-3">
-              <button *ngIf="['AWAITING', 'EDITED'].includes( vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
+          <div *ngIf="vehicle != null" class="p-2 my-4 col-md-4">
+            <h4>
+              Status:
+              {{
+                vehicle?.status == "AWAITING"
+                  ? "PENDING APPROVAL"
+                  : vehicle?.status
+              }}
+            </h4>
+            <h4 *ngIf="userType != 'agency'">
+              Vehicle Provider: {{ vehicle.agency.name }}
+            </h4>
+            <div *ngIf="userType == 'admin'" class="mt-3">
+              <button
+                *ngIf="['AWAITING', 'EDITED'].includes(vehicle?.status)"
+                type="button"
+                class="btn btn-danger btn-sm mr-3"
+                (click)="openPopup()"
+              >
                 Reject
-
               </button>
-              <button *ngIf="!['AWAITING', 'REJECTED', 'EDITED'].includes(vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="openPopup()"    >
+              <button
+                *ngIf="
+                  !['AWAITING', 'REJECTED', 'EDITED'].includes(vehicle?.status)
+                "
+                type="button"
+                class="btn btn-danger btn-sm mr-3"
+                (click)="openPopup()"
+              >
                 Disable
               </button>
-              <button *ngIf="['AWAITING', 'EDITED'].includes( vehicle?.status)" type="submit" class="btn btn-sm btn-success" (click)="approveVehicle()">
+              <button
+                *ngIf="['AWAITING', 'EDITED'].includes(vehicle?.status)"
+                type="submit"
+                class="btn btn-sm btn-success"
+                (click)="approveVehicle()"
+              >
                 Approve
               </button>
             </div>
-            <div *ngIf="userType=='agency'" class="mt-3">
-              <button *ngIf="['DISABLED'].includes( vehicle?.status)" type="button" class="btn btn-danger btn-sm mr-3" (click)="enableVehicle()"    >
+            <div *ngIf="userType == 'agency'" class="mt-3">
+              <button
+                *ngIf="['DISABLED'].includes(vehicle?.status)"
+                type="button"
+                class="btn btn-danger btn-sm mr-3"
+                (click)="enableVehicle()"
+              >
                 Enable
               </button>
-              <button *ngIf="['AVAILABLE'].includes( vehicle?.status)" type="submit" class="btn btn-sm btn-success" (click)="disableVehicle()">
+              <button
+                *ngIf="['AVAILABLE'].includes(vehicle?.status)"
+                type="submit"
+                class="btn btn-sm btn-success"
+                (click)="disableVehicle()"
+              >
                 Disable
               </button>
             </div>
           </div>
-          <div class=" p-4 my-4 card bg-grey col-lg-8                                                                                                                                     col-md-10 col-sm-12">
+          <div class="p-4 my-4 card bg-grey col-lg-8 col-md-10 col-sm-12">
             <div class="row">
               <div class="col-md-4">
-                <b>{{vehicle?.name}} {{vehicle?.model}}</b><br>
-                {{vehicle?.regno}}
+                <b>{{ vehicle?.name }} {{ vehicle?.model }}</b
+                ><br />
+                {{ vehicle?.regno }}
               </div>
               <div class="col-md-4">
-                <b>Current Mileage</b><br>
-                {{vehicle?.mileage}} Miles
+                <b>Current Mileage</b><br />
+                {{ vehicle?.mileage }} Miles
               </div>
               <div class="col-md-4">
-                <b>Total Jobs</b><br>
+                <b>Total Bookings</b><br>
                 {{vehicle?.jobCount}}
               </div>
             </div>
           </div>
-
-
         </div>
-
 
         <div class="row text-center mx-0 my-1">
-          <div class="col-4  pointer col-md-2 " (click)="selectTab('about')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'about','bg-custom-unselected': selectedTab != 'about'}" style="border-top-left-radius: 5px;">About
+          <div
+            class="col-4 pointer col-md-2"
+            (click)="selectTab('about')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'about',
+              'bg-custom-unselected': selectedTab != 'about'
+            }"
+            style="border-top-left-radius: 5px"
+          >
+            About
           </div>
-          <div class="col-4 col-md-2 pointer " (click)="selectTab('docs')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'docs','bg-custom-unselected': selectedTab != 'docs'}">Documents
+          <div
+            class="col-4 col-md-2 pointer"
+            (click)="selectTab('docs')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'docs',
+              'bg-custom-unselected': selectedTab != 'docs'
+            }"
+          >
+            Documents
           </div>
-          <div class="col-4 col-md-2 pointer " (click)="selectTab('inventory')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'inventory','bg-custom-unselected': selectedTab != 'inventory'}">Inventory
+          <div
+            class="col-4 col-md-2 pointer"
+            (click)="selectTab('inventory')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'inventory',
+              'bg-custom-unselected': selectedTab != 'inventory'
+            }"
+          >
+            Inventory
           </div>
-          <div class="col-4 col-md-2 pointer " (click)="selectTab('logs')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'logs','bg-custom-unselected': selectedTab != 'logs'}">Logs
+          <div
+            class="col-4 col-md-2 pointer"
+            (click)="selectTab('logs')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'logs',
+              'bg-custom-unselected': selectedTab != 'logs'
+            }"
+          >
+            Logs
           </div>
-          <div class="col-4  pointer col-md-2 " (click)="selectTab('rates')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'rates','bg-custom-unselected': selectedTab != 'rates'}" style="border-top-left-radius: 5px;">Rates
+          <div
+            class="col-4 pointer col-md-2"
+            (click)="selectTab('rates')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'rates',
+              'bg-custom-unselected': selectedTab != 'rates'
+            }"
+            style="border-top-left-radius: 5px"
+          >
+            Rates
           </div>
-          <div class="col-4 col-md-2 pointer " (click)="selectTab('photos')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'photos','bg-custom-unselected': selectedTab != 'photos'}">Photos
+          <div
+            class="col-4 col-md-2 pointer"
+            (click)="selectTab('photos')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'photos',
+              'bg-custom-unselected': selectedTab != 'photos'
+            }"
+          >
+            Photos
           </div>
         </div>
 
-
-
-
         <div class="mt-2">
-
-
-
           <app-about-vehicle-tab
-          *ngIf="selectedTab=='about'"
-          [form]="vehicleForm"
-          [job]="vehicle"
-          [tabindex]="selectedTab"
-          (tabindexO)="updateTab($event)"
-          ></app-about-vehicle-tab>
-
-
-          <app-rates-tab
-          *ngIf="selectedTab=='rates'"
-          [form]="vehicleForm"
-          [job]="vehicle"
-          [tabindex]="selectedTab"
-          (tabindexO)="updateTab($event)"
-          ></app-rates-tab>
-
-
-          <app-vehicle-documents-tab
-          *ngIf="selectedTab=='docs'"
-          [job]="vehicle"
-          [tabindex]="selectedTab"
-          (tabindexO)="updateTab($event)"
-          ></app-vehicle-documents-tab>
-
-
-
-
-            <app-vehicle-inventory-tab
-            *ngIf="selectedTab=='inventory'"
+            *ngIf="selectedTab == 'about'"
+            [form]="vehicleForm"
             [job]="vehicle"
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"
-            ></app-vehicle-inventory-tab>
+            [locations]="locations"
+          ></app-about-vehicle-tab>
 
+          <app-rates-tab
+            *ngIf="selectedTab == 'rates'"
+            [form]="vehicleForm"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+            [showExcessMileageRate]="showExcessMileageRate"
+          ></app-rates-tab>
 
-            <app-view-vehicle-tab4
-            *ngIf="selectedTab=='logs'"
-          [job]="vehicle"
-          [tabindex]="selectedTab"
-          (tabindexO)="updateTab($event)"
-            ></app-view-vehicle-tab4>
+          <app-vehicle-documents-tab
+            *ngIf="selectedTab == 'docs'"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+          ></app-vehicle-documents-tab>
 
+          <app-vehicle-inventory-tab
+            *ngIf="selectedTab == 'inventory'"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+          ></app-vehicle-inventory-tab>
 
-            <app-photos-tab
-            *ngIf="selectedTab=='photos'"
-          [form]="vehicleForm"
-          [job]="vehicle"
-          [tabindex]="selectedTab"
-          (tabindexO)="updateTab($event)"
-            ></app-photos-tab>
+          <app-view-vehicle-tab4
+            *ngIf="selectedTab == 'logs'"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+          ></app-view-vehicle-tab4>
 
-
-
-
+          <app-photos-tab
+            *ngIf="selectedTab == 'photos'"
+            [form]="vehicleForm"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+          ></app-photos-tab>
         </div>
-        <br>
+        <br />
       </div>
     </div>
   </div>
 </div>
-
