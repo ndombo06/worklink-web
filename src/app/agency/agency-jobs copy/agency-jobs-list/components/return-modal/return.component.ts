@@ -81,10 +81,32 @@ export class ReturnComponent implements OnInit,OnChanges {
 
   ngOnChanges(): void {
     if (this.log?.id) {
-      this.returnForm.patchValue({ id: this.log.id });
-      this.cdr.detectChanges(); // Ensure the UI and form are updated
+      console.log('Patching log data to the form:', this.log);
+      this.returnForm.patchValue({
+        id: this.log.id,
+        fuelIn: this.log.fuelIn || this.returnForm.value.fuelIn,
+        mileageIn: this.log.mileageIn || this.returnForm.value.mileageIn,
+        signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
+      });
+
+      // Preserve comments or damage info
+      if (this.log.damageInfoIn?.length) {
+        this.damageInfoIn.clear();
+        this.log.damageInfoIn.forEach((damage: any) => {
+          this.damageInfoIn.push(
+            this.fb.group({
+              area: [damage.area, Validators.required],
+              charge: [damage.charge, Validators.required],
+              description: [damage.description, Validators.required],
+            })
+          );
+        });
+      }
+
+      this.cdr.detectChanges(); // Ensure UI updates after patching
     }
   }
+
 
   isChecked(itemName: string): boolean {
     const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
