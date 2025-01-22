@@ -34,11 +34,12 @@ import { VehicleReturnComponent } from './agency-jobs-list/components/vehicle-re
 import { VehicleHandOverComponent } from './agency-jobs-list/components/vehicle-handover-form/vehicle-handover-form.component';
 import { VehicleCompletedComponent } from './agency-jobs-list/components/vehicle-completed-form/vehicle-completed-form.component';
 import { HandOverComponent } from './agency-jobs-list/components/handover-modal/handover.component';
+import { ReturnComponent } from './agency-jobs-list/components/return-modal/return.component';
 @NgModule({
   declarations: [AgencyJobsListComponent,  AgencyLogsListComponent,TransportInfoModalComponent,DriverInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,RatesTabComponent, LogsTableComponent, DeepCleaningLogComponent,  VehicleComponent, ViewVehicleComponent, AboutVehicleTabComponent,
      VehicleTab2Component, VehicleInventoryTabComponent, VehicleTab4Component, PhotosTabComponent,
-       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent],
+       JobsFilterPipe,SafeUrlPipe, AddNewInventoryComponent, CreateCopyTransportJobComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent],
   imports: [
     CommonModule,
     JobsRoutingModule,
