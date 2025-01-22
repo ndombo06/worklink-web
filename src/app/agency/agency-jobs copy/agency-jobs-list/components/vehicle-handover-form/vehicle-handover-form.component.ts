@@ -110,6 +110,10 @@ export class VehicleHandOverComponent implements OnInit {
       this.acknowledgeTerms = true;
     }
 
+    if (this.log.status === 'WAITINGAUTH') {
+      this.acknowledgeTerms = true;
+    }
+
     console.log("Log Data:",this.log);
  // Example condition: Disable the slider if log.status is 'complete'
  if (this.log && this.log.status === 'WAITINGUTH') {
