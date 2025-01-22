@@ -40,6 +40,8 @@ export class VehicleHandOverComponent implements OnInit {
   today: Date = new Date(); // Add today property
   vehicleInventories: any[] = []; // Placeholder for fetched inventories
   acknowledgeTerms: boolean = false;
+  vehicleInventories: any[] = []; // Placeholder for fetched inventories
+  acknowledgeTerms: boolean = false;
   savedSignature: string | null = null; // Holds the saved signature (data URL)
   private canvasContext: CanvasRenderingContext2D | null = null;
   private drawing = false;
@@ -105,6 +107,10 @@ export class VehicleHandOverComponent implements OnInit {
    }
 
   ngOnInit(): void {
+
+    if (this.log.status === 'WAITINGAUTH') {
+      this.acknowledgeTerms = true;
+    }
 
     if (this.log.status === 'WAITINGAUTH') {
       this.acknowledgeTerms = true;

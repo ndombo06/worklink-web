@@ -1,12 +1,27 @@
 <form  #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'WAITINGAUTH' || log.status === 'COMPLETE'">
   <div   id="formContent" class="container mt-4">
+<form  #statusForm="ngForm" (ngSubmit)="handleSubmit(statusForm)" [class.disabled]="log.status === 'WAITINGAUTH' || log.status === 'COMPLETE'">
+  <div   id="formContent" class="container mt-4">
     <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
       <div class="col-5">
         <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
 
+        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+
       </div>
 
+      <div class="col-2">
+        <div class="d-flex mx-auto align-items-center">
+          <img
+            src="../../../../../../assets/images/Vector.png"
+            alt="KarLink Logo"
+            class="img-fluid logo"
+          />
+        </div>
+      </div>
+      <div class="col">
+        <div class="d-flex align-items-center mr-4 ">
       <div class="col-2">
         <div class="d-flex mx-auto align-items-center">
           <img
@@ -29,12 +44,22 @@
 
       <div class="col">
         <div class="d-flex align-items-center">
+        <p class="mb-0 ms-2">No smoking in car</p>
+      </div>
+
+      <div class="col">
+        <div class="d-flex align-items-center">
           <img
           src="../../../../../../assets/images/Group 795.png"
           alt="No Animals"
           class="img-fluid restriction-icon"
         />
+          src="../../../../../../assets/images/Group 795.png"
+          alt="No Animals"
+          class="img-fluid restriction-icon"
+        />
         </div>
+        <p class="mb-0 ms-2">No animals in car</p>
         <p class="mb-0 ms-2">No animals in car</p>
       </div>
     </div>
@@ -48,7 +73,13 @@
           <!-- Booking Details Section -->
           <div class="col-md-4">
             <h6 class="text-core-blue mb-3">Booking Details</h6>
+          <!-- Booking Details Section -->
+          <div class="col-md-4">
+            <h6 class="text-core-blue mb-3">Booking Details</h6>
             <p class="mb-1">
+              <strong>Booking ID: </strong>
+
+              <span class="fw-bold">{{ log.id}}</span>
               <strong>Booking ID: </strong>
 
               <span class="fw-bold">{{ log.id}}</span>
@@ -56,8 +87,12 @@
             <p class="mb-1">
               <strong>Booking Start Date:  </strong>
               <span class="fw-bold">{{ log.start | date }}</span>
+              <strong>Booking Start Date:  </strong>
+              <span class="fw-bold">{{ log.start | date }}</span>
             </p>
             <p class="mb-1">
+              <strong>Booking End Date:  </strong>
+              <span class="fw-bold">{{ log.end | date}}</span>
               <strong>Booking End Date:  </strong>
               <span class="fw-bold">{{ log.end | date}}</span>
             </p>

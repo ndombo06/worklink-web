@@ -508,7 +508,9 @@
       </div>
       <div class="mt-3">
         <p *ngIf="locationId != null">
-          https://mykarlink.com/vehicles/search?location={{ locationId }}
+          https://mykarlink.com/vehicles/search?location={{
+            locationId
+          }}&agencyId={{ agencyId }}
         </p>
         <button
           class="btn btn-success"
