@@ -263,21 +263,39 @@ addComment(): void {
     return;
   }
 
+  // Create a new comment object
   const newComment = {
-    id: this.comments.length + 1,
+    id: this.comments.length + 1, // Generate a unique ID
     x: this.newCommentPosition.x,
     y: this.newCommentPosition.y,
     text: this.newCommentText.trim(),
     timestamp: new Date(),
   };
 
+  // Add the comment to the comments array
   this.comments.push(newComment);
 
+  // Add the comment to the damageInfoOut FormArray
+  const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
+  damageInfoOut.push(
+    this.fb.group({
+      area: [newComment.id, Validators.required], // Use comment ID for the area
+      charge: [null], // Placeholder for charge
+      description: [newComment.text, Validators.required], // Comment text as description
+    })
+  );
+
+  console.log('Updated damageInfoOut:', damageInfoOut.value);
+
+
+  // Reset the input fields
   this.newCommentText = '';
   this.newCommentPosition = null;
 
   this.toast.success('Comment added successfully.');
+  console.log(damageInfoOut)
 }
+
 
 
 cancelNewComment() {
@@ -290,9 +308,17 @@ selectComment(comment: Comment, event: Event) {
   this.selectedComment = comment;
 }
 
-deleteComment(id: number) {
-  this.commentService.deleteComment(id);
+deleteComment(index: number): void {
+  // Remove from comments list
+  this.comments.splice(index, 1);
+
+  // Remove from damageInfoOut FormArray
+  const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
+  damageInfoOut.removeAt(index);
+
+  this.toast.success('Comment deleted successfully.');
 }
+
 
 openSignatureModal(modal: any): void {
   const modalRef = this.modalService.open(modal, { size: 'lg', centered: true });
@@ -441,24 +467,26 @@ saveSignature(modal): void {
 // }
 
 handleSubmit(): void {
-  // Validate the form before submission
-  // if (this.vehicleForm.invalid) {
-  //   this.toast.error('Please fill in all required fields.');
-  //   return;
-  // }
-
   // Extract only the required fields for the payload
   const { fuelOut, id, mileageOut, signatureOut, damageInfoOut } = this.vehicleForm.value;
 
+  // Ensure the charge field is a string and set it to an empty string if undefined
+  const updatedDamageInfoOut = damageInfoOut.map((item: any) => ({
+    ...item,
+    charge: item.charge || '', // Default charge to empty string
+  }));
+
+  // Create the payload object
   const payload = {
     fuelOut,
     id,
     mileageOut,
     signatureOut,
-    damageInfoOut,
+    damageInfoOut: updatedDamageInfoOut, // Update the damageInfoOut field
   };
 
-  console.log('Submitting Payload:', payload);
+  // Convert the payload to JSON and log it
+  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
   // Call the backend API
   this.bookingService.handoverVehicle(payload).subscribe({
@@ -473,6 +501,7 @@ handleSubmit(): void {
     },
   });
 }
+
 
 
 resetForm(): void {
