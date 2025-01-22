@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-import { carDoors } from './doors-selector';
 @Component({
   selector: 'app-doors-selector',
   standalone: false,
@@ -22,7 +21,7 @@ import { carDoors } from './doors-selector';
   ],
 })
 export class DoorSelectorComponent implements ControlValueAccessor {
-  doors: string[] = carDoors; // Use the carDoors array
+  doors: string[] = ['2', '3', '4', '5']; // Use the carDoors array
   filteredDoors: string[] = this.doors;
   searchText: string = '';
   @Input() label?: string;
@@ -58,7 +57,8 @@ export class DoorSelectorComponent implements ControlValueAccessor {
     }, 200);
   }
 
-  selectDoor(door: string) { // Handle door selection
+  selectDoor(door: string) {
+    // Handle door selection
     this.selectedDoor = door;
     this.doorSelected.emit(door); // Emit the selected door
     this.onChange(door);
@@ -82,7 +82,7 @@ export class DoorSelectorComponent implements ControlValueAccessor {
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(
-            'input[placeholder="Search door..."]'
+            'input[placeholder="Search number of doors..."]'
           )
           ?.focus();
       });

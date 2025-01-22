@@ -280,25 +280,18 @@
               <div class="col-md-4">
                 <div class="form-group">
                   <app-doors-selector
-                  [selectedDoor]="selectedDoor"
-                  (doorSelected)="onDoorSelected($event)"
-                ></app-doors-selector>
+                    formControlName="doors"
+                  ></app-doors-selector>
                 </div>
               </div>
-
 
               <div class="col-md-4">
                 <div class="form-group">
                   <app-seats-selector
-                  [selectedSeat]="selectedSeat"
-                  (seatSelected)="onSeatSelected($event)"
-                ></app-seats-selector>
-
+                    formControlName="seats"
+                  ></app-seats-selector>
                 </div>
               </div>
-
-
-
 
               <div class="col-md-4">
                 <div class="form-group">

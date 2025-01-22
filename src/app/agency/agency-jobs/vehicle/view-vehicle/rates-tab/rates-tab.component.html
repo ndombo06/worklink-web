@@ -111,7 +111,6 @@
                 placeholder=""
                 formControlName="maxDailyMileage"
               >
-                <option value="" disabled>Mileage allowance</option>
                 <option value="100">100km</option>
                 <option value="200">200km</option>
                 <option value="0">Unlimited</option>
@@ -120,7 +119,7 @@
           </div>
           <div
             class="flex-fill"
-            *ngIf="form.get('maxDailyMileage')?.value !== ''"
+            *ngIf="form.get('maxDailyMileage')?.value !== 0"
           >
             <h4>Excess Mileage Rate</h4>
             <div class="form-group w-100">
