@@ -335,32 +335,39 @@
         </div>
 
         <!-- New Comment Input -->
-        <div
-          *ngIf="newCommentPosition"
-          class="comment-input"
-          [style.left.px]="newCommentPosition.x + 20"
-          [style.top.px]="newCommentPosition.y"
-        >
-          <div class="form-group">
-            <textarea
-              [(ngModel)]="newCommentText"
-              name="newCommentText"
-              class="form-control"
-              placeholder="Add your comment..."
-              rows="3"
-            ></textarea>
-          </div>
+        <!-- New Comment Input -->
+      <div
+      *ngIf="newCommentPosition"
+      class="comment-input"
+      [style.left.px]="newCommentPosition.x + 20"
+      [style.top.px]="newCommentPosition.y"
+      >
+      <div class="form-group">
+        <textarea
+          formControlName="newCommentText"
+          class="form-control"
+          placeholder="Add your comment..."
+          rows="3"
+          [(ngModel)]="newCommentText"
+        ></textarea>
+      </div>
           <button
             type="button"
-            (click)="addComment()"
             class="btn btn-primary btn-sm mr-2"
+            (click)="addComment()"
+            [disabled]="!newCommentText?.trim()"
           >
             Add Comment
           </button>
-          <button (click)="cancelNewComment()" class="btn btn-secondary btn-sm">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            (click)="cancelNewComment()"
+          >
             Cancel
           </button>
-        </div>
+          </div>
+
       </div>
       <!-- Disclaimer -->
       <div class="row">
@@ -383,30 +390,44 @@
   </div>
 
   <div class="container mt-4">
-    <div class="row">
-      <div class="col-12">
+    <div class="row" *ngIf="log.status === 'BOOKED'">
+      <div class="col-6">
         <div class="card-header">
           <div class="bg-custom-danger text-white p-2">
-            <strong>Recorded Damage Information</strong>
+            <strong>Vehicle Handover Agreement</strong>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="text-muted">
+            By signing this document, you agree to the terms and conditions of car rental via KarLink.
+            It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
+             or anything you are unsure of. You should take as long as you wish to complete your inspection of both the exterior
+             (including wheels and tyres) and interior of the vehicle. You should ensure you are satisfied with the condition of the
+             vehicle before you drive away from the location in line with the damage thresholds Any discrepancies must be emailed immediately to:
+              <a href="mailto:support@karlink.uk">support&#64;karlink.uk.</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-6">
+        <div class="card-header">
+          <div class="bg-custom-danger text-white p-2">
+            <strong>Damage Information</strong>
           </div>
         </div>
         <div class="comment-list">
-          <div
-            *ngFor="let comment of comments; let i = index"
-            class="card comment-card p-2 mb-2"
-          >
+          <!-- List each comment -->
+          <div *ngFor="let comment of comments; let i = index" class="card comment-card p-2 mb-2">
             <div class="d-flex justify-content-between">
-              <strong>Comment #{{ i + 1 }}</strong>
-              <button
-                class="btn btn-danger btn-sm"
-                (click)="deleteComment(comment.id)"
-              >
+              <strong>Area #{{i + 1}}</strong>
+              <button class="btn btn-danger btn-sm" (click)="deleteComment(i)">
                 ×
               </button>
             </div>
-            <p class="mb-1">{{ comment.text }}</p>
+            <p class="mb-1"><strong>Description:</strong> {{comment.text}}</p>
+            <p><strong>Charge:</strong> <span class="text-muted">To be determined</span></p>
             <small class="text-muted">
-              {{ comment.timestamp | date : "short" }}
+              {{comment.timestamp | date:'short'}}
             </small>
           </div>
         </div>
@@ -417,71 +438,51 @@
     <br />
 
     <div class="row">
-      <div class="col-12">
-        <div class="card-header">
-          <div class="bg-custom-danger text-white p-2">
-            <strong>New Damage Information(if applicable)</strong>
+      <div class="row" *ngIf="log.status === 'BOOKED'">
+        <div class="col-6">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Vehicle Handover Agreement</strong>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">
+              By signing this document, you agree to the terms and conditions of car rental via KarLink.
+              It is your responsibility to inspect the vehicle and to take photographs to show any change of condition,
+               or anything you are unsure of. You should take as long as you wish to complete your inspection of both the exterior
+               (including wheels and tyres) and interior of the vehicle. You should ensure you are satisfied with the condition of the
+               vehicle before you drive away from the location in line with the damage thresholds Any discrepancies must be emailed immediately to:
+                <a href="mailto:support@karlink.uk">support&#64;karlink.uk.</a>
+            </p>
           </div>
         </div>
-        <div class="row">
-          <div class="col">
-            <h6 for="area"># Area</h6>
+
+        <div class="col-6">
+          <div class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Damage Information</strong>
+            </div>
           </div>
-          <div class="col comment-list">
-            <h6 for="comments">Comments</h6>
-            <div
-              *ngFor="let comment of comments; let i = index"
-              class="card comment-card p-2 mb-2"
-            >
+          <div class="comment-list">
+            <!-- List each comment -->
+            <div *ngFor="let comment of comments; let i = index" class="card comment-card p-2 mb-2">
               <div class="d-flex justify-content-between">
-                <strong>Comment #{{ i + 1 }}</strong>
-                <button
-                  class="btn btn-danger btn-sm"
-                  (click)="deleteComment(comment.id)"
-                >
+                <strong>Area #{{i + 1}}</strong>
+                <button class="btn btn-danger btn-sm" (click)="deleteComment(i)">
                   ×
                 </button>
               </div>
-              <p class="mb-1">{{ comment.text }}</p>
+              <p class="mb-1"><strong>Description:</strong> {{comment.text}}</p>
+              <p><strong>Charge:</strong> <span class="text-muted">To be determined</span></p>
               <small class="text-muted">
-                {{ comment.timestamp | date : "short" }}
+                {{comment.timestamp | date:'short'}}
               </small>
             </div>
           </div>
-
-          <!-- <div class="col">
-              <h5  for="charge">Charge</h5>
-            </div> -->
-
-          <!-- Charge Column -->
-          <div class="col">
-            <h6>Charge</h6>
-            <!-- Display the charge field only if there are comments -->
-            <div *ngIf="comments.length > 0">
-              <div *ngFor="let comment of comments; let i = index" class="mb-2">
-                <label for="charge-{{ i }}" class="form-label"
-                  >Charge for Comment #{{ i + 1 }}</label
-                >
-                <div class="d-flex align-items-center">
-                  <input
-                    type="number"
-                    class="form-control me-2"
-                    id="charge-{{ i }}"
-                    [(ngModel)]="comment.charge"
-                    [readonly]="!comment.editable"
-                    placeholder="Enter charge"
-                  />
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-primary"
-                    (click)="toggleEdit(comment)"
-                    [innerText]="comment.editable ? 'Save' : 'Edit'"
-                  ></button>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
+
+
+
       </div>
     </div>
 

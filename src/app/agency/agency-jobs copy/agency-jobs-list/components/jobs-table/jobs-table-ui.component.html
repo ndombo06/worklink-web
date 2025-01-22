@@ -73,12 +73,14 @@
 
 <ng-template #vehicleReturn>
   <div class="card">
-    <vehicle-return-modal
+    <return-modal
       [log]="selectedVehicle"
       (updated)="refreshPage($event)">
-    </vehicle-return-modal>
+    </return-modal>
   </div>
 </ng-template>
+
+
 
 <!-- Edit Job Modal -->
 <ng-template #vehicleComplete>
