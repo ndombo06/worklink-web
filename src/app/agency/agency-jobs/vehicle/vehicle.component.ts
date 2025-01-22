@@ -78,11 +78,12 @@ export class VehicleComponent implements OnInit {
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
+    this.getLocations();
   }
 
   ngOnInit(): void {
     this.getVehicles();
-    this.getLocations();
+
 
     this.editForm = this.fb.group({
       id: 0,

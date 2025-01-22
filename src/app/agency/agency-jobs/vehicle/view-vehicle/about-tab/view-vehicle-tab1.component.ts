@@ -28,7 +28,6 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 export class AboutVehicleTabComponent implements OnChanges {
   @Input('form') form: UntypedFormGroup;
   @Input() vehicleForm: FormGroup; // Receive vehicleForm as input
-  @Input() vehicleForm: FormGroup; // Receive vehicleForm as input
   @Input('job') job: any;
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
