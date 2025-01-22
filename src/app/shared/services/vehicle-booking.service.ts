@@ -98,4 +98,12 @@ export class VehicleBookingService {
   }
 
 
+
+  uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
+
+
+
 }

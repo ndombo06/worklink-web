@@ -246,17 +246,6 @@ handleImageClick(event: MouseEvent) {
   }
 }
 
-// addComment() {
-//   if (this.newCommentPosition && this.newCommentText.trim()) {
-//     this.commentService.addComment(
-//       this.newCommentPosition.x,
-//       this.newCommentPosition.y,
-//       this.newCommentText
-//     );
-//     this.cancelNewComment();
-//   }
-// }
-
 addComment(): void {
   if (!this.newCommentPosition || !this.newCommentText.trim()) {
     this.toast.error('Please provide a valid comment and position.');
@@ -295,7 +284,6 @@ addComment(): void {
   this.toast.success('Comment added successfully.');
   console.log(damageInfoOut)
 }
-
 
 
 cancelNewComment() {
@@ -404,67 +392,49 @@ clearSignature(): void {
   this.canvasContext.clearRect(0, 0, this.signatureCanvasRef.nativeElement.width, this.signatureCanvasRef.nativeElement.height);
 }
 
-saveSignature(modal): void {
+saveSignature(modal: any): void {
   if (!this.signatureCanvasRef) {
     this.toast.error('Signature canvas is not initialized.');
     return;
   }
 
   const canvas = this.signatureCanvasRef.nativeElement;
-  this.savedSignature = canvas.toDataURL('image/png'); // Save the signature as a data URL
 
-  // Set the value of the signatureOut field in the form
-  this.vehicleForm.get('signatureOut')?.setValue(this.savedSignature);
+  // Convert canvas to Blob as JPG
+  canvas.toBlob((blob) => {
+    if (!blob) {
+      this.toast.error('Failed to generate signature image.');
+      return;
+    }
 
-  console.log('Signature Saved:', this.savedSignature);
-  console.log('Signature Out (form control):', this.vehicleForm.get('signatureOut')?.value);
+    const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+    const formData = new FormData();
+    formData.append('file', file);
 
-  this.toast.success('Signature saved successfully!');
-  modal.close();
+    // Call API to upload the signature
+    this.bookingService.uploadSignature(formData).subscribe({
+      next: (response) => {
+        if (response && response.fileUrl) {
+          this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+          console.log('Signature URL saved:', response.fileUrl);
+          this.toast.success('Signature saved and uploaded successfully!');
+        } else {
+          console.error('API response does not contain fileUrl:', response);
+          this.toast.error('Failed to retrieve the signature URL.');
+        }
+        modal.close();
+      },
+      error: (error) => {
+        console.error('Error uploading signature:', error);
+        this.toast.error('Failed to upload the signature.');
+      },
+    });
+  }, 'image/jpeg');
 }
 
 
 
-// handleSubmit(): void {
 
-//   // if (!this.acknowledgeTerms) {
-//   //   this.toast.error('You must acknowledge the terms and conditions before dispatching.');
-//   //   return;
-//   // }
-
-//   // // Validate the form before submission
-//   // if (this.vehicleForm.invalid) {
-//   //   this.toast.error('Please fill in all required fields.');
-//   //   return;
-//   // }
-
-//   // // Ensure the signature is captured
-//   // if (!this.savedSignature) {
-//   //   this.toast.error('Please provide a signature before submitting.');
-//   //   return;
-//   // }
-
-//   // Prepare the payload
-//   const formData = {
-//     ...this.vehicleForm.value,
-//     signatureOut: this.savedSignature, // Add the captured signature
-//   };
-
-//   console.log('Submitting Form Data:', formData);
-
-//   // Call the API
-//   this.bookingService.handoverVehicle(formData).subscribe({
-//     next: (response) => {
-//       console.log('Form Submitted Successfully:', response);
-//       this.toast.success('Vehicle handover details submitted successfully!');
-//       this.resetForm(); // Reset the form after successful submission
-//     },
-//     error: (error) => {
-//       console.error('Error Submitting Form:', error);
-//       this.toast.error('An error occurred while submitting the form.');
-//     },
-//   });
-// }
 
 handleSubmit(): void {
   // Extract only the required fields for the payload
@@ -501,9 +471,6 @@ handleSubmit(): void {
     },
   });
 }
-
-
-
 resetForm(): void {
   this.vehicleForm.reset(); // Reset the main form
   this.damageInfoOut.clear(); // Clear the dynamic FormArray

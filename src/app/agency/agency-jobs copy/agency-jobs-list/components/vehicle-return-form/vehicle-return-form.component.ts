@@ -104,11 +104,6 @@ isEditable: boolean = true;
 acknowledgeTerms: boolean = false;
 isDisabled: boolean = true; // Set this to `true` to disable the div
 
-
-
-
-
-
   constructor(
     private fb: FormBuilder,
     private storageService: StorageService,
