@@ -32,6 +32,7 @@ export class AboutVehicleTabComponent implements OnChanges {
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
+  @Input() locations;
   userType: any;
   private editableFields = [
     'id',
@@ -42,6 +43,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     'locationId',
     'contactAddress',
     'agency',
+    'location',
   ];
   page = 1;
   pageSize = 20;
@@ -49,7 +51,6 @@ export class AboutVehicleTabComponent implements OnChanges {
   showin = 0;
   first: boolean;
   last: boolean;
-  locations: any;
 
   constructor(
     private toast: ToastrService,
@@ -63,11 +64,11 @@ export class AboutVehicleTabComponent implements OnChanges {
     private modalService: NgbModal
   ) {
     this.userType = authService.getUserType();
-    this.getLocations();
   }
 
   ngOnChanges(): void {
     this.disableForm();
+    console.log('Vehicle: ', this.job);
   }
 
   enableEdit() {
@@ -91,8 +92,6 @@ export class AboutVehicleTabComponent implements OnChanges {
     this.form.disable();
   }
 
-  ngOnInit(): void {}
-
   nextTab() {
     this.tabindex = 'docs';
     // ++this.tabindex;
@@ -108,20 +107,11 @@ export class AboutVehicleTabComponent implements OnChanges {
     // this.formO.emit(this.form);
   }
 
-  getLocations() {
-    this.shiftsService
-      .getPaginatedShiftLocations(this.page - 1, 1000)
-      .subscribe((data) => {
-        this.locations = data.content;
-      });
-  }
-
   updateVehicle() {
     this.form.patchValue({
       agency: { id: this.form.value.agency.id },
       location: { id: this.form.value.locationId },
     });
-
     this.transportService.updateVehicle(this.form.value).subscribe((data) => {
       this.toast.success('Info updated');
       this.disableForm();
