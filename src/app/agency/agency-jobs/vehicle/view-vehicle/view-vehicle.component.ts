@@ -31,6 +31,7 @@ export class ViewVehicleComponent implements OnInit {
   comment: any;
   job: any;
   locations: any;
+  showExcessMileageRate = false;
 
   private maxDailyMileage$ = new Subscription();
 
@@ -80,6 +81,7 @@ export class ViewVehicleComponent implements OnInit {
         contactAddress: [''],
         depositAmt: [''],
         maxDailyMileage: [''],
+        excessMileageRate: [''],
         mileageRate: [''],
         hourlyRate: [''],
         vehicleRates: this.fb.array([
@@ -106,10 +108,13 @@ export class ViewVehicleComponent implements OnInit {
       if (maxDailyMileageControl) {
         this.maxDailyMileage$.add(
           maxDailyMileageControl.valueChanges.subscribe((value) => {
-            if (value === 0) {
+            if (value === 0 || value === '0') {
+              this.showExcessMileageRate = false;
               this.vehicleForm.patchValue({
                 excessMileageRate: 0,
               });
+            } else {
+              this.showExcessMileageRate = true;
             }
           })
         );

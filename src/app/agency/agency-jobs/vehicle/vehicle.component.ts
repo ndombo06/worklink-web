@@ -220,7 +220,7 @@ export class VehicleComponent implements OnInit {
     if (maxDailyMileageControl) {
       this.maxDailyMileage$.add(
         maxDailyMileageControl.valueChanges.subscribe((value) => {
-          if (value === 0) {
+          if (value === 0 || value === '0') {
             this.addForm.patchValue({
               excessMileageRate: 0,
             });
