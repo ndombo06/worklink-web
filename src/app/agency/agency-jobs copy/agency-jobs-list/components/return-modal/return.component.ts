@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -12,7 +12,7 @@ import { CommentService } from 'src/app/shared/services/comment.service';
   styleUrls: ['./return.component.css'],
   standalone: false,
 })
-export class ReturnComponent implements OnInit {
+export class ReturnComponent implements OnInit,OnChanges {
 
   @Input() log: any = {}; // Booking log details
   @Output() updated = new EventEmitter<boolean>();
@@ -40,7 +40,8 @@ export class ReturnComponent implements OnInit {
     private toast: ToastrService,
     private modalService: NgbModal,
     private bookingService: VehicleBookingService,
-    private commentService: CommentService
+    private commentService: CommentService,
+    private cdr: ChangeDetectorRef
   ) {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
@@ -59,6 +60,7 @@ export class ReturnComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
     console.log(this.returnForm.value);
 
     console.log("Log Data:",this.log);
@@ -75,6 +77,13 @@ export class ReturnComponent implements OnInit {
         selected: this.isChecked(inventory.name), // Logic to determine checked status
       })
     );
+  }
+
+  ngOnChanges(): void {
+    if (this.log?.id) {
+      this.returnForm.patchValue({ id: this.log.id });
+      this.cdr.detectChanges(); // Ensure the UI and form are updated
+    }
   }
 
   isChecked(itemName: string): boolean {
@@ -397,7 +406,6 @@ updateSliderValueIn(event: Event) {
       next: (response) => {
         console.log('Form Submitted Successfully:', response);
         this.toast.success('Vehicle return details submitted successfully!');
-        this.resetForm();
       },
       error: (error) => {
         console.error('Error Submitting Form:', error);
@@ -408,11 +416,11 @@ updateSliderValueIn(event: Event) {
 
   //Reset the form
 
-  resetForm(): void {
-    this.returnForm.reset();
-    this.damageInfoIn.clear();
-    this.comments = [];
-    this.newCommentText = '';
-    this.newCommentPosition = null;
-  }
+  // resetForm(): void {
+  //   this.returnForm.reset();
+  //   this.damageInfoIn.clear();
+  //   this.comments = [];
+  //   this.newCommentText = '';
+  //   this.newCommentPosition = null;
+  // }
 }
