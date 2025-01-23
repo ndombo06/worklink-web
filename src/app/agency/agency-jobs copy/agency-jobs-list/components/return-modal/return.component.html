@@ -108,7 +108,7 @@
 
           <div class="col-6">
             <div class="row">
-              <div class="col-md-2 text-end pe-3 border-end">
+              <div class="col-md-3 text-end pe-3 border-end">
                 <h6 class="text-muted">Check out items</h6>
               </div>
 
@@ -137,7 +137,7 @@
 
           <div class="col-6">
             <div class="row">
-              <div class="col-md-2 text-end pe-3 border-end">
+              <div class="col-md-3 text-end pe-3 border-end">
                 <h6 class="text-muted">Check in items</h6>
               </div>
 
@@ -480,20 +480,23 @@
               <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
 
             </div>
-            <div class="row">
-              <label class="form-label fw-bold">Hirer/Customer:</label>
-              <p>{{log.firstname}} {{log.surname}}</p>
-            </div>
           </div>
-          <div></div>
+
+
           <!-- Agreement Text -->
-          <div class="col">
-            <p>
-              For the vehicle provider to agree that the above report is a true record of the
-              received condition and has understood <a href="">the vehicle handover agreement
-                terms.</a>
-            </p>
-          </div>
+          <div class="row">
+              <div class="col">
+                <div class="row fuel-container d-flex align-items-center justify-content-between ">
+                  <div class="col">
+                    <p>
+                      For the vehicle provider to agree that the above report is a true record of the
+                      received condition and has understood <a href="">the vehicle handover agreement
+                        terms.</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+             </div>
         </div>
 
 

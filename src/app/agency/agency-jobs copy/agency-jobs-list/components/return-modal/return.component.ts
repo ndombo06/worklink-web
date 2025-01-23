@@ -33,6 +33,11 @@ export class ReturnComponent implements OnInit,OnChanges {
   today: Date = new Date(); // Add today property
   acknowledgeTerms: boolean = false;
 
+   // Editable name state
+   hirerName: string = '';
+   isEditingName: boolean = false;
+
+
 
 
   constructor(
@@ -434,6 +439,24 @@ updateSliderValueIn(event: Event) {
         this.toast.error('An error occurred while submitting the form.');
       },
     });
+  }
+
+   // Edit the name
+   editName() {
+    this.isEditingName = true;
+  }
+
+  // Save the entered name
+  saveName() {
+    if (this.hirerName.trim()) {
+      this.isEditingName = false;
+      console.log('Name saved:', this.hirerName); // You can submit this to your backend if required
+    }
+  }
+
+  // Cancel editing the name
+  cancelEditName() {
+    this.isEditingName = false;
   }
 
   //Reset the form
