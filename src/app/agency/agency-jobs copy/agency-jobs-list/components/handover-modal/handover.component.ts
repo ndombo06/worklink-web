@@ -11,6 +11,9 @@ import { environment } from 'src/environments/environment';
 import { VehicleService } from '../../../../../shared/services/vehicle-service';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import { Comment } from 'src/app/shared/services/types';
+import html2canvas from 'html2canvas';
+
+
 @Component({
     selector: 'handover-modal',
     templateUrl: './handover.component.html',
@@ -25,6 +28,7 @@ export class HandOverComponent implements OnInit {
   @Input() inventory: any[];
   @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
   @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
   agencyId: any;
   vehicleForm: FormGroup;
@@ -268,6 +272,29 @@ deleteComment(index: number): void {
 
   this.toast.success('Comment deleted successfully.');
 }
+
+
+
+captureScreenshot(): void {
+  const container = this.imageContainer.nativeElement;
+
+  html2canvas(container).then((canvas) => {
+    const base64Image = canvas.toDataURL('image/png'); // Convert to Base64
+    console.log('Screenshot as Base64:', base64Image);
+
+    // Preview the image (optional)
+    const imgPreview = document.createElement('img');
+    imgPreview.src = base64Image;
+    imgPreview.style.border = '1px solid #000';
+    imgPreview.style.marginTop = '10px';
+    document.body.appendChild(imgPreview);
+
+    // Upload the Base64 image (optional)
+  }).catch((error) => {
+    console.error('Error capturing screenshot:', error);
+  });
+}
+
 
 
 openSignatureModal(modal: any): void {
