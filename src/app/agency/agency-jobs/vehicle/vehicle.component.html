@@ -59,6 +59,7 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
+            <th *ngIf="userType === 'admin' && isCarRental">Provider</th>
             <th>Make</th>
             <th>Model</th>
             <th>Reg No</th>
@@ -69,6 +70,9 @@
         </thead>
         <tbody>
           <tr *ngFor="let d of vehicles">
+            <td *ngIf="userType === 'admin' && isCarRental">
+              {{ d.agency.name }}
+            </td>
             <td>{{ d.name }}</td>
             <td>{{ d.model }}</td>
             <td>{{ d.regno }}</td>
