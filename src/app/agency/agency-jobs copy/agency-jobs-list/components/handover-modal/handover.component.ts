@@ -32,7 +32,7 @@ export class HandOverComponent implements OnInit {
 
   agencyId: any;
   vehicleForm: FormGroup;
-  hirerName: string = '';
+  signatureInName: string = '';
   isEditing: boolean = true; // Initially in editing mode
 
 
@@ -48,6 +48,7 @@ export class HandOverComponent implements OnInit {
   vehicleInventories: any[] = []; // Placeholder for fetched inventories
   today: Date = new Date(); // Add today property
   acknowledgeTerms: boolean = false;
+  isEditingsignatureInName: boolean = false; // Tracks edit mode for hirer name
 
 
 
@@ -75,6 +76,7 @@ export class HandOverComponent implements OnInit {
       id: [null, Validators.required],
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
+      signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoOut: this.fb.array([]),
       damageImage: ['', Validators.required],
       newCommentText: ['', Validators.required], // Add this
@@ -116,6 +118,22 @@ export class HandOverComponent implements OnInit {
 
   }
 
+  toggleEditHirerName(): void {
+    if (this.isEditingsignatureInName) {
+      const name = this.vehicleForm.get('signatureInName')?.value;
+
+      if (!name || name.trim() === '') {
+        this.toast.error('Hirer name cannot be empty.');
+        return;
+      }
+
+      this.toast.success('Hirer name saved successfully.');
+    }
+
+    // Toggle edit mode
+    this.isEditingsignatureInName = !this.isEditingsignatureInName;
+  }
+
   isChecked(itemName: string): boolean {
     const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
     return preCheckedItems.includes(itemName);
@@ -129,11 +147,33 @@ export class HandOverComponent implements OnInit {
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
       damageImage: ['', Validators.required],
+      signatureInName: ['', Validators.required],
       damageInfoOut: this.fb.array([]),
       newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
   }
+
+
+
+// Method to enable edit mode
+editsignatureInName(): void {
+  this.isEditingsignatureInName = true;
+}
+
+// Method to save hirer name and exit edit mode
+savesignatureInName(): void {
+  const signatureInName = this.vehicleForm.get('signatureInName')?.value;
+
+  if (!signatureInName || signatureInName.trim() === '') {
+    this.toast.error('Hirer name cannot be empty!');
+    return;
+  }
+
+  this.isEditingsignatureInName = false;
+  this.toast.success('Hirer name saved successfully!');
+}
+
 
 
 updateSliderValueOut(event: Event) {
@@ -235,19 +275,21 @@ handleImageClick(event: MouseEvent): void {
 }
 
 addComment(): void {
-  // if (!this.newCommentPosition || !this.newCommentText.trim()) {
-  //   this.toast.error('Please provide a valid comment and position.');
-  //   return;
-  // }
+  if (!this.newCommentPosition || !this.newCommentText.trim()) {
+    this.toast.error('Please provide a valid comment and position.');
+    return;
+  }
 
   // Create a new comment object
   const newComment = {
     id: this.comments.length + 1, // Generate a unique ID
     x: this.newCommentPosition.x,
     y: this.newCommentPosition.y,
-    text: this.newCommentText.trim(),
+    text: this.newCommentText.trim(), // Assign the text input
     timestamp: new Date(),
   };
+
+  console.log('New Comment Text:', this.newCommentText); // Debugging line
 
   // Add the comment to the comments array
   this.comments.push(newComment);
@@ -257,21 +299,20 @@ addComment(): void {
   damageInfoOut.push(
     this.fb.group({
       area: [newComment.id, Validators.required], // Use comment ID for the area
-      charge: [null], // Placeholder for charge
-      description: [newComment.text, Validators.required], // Comment text as description
+      charge: ['To be determined', Validators.required], // Placeholder for charge
+      description: [newComment.text, Validators.required], // Assign the description from newComment.text
     })
   );
 
-  console.log('Updated damageInfoOut:', damageInfoOut.value);
-
+  console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
 
   // Reset the input fields
   this.newCommentText = '';
   this.newCommentPosition = null;
 
   this.toast.success('Comment added successfully.');
-  console.log(damageInfoOut)
 }
+
 
 
 cancelNewComment() {

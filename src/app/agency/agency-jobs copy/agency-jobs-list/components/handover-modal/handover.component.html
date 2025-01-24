@@ -238,11 +238,20 @@
           [style.left.px]="newCommentPosition.x + 20"
           [style.top.px]="newCommentPosition.y"
         >
-          <textarea
+          <!-- <textarea
             class="form-control"
             placeholder="Add your comment..."
+            formControlName="newCommentText"
+          ></textarea> -->
+
+          <textarea
+            formControlName="newCommentText"
+            class="form-control"
+            placeholder="Add your comment..."
+            rows="3"
             [(ngModel)]="newCommentText"
           ></textarea>
+
           <button
             class="btn btn-primary btn-sm"
             (click)="addComment()"
@@ -291,14 +300,13 @@
           </div>
         </div>
 
-        <div class="col-6">
+        <!-- <div class="col-6">
           <div class="card-header">
             <div class="bg-custom-danger text-white p-2">
               <strong>Damage Information</strong>
             </div>
           </div>
           <div class="comment-list">
-            <!-- List each comment -->
             <div *ngFor="let comment of comments; let i = index" class="card comment-card p-2 mb-2">
               <div class="d-flex justify-content-between">
                 <strong>Area #{{i + 1}}</strong>
@@ -313,7 +321,41 @@
               </small>
             </div>
           </div>
+        </div> -->
+
+        <div class="col-6">
+          <div class="table-responsive mt-2">
+            <table class="table table-bordered">
+              <thead class="bg-custom-danger text-white p-2">
+                <tr class="card-header">
+                  <th># Area</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let comment of comments; let i = index" [formGroup]="comment">
+                  <td>
+                    <strong>{{ i + 1 }}</strong>
+                  </td>
+                  <td>
+                    <strong class="mb-1"> {{comment.text}}</strong>
+                  </td>
+                  <td class="text-center">
+                    <button
+                    type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="removeDamage(i)"
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
+
 
 
 
@@ -323,63 +365,67 @@
 
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
-        <div class="row">
-          <div class="col">
-            <label class="fw-bold">Date:</label>
-            <p> {{today | date}}</p>
-
-          </div>
-
-          <!-- <div class="col">
-            <small>Tap to sign</small>
-            <div
-            class="border border-dark rounded p-3"
-            style=" cursor: pointer; height: 100px;"
-            (click)="openSignatureModal(signatureModal)"
-            >
-            <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
-          </div>
-          </div> -->
-
-
-          <div class="col-5 d-flex flex-column">
-            <small>Tap to sign</small>
-            <div
-              class="border border-dark rounded p-3 flex-grow-1"
-              style="cursor: pointer;"
-              (click)="openSignatureModal(signatureModal)"
-            >
-              <img
-                *ngIf="savedSignature"
-                [src]="savedSignature"
-                alt="Signature Preview"
-                class="img-fluid"
-              />
-              <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
-
+        <div class="d-flex flex-column align-items-center justify-content-center mt-4 gap-3">
+          <!-- Signature Section -->
+          <div class="row w-100">
+            <div class="col-12 d-flex justify-content-center">
+              <div
+                class="border border-dark rounded p-3 d-flex align-items-center justify-content-center"
+                style="cursor: pointer; width: 300px; height: 150px; overflow: hidden;"
+                (click)="openSignatureModal(signatureModal)"
+              >
+                <img
+                  *ngIf="savedSignature"
+                  [src]="savedSignature"
+                  alt="Signature Preview"
+                  class="img-fluid"
+                  style="max-width: 100%; max-height: 100%;"
+                />
+                <p *ngIf="!savedSignature" class="text-muted text-center m-0">Tap to sign</p>
+              </div>
             </div>
           </div>
 
-          <div class="col">
-            <p>
-              Vehicle Provider to agree that the above report is a true record of the
-              received condition and has understood <a href="">the vehicle handover agreement
-                terms.</a>
-            </p>
+          <!-- Hirer Name Section -->
+          <div class="row w-100">
+            <div class="col-12 d-flex justify-content-center">
+              <div class="form-group w-50">
+                <label for="signatureInName" class="text-center w-100">Hirer Name</label>
+                <div class="d-flex align-items-center justify-content-center">
+                  <!-- Display Input Field -->
+                  <input
+                    id="signatureInName"
+                    formControlName="signatureInName"
+                    class="form-control"
+                    placeholder="Enter hirer name"
+                    [disabled]="!isEditingsignatureInName"
+                  />
+
+                  <!-- Toggle Button -->
+                  <button
+                    type="button"
+                    class="btn ms-2"
+                    [ngClass]="isEditingsignatureInName ? 'btn-success' : 'btn-secondary'"
+                    (click)="toggleEditHirerName()"
+                  >
+                    {{ isEditingsignatureInName ? 'Save' : 'Edit' }}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+
         </div>
+
+
         <div class="row">
-          <div class="col">
-
-          </div>
-          <div class="col">
-            <label class="form-label fw-bold">Hirer/Customer:</label>
-            <p>{{log.firstname}} {{log.surname}}</p>
-          </div>
-          <div class="col">
-
-          </div>
+          <p>
+            Vehicle Provider to agree that the above report is a true record of the
+            received condition and has understood <a href="">the vehicle handover agreement
+              terms.</a>
+          </p>
         </div>
+
 
 
 
@@ -704,7 +750,7 @@
 <ng-template #signatureModal let-modal>
   <div class="modal-dialog" tabindex="-1" role="dialog" aria-labelledby="signatureModalTitle" aria-hidden="false">
     <div class="modal-content">
-      <div class="modal-header">
+      <div class="modal-header bg-white">
         <h5 id="signatureModalTitle" class="modal-title">Customer Signature</h5>
         <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
       </div>
@@ -712,7 +758,7 @@
         <!-- Canvas for signature -->
         <canvas #signatureCanvas width="500" height="200" class="border"></canvas>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer bg-white">
         <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
         <button type="button" class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
       </div>
