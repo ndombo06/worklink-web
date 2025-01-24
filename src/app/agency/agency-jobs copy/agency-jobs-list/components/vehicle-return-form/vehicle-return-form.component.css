@@ -14,3 +14,15 @@
   margin: 0;
   padding: 0;
 }
+
+
+.disabled-div {
+  pointer-events: none; /* Prevents any interaction with the elements inside */
+  opacity: 0.5; /* Gives a visual cue that the section is disabled */
+}
+
+.disabled-div .form-control,
+.disabled-div .btn {
+  pointer-events: none; /* Disables form controls and buttons inside the div */
+}
+

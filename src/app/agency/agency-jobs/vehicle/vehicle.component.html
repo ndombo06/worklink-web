@@ -59,6 +59,7 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
+            <th *ngIf="userType === 'admin' && isCarRental">Provider</th>
             <th>Make</th>
             <th>Model</th>
             <th>Reg No</th>
@@ -69,6 +70,9 @@
         </thead>
         <tbody>
           <tr *ngFor="let d of vehicles">
+            <td *ngIf="userType === 'admin' && isCarRental">
+              {{ d.agency.name }}
+            </td>
             <td>{{ d.name }}</td>
             <td>{{ d.model }}</td>
             <td>{{ d.regno }}</td>
@@ -280,25 +284,18 @@
               <div class="col-md-4">
                 <div class="form-group">
                   <app-doors-selector
-                  [selectedDoor]="selectedDoor"
-                  (doorSelected)="onDoorSelected($event)"
-                ></app-doors-selector>
+                    formControlName="doors"
+                  ></app-doors-selector>
                 </div>
               </div>
-
 
               <div class="col-md-4">
                 <div class="form-group">
                   <app-seats-selector
-                  [selectedSeat]="selectedSeat"
-                  (seatSelected)="onSeatSelected($event)"
-                ></app-seats-selector>
-
+                    formControlName="seats"
+                  ></app-seats-selector>
                 </div>
               </div>
-
-
-
 
               <div class="col-md-4">
                 <div class="form-group">
@@ -441,8 +438,9 @@
                       class="form-control"
                       placeholder=""
                       formControlName="maxDailyMileage"
+                      value="0"
                     >
-                      <option value="" selected>Unlimited</option>
+                      <option value="0" selected>Unlimited</option>
                       <option value="100">100km</option>
                       <option value="200">200km</option>
                     </select>
@@ -450,7 +448,7 @@
                 </div>
                 <div
                   class="col-md-4"
-                  *ngIf="addForm.get('maxDailyMileage')?.value !== ''"
+                  *ngIf="addForm.get('maxDailyMileage')?.value !== '0'"
                 >
                   <h4>Excess Mileage Rate</h4>
                   <div class="form-group">
@@ -514,7 +512,9 @@
       </div>
       <div class="mt-3">
         <p *ngIf="locationId != null">
-          https://mykarlink.com/vehicles/search?location={{ locationId }}
+          https://mykarlink.com/vehicles/search?location={{
+            locationId
+          }}&agencyId={{ agencyId }}
         </p>
         <button
           class="btn btn-success"

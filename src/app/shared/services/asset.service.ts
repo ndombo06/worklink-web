@@ -23,7 +23,7 @@ export class AssetService {
 
 
   createAsset(data): Observable<any> {
-    return this.http.post(`${this.base_url}/asset`,data);
+    return this.http.post(`${this.base_url}/vehicle`,data);
   }
 
   getAgencyAssets(agencyId, status: string, searchCriteria: string, page, size): Observable<any> {

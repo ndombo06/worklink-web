@@ -64,21 +64,23 @@
 <!-- Job Info Modal -->
 <ng-template #vehicleHandOver>
   <div class="card">
-    <vehicle-handover-modal
+    <handover-modal
       [log]="selectedVehicle"
       (updated)="refreshPage($event)">
-    </vehicle-handover-modal>
+    </handover-modal>
   </div>
 </ng-template>
 
 <ng-template #vehicleReturn>
   <div class="card">
-    <vehicle-return-modal
+    <return-modal
       [log]="selectedVehicle"
       (updated)="refreshPage($event)">
-    </vehicle-return-modal>
+    </return-modal>
   </div>
 </ng-template>
+
+
 
 <!-- Edit Job Modal -->
 <ng-template #vehicleComplete>

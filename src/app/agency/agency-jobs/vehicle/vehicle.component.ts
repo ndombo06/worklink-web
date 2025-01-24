@@ -47,7 +47,8 @@ export class VehicleComponent implements OnInit {
   last: boolean;
 
   locationId: number = null;
-  agencyId: number=null;
+  agencyId: number = null;
+  shareLink: string = '';
   userType: string;
   clients: any;
   searchCriteria: string = null;
@@ -66,8 +67,6 @@ export class VehicleComponent implements OnInit {
   selectedDoor: string = '';
   selectedSeat: string = '';
 
-
-
   constructor(
     private shiftsService: ShiftService,
     private toast: ToastrService,
@@ -79,15 +78,20 @@ export class VehicleComponent implements OnInit {
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
+    this.getLocations();
   }
 
   ngOnInit(): void {
     this.getVehicles();
-    this.getLocations();
+
 
     this.editForm = this.fb.group({
       id: 0,
     });
+
+    this.agencyId = this.storageService.decrypt(
+      localStorage.getItem('agentId')
+    );
   }
 
   ngOnDestroy() {
@@ -156,7 +160,7 @@ export class VehicleComponent implements OnInit {
       maxAge: [''],
       depositAmt: [''],
       airConditioning: [false],
-      maxDailyMileage: [''],
+      maxDailyMileage: ['0'],
       excessMileageRate: [''],
       minAge: [''],
       seats: [''],
@@ -217,7 +221,7 @@ export class VehicleComponent implements OnInit {
     if (maxDailyMileageControl) {
       this.maxDailyMileage$.add(
         maxDailyMileageControl.valueChanges.subscribe((value) => {
-          if (value === '') {
+          if (value === 0 || value === '0') {
             this.addForm.patchValue({
               excessMileageRate: 0,
             });
@@ -387,6 +391,7 @@ export class VehicleComponent implements OnInit {
   copyDynamicLink(locationId: number, modal: NgbModalRef): void {
     if (locationId != null) {
       const link = ` https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
+      this.shareLink = link;
       navigator.clipboard.writeText(link).then(
         () => {
           this.toast.success('Link copied to clipboard!');
