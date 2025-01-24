@@ -216,6 +216,7 @@
       <div #imageContainer class="image-container">
         <img
           src="../../../../../../assets/images/vehicle damage mapping.jpg"
+          alt="Vehicle Damage Map"
           (click)="handleImageClick($event)"
         />
 
@@ -237,32 +238,23 @@
           [style.left.px]="newCommentPosition.x + 20"
           [style.top.px]="newCommentPosition.y"
         >
-          <div class="form-group">
-            <textarea
-              formControlName="newCommentText"
-              class="form-control"
-              placeholder="Add your comment..."
-              rows="3"
-              [(ngModel)]="newCommentText"
-            ></textarea>
-          </div>
+          <textarea
+            class="form-control"
+            placeholder="Add your comment..."
+            [(ngModel)]="newCommentText"
+          ></textarea>
           <button
-            type="button"
-            class="btn btn-primary btn-sm mr-2"
+            class="btn btn-primary btn-sm"
             (click)="addComment()"
-            [disabled]="!newCommentText?.trim()"
           >
-            Add Comment
+            Add
           </button>
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm"
-            (click)="cancelNewComment()"
-          >
+          <button class="btn btn-secondary btn-sm" (click)="cancelNewComment()">
             Cancel
           </button>
         </div>
       </div>
+
 
     </div>
 

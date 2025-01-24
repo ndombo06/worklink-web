@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { NgForm, ControlValueAccessor, NG_VALUE_ACCESSOR, FormGroup, UntypedFormBuilder, FormBuilder, Validators, FormArray} from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -32,6 +32,8 @@ export class HandOverComponent implements OnInit {
 
   agencyId: any;
   vehicleForm: FormGroup;
+  hirerName: string = '';
+  isEditing: boolean = true; // Initially in editing mode
 
 
   comments: Comment[] = []; // Holds the list of comments
@@ -64,6 +66,7 @@ export class HandOverComponent implements OnInit {
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
     private commentService: CommentService,
+    private cdr: ChangeDetectorRef,
 
    ) {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -96,6 +99,20 @@ export class HandOverComponent implements OnInit {
         selected: this.isChecked(inventory.name), // Logic to determine checked status
       })
     );
+
+  }
+
+
+
+  ngAfterViewInit(): void {
+    // Trigger change detection to ensure @ViewChild references are updated
+    this.cdr.detectChanges();
+
+    if (this.imageContainer) {
+      console.log('imageContainer initialized:', this.imageContainer.nativeElement);
+    } else {
+      console.error('imageContainer is not available after change detection.');
+    }
 
   }
 
@@ -199,22 +216,29 @@ updateDamageInfoOut(): void {
 }
 
 
-handleImageClick(event: MouseEvent) {
-  if (event.target instanceof HTMLImageElement) {
-    const rect = event.target.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    this.newCommentPosition = { x, y };
-    event.stopPropagation();
+handleImageClick(event: MouseEvent): void {
+  if (!this.imageContainer) {
+    console.error('imageContainer is not available.');
+    return;
   }
+
+  const containerElement = this.imageContainer.nativeElement;
+
+  const rect = containerElement.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  this.newCommentPosition = { x, y };
+
+  console.log('Click Position Relative to Container:', { x, y });
+  event.stopPropagation();
 }
 
 addComment(): void {
-  if (!this.newCommentPosition || !this.newCommentText.trim()) {
-    this.toast.error('Please provide a valid comment and position.');
-    return;
-  }
+  // if (!this.newCommentPosition || !this.newCommentText.trim()) {
+  //   this.toast.error('Please provide a valid comment and position.');
+  //   return;
+  // }
 
   // Create a new comment object
   const newComment = {
@@ -357,6 +381,7 @@ captureScreenshot(): Promise<void> {
 
 
 
+
 openSignatureModal(modal: any): void {
   const modalRef = this.modalService.open(modal, { size: 'lg', centered: true });
 
@@ -468,6 +493,7 @@ saveSignature(modal: any): void {
     this.bookingService.uploadSignature(formData).subscribe({
       next: (response) => {
         if (response && response.fileUrl) {
+          this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
           console.log('Signature URL saved:', response.fileUrl);
           this.toast.success('Signature saved and uploaded successfully!');
