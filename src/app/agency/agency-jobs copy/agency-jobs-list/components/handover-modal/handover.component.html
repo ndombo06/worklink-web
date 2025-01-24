@@ -216,7 +216,6 @@
       <div #imageContainer class="image-container">
         <img
           src="../../../../../../assets/images/vehicle damage mapping.jpg"
-          class="rotated-image"
           (click)="handleImageClick($event)"
         />
 
@@ -338,7 +337,8 @@
             <p> {{today | date}}</p>
 
           </div>
-          <div class="col">
+
+          <!-- <div class="col">
             <small>Tap to sign</small>
             <div
             class="border border-dark rounded p-3"
@@ -347,7 +347,27 @@
             >
             <img *ngIf="savedSignature" [src]="savedSignature" alt="Signature Preview" class="img-fluid" />
           </div>
+          </div> -->
+
+
+          <div class="col-5 d-flex flex-column">
+            <small>Tap to sign</small>
+            <div
+              class="border border-dark rounded p-3 flex-grow-1"
+              style="cursor: pointer;"
+              (click)="openSignatureModal(signatureModal)"
+            >
+              <img
+                *ngIf="savedSignature"
+                [src]="savedSignature"
+                alt="Signature Preview"
+                class="img-fluid"
+              />
+              <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
+
+            </div>
           </div>
+
           <div class="col">
             <p>
               Vehicle Provider to agree that the above report is a true record of the

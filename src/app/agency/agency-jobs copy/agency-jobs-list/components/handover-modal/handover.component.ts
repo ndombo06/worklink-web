@@ -73,6 +73,7 @@ export class HandOverComponent implements OnInit {
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
       damageInfoOut: this.fb.array([]),
+      damageImage: ['', Validators.required],
       newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
@@ -87,7 +88,7 @@ export class HandOverComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     console.log(this.vehicleForm.value);
-console.log(this.vehicleForm.status);
+    console.log(this.vehicleForm.status);
 
     this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
       (inventory) => ({
@@ -110,17 +111,12 @@ console.log(this.vehicleForm.status);
       id: this.log.id,
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
+      damageImage: ['', Validators.required],
       damageInfoOut: this.fb.array([]),
       newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
   }
-
-  // updateFuelLevel(event: any): void {
-  //   const value = event.target.value;
-  //   this.currentFuelLevel = this.fuelLevels[value];
-  //   console.log(`Fuel level: ${this.currentFuelLevel}`);
-  // }
 
 
 updateSliderValueOut(event: Event) {
@@ -141,6 +137,7 @@ private setInitialFormData(): void {
     fuelOut: 8,
     id: 12,
     mileageOut: 433,
+    damageImage: '',
     signatureOut: '',
     damageInfoOut: [
       {
@@ -156,6 +153,7 @@ private setInitialFormData(): void {
     id: this.log.id,
     mileageOut: initialData.mileageOut,
     signatureOut: initialData.signatureOut,
+    damageImage: initialData.damageImage,
   });
 
   initialData.damageInfoOut.forEach((damage) =>
@@ -275,25 +273,87 @@ deleteComment(index: number): void {
 
 
 
-captureScreenshot(): void {
-  const container = this.imageContainer.nativeElement;
 
-  html2canvas(container).then((canvas) => {
-    const base64Image = canvas.toDataURL('image/png'); // Convert to Base64
-    console.log('Screenshot as Base64:', base64Image);
+// const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+//     const formData = new FormData();
+//     formData.append('file', file);
 
-    // Preview the image (optional)
-    const imgPreview = document.createElement('img');
-    imgPreview.src = base64Image;
-    imgPreview.style.border = '1px solid #000';
-    imgPreview.style.marginTop = '10px';
-    document.body.appendChild(imgPreview);
+//     // Call API to upload the signature
+//     this.bookingService.uploadSignature(formData).subscribe({
+//       next: (response) => {
+//         if (response && response.fileUrl) {
+//           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+//           console.log('Signature URL saved:', response.fileUrl);
+//           this.toast.success('Signature saved and uploaded successfully!');
+//         } else {
+//           console.error('API response does not contain fileUrl:', response);
+//           this.toast.error('Failed to retrieve the signature URL.');
+//         }
+//         modal.close();
+//       },
+//       error: (error) => {
+//         console.error('Error uploading signature:', error);
+//         this.toast.error('Failed to upload the signature.');
+//       },
+//     });
+//   }, 'image/jpeg');
 
-    // Upload the Base64 image (optional)
-  }).catch((error) => {
-    console.error('Error capturing screenshot:', error);
+dataURLToBlob(dataURL: string): Promise<Blob> {
+  return fetch(dataURL)
+    .then((res) => res.blob())
+    .catch((error) => {
+      console.error('Error converting data URL to Blob:', error);
+      throw error;
+    });
+}
+
+
+captureScreenshot(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const container = this.imageContainer.nativeElement;
+
+    html2canvas(container)
+      .then((canvas) => {
+        const base64Image = canvas.toDataURL('image/jpeg'); // Convert to Base64 JPEG
+        console.log('Screenshot as Base64:', base64Image);
+
+        // Convert the Base64 image to a Blob
+        this.dataURLToBlob(base64Image).then((blob) => {
+          const file = new File([blob], 'annotated-image.jpg', { type: 'image/jpeg' });
+          const formData = new FormData();
+          formData.append('file', file);
+
+          // Call API to upload the annotated image
+          this.bookingService.uploadImage(formData).subscribe({
+            next: (response) => {
+              if (response && response.fileUrl) {
+                this.vehicleForm.get('damageImage')?.setValue(response.fileUrl); // Save the file URL to the form
+                console.log('Annotated Image URL saved:', response.fileUrl);
+                this.toast.success('Annotated image saved and uploaded successfully!');
+                resolve(); // Resolve the promise
+              } else {
+                console.error('API response does not contain fileUrl:', response);
+                this.toast.error('Failed to retrieve the image URL.');
+                reject('Failed to retrieve fileUrl');
+              }
+            },
+            error: (error) => {
+              console.error('Error uploading annotated image:', error);
+              this.toast.error('Failed to upload the annotated image.');
+              reject(error); // Reject the promise
+            },
+          });
+        });
+      })
+      .catch((error) => {
+        console.error('Error capturing screenshot:', error);
+        reject(error); // Reject the promise
+      });
   });
 }
+
+
+
 
 
 
@@ -429,41 +489,49 @@ saveSignature(modal: any): void {
 
 
 
-handleSubmit(): void {
-  // Extract only the required fields for the payload
-  const { fuelOut, id, mileageOut, signatureOut, damageInfoOut } = this.vehicleForm.value;
+async handleSubmit(): Promise<void> {
+  try {
+    // Wait for the screenshot to be captured and uploaded
+    await this.captureScreenshot();
 
-  // Ensure the charge field is a string and set it to an empty string if undefined
-  const updatedDamageInfoOut = damageInfoOut.map((item: any) => ({
-    ...item,
-    charge: item.charge || '', // Default charge to empty string
-  }));
+    // Extract only the required fields for the payload
+    const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut } = this.vehicleForm.value;
 
-  // Create the payload object
-  const payload = {
-    fuelOut,
-    id,
-    mileageOut,
-    signatureOut,
-    damageInfoOut: updatedDamageInfoOut, // Update the damageInfoOut field
-  };
+    // Ensure the charge field is a string and set it to an empty string if undefined
+    const updatedDamageInfoOut = damageInfoOut.map((item: any) => ({
+      ...item,
+      charge: item.charge || '', // Default charge to empty string
+    }));
 
-  // Convert the payload to JSON and log it
-  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+    // Create the payload object
+    const payload = {
+      fuelOut,
+      id,
+      damageImage, // This should now have the uploaded file URL
+      mileageOut,
+      signatureOut,
+      damageInfoOut: updatedDamageInfoOut,
+    };
 
-  // Call the backend API
-  this.bookingService.handoverVehicle(payload).subscribe({
-    next: (response) => {
-      console.log('Form Submitted Successfully:', response);
-      this.toast.success('Vehicle handover details submitted successfully!');
-      this.resetForm(); // Reset the form after successful submission
-    },
-    error: (error) => {
-      console.error('Error Submitting Form:', error);
-      this.toast.error('An error occurred while submitting the form.');
-    },
-  });
+    console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+
+    this.bookingService.handoverVehicle(payload).subscribe({
+      next: (response) => {
+        console.log('Form Submitted Successfully:', response);
+        this.toast.success('Vehicle handover details submitted successfully!');
+        this.resetForm();
+      },
+      error: (error) => {
+        console.error('Error Submitting Form:', error);
+        this.toast.error('An error occurred while submitting the form.');
+      },
+    });
+  } catch (error) {
+    console.error('Error during submission:', error);
+    this.toast.error('An error occurred during the image upload or form submission.');
+  }
 }
+
 resetForm(): void {
   this.vehicleForm.reset(); // Reset the main form
   this.damageInfoOut.clear(); // Clear the dynamic FormArray

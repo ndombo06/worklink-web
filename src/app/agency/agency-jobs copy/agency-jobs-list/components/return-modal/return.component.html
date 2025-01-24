@@ -309,8 +309,7 @@
 
       <div class="image-container">
         <img
-          src="../../../../../../assets/images/vehicle damage mapping.jpg"
-          class="rotated-image"
+          [src]="log.damageImage || '../../../../../../assets/images/vehicle damage mapping.jpg'"
           (click)="handleImageClick($event)"
         />
 

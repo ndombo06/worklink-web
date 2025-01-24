@@ -70,6 +70,12 @@ export class ReturnComponent implements OnInit,OnChanges {
 
     console.log("Log Data:",this.log);
 
+      if (this.log.damageImage) {
+        console.log('Damage Image URL:', this.log.damageImage);
+      } else {
+        console.log('Using placeholder image.');
+      }
+
 
     if (this.log && this.log.status === 'WAITINGAUTH') {
       this.isSliderDisabled = true; // Disable the slider
