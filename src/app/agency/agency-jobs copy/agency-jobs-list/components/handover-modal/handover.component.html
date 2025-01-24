@@ -113,16 +113,17 @@
           <div class="col-6">
             <div class="d-flex flex-wrap">
               <div
-                *ngFor="let item of vehicleInventories"
-                class="form-check me-3 mb-2"
+              *ngFor="let inventory of vehicleInventories; let i = index"
+              class="form-check me-3 mb-2"
               >
                 <input
                   type="checkbox"
                   class="form-check-input"
-                  [id]="'inventory' + item.id"
-                />
-                <label class="form-check-label" [for]="'inventory' + item.id">
-                  {{ item.name }}
+                  [checked]="inventory.selected"
+                  (change)="toggleInventorySelection(i)"
+                                  />
+                <label class="form-check-label" >
+                  {{ inventory.name }}
                 </label>
               </div>
             </div>
