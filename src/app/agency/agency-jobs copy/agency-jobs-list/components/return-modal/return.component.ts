@@ -231,6 +231,7 @@ updateSliderValueIn(event: Event) {
       x: this.newCommentPosition.x,
       y: this.newCommentPosition.y,
       text: this.newCommentText.trim(),
+      charge: null, // Initialize charge as null or 0
       timestamp: new Date(),
     };
 
