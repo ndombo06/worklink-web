@@ -31,6 +31,7 @@ export class VehicleComponent implements OnInit {
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
+  submitted = false;
 
   locationFilter: number = null;
 
@@ -83,7 +84,6 @@ export class VehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicles();
-
 
     this.editForm = this.fb.group({
       id: 0,
@@ -140,33 +140,33 @@ export class VehicleComponent implements OnInit {
       notes: [''],
       status: ['AVAILABLE'],
       stock: [''],
-      model: [''],
-      regno: [''],
+      model: ['', Validators.required],
+      regno: ['', Validators.required],
       version: [''],
-      color: [''],
+      color: ['', Validators.required],
       capacity: [''],
 
       carType: [''],
-      doors: [''],
-      engineNumber: [''],
-      engineSize: [''],
+      doors: ['', Validators.required],
+      engineNumber: ['', Validators.required],
+      engineSize: ['', Validators.required],
       forRental: [true],
-      fuelType: [''],
+      fuelType: ['', Validators.required],
       locationId: ['', Validators.required],
       location: this.fb.group({
         id: ['', Validators.required],
       }),
       mainPhoto: [''],
       maxAge: [''],
-      depositAmt: [''],
+      depositAmt: ['0'],
       airConditioning: [false],
-      maxDailyMileage: ['0'],
-      excessMileageRate: [''],
+      maxDailyMileage: ['0', Validators.required],
+      excessMileageRate: ['0', Validators.required],
       minAge: [''],
-      seats: [''],
-      trackerId: [''],
+      seats: ['', Validators.required],
+      trackerId: ['', Validators.required],
       transmissionType: ['', Validators.required],
-      type: [''],
+      type: ['', Validators.required],
       vehicleRates: this.fb.array([
         this.fb.group({
           rate: ['', Validators.required],
@@ -300,7 +300,7 @@ export class VehicleComponent implements OnInit {
   }
 
   createVehicle(form: UntypedFormGroup) {
-    console.table(form.value);
+    this.submitted = true;
     form.patchValue({
       location: { id: form.value.locationId },
     });
@@ -312,7 +312,7 @@ export class VehicleComponent implements OnInit {
         this.toast.success('Vehicle Added Successfully');
       });
     } else {
-      this.toast.warning('Missing Required Info');
+      this.toast.warning('Please add the required information');
     }
   }
 

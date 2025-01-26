@@ -31,10 +31,10 @@ export interface Location {
     },
   ],
   template: `
-    <div class="form-group position-relative">
+    <div class="position-relative">
       <input
         type="text"
-        class="form-control mb-2"
+        class="form-control"
         [id]="id"
         [value]="selectedLocationDisplay"
         [class.disabled]="disabled"
