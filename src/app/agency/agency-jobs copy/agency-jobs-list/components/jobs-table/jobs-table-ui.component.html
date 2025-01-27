@@ -85,10 +85,10 @@
 <!-- Edit Job Modal -->
 <ng-template #vehicleComplete>
   <div class="card">
-    <vehicle-complete-modal
+    <complete-modal
     [log]="selectedVehicle"
     (updated)="refreshPage($event)">
-    </vehicle-complete-modal>
+  </complete-modal>
   </div>
 </ng-template>
 
