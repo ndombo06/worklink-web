@@ -20,7 +20,7 @@
         <td>{{d.dateInstalled | date: 'dd/MM/yy'}}</td>
         <td>{{d.nextCheckDate | date: 'dd/MM/yy'}}</td>
         <td>
-          <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d)">
+          <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
             <i class="fa fa-trash-alt" title="Delete"></i>
           </span>
         </td>
