@@ -309,9 +309,10 @@
 
       <div #imageContainer class="image-container">
         <img
-          src="../../../../../../assets/images/vehicle damage mapping.jpg"
+          [src]="log.damageImage"
           alt="Vehicle Damage Map"
           (click)="handleImageClick($event)"
+          style="cursor: pointer"
         />
 
         <!-- Comment Markers -->
@@ -332,32 +333,33 @@
           [style.left.px]="newCommentPosition.x + 20"
           [style.top.px]="newCommentPosition.y"
         >
-          <!-- <textarea
-            class="form-control"
-            placeholder="Add your comment..."
-            formControlName="newCommentText"
-          ></textarea> -->
-
           <textarea
-            formControlName="newCommentText"
+            [(ngModel)]="newCommentText"
             class="form-control"
             placeholder="Add your comment..."
             rows="3"
-            formControlName="newCommentText"
+            [ngModelOptions]="{ standalone: true }"
+
           ></textarea>
 
           <button
-          type="button"
+            type="button"
             class="btn btn-primary btn-sm"
             (click)="addComment()"
+            [disabled]="!newCommentText.trim()"
           >
             Add
           </button>
-          <button class="btn btn-secondary btn-sm" (click)="cancelNewComment()">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            (click)="cancelNewComment()"
+          >
             Cancel
           </button>
         </div>
       </div>
+
       <!-- Disclaimer -->
 
     </div>
@@ -425,38 +427,31 @@
 
 
         <div class="col-6">
-          <div class="table-responsive mt-2">
+          <div *ngIf="damageInfoIn && damageInfoIn.length > 0" formArrayName="damageInfoIn">
             <table class="table table-bordered">
-              <thead class="bg-custom-danger text-white p-2">
-                <tr class="card-header">
-                  <th># Area</th>
+              <thead>
+                <tr>
+                  <th>Area</th>
                   <th>Description</th>
                   <th>Charge (USD)</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let comment of comments; let i = index">
-                  <td>
-                    <strong>{{ i + 1 }}</strong>
-                  </td>
-                  <td>
-                    <strong class="mb-1">{{ comment.text }}</strong>
-                  </td>
+                <tr *ngFor="let damage of damageInfoIn.controls; let i = index" [formGroupName]="i">
+                  <td>{{ damage.get('area')?.value }}</td>
+                  <td>{{ damage.get('description')?.value }}</td>
                   <td>
                     <input
+                      formControlName="charge"
                       type="number"
                       class="form-control"
-                      placeholder="Enter charge in USD"
-                      formControlName="charge"
+                      placeholder="Enter Charge (USD)"
+                      min="0"
                     />
                   </td>
-                  <td class="text-center">
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-sm"
-                      (click)="removeDamage(i)"
-                    >
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
                       Remove
                     </button>
                   </td>
@@ -464,6 +459,8 @@
               </tbody>
             </table>
           </div>
+          <p *ngIf="!damageInfoIn || damageInfoIn.length === 0">No damage information available.</p>
+
         </div>
 
 

@@ -66,8 +66,12 @@ export class ReturnComponent implements OnInit,OnChanges {
 
   ngOnInit(): void {
 
-    console.log(this.returnForm.value);
+    if (!this.returnForm) {
+      console.error('returnForm is not initialized.');
+      return;
+    }
 
+    console.log('Form initialized:', this.returnForm.value);
     console.log("Log Data:",this.log);
 
       if (this.log.damageImage) {
@@ -152,7 +156,7 @@ updateSliderValueIn(event: Event) {
       damageInfoIn: [
         {
           area: '1',
-          charge: 'Big dent',
+          charge: 50, // Add a charge for the damage
           description: 'It is so big',
         },
       ],
@@ -169,7 +173,7 @@ updateSliderValueIn(event: Event) {
       this.damageInfoIn.push(
         this.fb.group({
           area: [damage.area, Validators.required],
-          charge: [damage.charge, Validators.required],
+          charge: [damage.charge, [Validators.required, Validators.min(0)]],
           description: [damage.description, Validators.required],
         })
       )
@@ -188,8 +192,11 @@ updateSliderValueIn(event: Event) {
   }
 
   removeDamage(index: number): void {
-    this.damageInfoIn.removeAt(index);
+    this.damageInfoIn.removeAt(index); // Remove from FormArray
+    this.comments.splice(index, 1); // Optionally remove from comments array
+    this.toast.success('Comment removed successfully.');
   }
+
 
 
   // Map comments to form data
@@ -200,7 +207,7 @@ updateSliderValueIn(event: Event) {
       this.damageInfoIn.push(
         this.fb.group({
           area: [comment.id, Validators.required], // Comment ID as area
-          charge: ['', Validators.required], // Placeholder for charge
+          charge: [comment.charge || 0, [Validators.required, Validators.min(0)]], // Comment charge
           description: [comment.text, Validators.required], // Comment text as description
         })
       );
@@ -214,10 +221,14 @@ updateSliderValueIn(event: Event) {
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
 
-      this.newCommentPosition = { x, y };
+      this.newCommentPosition = { x, y }; // Set the position
+      console.log('New Comment Position:', this.newCommentPosition);
       event.stopPropagation();
+    } else {
+      console.error('Click event target is not an image.');
     }
   }
+
 
   addComment(): void {
     if (!this.newCommentPosition || !this.newCommentText.trim()) {
@@ -231,24 +242,23 @@ updateSliderValueIn(event: Event) {
       x: this.newCommentPosition.x,
       y: this.newCommentPosition.y,
       text: this.newCommentText.trim(),
-      charge: null, // Initialize charge as null or 0
+      charge: 0, // Initialize charge as 0
       timestamp: new Date(),
     };
 
     // Add the comment to the comments array
     this.comments.push(newComment);
 
-    // Add the comment to the damageInfoOut FormArray
-    const damageInfoIn = this.returnForm.get('damageInfoIn') as FormArray;
-    damageInfoIn.push(
-      this.fb.group({
-        area: [newComment.id, Validators.required], // Use comment ID for the area
-        charge: [null], // Placeholder for charge
-        description: [newComment.text, Validators.required], // Comment text as description
-      })
-    );
 
-    console.log('Updated damageInfoIn:', damageInfoIn.value);
+  this.damageInfoIn.push(
+    this.fb.group({
+      area: [newComment.id, Validators.required],
+      description: [newComment.text, Validators.required],
+      charge: [0, [Validators.required, Validators.min(0)]], // Editable charge
+    })
+  );
+
+    console.log('Updated damageInfoIn:', this.damageInfoIn.value);
 
 
     // Reset the input fields
@@ -256,7 +266,7 @@ updateSliderValueIn(event: Event) {
     this.newCommentPosition = null;
 
     this.toast.success('Comment added successfully.');
-    console.log(damageInfoIn)
+    console.log(this.damageInfoIn)
   }
 
 
@@ -271,15 +281,15 @@ updateSliderValueIn(event: Event) {
   }
 
   deleteComment(index: number): void {
-    // Remove from comments list
+    // Remove from comments array
     this.comments.splice(index, 1);
 
-    // Remove from damageInfoOut FormArray
-    const damageInfoOut = this.returnForm.get('damageInfoIn') as FormArray;
-    damageInfoOut.removeAt(index);
+    // Remove from damageInfoIn FormArray
+    this.damageInfoIn.removeAt(index);
 
     this.toast.success('Comment deleted successfully.');
   }
+
 
 
   //Signature Mechanism
@@ -423,7 +433,7 @@ updateSliderValueIn(event: Event) {
 
     const updatedDamageInfoIn = damageInfoIn.map((item: any) => ({
       ...item,
-      charge: item.charge || '',
+      charge: item.charge || 0,
     }));
 
     const payload = {
