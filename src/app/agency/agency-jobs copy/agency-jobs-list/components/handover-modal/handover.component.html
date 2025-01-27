@@ -399,18 +399,7 @@
                     formControlName="signatureOutName"
                     class="form-control"
                     placeholder="Enter hirer name"
-                    [disabled]="!isEditingsignatureOutName"
                   />
-
-                  <!-- Toggle Button -->
-                  <button
-                    type="button"
-                    class="btn ms-2"
-                    [ngClass]="isEditingsignatureOutName ? 'btn-secondary' : 'btn-success'"
-                    (click)="toggleEditHirerName()"
-                  >
-                    {{ isEditingsignatureOutName ? 'Edit' : 'Save' }}
-                  </button>
                 </div>
               </div>
             </div>
