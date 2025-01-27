@@ -412,7 +412,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
+                  <tr *ngFor="let damage of log.damageInfoIn; let i = index" class="mb-3">
                     <td>
                       <strong>{{ i + 1 }}</strong>
                     </td>
@@ -863,7 +863,7 @@
 <ng-template #signatureModal let-modal>
   <div class="modal-dialog" tabindex="-1" role="dialog" aria-labelledby="signatureModalTitle" aria-hidden="false">
     <div class="modal-content">
-      <div class="modal-header">
+      <div class="modal-header bg-white">
         <h5 id="signatureModalTitle" class="modal-title">Customer Signature</h5>
         <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
       </div>
@@ -871,7 +871,7 @@
         <!-- Canvas for signature -->
         <canvas #signatureCanvas width="500" height="200" class="border"></canvas>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer bg-white">
         <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
         <button type="button" class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
       </div>

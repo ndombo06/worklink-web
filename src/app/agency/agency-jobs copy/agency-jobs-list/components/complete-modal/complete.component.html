@@ -432,7 +432,7 @@
 
             <!-- Signature In -->
             <div class="col-5 d-flex flex-column">
-              <h6>Signature Out</h6>
+              <h6>Signature In</h6>
               <div class="border border-dark rounded p-3 flex-grow-1">
                 <img
                   *ngIf="log.signatureIn"
@@ -452,10 +452,10 @@
           <div class="col">
             <div class="row">
               <div class="col">
-                <h6>{{log.signatureInDate}}</h6>
+                <h6>{{ log.signatureOutDate | date }}</h6>
               </div>
               <div class="col">
-                <h6>{{log.firstname}}{{log.lastname}}</h6>
+                <h6>{{log.signatureOutName}}</h6>
               </div>
             </div>
           </div>
@@ -465,10 +465,10 @@
           <div class="col">
             <div class="row">
               <div class="col">
-                <h6>{{log.signatureOutDate}}</h6>
+                <h6>{{ log.signatureInDate | date }}</h6>
               </div>
               <div class="col">
-                <h6>{{log.firstname}}{{log.lastname}}</h6>
+                <h6>{{log.signatureInName}}</h6>
               </div>
             </div>
           </div>
