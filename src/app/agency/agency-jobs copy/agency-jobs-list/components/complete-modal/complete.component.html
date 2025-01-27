@@ -299,8 +299,7 @@
 
         <div class="image-container">
           <img
-            src="../../../../../../assets/images/vehicle damage mapping.jpg"
-            class="rotated-image"
+            [src]="log.damageImage"
           />
 
           <!-- Comment Markers -->
@@ -363,33 +362,37 @@
         </div>
       </div>
 
-      <div class="container mt-4">
-        <!-- Vehicle Handover Agreement Section -->
+      <div class="container">
         <div class="row">
-          <div class="col-12">
-            <div class="card-header">
-              <div class="bg-custom-danger text-white p-2">
-                <strong>Recorded Damage Information</strong>
-              </div>
-            </div>
-
-            <div class="comment-list">
-              <div *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
-                <div class="d-flex justify-content-between">
-                  <p>
-                    <strong>Area Number: </strong> {{ damage.area }}
-                  </p>
-                </div>
-                <p class="mb-1">
-                  <strong>Description:  </strong> {{ damage.description }}
-                </p>
-                <p>
-                  <strong>Charge:  </strong> {{ damage.charge }}
-                </p>
-              </div>
-            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead class="bg-custom-danger text-white p-2">
+                  <tr class="card-header">
+                    <th># Area (Recorded)</th>
+                    <th>Description (Recorded)</th>
+                    <th>Charge(Recorded)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let damage of log.damageInfoIn; let i = index" class="mb-3">
+                    <td>
+                      <strong>{{ i + 1 }}</strong>
+                    </td>
+                    <td>
+                      <strong class="mb-1"> {{damage.description}}</strong>
+                    </td>
+                    <td>
+                      <strong class="mb-1"> {{damage.charge}}</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
           </div>
-        </div>
+
+
+
+
+      </div>
 
         <br>
         <br>

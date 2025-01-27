@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { Comment } from 'src/app/shared/services/types';
 import { CommentService } from 'src/app/shared/services/comment.service';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'return-modal',
@@ -17,6 +18,7 @@ export class ReturnComponent implements OnInit,OnChanges {
   @Input() log: any = {}; // Booking log details
   @Output() updated = new EventEmitter<boolean>();
   @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
   returnForm: FormGroup;
   comments: Comment[] = [];
@@ -54,6 +56,7 @@ export class ReturnComponent implements OnInit,OnChanges {
       mileageIn: [null, [Validators.required, Validators.min(0)]],
       signatureIn: ['', Validators.required],
       damageInfoIn: this.fb.array([]),
+      damageImageIn: ['', Validators.required],
       newCommentText: ['', Validators.required],
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
@@ -102,6 +105,8 @@ export class ReturnComponent implements OnInit,OnChanges {
         fuelIn: this.log.fuelIn || this.returnForm.value.fuelIn,
         mileageIn: this.log.mileageIn || this.returnForm.value.mileageIn,
         signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
+        damageImageIn: this.log.damageImageIn || this.returnForm.value.damageImageIn,
+
       });
 
       // Preserve comments or damage info
@@ -153,6 +158,7 @@ updateSliderValueIn(event: Event) {
       id: 12,
       mileageIn: 433,
       signatureIn: '',
+      damageImageIn: '',
       damageInfoIn: [
         {
           area: '1',
@@ -167,6 +173,8 @@ updateSliderValueIn(event: Event) {
       id: this.log.id,
       mileageIn: initialData.mileageIn,
       signatureIn: initialData.signatureIn,
+      damageImageIn: initialData.damageImageIn,
+
     });
 
     initialData.damageInfoIn.forEach((damage) =>
@@ -288,6 +296,38 @@ updateSliderValueIn(event: Event) {
     this.damageInfoIn.removeAt(index);
 
     this.toast.success('Comment deleted successfully.');
+  }
+
+  dataURLToBlob(dataURL: string): Promise<Blob> {
+    return fetch(dataURL)
+      .then((res) => res.blob())
+      .catch((error) => {
+        console.error('Error converting data URL to Blob:', error);
+        throw error;
+      });
+  }
+
+  async captureScreenshot(): Promise<void> {
+    try {
+      const canvas = await html2canvas(this.imageContainer.nativeElement);
+      const base64Image = canvas.toDataURL('image/jpeg');
+
+      const blob = await this.dataURLToBlob(base64Image);
+      const file = new File([blob], 'annotated-image.jpg', { type: 'image/jpeg' });
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await this.bookingService.uploadImage(formData).toPromise();
+      if (response && response.fileUrl) {
+        this.returnForm.get('damageImageIn')?.setValue(response.fileUrl);
+        this.toast.success('Annotated image uploaded successfully!');
+      } else {
+        this.toast.error('Failed to retrieve uploaded image URL.');
+      }
+    } catch (error) {
+      console.error('Error capturing screenshot:', error);
+      this.toast.error('Failed to capture and upload the screenshot.');
+    }
   }
 
 
@@ -428,34 +468,92 @@ updateSliderValueIn(event: Event) {
 
   //Submit the form
 
-  handleSubmit(): void {
-    const { fuelIn, id, mileageIn, signatureIn, damageInfoIn } = this.returnForm.value;
+  // handleSubmit(): void {
+  //   const { fuelIn, id, mileageIn, signatureIn, damageInfoIn, damageImageIn } = this.returnForm.value;
 
-    const updatedDamageInfoIn = damageInfoIn.map((item: any) => ({
-      ...item,
-      charge: item.charge || 0,
-    }));
+  //   const updatedDamageInfoIn = damageInfoIn.map((item: any) => ({
+  //     ...item,
+  //     charge: item.charge || 0,
+  //   }));
 
-    const payload = {
-      fuelIn,
-      id,
-      mileageIn,
-      signatureIn,
-      damageInfoIn: updatedDamageInfoIn,
-    };
+  //   const payload = {
+  //     fuelIn,
+  //     id,
+  //     mileageIn,
+  //     signatureIn,
+  //     damageImageIn,
+  //     damageInfoIn: updatedDamageInfoIn,
+  //   };
 
-    console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+  //   console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
-    this.bookingService.returnVehicle(payload).subscribe({
-      next: (response) => {
-        console.log('Form Submitted Successfully:', response);
-        this.toast.success('Vehicle return details submitted successfully!');
-      },
-      error: (error) => {
-        console.error('Error Submitting Form:', error);
-        this.toast.error('An error occurred while submitting the form.');
-      },
-    });
+  //   this.bookingService.returnVehicle(payload).subscribe({
+  //     next: (response) => {
+  //       console.log('Form Submitted Successfully:', response);
+  //       this.toast.success('Vehicle return details submitted successfully!');
+  //     },
+  //     error: (error) => {
+  //       console.error('Error Submitting Form:', error);
+  //       this.toast.error('An error occurred while submitting the form.');
+  //     },
+  //   });
+  // }
+
+
+  async handleSubmit(): Promise<void> {
+    try {
+      const formValue = this.returnForm.value;
+
+      // Ensure checkoutItems is populated and is an array
+      const selectedInventories = this.vehicleInventories
+        .filter((item: any) => item.selected)
+        .map((item: any) => item.name)
+        .join(', '); // Convert to a comma-separated string
+
+      // Set the selected inventories in the form
+      this.returnForm.get('checkoutItems')?.setValue(selectedInventories);
+
+      // Wait for the screenshot to be captured and uploaded
+      await this.captureScreenshot();
+
+      // Extract only the required fields for the payload
+      const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems } = this.returnForm.value;
+
+      // Ensure the charge field is a string and set it to an empty string if undefined
+      const updatedDamageInfoIn = (damageInfoIn || []).map((item: any) => ({
+        ...item,
+        charge: item.charge || '', // Default charge to empty string
+      }));
+
+      // Create the payload object
+      const payload = {
+        fuelIn,
+        id,
+        damageImageIn, // This should now have the uploaded file URL
+        mileageIn,
+        signatureIn,
+        checkoutItems: this.returnForm.get('checkoutItems')?.value || '',
+        damageInfoIn: updatedDamageInfoIn,
+      };
+
+      // Log the final payload
+      console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+
+      // Submit the payload
+      this.bookingService.returnVehicle(payload).subscribe({
+        next: (response) => {
+          console.log('Form Submitted Successfully:', response);
+          this.toast.success('Vehicle handover details submitted successfully!');
+        },
+        error: (error) => {
+          console.error('Error Submitting Form:', error);
+          this.toast.error('An error occurred while submitting the form.');
+        },
+      });
+    } catch (error) {
+      console.error('Error during submission:', error);
+      this.toast.error('An error occurred during the image upload or form submission.');
+    }
   }
 
    // Edit the name
