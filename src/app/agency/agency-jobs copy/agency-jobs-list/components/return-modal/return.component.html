@@ -521,6 +521,33 @@
               <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
 
             </div>
+            <div class="row w-100">
+              <div class="col-12 d-flex justify-content-center">
+                <div class="form-group w-50">
+                  <label for="signatureInName" class="text-center w-100">Hirer Name</label>
+                  <div class="d-flex align-items-center justify-content-center">
+                    <!-- Display Input Field -->
+                    <input
+                      id="signatureInName"
+                      formControlName="signatureInName"
+                      class="form-control"
+                      placeholder="Enter hirer name"
+                      [disabled]="!isEditingsignatureInName"
+                    />
+
+                    <!-- Toggle Button -->
+                    <button
+                      type="button"
+                      class="btn ms-2"
+                      [ngClass]="isEditingsignatureInName ? 'btn-secondary' : 'btn-success'"
+                      (click)="toggleEditHirerName()"
+                    >
+                      {{ isEditingsignatureInName ? 'Edit' : 'Save' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
 

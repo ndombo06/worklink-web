@@ -396,20 +396,20 @@
                   <!-- Display Input Field -->
                   <input
                     id="signatureInName"
-                    formControlName="signatureInName"
+                    formControlName="signatureOutName"
                     class="form-control"
                     placeholder="Enter hirer name"
-                    [disabled]="!isEditingsignatureInName"
+                    [disabled]="!isEditingsignatureOutName"
                   />
 
                   <!-- Toggle Button -->
                   <button
                     type="button"
                     class="btn ms-2"
-                    [ngClass]="isEditingsignatureInName ? 'btn-success' : 'btn-secondary'"
+                    [ngClass]="isEditingsignatureOutName ? 'btn-secondary' : 'btn-success'"
                     (click)="toggleEditHirerName()"
                   >
-                    {{ isEditingsignatureInName ? 'Edit' : 'Save' }}
+                    {{ isEditingsignatureOutName ? 'Edit' : 'Save' }}
                   </button>
                 </div>
               </div>
@@ -450,6 +450,9 @@
       </div>
 
     </div>
+
+
+
 
     <!-- Trigger Button -->
   <div *ngIf="log.status === 'BOOKED'">

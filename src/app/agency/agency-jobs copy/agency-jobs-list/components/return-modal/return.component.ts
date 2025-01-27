@@ -38,6 +38,9 @@ export class ReturnComponent implements OnInit,OnChanges {
    // Editable name state
    hirerName: string = '';
    isEditingName: boolean = false;
+   signatureInName: string = '';
+   isEditingsignatureInName: boolean = false; // Tracks edit mode for hirer name
+
 
 
 
@@ -55,6 +58,7 @@ export class ReturnComponent implements OnInit,OnChanges {
       id: [null, Validators.required],
       mileageIn: [null, [Validators.required, Validators.min(0)]],
       signatureIn: ['', Validators.required],
+      signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
       damageImageIn: ['', Validators.required],
       newCommentText: ['', Validators.required],
@@ -125,6 +129,52 @@ export class ReturnComponent implements OnInit,OnChanges {
 
       this.cdr.detectChanges(); // Ensure UI updates after patching
     }
+  }
+
+
+toggleEditHirerName(): void {
+    if (this.isEditingsignatureInName) {
+      const name = this.returnForm.get('signatureInName')?.value;
+
+      if (!name || name.trim() === '') {
+        this.toast.error('Hirer name cannot be empty.');
+        return;
+      }
+
+      this.toast.success('Hirer name saved successfully.');
+    }
+
+    // Toggle edit mode
+    this.isEditingsignatureInName = !this.isEditingsignatureInName;
+  }
+
+  populateVehicleInventories(): void {
+    if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
+      this.vehicleInventories = this.log.vehicle.vehicleInventories.map((inventory: any) => ({
+        ...inventory,
+        selected: false, // Add a default selected property
+      }));
+
+      console.log('Populated Vehicle Inventories:', this.vehicleInventories);
+    } else {
+      console.error('No vehicle inventories found in log data.');
+    }
+  }
+
+  editsignatureInName(): void {
+    this.isEditingsignatureInName = true;
+  }
+
+  savesignatureInName(): void {
+    const signatureInName = this.returnForm.get('signatureInName')?.value;
+
+    if (!signatureInName || signatureInName.trim() === '') {
+      this.toast.error('Hirer name cannot be empty!');
+      return;
+    }
+
+    this.isEditingsignatureInName = false;
+    this.toast.success('Hirer name saved successfully!');
   }
 
 

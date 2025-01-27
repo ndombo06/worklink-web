@@ -32,7 +32,7 @@ export class HandOverComponent implements OnInit {
 
   agencyId: any;
   vehicleForm: FormGroup;
-  signatureInName: string = '';
+  signatureOutName: string = '';
   isEditing: boolean = true; // Initially in editing mode
 
 
@@ -48,7 +48,7 @@ export class HandOverComponent implements OnInit {
   vehicleInventories: any[] = []; // Placeholder for fetched inventories
   today: Date = new Date(); // Add today property
   acknowledgeTerms: boolean = false;
-  isEditingsignatureInName: boolean = false; // Tracks edit mode for hirer name
+  isEditingsignatureOutName: boolean = false; // Tracks edit mode for hirer name
 
 
 
@@ -76,10 +76,10 @@ export class HandOverComponent implements OnInit {
       id: [null, Validators.required],
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
-      signatureInName: ['', Validators.required], // Hirer Name field
+      signatureOutName: ['', Validators.required], // Hirer Name field
       damageInfoOut: this.fb.array([]),
       damageImage: ['', Validators.required],
-      checkoutItems: [null], // Use a simple FormControl to store a comma-separated list
+      checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
       newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
@@ -128,8 +128,8 @@ export class HandOverComponent implements OnInit {
   }
 
   toggleEditHirerName(): void {
-    if (this.isEditingsignatureInName) {
-      const name = this.vehicleForm.get('signatureInName')?.value;
+    if (this.isEditingsignatureOutName) {
+      const name = this.vehicleForm.get('signatureOutName')?.value;
 
       if (!name || name.trim() === '') {
         this.toast.error('Hirer name cannot be empty.');
@@ -140,7 +140,7 @@ export class HandOverComponent implements OnInit {
     }
 
     // Toggle edit mode
-    this.isEditingsignatureInName = !this.isEditingsignatureInName;
+    this.isEditingsignatureOutName = !this.isEditingsignatureOutName;
   }
 
   populateVehicleInventories(): void {
@@ -165,10 +165,11 @@ export class HandOverComponent implements OnInit {
       // Get all selected inventories
       const selectedInventories = this.vehicleInventories
         .filter((inv) => inv.selected)
-        .map((inv) => inv.name); // Map to inventory names
+        .map((inv) => inv.name) // Map to inventory names
+        .join(', ');
 
       // Update the form control value
-      this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories.join(', '));
+      this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
 
       console.log('Updated Checkout Items:', this.vehicleForm.get('checkoutItems')?.value);
     }
@@ -185,10 +186,11 @@ export class HandOverComponent implements OnInit {
     this.vehicleForm = this.fb.group({
       fuelOut: [0, [Validators.required, Validators.min(0)]],
       id: this.log.id,
+      checkoutItems: [''], // Initialize with an empty string
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
       damageImage: ['', Validators.required],
-      signatureInName: ['', Validators.required],
+      signatureOutName: ['', Validators.required],
       damageInfoOut: this.fb.array([]),
       newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
@@ -198,20 +200,20 @@ export class HandOverComponent implements OnInit {
 
 
 // Method to enable edit mode
-editsignatureInName(): void {
-  this.isEditingsignatureInName = true;
+editsignatureOutName(): void {
+  this.isEditingsignatureOutName = true;
 }
 
 // Method to save hirer name and exit edit mode
-savesignatureInName(): void {
-  const signatureInName = this.vehicleForm.get('signatureInName')?.value;
+savesignatureOutName(): void {
+  const signatureOutName = this.vehicleForm.get('signatureOutName')?.value;
 
-  if (!signatureInName || signatureInName.trim() === '') {
+  if (!signatureOutName || signatureOutName.trim() === '') {
     this.toast.error('Hirer name cannot be empty!');
     return;
   }
 
-  this.isEditingsignatureInName = false;
+  this.isEditingsignatureOutName = false;
   this.toast.success('Hirer name saved successfully!');
 }
 
@@ -654,6 +656,50 @@ saveSignature(modal: any): void {
 //   }
 // }
 
+displayPayload(): void {
+  try {
+    const formValue = this.vehicleForm.value;
+
+    // Ensure checkoutItems is populated and is an array
+    const selectedInventories = this.vehicleInventories
+      .filter((item: any) => item.selected)
+      .map((item: any) => item.name)
+      .join(', '); // Convert to a comma-separated string
+
+    // Set the selected inventories in the form
+    this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
+
+    // Extract only the required fields for the payload
+    const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut, checkoutItems } = this.vehicleForm.value;
+
+    // Ensure the charge field is a string and set it to an empty string if undefined
+    const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
+      ...item,
+      charge: item.charge || '', // Default charge to empty string
+    }));
+
+    // Create the payload object
+    const payload = {
+      fuelOut,
+      id,
+      damageImage, // This should now have the uploaded file URL
+      mileageOut,
+      signatureOut,
+      checkoutItems: this.vehicleForm.get('checkoutItems')?.value || '',
+      damageInfoOut: updatedDamageInfoOut,
+    };
+
+    // Log the payload to the console
+    console.log('Payload to be submitted:', JSON.stringify(payload, null, 2));
+    this.toast.info('Payload displayed in console.');
+
+  } catch (error) {
+    console.error('Error while displaying payload:', error);
+    this.toast.error('An error occurred while preparing the payload.');
+  }
+}
+
+
 async handleSubmit(): Promise<void> {
   try {
     const formValue = this.vehicleForm.value;
@@ -691,7 +737,7 @@ async handleSubmit(): Promise<void> {
     };
 
     // Log the final payload
-    console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+    return console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
     // Submit the payload
     this.bookingService.handoverVehicle(payload).subscribe({
