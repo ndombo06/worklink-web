@@ -105,60 +105,22 @@
         <!-- Check Out Items Card -->
         <div class="card bg-light p-3 mb-3">
           <div class="row">
-            <!-- Side Heading -->
-
-            <div class="col-6">
-              <div class="row">
-                <div class="col-md-3 text-end pe-3 border-end">
-                  <h6 class="text-muted">Check out items</h6>
-                </div>
-
-                <!-- Inventory Items -->
-                <div class="col">
-                  <div class="d-flex flex-wrap">
-                    <div
-                      *ngFor="let item of log.vehicle.vehicleInventories"
-                      class="form-check me-3 mb-2"
-                    >
-                      <input
-                        type="checkbox"
-                        class="form-check-input"
-                        [id]="'inventory' + item.id"
-                        checked
-                        disabled
-                      />
-                      <label class="form-check-label" [for]="'inventory' + item.id">
-                        {{ item.name }}
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="col-md-3 text-end pe-3 border-end">
+              <h6 class="text-muted">Check out items</h6>
             </div>
 
-            <div class="col-6">
-              <div class="row">
-                <div class="col-md-3 text-end pe-3 border-end">
-                  <h6 class="text-muted">Check in items</h6>
-                </div>
-
-                <!-- Inventory Items -->
-                <div class="col">
-                  <div class="d-flex flex-wrap">
-                    <div
-                      *ngFor="let item of log.vehicle.vehicleInventories"
-                      class="form-check me-3 mb-2"
-                    >
-                      <input
-                        type="checkbox"
-                        class="form-check-input"
-                        [id]="'inventory' + item.id"
-                        checked
-                      />
-                      <label class="form-check-label" [for]="'inventory' + item.id">
-                        {{ item.name }}
-                      </label>
-                    </div>
+            <div class="col">
+              <div formArrayName="items">
+                <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="mb-2">
+                  <div class="form-check">
+                    <!-- System-checked box (disabled) -->
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      formControlName="systemChecked"
+                      disabled
+                    />
+                    <label class="form-check-label">{{ item.get('name')?.value }}</label>
                   </div>
                 </div>
               </div>
@@ -299,7 +261,7 @@
 
         <div class="image-container">
           <img
-            [src]="log.damageImage"
+            [src]="log.damageImageIn"
           />
 
           <!-- Comment Markers -->
@@ -364,31 +326,66 @@
 
       <div class="container">
         <div class="row">
-            <div class="table-responsive">
+          <div class="col-6">
+            <div class="table-responsive mt-2">
               <table class="table table-bordered">
                 <thead class="bg-custom-danger text-white p-2">
                   <tr class="card-header">
                     <th># Area (Recorded)</th>
                     <th>Description (Recorded)</th>
-                    <th>Charge(Recorded)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let damage of log.damageInfoIn; let i = index" class="mb-3">
+                  <tr *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
                     <td>
                       <strong>{{ i + 1 }}</strong>
                     </td>
                     <td>
                       <strong class="mb-1"> {{damage.description}}</strong>
                     </td>
-                    <td>
-                      <strong class="mb-1"> {{damage.charge}}</strong>
-                    </td>
                   </tr>
                 </tbody>
               </table>
+            </div>
           </div>
 
+
+        <div class="col-6">
+          <div *ngIf="log.damageInfoIn && log.damageInfoIn.length > 0" formArrayName="damageInfoIn">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Description</th>
+                  <th>Charge (USD)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let damage of log.damageInfoIn.controls; let i = index" [formGroupName]="i">
+                  <td>{{ damage.area}}/td>
+                  <td>{{ damage.description }}</td>
+                  <td>
+                    <input
+                      [formControlName]="damage.charge"
+                      type="number"
+                      class="form-control"
+                      placeholder="Enter Charge (USD)"
+                      min="0"
+                    />
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p *ngIf="!log.damageInfoIn || log.damageInfoIn.length === 0">Damage Information to be added  from the comments of the vehicle.</p>
+
+        </div>
 
 
 

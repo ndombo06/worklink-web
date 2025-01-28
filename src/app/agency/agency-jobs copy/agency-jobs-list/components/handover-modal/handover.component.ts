@@ -48,7 +48,6 @@ export class HandOverComponent implements OnInit {
   vehicleInventories: any[] = []; // Placeholder for fetched inventories
   today: Date = new Date(); // Add today property
   acknowledgeTerms: boolean = false;
-  isEditingsignatureOutName: boolean = false; // Tracks edit mode for hirer name
 
 
 
@@ -127,21 +126,8 @@ export class HandOverComponent implements OnInit {
 
   }
 
-  toggleEditHirerName(): void {
-    if (this.isEditingsignatureOutName) {
-      const name = this.vehicleForm.get('signatureOutName')?.value;
 
-      if (!name || name.trim() === '') {
-        this.toast.error('Hirer name cannot be empty.');
-        return;
-      }
 
-      this.toast.success('Hirer name saved successfully.');
-    }
-
-    // Toggle edit mode
-    this.isEditingsignatureOutName = !this.isEditingsignatureOutName;
-  }
 
   populateVehicleInventories(): void {
     if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
@@ -199,24 +185,6 @@ export class HandOverComponent implements OnInit {
 
 
 
-// Method to enable edit mode
-editsignatureOutName(): void {
-  this.isEditingsignatureOutName = true;
-}
-
-// Method to save hirer name and exit edit mode
-savesignatureOutName(): void {
-  const signatureOutName = this.vehicleForm.get('signatureOutName')?.value;
-
-  if (!signatureOutName || signatureOutName.trim() === '') {
-    this.toast.error('Hirer name cannot be empty!');
-    return;
-  }
-
-  this.isEditingsignatureOutName = false;
-  this.toast.success('Hirer name saved successfully!');
-}
-
 
 
 updateSliderValueOut(event: Event) {
@@ -239,6 +207,7 @@ private setInitialFormData(): void {
     mileageOut: 433,
     damageImage: '',
     signatureOut: '',
+    signatureOutName: '',
     damageInfoOut: [
       {
         area: '1',
@@ -253,6 +222,7 @@ private setInitialFormData(): void {
     id: this.log.id,
     mileageOut: initialData.mileageOut,
     signatureOut: initialData.signatureOut,
+    signatureOutName: initialData.signatureOutName,
     damageImage: initialData.damageImage,
   });
 
@@ -597,109 +567,6 @@ saveSignature(modal: any): void {
 
 
 
-
-
-// async handleSubmit(): Promise<void> {
-//   try {
-
-//     const formValue = this.vehicleForm.value;
-
-//     // Extract selected inventories
-//     const selectedInventories = formValue.checkoutItems
-//       .filter((item: any) => item.selected)
-//       .map((item: any) => item.name)
-//       .join(', '); // Convert to comma-separated string
-
-//     // Wait for the screenshot to be captured and uploaded
-//     await this.captureScreenshot();
-
-//     // Extract only the required fields for the payload
-//     const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut,checkoutItems } = this.vehicleForm.value;
-
-//     // Ensure the charge field is a string and set it to an empty string if undefined
-//     const updatedDamageInfoOut = damageInfoOut.map((item: any) => ({
-//       ...item,
-//       charge: item.charge || '', // Default charge to empty string
-//     }));
-
-//     // Create the payload object
-//     const payload = {
-//       fuelOut,
-//       id,
-//       damageImage, // This should now have the uploaded file URL
-//       mileageOut,
-//       signatureOut,
-//       checkoutItems,
-//       damageInfoOut: updatedDamageInfoOut,
-//       ...formValue,
-//     };
-
-//     // Final payload
-
-
-//     console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
-
-//     this.bookingService.handoverVehicle(payload).subscribe({
-//       next: (response) => {
-//         console.log('Form Submitted Successfully:', response);
-//         this.toast.success('Vehicle handover details submitted successfully!');
-//         this.resetForm();
-//       },
-//       error: (error) => {
-//         console.error('Error Submitting Form:', error);
-//         this.toast.error('An error occurred while submitting the form.');
-//       },
-//     });
-//   } catch (error) {
-//     console.error('Error during submission:', error);
-//     this.toast.error('An error occurred during the image upload or form submission.');
-//   }
-// }
-
-displayPayload(): void {
-  try {
-    const formValue = this.vehicleForm.value;
-
-    // Ensure checkoutItems is populated and is an array
-    const selectedInventories = this.vehicleInventories
-      .filter((item: any) => item.selected)
-      .map((item: any) => item.name)
-      .join(', '); // Convert to a comma-separated string
-
-    // Set the selected inventories in the form
-    this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
-
-    // Extract only the required fields for the payload
-    const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut, checkoutItems } = this.vehicleForm.value;
-
-    // Ensure the charge field is a string and set it to an empty string if undefined
-    const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
-      ...item,
-      charge: item.charge || '', // Default charge to empty string
-    }));
-
-    // Create the payload object
-    const payload = {
-      fuelOut,
-      id,
-      damageImage, // This should now have the uploaded file URL
-      mileageOut,
-      signatureOut,
-      checkoutItems: this.vehicleForm.get('checkoutItems')?.value || '',
-      damageInfoOut: updatedDamageInfoOut,
-    };
-
-    // Log the payload to the console
-    console.log('Payload to be submitted:', JSON.stringify(payload, null, 2));
-    this.toast.info('Payload displayed in console.');
-
-  } catch (error) {
-    console.error('Error while displaying payload:', error);
-    this.toast.error('An error occurred while preparing the payload.');
-  }
-}
-
-
 async handleSubmit(): Promise<void> {
   try {
     const formValue = this.vehicleForm.value;
@@ -717,7 +584,7 @@ async handleSubmit(): Promise<void> {
     await this.captureScreenshot();
 
     // Extract only the required fields for the payload
-    const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut, checkoutItems } = this.vehicleForm.value;
+    const { fuelOut, id, mileageOut, damageImage, signatureOut, damageInfoOut, signatureOutName } = this.vehicleForm.value;
 
     // Ensure the charge field is a string and set it to an empty string if undefined
     const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
@@ -732,12 +599,13 @@ async handleSubmit(): Promise<void> {
       damageImage, // This should now have the uploaded file URL
       mileageOut,
       signatureOut,
+      signatureOutName,
       checkoutItems: this.vehicleForm.get('checkoutItems')?.value || '',
       damageInfoOut: updatedDamageInfoOut,
     };
 
     // Log the final payload
-     console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+   return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
     // Submit the payload
     this.bookingService.handoverVehicle(payload).subscribe({

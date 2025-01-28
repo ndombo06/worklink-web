@@ -19,8 +19,10 @@ export class ReturnComponent implements OnInit,OnChanges {
   @Output() updated = new EventEmitter<boolean>();
   @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
+  @Input() checkoutItems: string = ''; // Input from backend
 
   returnForm: FormGroup;
+  checkoutForm!: FormGroup;
   comments: Comment[] = [];
   newCommentPosition: { x: number; y: number } | null = null;
   newCommentText: string = '';
@@ -61,6 +63,7 @@ export class ReturnComponent implements OnInit,OnChanges {
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
       damageImageIn: ['', Validators.required],
+      items: this.fb.array([]), // FormArray for checkout items
       newCommentText: ['', Validators.required],
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
@@ -77,6 +80,12 @@ export class ReturnComponent implements OnInit,OnChanges {
       console.error('returnForm is not initialized.');
       return;
     }
+
+
+    this.patchCheckoutItems();
+
+
+
 
     console.log('Form initialized:', this.returnForm.value);
     console.log("Log Data:",this.log);
@@ -109,6 +118,7 @@ export class ReturnComponent implements OnInit,OnChanges {
         fuelIn: this.log.fuelIn || this.returnForm.value.fuelIn,
         mileageIn: this.log.mileageIn || this.returnForm.value.mileageIn,
         signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
+        signatureInName: this.log.signatureInName || this.returnForm.value.signatureInName,
         damageImageIn: this.log.damageImageIn || this.returnForm.value.damageImageIn,
 
       });
@@ -132,34 +142,65 @@ export class ReturnComponent implements OnInit,OnChanges {
   }
 
 
-toggleEditHirerName(): void {
-    if (this.isEditingsignatureInName) {
-      const name = this.returnForm.get('signatureInName')?.value;
 
-      if (!name || name.trim() === '') {
-        this.toast.error('Hirer name cannot be empty.');
-        return;
-      }
-
-      this.toast.success('Hirer name saved successfully.');
-    }
-
-    // Toggle edit mode
-    this.isEditingsignatureInName = !this.isEditingsignatureInName;
+  get items(): FormArray {
+    return this.returnForm.get('items') as FormArray;
   }
 
-  populateVehicleInventories(): void {
-    if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
-      this.vehicleInventories = this.log.vehicle.vehicleInventories.map((inventory: any) => ({
-        ...inventory,
-        selected: false, // Add a default selected property
-      }));
+  patchCheckoutItems(): void {
+    if (this.log && this.log.checkoutItems) {
+      // Clear any existing items
+      this.items.clear();
 
-      console.log('Populated Vehicle Inventories:', this.vehicleInventories);
-    } else {
-      console.error('No vehicle inventories found in log data.');
+      // Split the checkoutItems string from the backend and map to FormArray
+      const checkoutItemsArray = this.log.checkoutItems.split(',').map((item: string) => item.trim());
+      checkoutItemsArray.forEach((item: string) => {
+        this.items.push(
+          this.fb.group({
+            name: [item], // Item name from backend
+            systemChecked: [true], // Pre-checked (disabled)
+            userChecked: [false], // User confirmation checkbox
+          })
+        );
+      });
+
+      this.cdr.detectChanges(); // Ensure UI updates
     }
   }
+
+
+
+  // populateVehicleInventories(): void {
+  //   if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
+  //     this.vehicleInventories = this.log.vehicle.vehicleInventories.map((inventory: any) => ({
+  //       ...inventory,
+  //       selected: false, // Add a default selected property
+  //     }));
+
+  //     console.log('Populated Vehicle Inventories:', this.vehicleInventories);
+  //   } else {
+  //     console.error('No vehicle inventories found in log data.');
+  //   }
+  // }
+
+
+  // toggleInventorySelection(index: number): void {
+  //   const inventory = this.vehicleInventories[index];
+  //   if (inventory) {
+  //     inventory.selected = !inventory.selected;
+
+  //     // Get all selected inventories
+  //     const selectedInventories = this.vehicleInventories
+  //       .filter((inv) => inv.selected)
+  //       .map((inv) => inv.name) // Map to inventory names
+  //       .join(', ');
+
+  //     // Update the form control value
+  //     this.returnForm.get('checkoutItems')?.setValue(selectedInventories);
+
+  //     console.log('Updated Checkout Items:', this.returnForm.get('checkoutItems')?.value);
+  //   }
+  // }
 
   editsignatureInName(): void {
     this.isEditingsignatureInName = true;
@@ -208,6 +249,7 @@ updateSliderValueIn(event: Event) {
       id: 12,
       mileageIn: 433,
       signatureIn: '',
+      signatureInName: '',
       damageImageIn: '',
       damageInfoIn: [
         {
@@ -223,6 +265,7 @@ updateSliderValueIn(event: Event) {
       id: this.log.id,
       mileageIn: initialData.mileageIn,
       signatureIn: initialData.signatureIn,
+      signatureInName: initialData.signatureInName,
       damageImageIn: initialData.damageImageIn,
 
     });
@@ -238,6 +281,52 @@ updateSliderValueIn(event: Event) {
     );
   }
 
+
+
+  patchLogData(): void {
+    if (this.log) {
+      // Patch basic fields
+      this.returnForm.patchValue({
+        id: this.log.id,
+        fuelIn: this.log.fuelIn,
+        mileageIn: this.log.mileageIn,
+        signatureIn: this.log.signatureIn,
+        signatureInName: this.log.signatureInName,
+        damageImageIn: this.log.damageImageIn,
+      });
+
+      // Patch damageInfoIn
+      if (this.log.damageInfoIn) {
+        this.damageInfoIn.clear();
+        this.log.damageInfoIn.forEach((damage: any) => {
+          this.damageInfoIn.push(
+            this.fb.group({
+              area: [damage.area, Validators.required],
+              description: [damage.description, Validators.required],
+              charge: [damage.charge, Validators.required],
+            })
+          );
+        });
+      }
+
+      // Patch items (check-out items)
+      if (this.log.checkoutItems) {
+        const checkoutItemsArray = this.log.checkoutItems.split(',').map((item: string) => item.trim());
+        this.items.clear();
+        checkoutItemsArray.forEach((item: string) => {
+          this.items.push(
+            this.fb.group({
+              name: [item], // Item name from backend
+              systemChecked: [true], // System checked (pre-populated, disabled)
+              userChecked: [false], // User confirmation checkbox
+            })
+          );
+        });
+      }
+
+      this.cdr.detectChanges(); // Ensure the view updates
+    }
+  }
 
   addDamage(): void {
     this.damageInfoIn.push(
@@ -357,28 +446,33 @@ updateSliderValueIn(event: Event) {
       });
   }
 
-  async captureScreenshot(): Promise<void> {
+  async captureScreenshot(): Promise<string | null> {
     try {
+      console.log("Capturing screenshot...");
       const canvas = await html2canvas(this.imageContainer.nativeElement);
-      const base64Image = canvas.toDataURL('image/jpeg');
+      const base64Image = canvas.toDataURL("image/jpeg");
 
       const blob = await this.dataURLToBlob(base64Image);
-      const file = new File([blob], 'annotated-image.jpg', { type: 'image/jpeg' });
+      const file = new File([blob], "annotated-image.jpg", { type: "image/jpeg" });
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append("file", file);
 
       const response = await this.bookingService.uploadImage(formData).toPromise();
       if (response && response.fileUrl) {
-        this.returnForm.get('damageImageIn')?.setValue(response.fileUrl);
-        this.toast.success('Annotated image uploaded successfully!');
+        console.log("Image uploaded successfully:", response.fileUrl);
+        return response.fileUrl;
       } else {
-        this.toast.error('Failed to retrieve uploaded image URL.');
+        console.error("Failed to retrieve uploaded image URL.");
+        return null;
       }
     } catch (error) {
-      console.error('Error capturing screenshot:', error);
-      this.toast.error('Failed to capture and upload the screenshot.');
+      console.error("Error capturing screenshot:", error);
+      this.toast.error("Failed to capture and upload the screenshot.");
+      return null;
     }
   }
+
+
 
 
 
@@ -552,22 +646,29 @@ updateSliderValueIn(event: Event) {
 
   async handleSubmit(): Promise<void> {
     try {
-      const formValue = this.returnForm.value;
 
-      // Ensure checkoutItems is populated and is an array
-      const selectedInventories = this.vehicleInventories
-        .filter((item: any) => item.selected)
-        .map((item: any) => item.name)
-        .join(', '); // Convert to a comma-separated string
 
-      // Set the selected inventories in the form
-      this.returnForm.get('checkoutItems')?.setValue(selectedInventories);
+
+      const selectedItems = this.items.controls
+      .filter((control) => control.get('userChecked')?.value)
+      .map((control) => control.get('name')?.value)
+      .join(', '); // Convert to comma-separated string
+
+      console.log("Starting submission process...");
+
 
       // Wait for the screenshot to be captured and uploaded
-      await this.captureScreenshot();
+      const uploadedImageUrl = await this.captureScreenshot();
+
+      console.log("Captured and uploaded image URL:", uploadedImageUrl);
+
+
+      this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
+
+      const formValue = this.returnForm.value;
 
       // Extract only the required fields for the payload
-      const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems } = this.returnForm.value;
+      const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems, signatureInName } = this.returnForm.value;
 
       // Ensure the charge field is a string and set it to an empty string if undefined
       const updatedDamageInfoIn = (damageInfoIn || []).map((item: any) => ({
@@ -575,19 +676,22 @@ updateSliderValueIn(event: Event) {
         charge: item.charge || '', // Default charge to empty string
       }));
 
+
+
       // Create the payload object
       const payload = {
         fuelIn,
         id,
-        damageImageIn, // This should now have the uploaded file URL
+        damageImageIn: uploadedImageUrl, // Ensure it has the updated image
         mileageIn,
         signatureIn,
-        checkoutItems: this.returnForm.get('checkoutItems')?.value || '',
+        signatureInName,
+        checkoutItems: selectedItems, // Confirmed items
         damageInfoIn: updatedDamageInfoIn,
       };
 
       // Log the final payload
-      console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+    return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
       // Submit the payload
       this.bookingService.returnVehicle(payload).subscribe({

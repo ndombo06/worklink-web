@@ -15,9 +15,11 @@ import { CommentService } from 'src/app/shared/services/comment.service';
 export class CompleteComponent implements OnInit, OnChanges {
 
 
+
   @Input() log: any = {}; // Booking log details
   @Output() updated = new EventEmitter<boolean>();
   @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+  @Input() checkoutItems: string = ''; // Input from backend
 
   returnForm: FormGroup;
   vehicleForm: FormGroup;
@@ -27,10 +29,15 @@ export class CompleteComponent implements OnInit, OnChanges {
 
   constructor(
     private fb: FormBuilder,
+    private cdr: ChangeDetectorRef,
+
 
   ) {}
 
   ngOnInit(): void {
+
+
+
 
     if (!this.returnForm) {
       console.log('Form is not initialized!');
@@ -45,7 +52,11 @@ export class CompleteComponent implements OnInit, OnChanges {
       id: [null, Validators.required],
       mileageOut: [null, [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
+      signatureOutName: ['', Validators.required], // Hirer Name field
       damageInfoOut: this.fb.array([]),
+      damageImage: ['', Validators.required],
+      checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
+      newCommentText: ['', Validators.required], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
 
@@ -54,13 +65,46 @@ export class CompleteComponent implements OnInit, OnChanges {
       id: [null, Validators.required],
       mileageIn: [null, [Validators.required, Validators.min(0)]],
       signatureIn: ['', Validators.required],
+      signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
+      damageImageIn: ['', Validators.required],
+      items: this.fb.array([]), // FormArray for checkout items
+      newCommentText: ['', Validators.required],
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
 
+    console.log('Checkout Items from Log:', this.log.checkoutItems);
+  // Call patchCheckoutItems if `log.checkoutItems` is available
+    if (this.log?.checkoutItems) {
+      this.patchCheckoutItems();
+    }
+
   }
 
+
+  initializeForm(): void {
+    this.returnForm = this.fb.group({
+      fuelIn: [0, [Validators.required, Validators.min(0)]],
+      id: [null, Validators.required],
+      mileageIn: [null, [Validators.required, Validators.min(0)]],
+      signatureIn: ['', Validators.required],
+      signatureInName: ['', Validators.required],
+      damageInfoIn: this.fb.array([]),
+      damageImageIn: ['', Validators.required],
+      items: this.fb.array([]), // Initialize FormArray here
+      newCommentText: ['', Validators.required],
+      acknowledgeTerms: [false, Validators.requiredTrue],
+    });
+  }
+
+
+
   ngOnChanges(): void {
+
+    if (this.returnForm && this.log?.checkoutItems) {
+      this.patchCheckoutItems();
+    }
+
     if (this.log && this.log.id && this.returnForm) {
       // Patch the form with the values from log
       this.returnForm.patchValue({
@@ -93,6 +137,49 @@ export class CompleteComponent implements OnInit, OnChanges {
   handleSubmit() {
     throw new Error('Method not implemented.');
     }
+
+
+
+    get items(): FormArray {
+      return this.returnForm?.get('items') as FormArray;
+    }
+
+
+
+
+
+    patchCheckoutItems(): void {
+      if (this.returnForm && this.log && this.log.checkoutItems) {
+        const itemsArray = this.returnForm.get('items') as FormArray;
+
+        // Clear existing items in the FormArray
+        itemsArray.clear();
+
+        // Split the `checkoutItems` string from the backend
+        const checkoutItemsArray = this.log.checkoutItems.split(',').map(item => item.trim());
+
+        // Add each item to the FormArray
+        checkoutItemsArray.forEach(item => {
+          itemsArray.push(
+            this.fb.group({
+              name: [item], // Item name from the backend
+              systemChecked: [true], // Pre-checked (disabled)
+            })
+          );
+        });
+
+        console.log('FormArray after patching:', itemsArray.value);
+      } else {
+        console.warn('No checkout items available or form is not initialized.');
+      }
+    }
+
+
+    removeDamage(_t179: any) {
+      throw new Error('Method not implemented.');
+      }
+
+
 
 
 }
