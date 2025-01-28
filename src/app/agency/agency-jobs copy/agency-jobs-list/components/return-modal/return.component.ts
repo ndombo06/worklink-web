@@ -448,26 +448,32 @@ updateSliderValueIn(event: Event) {
 
   async captureScreenshot(): Promise<string | null> {
     try {
-      console.log("Capturing screenshot...");
-      const canvas = await html2canvas(this.imageContainer.nativeElement);
+      const canvas = await html2canvas(this.imageContainer.nativeElement, {
+        useCORS: true, // Allows external images
+        logging: true, // Debugging logs
+        scale: 2, // Higher scale for better resolution
+        scrollX: 0, // Prevent scrolling issues
+        scrollY: 0,
+        windowWidth: document.documentElement.scrollWidth,
+        windowHeight: document.documentElement.scrollHeight,
+      });
       const base64Image = canvas.toDataURL("image/jpeg");
-
       const blob = await this.dataURLToBlob(base64Image);
       const file = new File([blob], "annotated-image.jpg", { type: "image/jpeg" });
+
+      // Upload image
       const formData = new FormData();
       formData.append("file", file);
-
       const response = await this.bookingService.uploadImage(formData).toPromise();
+
       if (response && response.fileUrl) {
-        console.log("Image uploaded successfully:", response.fileUrl);
         return response.fileUrl;
       } else {
-        console.error("Failed to retrieve uploaded image URL.");
+        console.error("Image upload failed.");
         return null;
       }
     } catch (error) {
       console.error("Error capturing screenshot:", error);
-      this.toast.error("Failed to capture and upload the screenshot.");
       return null;
     }
   }
