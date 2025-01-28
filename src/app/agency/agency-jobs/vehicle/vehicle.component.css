@@ -1,15 +1,19 @@
 .eventClass a {
   background-color: #dda919 !important;
-  color: #FFF !important;
+  color: #fff !important;
 }
-
 
 button.example-custom-date-class {
   background: rgb(49, 120, 252);
   border-radius: 100%;
 }
 
-.cdk-overlay-container{
+.cdk-overlay-container {
   z-index: 1070;
 }
 
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 5px;
+}

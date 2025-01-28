@@ -253,10 +253,24 @@
                     <option value="MPV">MPV</option>
                     <option value="SPECIAL">SPECIAL/LUXURY</option>
                   </select>
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('type')?.errors?.['required']"
+                  >
+                    Vehicle type is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
-                <app-vehicle-make-selector formControlName="name" />
+                <div class="form-group">
+                  <app-vehicle-make-selector formControlName="name" />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('name')?.errors?.['required']"
+                  >
+                    Vehicle make is required
+                  </div>
+                </div>
               </div>
               <div class="col-md-4">
                 <div class="form-group">
@@ -267,6 +281,12 @@
                     placeholder="Vehicle Model"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('model')?.errors?.['required']"
+                  >
+                    Vehicle model is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -278,6 +298,12 @@
                     placeholder="Colour"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('color')?.errors?.['required']"
+                  >
+                    Colour is required
+                  </div>
                 </div>
               </div>
 
@@ -286,6 +312,12 @@
                   <app-doors-selector
                     formControlName="doors"
                   ></app-doors-selector>
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('doors')?.errors?.['required']"
+                  >
+                    Number of doors is required
+                  </div>
                 </div>
               </div>
 
@@ -294,6 +326,12 @@
                   <app-seats-selector
                     formControlName="seats"
                   ></app-seats-selector>
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('seats')?.errors?.['required']"
+                  >
+                    Number of seats is required
+                  </div>
                 </div>
               </div>
 
@@ -306,6 +344,12 @@
                     placeholder="Registration Number"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('regno')?.errors?.['required']"
+                  >
+                    Registration number is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -317,6 +361,12 @@
                     placeholder="Engine Number"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('engineNumber')?.errors?.['required']"
+                  >
+                    Engine number is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -328,6 +378,12 @@
                     placeholder="Tracker Id"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('trackerId')?.errors?.['required']"
+                  >
+                    Tracker ID is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -341,6 +397,12 @@
                     <option value="AUTO">Auto</option>
                     <option value="MANUAL">Manual</option>
                   </select>
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('transmissionType')?.errors?.['required']"
+                  >
+                    Transmission type is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -353,6 +415,12 @@
                     placeholder="Engine Capacity"
                     class="form-control"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('engineSize')?.errors?.['required']"
+                  >
+                    Engine capacity is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -370,6 +438,12 @@
                     <option value="ELECTRIC">Electric</option>
                     <option value="HYDROGEN">Hydrogen</option>
                   </select>
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('fuelType')?.errors?.['required']"
+                  >
+                    Fuel type is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -380,6 +454,12 @@
                     [locations]="locations"
                     placeholder="Vehicle Location"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted && addForm.get('locationId')?.errors?.['required']"
+                  >
+                    Location is required
+                  </div>
                 </div>
               </div>
               <div class="col-md-4">
@@ -413,7 +493,14 @@
                         formControlName="rate"
                         placeholder="$0.00"
                         class="form-control"
+                        [defaultValue]="0"
                       />
+                      <div
+                        class="error-message"
+                        *ngIf="submitted && r.get('rate')?.errors?.['required']"
+                      >
+                        Rate for {{ r.value.desc }} is required
+                      </div>
                     </form>
                   </div>
                 </div>
