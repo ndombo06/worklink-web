@@ -175,9 +175,11 @@ export class CompleteComponent implements OnInit, OnChanges {
     }
 
 
-    removeDamage(_t179: any) {
-      throw new Error('Method not implemented.');
+    removeDamage(index: number): void {
+      if (this.log.damageInfoIn) {
+        this.log.damageInfoIn.splice(index, 1); // Remove the item at the specified index
       }
+    }
 
 
 

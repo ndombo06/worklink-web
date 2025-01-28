@@ -86,7 +86,7 @@
             <div class="col-md-4">
               <h6 class="text-core-blue mb-3">Vehicle Details</h6>
               <p class="mb-1">
-                <strong>Vehicle Make:  </strong>
+                <strong>Body Type:  </strong>
                 <span class="fw-bold">{{ log.vehicle?.name }}</span>
               </p>
               <p class="mb-1">
@@ -350,42 +350,33 @@
           </div>
 
 
-        <div class="col-6">
-          <div *ngIf="log.damageInfoIn && log.damageInfoIn.length > 0" formArrayName="damageInfoIn">
-            <table class="table table-bordered">
-              <thead>
-                <tr>
-                  <th>Area</th>
-                  <th>Description</th>
-                  <th>Charge (USD)</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let damage of log.damageInfoIn.controls; let i = index" [formGroupName]="i">
-                  <td>{{ damage.area}}/td>
-                  <td>{{ damage.description }}</td>
-                  <td>
-                    <input
-                      [formControlName]="damage.charge"
-                      type="number"
-                      class="form-control"
-                      placeholder="Enter Charge (USD)"
-                      min="0"
-                    />
-                  </td>
-                  <td>
-                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
-                      Remove
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="col-6">
+            <div class="table-responsive mt-2">
+              <div *ngIf="log.damageInfoIn && log.damageInfoIn.length > 0">
+                <table class="table table-bordered">
+                  <thead class="bg-custom-danger text-white p-2">
+                    <tr class="card-header">
+                      <th>Area</th>
+                      <th>Description</th>
+                      <th>Charge (USD)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let damage of log.damageInfoIn; let i = index">
+                      <td>{{ damage.area }}</td>
+                      <td>{{ damage.description }}</td>
+                      <td>{{ damage.charge }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p *ngIf="!log.damageInfoIn || log.damageInfoIn.length === 0">
+                No recorded damage information.
+              </p>
+            </div>
           </div>
-          <p *ngIf="!log.damageInfoIn || log.damageInfoIn.length === 0">Damage Information to be added  from the comments of the vehicle.</p>
 
-        </div>
+
 
 
 
