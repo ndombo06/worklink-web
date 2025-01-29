@@ -1023,7 +1023,7 @@
     >
       <div class="collapse-inner rounded">
         <a
-        *ngIf="('UPDATE_VEHICLE_BOOKING' | permission)"
+          *ngIf="'UPDATE_VEHICLE_BOOKING' | permission"
           class="collapse-item text-white"
           routerLink="/agency/bookings/agency-list"
           routerLinkActive="active"
@@ -1031,7 +1031,7 @@
           >Vehicle Bookings</a
         >
         <a
-          *ngIf="('UPDATE_FLEET' | permission)"
+          *ngIf="'UPDATE_FLEET' | permission"
           class="collapse-item text-white"
           routerLink="/agency/jobs/agency-vehicles"
           routerLinkActive="active"
