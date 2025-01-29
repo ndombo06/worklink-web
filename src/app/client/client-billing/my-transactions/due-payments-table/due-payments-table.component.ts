@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, TemplateRef } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
-interface Payment {
+export interface Payment {
   id: number;
   date: string;
   vehicle: string;
@@ -11,11 +12,14 @@ interface Payment {
 }
 
 @Component({
-  selector: 'app-due-payouts-table',
-  templateUrl: './due-payouts-table.component.html',
+  selector: 'app-due-payments-table',
+  templateUrl: './due-payments-table.component.html',
   standalone: false,
 })
 export class DuePaymentsTableComponent {
+  private modalService = inject(NgbModal);
+  selectedPayment = signal<Payment | null>(null);
+
   payments: Payment[] = [
     {
       id: 1,
@@ -63,4 +67,16 @@ export class DuePaymentsTableComponent {
       totalCharge: 5200,
     },
   ];
+
+  viewDuePaymentDetails(
+    payment: Payment,
+    modalContent: TemplateRef<any>
+  ): void {
+    this.selectedPayment.set(payment);
+    this.modalService.open(modalContent, {
+      ariaLabelledBy: 'modal-basic-title',
+      backdrop: true,
+      centered: true,
+    });
+  }
 }
