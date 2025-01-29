@@ -54,9 +54,9 @@
       <div>
         @if(selectedTab() === 'DUE') {
         <app-due-payments-table />
-        } @if(selectedTab() === 'PENDING') {
-        <p>Viewing pending payments</p>
-        } @if(selectedTab() === 'PAID') {
+        } @else if(selectedTab() === 'PENDING') {
+        <app-pending-payouts-table />
+        } @else if(selectedTab() === 'PAID') {
         <p>Viewing Due payments</p>
         }
       </div>
