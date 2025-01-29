@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, TemplateRef } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 interface Payout {
   ref: string;
@@ -13,6 +14,9 @@ interface Payout {
   standalone: false,
 })
 export class PaidPayoutsTableComponent {
+  modalService = inject(NgbModal);
+  selectedPayout = signal<Payout | null>(null);
+
   payouts: Payout[] = [
     {
       ref: 'PAY-23451',
@@ -45,4 +49,13 @@ export class PaidPayoutsTableComponent {
       payOut: 62000,
     },
   ];
+
+  viewPaidPayoutDetails(payout: Payout, modalContent: TemplateRef<any>): void {
+    this.selectedPayout.set(payout);
+    this.modalService.open(modalContent, {
+      ariaLabelledBy: 'modal-basic-title',
+      backdrop: true,
+      centered: true,
+    });
+  }
 }
