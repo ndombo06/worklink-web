@@ -559,22 +559,28 @@
         <div class="vehicle-addons-container">
           <h4 class="title">Vehicle Add-ons <span class="subtitle">(e.g Baby seater, Cooler Box)</span></h4>
 
-          <div formArrayName="addOns">
-            <div *ngFor="let addOn of addOns.controls; let i = index" [formGroupName]="i" class="add-on-row">
-              <input type="text" class="form-control addon-input" formControlName="name" placeholder="Add-on name" />
+          <div class="row addon-wrapper" formArrayName="addOns">
+            <div *ngFor="let addOn of addOns.controls; let i = index" [formGroupName]="i" class="col-md-2 add-on-item">
+              <!-- Add-on Input -->
+              <div class="input-group">
+                <input type="text" class="form-control addon-input" formControlName="name" placeholder="Enter add-on" />
 
-              <!-- Remove Button -->
-              <button type="button" class="btn btn-remove" (click)="removeAddOn(i)">
-                <i class="fas fa-minus-circle remove-icon"></i>
+                <!-- Remove Button -->
+                <button type="button" class="btn btn-remove" (click)="removeAddOn(i)">
+                  <i class="fas fa-minus-circle remove-icon"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Add Button (Appears only on last row) -->
+            <div class="col-md-2 add-on-item" *ngIf="addOns.controls.length < maxAddOns">
+              <button type="button" class="btn btn-add" (click)="addAddOn()">
+                <i class="fas fa-plus-circle add-icon"></i> Add item
               </button>
             </div>
           </div>
-
-          <!-- Add Button -->
-          <button type="button" class="btn btn-add" (click)="addAddOn()">
-            <i class="fas fa-plus-circle add-icon"></i> Add Item
-          </button>
         </div>
+
 
 
         <div align="right" class="mt-3">

@@ -56,6 +56,8 @@ export class VehicleComponent implements OnInit {
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
+  maxAddOns = 6; // Limit the number of add-ons
+
 
   carMakes = [
     'Toyota',
@@ -111,7 +113,9 @@ export class VehicleComponent implements OnInit {
   }
 
   addAddOn(): void {
-    this.addOns.push(this.fb.group({ name: ['', Validators.required] }));
+    if (this.addOns.length < this.maxAddOns) {
+      this.addOns.push(this.fb.group({ name: ['', Validators.required] }));
+    }
   }
 
   removeAddOn(index: number): void {
