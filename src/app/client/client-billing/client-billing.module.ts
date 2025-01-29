@@ -16,6 +16,7 @@ import { DuePaymentsTableComponent } from './my-transactions/due-payments-table/
 import { PendingPayoutsTableComponent } from './my-transactions/pending-payouts-table/pending-payouts-table.component';
 import { PaidPayoutsTableComponent } from './my-transactions/paid-payouts-table/paid-payouts-table.component';
 import { InvoiceComponent } from './my-transactions/invoice/invoice.component';
+import { PayoutInvoiceComponent } from './my-transactions/payout-invoice/payout-invoice.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { InvoiceComponent } from './my-transactions/invoice/invoice.component';
     PendingPayoutsTableComponent,
     PaidPayoutsTableComponent,
     InvoiceComponent,
+    PayoutInvoiceComponent,
   ],
   imports: [
     CommonModule,
