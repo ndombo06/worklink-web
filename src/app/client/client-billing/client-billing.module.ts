@@ -12,9 +12,10 @@ import { MatIconModule } from '@angular/material/icon';
 // import { InvoiceComponent } from './invoice/invoice.component';
 import { PipesModule } from 'src/app/shared/pipes.module';
 import { MyTransactionsComponent } from './my-transactions/my-transactions.component';
-import { DuePaymentsTableComponent } from './my-transactions/due-payouts-table/due-payouts-table.component';
+import { DuePaymentsTableComponent } from './my-transactions/due-payments-table/due-payments-table.component';
 import { PendingPayoutsTableComponent } from './my-transactions/pending-payouts-table/pending-payouts-table.component';
 import { PaidPayoutsTableComponent } from './my-transactions/paid-payouts-table/paid-payouts-table.component';
+import { InvoiceComponent } from './my-transactions/invoice/invoice.component';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { PaidPayoutsTableComponent } from './my-transactions/paid-payouts-table/
     DuePaymentsTableComponent,
     PendingPayoutsTableComponent,
     PaidPayoutsTableComponent,
+    InvoiceComponent,
   ],
   imports: [
     CommonModule,

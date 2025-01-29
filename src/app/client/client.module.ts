@@ -18,23 +18,14 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
-
-
-
-
 @NgModule({
   declarations: [ClientContainerComponent, ClientHomeComponent],
-  imports: [
-    CommonModule,
-    ClientRoutingModule,
-    SharedModule,
-    MatDialogModule
-  ]
+  imports: [CommonModule, ClientRoutingModule, SharedModule, MatDialogModule],
 })
-export class ClientModule { }
+export class ClientModule {}
 
 @NgModule({
-  declarations: [  ],
+  declarations: [],
   imports: [
     CommonModule,
     ShiftsRoutingModule,
@@ -45,9 +36,8 @@ export class ClientModule { }
     FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
-    MatSlideToggleModule
-
+    MatSlideToggleModule,
   ],
-  providers: [DatePipe]
+  providers: [DatePipe],
 })
-export class ClientTransportModule { }
+export class ClientTransportModule {}
