@@ -1,0 +1,22 @@
+<table class="table table-striped mb-0 styled-table text-center">
+  <thead class="">
+    <tr class="text-center">
+      <th>Ref</th>
+      <th>Date Requested</th>
+      <th>Number of Bookings</th>
+      <th>Payout</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (payout of payouts; track payout.ref) {
+    <tr>
+      <td>{{ payout.ref }}</td>
+      <td>
+        {{ payout.date }}
+      </td>
+      <td>{{ payout.bookingsCount }}</td>
+      <td>{{ payout.payOut }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
