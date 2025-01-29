@@ -8,15 +8,20 @@ import { ClientBillingRoutingModule } from './client-billing-routing.module';
 import { MyBillingComponent } from './my-billing/my-billing.component';
 import { ClientBillsComponent } from './client-bills/client-bills.component';
 import { InvoiceNotesComponent } from './invoice-notes/invoice-notes.component';
-import {MatIconModule} from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 // import { InvoiceComponent } from './invoice/invoice.component';
 import { PipesModule } from 'src/app/shared/pipes.module';
-
+import { MyTransactionsComponent } from './my-transactions/my-transactions.component';
 
 @NgModule({
-  declarations: [MyBillingComponent, ClientBillsComponent,
-     InvoiceNotesComponent, BillingFilterPipe,
-     InvoiceFilterPipe],
+  declarations: [
+    MyBillingComponent,
+    ClientBillsComponent,
+    InvoiceNotesComponent,
+    BillingFilterPipe,
+    InvoiceFilterPipe,
+    MyTransactionsComponent,
+  ],
   imports: [
     CommonModule,
     ClientBillingRoutingModule,
@@ -24,8 +29,8 @@ import { PipesModule } from 'src/app/shared/pipes.module';
     MatIconModule,
     FormsModule,
     ReactiveFormsModule,
-    PipesModule
+    PipesModule,
   ],
-  providers: [ DatePipe]
+  providers: [DatePipe],
 })
-export class ClientBillingModule { }
+export class ClientBillingModule {}
