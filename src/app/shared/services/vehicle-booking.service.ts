@@ -110,5 +110,12 @@ export class VehicleBookingService {
     return this.http.post<{ fileUrl: string }>(apiUrl, formData);
   }
 
+  uploadDamagedImages(formData: FormData): Observable<any> {
+
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
+
+
 
 }

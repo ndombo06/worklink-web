@@ -1,6 +1,8 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
 import {
+  FormArray,
+  FormGroup,
   UntypedFormArray,
   UntypedFormBuilder,
   UntypedFormGroup,
@@ -35,10 +37,10 @@ export class VehicleComponent implements OnInit {
 
   locationFilter: number = null;
 
-  addForm: UntypedFormGroup;
+  addForm: FormGroup;
   private maxDailyMileage$ = new Subscription();
 
-  editForm: UntypedFormGroup;
+  editForm: FormGroup;
 
   page = 1;
   pageSize = 20;
@@ -85,6 +87,9 @@ export class VehicleComponent implements OnInit {
   ngOnInit(): void {
     this.getVehicles();
 
+    this.addAddOn(); // Add initial input field
+
+
     this.editForm = this.fb.group({
       id: 0,
     });
@@ -94,9 +99,29 @@ export class VehicleComponent implements OnInit {
     );
   }
 
+
+
+
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
   }
+
+  get addOns(): FormArray {
+    return this.addForm.get('addOns') as FormArray;
+  }
+
+  addAddOn(): void {
+    this.addOns.push(this.fb.group({ name: ['', Validators.required] }));
+  }
+
+  removeAddOn(index: number): void {
+    if (this.addOns.length > 1) {
+      this.addOns.removeAt(index);
+    }
+  }
+
+
+
 
   onDoorSelected(door: string) {
     console.log('Selected Door:', door);
@@ -123,6 +148,8 @@ export class VehicleComponent implements OnInit {
       regno: [''],
       version: [''],
       color: [''],
+      addOns: this.fb.array([])
+
     });
 
     this.openModal(modal);
@@ -136,6 +163,8 @@ export class VehicleComponent implements OnInit {
           Validators.required,
         ],
       }),
+
+      addOns: this.fb.array([]),
       name: ['', Validators.required],
       notes: [''],
       status: ['AVAILABLE'],
@@ -216,6 +245,8 @@ export class VehicleComponent implements OnInit {
       ],
     };
 
+
+
     // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
     const maxDailyMileageControl = this.addForm.get('maxDailyMileage');
     if (maxDailyMileageControl) {
@@ -232,6 +263,9 @@ export class VehicleComponent implements OnInit {
 
     this.openModal(modal);
   }
+
+
+
 
   track(item: any, index: number) {
     return index;

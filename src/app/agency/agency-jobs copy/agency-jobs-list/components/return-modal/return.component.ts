@@ -39,9 +39,10 @@ export class ReturnComponent implements OnInit,OnChanges {
 
    // Editable name state
    hirerName: string = '';
-   isEditingName: boolean = false;
    signatureInName: string = '';
-   isEditingsignatureInName: boolean = false; // Tracks edit mode for hirer name
+
+   damageImages: any[] = []; // Stores images
+  uploadUrls: string[] = []; // Stores uploaded image URLs
 
 
 
@@ -53,7 +54,7 @@ export class ReturnComponent implements OnInit,OnChanges {
     private modalService: NgbModal,
     private bookingService: VehicleBookingService,
     private commentService: CommentService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
@@ -64,8 +65,10 @@ export class ReturnComponent implements OnInit,OnChanges {
       damageInfoIn: this.fb.array([]),
       damageImageIn: ['', Validators.required],
       items: this.fb.array([]), // FormArray for checkout items
+      extras: this.fb.array([]),       // Stores manually added extras
       newCommentText: ['', Validators.required],
       acknowledgeTerms: [false, Validators.requiredTrue],
+
     });
 
     this.commentService.comments$.subscribe((comments) => {
@@ -142,10 +145,76 @@ export class ReturnComponent implements OnInit,OnChanges {
   }
 
 
+  onFileSelected(event: any): void {
+    const files = event.target.files;
+    if (files) {
+      for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = (e: any) => {
+          this.damageImages.push({
+            file: file,
+            previewUrl: e.target.result,
+          });
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  }
+
+  // Remove an Image
+  removeImage(index: number): void {
+    this.damageImages.splice(index, 1);
+  }
+
+  // Submit Images to Backend
+  async submitDamageImages(): Promise<void> {
+    if (this.damageImages.length === 0) {
+      alert('Please upload at least one image.');
+      return;
+    }
+
+    const formData = new FormData();
+    this.damageImages.forEach((imageObj) => {
+      formData.append('files', imageObj.file);
+    });
+
+    try {
+      const response = await this.bookingService.uploadDamagedImages(formData).toPromise();
+      this.uploadUrls = response.fileUrl; // Assume backend returns file URLs
+      console.log('Uploaded URLs:', this.uploadUrls);
+      alert('Damage images uploaded successfully!');
+    } catch (error) {
+      console.error('Upload failed:', error);
+      alert('Failed to upload damage images.');
+    }
+  }
+
+
+
 
   get items(): FormArray {
     return this.returnForm.get('items') as FormArray;
   }
+
+  get extras(): FormArray {
+    return this.returnForm.get('extras') as FormArray;
+  }
+
+  addExtra(): void {
+    this.extras.push(
+      this.fb.group({
+        extraArea: ['', Validators.required],  // Allow custom input for extra area
+        extraDescription: ['', Validators.required], // Custom description
+        extraCharge: [0, [Validators.required, Validators.min(0)]], // Charge input
+      })
+    );
+  }
+
+  // ✅ Remove Extras without affecting Damage Info
+  removeExtra(index: number): void {
+    this.extras.removeAt(index);
+  }
+
 
   patchCheckoutItems(): void {
     if (this.log && this.log.checkoutItems) {
@@ -170,42 +239,6 @@ export class ReturnComponent implements OnInit,OnChanges {
 
 
 
-  // populateVehicleInventories(): void {
-  //   if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
-  //     this.vehicleInventories = this.log.vehicle.vehicleInventories.map((inventory: any) => ({
-  //       ...inventory,
-  //       selected: false, // Add a default selected property
-  //     }));
-
-  //     console.log('Populated Vehicle Inventories:', this.vehicleInventories);
-  //   } else {
-  //     console.error('No vehicle inventories found in log data.');
-  //   }
-  // }
-
-
-  // toggleInventorySelection(index: number): void {
-  //   const inventory = this.vehicleInventories[index];
-  //   if (inventory) {
-  //     inventory.selected = !inventory.selected;
-
-  //     // Get all selected inventories
-  //     const selectedInventories = this.vehicleInventories
-  //       .filter((inv) => inv.selected)
-  //       .map((inv) => inv.name) // Map to inventory names
-  //       .join(', ');
-
-  //     // Update the form control value
-  //     this.returnForm.get('checkoutItems')?.setValue(selectedInventories);
-
-  //     console.log('Updated Checkout Items:', this.returnForm.get('checkoutItems')?.value);
-  //   }
-  // }
-
-  editsignatureInName(): void {
-    this.isEditingsignatureInName = true;
-  }
-
   savesignatureInName(): void {
     const signatureInName = this.returnForm.get('signatureInName')?.value;
 
@@ -213,8 +246,6 @@ export class ReturnComponent implements OnInit,OnChanges {
       this.toast.error('Hirer name cannot be empty!');
       return;
     }
-
-    this.isEditingsignatureInName = false;
     this.toast.success('Hirer name saved successfully!');
   }
 
@@ -258,6 +289,13 @@ updateSliderValueIn(event: Event) {
           description: 'It is so big',
         },
       ],
+      extras: [
+        {
+          extraArea: '1',
+          extraCharge: 50, // Add a charge for the damage
+          extraDescription: 'It is so big',
+        },
+      ],
     };
 
     this.returnForm.patchValue({
@@ -276,6 +314,16 @@ updateSliderValueIn(event: Event) {
           area: [damage.area, Validators.required],
           charge: [damage.charge, [Validators.required, Validators.min(0)]],
           description: [damage.description, Validators.required],
+        })
+      )
+    );
+
+    initialData.extras.forEach((extra) =>
+      this.damageInfoIn.push(
+        this.fb.group({
+          extraArea: [extra.extraArea, Validators.required],
+          extraCharge: [extra.extraCharge, [Validators.required, Validators.min(0)]],
+          extraDescription: [extra.extraDescription, Validators.required],
         })
       )
     );
@@ -650,89 +698,141 @@ updateSliderValueIn(event: Event) {
   // }
 
 
+  // async handleSubmit(): Promise<void> {
+  //   try {
+
+
+
+  //     const selectedItems = this.items.controls
+  //     .filter((control) => control.get('userChecked')?.value)
+  //     .map((control) => control.get('name')?.value)
+  //     .join(', '); // Convert to comma-separated string
+
+  //     console.log("Starting submission process...");
+
+
+  //     // Wait for the screenshot to be captured and uploaded
+  //     const uploadedImageUrl = await this.captureScreenshot();
+
+  //     console.log("Captured and uploaded image URL:", uploadedImageUrl);
+
+
+  //     this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
+
+  //     const formValue = this.returnForm.value;
+
+  //     // Extract only the required fields for the payload
+  //     const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems, signatureInName } = this.returnForm.value;
+
+  //     // Ensure the charge field is a string and set it to an empty string if undefined
+  //     const updatedDamageInfoIn = (damageInfoIn || []).map((item: any) => ({
+  //       ...item,
+  //       charge: item.charge || '', // Default charge to empty string
+  //     }));
+
+
+
+
+
+  //     // Create the payload object
+  //     const payload = {
+  //       fuelIn,
+  //       id,
+  //       damageImageIn: uploadedImageUrl, // Ensure it has the updated image
+  //       mileageIn,
+  //       signatureIn,
+  //       signatureInName,
+  //       checkoutItems: selectedItems, // Confirmed items
+  //       damageInfoIn: updatedDamageInfoIn,
+  //     };
+
+  //     // Log the final payload
+  //   return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+
+  //     // Submit the payload
+  //     this.bookingService.returnVehicle(payload).subscribe({
+  //       next: (response) => {
+  //         console.log('Form Submitted Successfully:', response);
+  //         this.toast.success('Vehicle handover details submitted successfully!');
+  //       },
+  //       error: (error) => {
+  //         console.error('Error Submitting Form:', error);
+  //         this.toast.error('An error occurred while submitting the form.');
+  //       },
+  //     });
+  //   } catch (error) {
+  //     console.error('Error during submission:', error);
+  //     this.toast.error('An error occurred during the image upload or form submission.');
+  //   }
+  // }
+
+
   async handleSubmit(): Promise<void> {
     try {
+        console.log("Starting submission process...");
 
+        const selectedItems = this.items.controls
+            .filter((control) => control.get('userChecked')?.value)
+            .map((control) => control.get('name')?.value)
+            .join(', '); // Convert to comma-separated string
 
+        console.log("Selected Checkout Items:", selectedItems);
 
-      const selectedItems = this.items.controls
-      .filter((control) => control.get('userChecked')?.value)
-      .map((control) => control.get('name')?.value)
-      .join(', '); // Convert to comma-separated string
+        const uploadedImageUrl = await this.captureScreenshot();
+        console.log("Captured and uploaded image URL:", uploadedImageUrl);
 
-      console.log("Starting submission process...");
+        this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
 
+       // ✅ Extract damage info and extras separately
+        const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
+          area: item.area,
+          description: item.description,
+          charge: item.charge || 0 // Ensure charge is always a number
+      }));
 
-      // Wait for the screenshot to be captured and uploaded
-      const uploadedImageUrl = await this.captureScreenshot();
-
-      console.log("Captured and uploaded image URL:", uploadedImageUrl);
-
-
-      this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
-
-      const formValue = this.returnForm.value;
-
-      // Extract only the required fields for the payload
-      const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems, signatureInName } = this.returnForm.value;
-
-      // Ensure the charge field is a string and set it to an empty string if undefined
-      const updatedDamageInfoIn = (damageInfoIn || []).map((item: any) => ({
-        ...item,
-        charge: item.charge || '', // Default charge to empty string
+      const extrasData = this.extras.value.map((item: any) => ({
+          area: item.extraArea,
+          description: item.extraDescription,
+          charge: item.extraCharge || 0
       }));
 
 
+        const { fuelIn, id, mileageIn, signatureIn, signatureInName } = this.returnForm.value;
 
-      // Create the payload object
-      const payload = {
-        fuelIn,
-        id,
-        damageImageIn: uploadedImageUrl, // Ensure it has the updated image
-        mileageIn,
-        signatureIn,
-        signatureInName,
-        checkoutItems: selectedItems, // Confirmed items
-        damageInfoIn: updatedDamageInfoIn,
-      };
+        const payload = {
+            fuelIn,
+            id,
+            damageImageIn: uploadedImageUrl, // Ensure image is updated
+            mileageIn,
+            signatureIn,
+            signatureInName,
+            checkoutItems: selectedItems, // Confirmed checkout items
+            damageInfoIn: damageInfoData, // Merged damage info
+            extras: extrasData // ✅ Manually added extras
+          };
 
-      // Log the final payload
-    return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+      return  console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
 
-      // Submit the payload
-      this.bookingService.returnVehicle(payload).subscribe({
-        next: (response) => {
-          console.log('Form Submitted Successfully:', response);
-          this.toast.success('Vehicle handover details submitted successfully!');
-        },
-        error: (error) => {
-          console.error('Error Submitting Form:', error);
-          this.toast.error('An error occurred while submitting the form.');
-        },
-      });
+        // ✅ Submit to API
+        this.bookingService.returnVehicle(payload).subscribe({
+            next: (response) => {
+                console.log('✅ Form Submitted Successfully:', response);
+                this.toast.success('Vehicle handover details submitted successfully!');
+            },
+            error: (error) => {
+                console.error('❌ Error Submitting Form:', error);
+                this.toast.error('An error occurred while submitting the form.');
+            },
+        });
+
     } catch (error) {
-      console.error('Error during submission:', error);
-      this.toast.error('An error occurred during the image upload or form submission.');
+        console.error('❌ Error during submission:', error);
+        this.toast.error('An error occurred during the image upload or form submission.');
     }
-  }
+}
 
-   // Edit the name
-   editName() {
-    this.isEditingName = true;
-  }
 
-  // Save the entered name
-  saveName() {
-    if (this.hirerName.trim()) {
-      this.isEditingName = false;
-      console.log('Name saved:', this.hirerName); // You can submit this to your backend if required
-    }
-  }
 
-  // Cancel editing the name
-  cancelEditName() {
-    this.isEditingName = false;
-  }
 
   //Reset the form
 

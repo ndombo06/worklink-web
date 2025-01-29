@@ -418,9 +418,10 @@
           </div>
 
 
-        <div class="col-6">
-          <div *ngIf="damageInfoIn && damageInfoIn.length > 0" formArrayName="damageInfoIn">
-            <table class="table table-bordered">
+          <div class="col-6">
+            <!-- ✅ DAMAGE INFO FROM BACKEND -->
+            <h5>Vehicle Damage Info</h5>
+            <table class="table table-bordered" formArrayName="damageInfoIn">
               <thead>
                 <tr>
                   <th>Area</th>
@@ -434,37 +435,89 @@
                   <td>{{ damage.get('area')?.value }}</td>
                   <td>{{ damage.get('description')?.value }}</td>
                   <td>
-                    <input
-                      formControlName="charge"
-                      type="number"
-                      class="form-control"
-                      placeholder="Enter Charge (USD)"
-                      min="0"
-                    />
+                    <input formControlName="charge" type="number" class="form-control" min="0" />
                   </td>
                   <td>
-                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
-                      Remove
-                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- ✅ EXTRAS ADDED MANUALLY -->
+            <h5>Additional Charges / Extras</h5>
+            <table class="table table-bordered" formArrayName="extras">
+              <thead>
+                <tr>
+                  <th>Extra Name</th>
+                  <th>Details</th>
+                  <th>Amount (USD)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let extra of extras.controls; let a = index" [formGroupName]="a">
+                  <td>
+                    <input type="text" formControlName="extraArea" class="form-control" placeholder="Extra Item Name" />
+                  </td>
+                  <td>
+                    <input type="text" formControlName="extraDescription" class="form-control" placeholder="Details" />
+                  </td>
+                  <td>
+                    <input type="number" formControlName="extraCharge" class="form-control" min="0" />
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeExtra(a)">Remove</button>
+                  </td>
+                </tr>
+
+                <!-- ✅ BUTTON TO ADD EXTRAS -->
+                <tr>
+                  <td colspan="4">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="addExtra()">+ Add Extra</button>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p *ngIf="!damageInfoIn || damageInfoIn.length === 0">Damage Information to be added  from the comments of the vehicle.</p>
 
+
+      </div>
+
+      <br>
+      <br>
+      <br>
+      <div class="container mt-4 text-center">
+        <h5 class="mb-3"><strong>Upload Damage Images</strong></h5>
+
+        <!-- Upload Button with Icon -->
+        <label class="upload-btn">
+          <input type="file" multiple (change)="onFileSelected($event)" accept="image/*" hidden />
+          <i class="fa fa-upload"></i> Click to Upload Images
+        </label>
+
+        <!-- Image Previews (Centered) -->
+        <div class="row mt-3 justify-content-center">
+          <div class="col-md-3 text-center" *ngFor="let image of damageImages; let i = index">
+            <div class="card image-card">
+              <img [src]="image.previewUrl" class="img-fluid preview-img" alt="Damage Preview">
+              <button type="button" class="btn btn-danger btn-sm delete-btn" (click)="removeImage(i)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
-
-
+        <!-- Submit Button (Only if Images Exist) -->
+        <button type="button" class="btn btn-primary mt-3" (click)="submitDamageImages()">
+          <i class="fa fa-upload"></i> Submit uploaded damaged Images
+        </button>
       </div>
 
-      <br>
-      <br>
-      <br>
-      <div>
+<br>
+<br>
+<br>
 
-      </div>
 
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
