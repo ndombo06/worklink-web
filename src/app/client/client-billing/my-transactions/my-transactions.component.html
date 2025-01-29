@@ -53,7 +53,7 @@
       </div>
       <div>
         @if(selectedTab() === 'DUE') {
-        <p>Viewing due payments</p>
+        <app-due-payments-table />
         } @if(selectedTab() === 'PENDING') {
         <p>Viewing pending payments</p>
         } @if(selectedTab() === 'PAID') {

@@ -1,0 +1,26 @@
+<table class="table table-striped mb-0 styled-table text-center">
+  <thead class="">
+    <tr class="text-center">
+      <th>Id</th>
+      <th>Start Date</th>
+      <th>Vehicle</th>
+      <th>Reg Number</th>
+      <th>Daily Rate ($)</th>
+      <th>Days Hired</th>
+      <th>Total Charge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let payment of payments">
+      <td>{{ payment.id }}</td>
+      <td>
+        {{ payment.date }}
+      </td>
+      <td>{{ payment.vehicle }}</td>
+      <td>{{ payment.regNumber }}</td>
+      <td>${{ payment.dailyRate }}</td>
+      <td>{{ payment.daysHired }}</td>
+      <td>${{ payment.totalCharge }}</td>
+    </tr>
+  </tbody>
+</table>
