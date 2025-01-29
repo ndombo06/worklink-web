@@ -11,8 +11,8 @@ interface Payment {
 }
 
 @Component({
-  selector: 'app-due-payments-table',
-  templateUrl: './due-payments-table.component.html',
+  selector: 'app-due-payouts-table',
+  templateUrl: './due-payouts-table.component.html',
   standalone: false,
 })
 export class DuePaymentsTableComponent {

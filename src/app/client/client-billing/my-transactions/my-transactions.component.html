@@ -46,18 +46,18 @@
             }"
             style="border-top-right-radius: 5px"
           >
-            PAID
+            Paid
             <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'APPROVED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span> -->
           </div>
         </div>
       </div>
       <div>
         @if(selectedTab() === 'DUE') {
-        <app-due-payments-table />
+        <app-due-payouts-table />
         } @else if(selectedTab() === 'PENDING') {
         <app-pending-payouts-table />
         } @else if(selectedTab() === 'PAID') {
-        <p>Viewing Due payments</p>
+        <app-paid-payouts-table />
         }
       </div>
     </div>
