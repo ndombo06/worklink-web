@@ -568,6 +568,13 @@ saveSignature(modal: any): void {
 
 
 async handleSubmit(): Promise<void> {
+
+
+        // 🚨 **Check if signatureInName is missing**
+        if (!this.signatureOutName || this.signatureOutName.trim() === '') {
+          this.toast.error('Hirer name (Signature) is required before submitting.');
+          return; // Stop submission
+      }
   try {
     const formValue = this.vehicleForm.value;
 

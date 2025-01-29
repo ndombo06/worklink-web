@@ -416,7 +416,7 @@ updateSliderValueIn(event: Event) {
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
 
-      this.newCommentPosition = { x, y }; // Set the position
+      this.newCommentPosition = { x, y };
       console.log('New Comment Position:', this.newCommentPosition);
       event.stopPropagation();
     } else {
@@ -431,17 +431,15 @@ updateSliderValueIn(event: Event) {
       return;
     }
 
-    // Create a new comment object
     const newComment = {
-      id: this.comments.length + 1, // Generate a unique ID
+      id: this.comments.length + 1,
       x: this.newCommentPosition.x,
       y: this.newCommentPosition.y,
       text: this.newCommentText.trim(),
-      charge: 0, // Initialize charge as 0
+      charge: 0,
       timestamp: new Date(),
     };
 
-    // Add the comment to the comments array
     this.comments.push(newComment);
 
 
@@ -449,14 +447,12 @@ updateSliderValueIn(event: Event) {
     this.fb.group({
       area: [newComment.id, Validators.required],
       description: [newComment.text, Validators.required],
-      charge: [0, [Validators.required, Validators.min(0)]], // Editable charge
+      charge: [0, [Validators.required, Validators.min(0)]],
     })
   );
 
     console.log('Updated damageInfoIn:', this.damageInfoIn.value);
 
-
-    // Reset the input fields
     this.newCommentText = '';
     this.newCommentPosition = null;
 
@@ -476,10 +472,8 @@ updateSliderValueIn(event: Event) {
   }
 
   deleteComment(index: number): void {
-    // Remove from comments array
     this.comments.splice(index, 1);
 
-    // Remove from damageInfoIn FormArray
     this.damageInfoIn.removeAt(index);
 
     this.toast.success('Comment deleted successfully.');
@@ -497,10 +491,10 @@ updateSliderValueIn(event: Event) {
   async captureScreenshot(): Promise<string | null> {
     try {
       const canvas = await html2canvas(this.imageContainer.nativeElement, {
-        useCORS: true, // Allows external images
-        logging: true, // Debugging logs
-        scale: 2, // Higher scale for better resolution
-        scrollX: 0, // Prevent scrolling issues
+        useCORS: true,
+        logging: true,
+        scale: 2,
+        scrollX: 0,
         scrollY: 0,
         windowWidth: document.documentElement.scrollWidth,
         windowHeight: document.documentElement.scrollHeight,
@@ -509,7 +503,6 @@ updateSliderValueIn(event: Event) {
       const blob = await this.dataURLToBlob(base64Image);
       const file = new File([blob], "annotated-image.jpg", { type: "image/jpeg" });
 
-      // Upload image
       const formData = new FormData();
       formData.append("file", file);
       const response = await this.bookingService.uploadImage(formData).toPromise();
@@ -530,7 +523,6 @@ updateSliderValueIn(event: Event) {
 
 
 
-  //Signature Mechanism
 
   openSignatureModal(modal: any): void {
     const modalRef = this.modalService.open(modal, { size: 'lg', centered: true });
@@ -544,7 +536,6 @@ updateSliderValueIn(event: Event) {
       }
     );
 
-    // Delay to ensure modal content is rendered before initializing the canvas
     setTimeout(() => {
       if (this.signatureCanvasRef) {
         this.initializeCanvas();
@@ -552,12 +543,11 @@ updateSliderValueIn(event: Event) {
         console.error('Canvas element not found.');
       }
 
-      // Set focus to the modal dialog for accessibility
       const modalDialog = document.querySelector('.modal-dialog');
       if (modalDialog) {
         (modalDialog as HTMLElement).focus();
       }
-    }, 100); // Adjust the delay if needed
+    }, 100);
   }
 
 
@@ -581,11 +571,9 @@ updateSliderValueIn(event: Event) {
       return;
     }
 
-    // Set the canvas background to white
     this.canvasContext.fillStyle = 'white';
     this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Attach event listeners for drawing
     canvas.addEventListener('mousedown', this.startDrawing.bind(this));
     canvas.addEventListener('mousemove', this.draw.bind(this));
     canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
@@ -662,112 +650,13 @@ updateSliderValueIn(event: Event) {
   }
 
 
-
-
-  //Submit the form
-
-  // handleSubmit(): void {
-  //   const { fuelIn, id, mileageIn, signatureIn, damageInfoIn, damageImageIn } = this.returnForm.value;
-
-  //   const updatedDamageInfoIn = damageInfoIn.map((item: any) => ({
-  //     ...item,
-  //     charge: item.charge || 0,
-  //   }));
-
-  //   const payload = {
-  //     fuelIn,
-  //     id,
-  //     mileageIn,
-  //     signatureIn,
-  //     damageImageIn,
-  //     damageInfoIn: updatedDamageInfoIn,
-  //   };
-
-  //   console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
-
-  //   this.bookingService.returnVehicle(payload).subscribe({
-  //     next: (response) => {
-  //       console.log('Form Submitted Successfully:', response);
-  //       this.toast.success('Vehicle return details submitted successfully!');
-  //     },
-  //     error: (error) => {
-  //       console.error('Error Submitting Form:', error);
-  //       this.toast.error('An error occurred while submitting the form.');
-  //     },
-  //   });
-  // }
-
-
-  // async handleSubmit(): Promise<void> {
-  //   try {
-
-
-
-  //     const selectedItems = this.items.controls
-  //     .filter((control) => control.get('userChecked')?.value)
-  //     .map((control) => control.get('name')?.value)
-  //     .join(', '); // Convert to comma-separated string
-
-  //     console.log("Starting submission process...");
-
-
-  //     // Wait for the screenshot to be captured and uploaded
-  //     const uploadedImageUrl = await this.captureScreenshot();
-
-  //     console.log("Captured and uploaded image URL:", uploadedImageUrl);
-
-
-  //     this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
-
-  //     const formValue = this.returnForm.value;
-
-  //     // Extract only the required fields for the payload
-  //     const { fuelIn, id, mileageIn, damageImageIn, signatureIn, damageInfoIn, checkoutItems, signatureInName } = this.returnForm.value;
-
-  //     // Ensure the charge field is a string and set it to an empty string if undefined
-  //     const updatedDamageInfoIn = (damageInfoIn || []).map((item: any) => ({
-  //       ...item,
-  //       charge: item.charge || '', // Default charge to empty string
-  //     }));
-
-
-
-
-
-  //     // Create the payload object
-  //     const payload = {
-  //       fuelIn,
-  //       id,
-  //       damageImageIn: uploadedImageUrl, // Ensure it has the updated image
-  //       mileageIn,
-  //       signatureIn,
-  //       signatureInName,
-  //       checkoutItems: selectedItems, // Confirmed items
-  //       damageInfoIn: updatedDamageInfoIn,
-  //     };
-
-  //     // Log the final payload
-  //   return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
-
-  //     // Submit the payload
-  //     this.bookingService.returnVehicle(payload).subscribe({
-  //       next: (response) => {
-  //         console.log('Form Submitted Successfully:', response);
-  //         this.toast.success('Vehicle handover details submitted successfully!');
-  //       },
-  //       error: (error) => {
-  //         console.error('Error Submitting Form:', error);
-  //         this.toast.error('An error occurred while submitting the form.');
-  //       },
-  //     });
-  //   } catch (error) {
-  //     console.error('Error during submission:', error);
-  //     this.toast.error('An error occurred during the image upload or form submission.');
-  //   }
-  // }
-
-
   async handleSubmit(): Promise<void> {
+
+        // 🚨 **Check if signatureInName is missing**
+        if (!this.signatureInName || this.signatureInName.trim() === '') {
+          this.toast.error('Hirer name (Signature) is required before submitting.');
+          return; // Stop submission
+      }
     try {
         console.log("Starting submission process...");
 
@@ -797,6 +686,8 @@ updateSliderValueIn(event: Event) {
       }));
 
 
+
+
         const { fuelIn, id, mileageIn, signatureIn, signatureInName } = this.returnForm.value;
 
         const payload = {
@@ -806,14 +697,13 @@ updateSliderValueIn(event: Event) {
             mileageIn,
             signatureIn,
             signatureInName,
-            checkoutItems: selectedItems, // Confirmed checkout items
-            damageInfoIn: damageInfoData, // Merged damage info
-            extras: extrasData // ✅ Manually added extras
+            checkoutItems: selectedItems,
+            damageInfoIn: damageInfoData,
+            extras: extrasData
           };
 
       return  console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
 
-        // ✅ Submit to API
         this.bookingService.returnVehicle(payload).subscribe({
             next: (response) => {
                 console.log('✅ Form Submitted Successfully:', response);
