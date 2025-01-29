@@ -1,0 +1,221 @@
+<style>
+  .payout-invoice {
+    width: 1024px;
+  }
+  .bg-navy {
+    background-color: #002b5c;
+    color: white;
+  }
+  .statement-header {
+    border-bottom: 2px solid #f8f9fa;
+  }
+  .table th {
+    font-weight: 500;
+  }
+  .company-logo {
+    max-width: 150px;
+  }
+  .bank-details-table {
+    max-width: 400px;
+  }
+  .table-section {
+    margin-bottom: 1rem;
+  }
+  .table-section:last-child {
+    margin-bottom: 0;
+  }
+  .table-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .table-wrapper {
+    flex: 1;
+  }
+  .table-wrapper.earnings {
+    flex: 1.2;
+  }
+  .table-wrapper.deductions {
+    flex: 1.5;
+  }
+  .table-wrapper.total-payout {
+    flex: 0.5;
+  }
+</style>
+<div class="payout-invoice container-fluid py-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <!-- Header -->
+      <div class="row mb-4 statement-header">
+        <div class="col-md-6">
+          <h2 class="mb-1">Statement Ref 001</h2>
+          <p class="text-warning">Pending payout</p>
+        </div>
+        <div class="col-md-6 text-md-right">
+          <button class="btn btn-primary btn-lg py-2 px-4">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Billing Information -->
+      <div class="row mb-5">
+        <div class="col-md-6">
+          <h6 class="text-muted">Bill from:</h6>
+          <strong>Click Drive</strong>
+          <address>
+            7 San Fernando<br />
+            Corner 5th & Fife Ave<br />
+            Harare, Zimbabwe<br />
+            +263 856 552 555<br />
+            billing&#64;clickdrive.rent
+          </address>
+        </div>
+        <div class="col-md-6 text-md-right">
+          <h6 class="text-muted">Bill to:</h6>
+          <strong>KarLink System</strong>
+          <address>
+            7 San Fernando<br />
+            Corner 5th & Fife Ave<br />
+            Harare, Zimbabwe<br />
+            +263 856 552 555<br />
+            billing&#64;karlink.com
+          </address>
+        </div>
+      </div>
+
+      <!-- Statement Details -->
+      <div class="table-container">
+        <!-- Earnings Section -->
+        <div class="table-wrapper earnings">
+          <div class="table-responsive">
+            <h5 class="mb-3">Earnings</h5>
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th class="bg-navy rounded-0">Description</th>
+                  <th class="bg-navy rounded-0 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#23 XYZ 5868 x10 Days</td>
+                  <td class="text-right">$300</td>
+                </tr>
+                <tr>
+                  <td>#24 GHG 4458 x10 Days, 3 Additionals</td>
+                  <td class="text-right">$580</td>
+                </tr>
+                <tr>
+                  <td>#25 ACG 0366 x5 Days</td>
+                  <td class="text-right">$200</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Deductions Section -->
+        <div class="table-wrapper deductions">
+          <div class="table-responsive">
+            <h5 class="mb-3">Deductions</h5>
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th class="bg-navy rounded-0 text-right">Admin fee 3%</th>
+                  <th class="bg-navy rounded-0 text-right">
+                    Service Charge $1/day
+                  </th>
+                  <th class="bg-navy rounded-0 text-right">Total deductions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-right">-$3</td>
+                  <td class="text-right">-$10</td>
+                  <td class="text-right">-$13</td>
+                </tr>
+                <tr>
+                  <td class="text-right">-$5</td>
+                  <td class="text-right">-$10</td>
+                  <td class="text-right">-$15</td>
+                </tr>
+                <tr>
+                  <td class="text-right">-$4</td>
+                  <td class="text-right">-$5</td>
+                  <td class="text-right">-$9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Total Payout Section -->
+        <div class="table-wrapper total-payout">
+          <div class="table-responsive">
+            <h5 class="mb-3">Totals</h5>
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th class="bg-navy rounded-0 text-right">Total Payout</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-right">$287</td>
+                </tr>
+                <tr>
+                  <td class="text-right">$565</td>
+                </tr>
+                <tr>
+                  <td class="text-right">$191</td>
+                </tr>
+                <tr class="bg-navy">
+                  <td
+                    class="text-right d-flex justify-content-between align-items-center"
+                  >
+                    <span>Total Due</span>
+                    <strong>$1,043</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Details -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <p>Total payout will be deposited to your bank account</p>
+          <table class="table table-sm bank-details-table">
+            <thead>
+              <tr>
+                <th colspan="2" class="bg-navy rounded-0">Bank Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="width: 120px">Account name</td>
+                <td>Click Drive Co.</td>
+              </tr>
+              <tr>
+                <td>Bank name</td>
+                <td>ZB Bank Limited</td>
+              </tr>
+              <tr>
+                <td>Bank branch</td>
+                <td>Saphire</td>
+              </tr>
+              <tr>
+                <td>Account No.</td>
+                <td>5562 5896 8892 2225</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-center align-items-center p-4">
+      <button class="btn btn-primary py-2 px-4 rounded">Close</button>
+    </div>
+  </div>
+</div>

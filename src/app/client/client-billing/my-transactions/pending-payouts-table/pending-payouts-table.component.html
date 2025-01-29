@@ -5,6 +5,7 @@
       <th>Date Requested</th>
       <th>Number of Bookings</th>
       <th>Payout</th>
+      <th>Actions</th>
     </tr>
   </thead>
   <tbody>
@@ -16,7 +17,19 @@
       </td>
       <td>{{ payout.bookingsCount }}</td>
       <td>{{ payout.payOut }}</td>
+      <td>
+        <span
+          class="m-1 text-primary-custom pointer"
+          (click)="viewPendingPayoutDetails(payout, content)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
+      </td>
     </tr>
     }
   </tbody>
 </table>
+
+<ng-template #content let-modal>
+  <app-payout-invoice />
+</ng-template>
