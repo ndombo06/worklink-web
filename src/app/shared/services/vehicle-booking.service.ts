@@ -23,10 +23,16 @@ export class VehicleBookingService {
     };
   }
 
-   // Fetch vehicle booking by ID
-   getVehicleBookingById(id: number): Observable<any> {
-    return this.http.get<any>(`${this.base_url}/vehicle-booking/${id}`);
+  //  // Fetch vehicle booking by ID
+  //  getVehicleBookingById(id: number): Observable<any> {
+  //   return this.http.get<any>(`${this.base_url}/vehicle-booking/${id}`);
+
+  // }
+
+  getVehicleBookingById(bookingId: number): Observable<any> {
+    return this.http.get<any>(`${this.base_url}/vehicle-booking/agency/1/0/20?bookingId=${bookingId}&statuses=BOOKED`);
   }
+
 
   // Fetch vehicle bookings dynamically
   getVehicleBookings(): Observable<any> {
@@ -83,7 +89,7 @@ export class VehicleBookingService {
     const page = '1'; // Default page
     const size = '25'; // Default page size
 
-    const url = `${this.base_url}/${agencyId}/${page}/${size}`;
+    const url = `${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}`;
     const params = { status }; // Pass status as query parameter
 
     return this.http.get<any>(url, { params });
@@ -100,6 +106,18 @@ export class VehicleBookingService {
 
 
   uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
+
+
+  uploadImage(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
+
+  uploadDamagedImages(formData: FormData): Observable<any> {
+
     const apiUrl = `${this.base_url}/files/upload`;
     return this.http.post<{ fileUrl: string }>(apiUrl, formData);
   }

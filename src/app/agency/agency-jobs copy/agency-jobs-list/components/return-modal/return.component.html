@@ -3,7 +3,7 @@
     <div class="row align-items-center justify-content-between">
       <!-- Left Section: Title -->
       <div class="col-5">
-        <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+        <h4 class="fw-bold">Vehicle Condition Report Form - IN</h4>
 
       </div>
 
@@ -85,7 +85,7 @@
           <div class="col-md-4">
             <h6 class="text-core-blue mb-3">Vehicle Details</h6>
             <p class="mb-1">
-              <strong>Vehicle Make:  </strong>
+              <strong>Body Type:  </strong>
               <span class="fw-bold">{{ log.vehicle?.name }}</span>
             </p>
             <p class="mb-1">
@@ -101,68 +101,88 @@
       </div>
 
 
-      <!-- Check Out Items Card -->
-      <div class="card bg-light p-3 mb-3">
+      <!-- <div class="card bg-light p-3 mb-3">
         <div class="row">
-          <!-- Side Heading -->
 
           <div class="col-6">
             <div class="row">
-              <div class="col-md-2 text-end pe-3 border-end">
+              <div class="col-md-3 text-end pe-3 border-end">
                 <h6 class="text-muted">Check out items</h6>
               </div>
 
-              <!-- Inventory Items -->
               <div class="col">
-                <div class="d-flex flex-wrap">
-                  <div
-                    *ngFor="let item of vehicleInventories"
-                    class="form-check me-3 mb-2"
-                  >
-                    <input
-                      type="checkbox"
-                      class="form-check-input"
-                      [id]="'inventory' + item.id"
-                      checked
-                      disabled
-                    />
-                    <label class="form-check-label" [for]="'inventory' + item.id">
-                      {{ item.name }}
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+                  <div formArrayName="items">
+                    <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="mb-2">
+                      <div class="form-check">
+                        <input
+                          type="checkbox"
+                          class="form-check-input"
+                          formControlName="systemChecked"
+                          disabled
+                        />
+                        <label class="form-check-label">
+                          {{ item.get('name')?.value }}
+                        </label>
 
-          <div class="col-6">
-            <div class="row">
-              <div class="col-md-2 text-end pe-3 border-end">
-                <h6 class="text-muted">Check in items</h6>
-              </div>
-
-              <!-- Inventory Items -->
-              <div class="col">
-                <div class="d-flex flex-wrap">
-                  <div
-                    *ngFor="let item of vehicleInventories"
-                    class="form-check me-3 mb-2"
-                  >
-                    <input
-                      type="checkbox"
-                      class="form-check-input"
-                      [id]="'inventory' + item.id"
-                    />
-                    <label class="form-check-label" [for]="'inventory' + item.id">
-                      {{ item.name }}
-                    </label>
+                        <input
+                          type="checkbox"
+                          class="form-check-input ms-3"
+                          formControlName="userChecked"
+                        />
+                        <label class="form-check-label ms-1">
+                          Confirm
+                        </label>
+                      </div>
+                    </div>
                   </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>  -->
+
+
+              <!-- Check Out Items Card -->
+        <!-- Check Out Items Card -->
+<div class="card bg-light p-3 mb-3">
+  <div class="row">
+    <div class="col-md-3 text-end pe-3 border-end">
+      <h6 class="text-muted">Check out items</h6>
+    </div>
+
+    <div class="col">
+      <div formArrayName="items">
+        <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="mb-2">
+          <div class="form-check">
+            <!-- Pre-checked box (disabled) -->
+            <input
+              type="checkbox"
+              class="form-check-input"
+              formControlName="systemChecked"
+              disabled
+            />
+            <label class="form-check-label">
+              {{ item.get('name')?.value }}
+            </label>
+
+
+            <!-- User confirmation checkbox -->
+            <input
+              type="checkbox"
+              class="form-check-input ms-4"
+              formControlName="userChecked"
+            />
+            <label class="form-check-label ms-4">
+              Confirm
+            </label>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+</div>
+
+
 
     </div>
 
@@ -303,11 +323,12 @@
 
       <br>
 
-      <div class="image-container">
+      <div #imageContainer class="image-container">
         <img
-          src="../../../../../../assets/images/vehicle damage mapping.jpg"
-          class="rotated-image"
+          [src]="log.damageImage"
+          alt="Vehicle Damage Map"
           (click)="handleImageClick($event)"
+          style="cursor: pointer"
         />
 
         <!-- Comment Markers -->
@@ -322,29 +343,28 @@
         </div>
 
         <!-- New Comment Input -->
-        <!-- New Comment Input -->
-      <div
-      *ngIf="newCommentPosition"
-      class="comment-input"
-      [style.left.px]="newCommentPosition.x + 20"
-      [style.top.px]="newCommentPosition.y"
-      >
-      <div class="form-group">
-        <textarea
-          formControlName="newCommentText"
-          class="form-control"
-          placeholder="Add your comment..."
-          rows="3"
-          [(ngModel)]="newCommentText"
-        ></textarea>
-      </div>
+        <div
+          *ngIf="newCommentPosition"
+          class="comment-input"
+          [style.left.px]="newCommentPosition.x + 20"
+          [style.top.px]="newCommentPosition.y"
+        >
+          <textarea
+            [(ngModel)]="newCommentText"
+            class="form-control"
+            placeholder="Add your comment..."
+            rows="3"
+            [ngModelOptions]="{ standalone: true }"
+
+          ></textarea>
+
           <button
             type="button"
-            class="btn btn-primary btn-sm mr-2"
+            class="btn btn-primary btn-sm"
             (click)="addComment()"
-            [disabled]="!newCommentText?.trim()"
+            [disabled]="!newCommentText.trim()"
           >
-            Add Comment
+            Add
           </button>
           <button
             type="button"
@@ -353,9 +373,9 @@
           >
             Cancel
           </button>
-          </div>
-
+        </div>
       </div>
+
       <!-- Disclaimer -->
 
     </div>
@@ -373,65 +393,131 @@
     </div>
 
     <div class="container mt-4">
-      <!-- Vehicle Handover Agreement Section -->
       <div class="row">
           <div class="col-6">
-            <div class="card-header">
-              <div class="bg-custom-danger text-white p-2">
-                <strong>Recorded Damage Information</strong>
-              </div>
-            </div>
-            <div class="comment-list">
-              <div *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
-                <div class="d-flex justify-content-between">
-                  <p>
-                    <strong>Area Number: </strong> {{ damage.area }}
-                  </p>
-                </div>
-                <p class="mb-1">
-                  <strong>Description:  </strong> {{ damage.description }}
-                </p>
-                <p>
-                  <strong>Charge:  </strong> {{ damage.charge }}
-                </p>
-              </div>
+            <div class="table-responsive mt-2">
+              <table class="table table-bordered">
+                <thead class="bg-custom-danger text-white p-2">
+                  <tr class="card-header">
+                    <th># Area (Recorded)</th>
+                    <th>Description (Recorded)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
+                    <td>
+                      <strong>{{ i + 1 }}</strong>
+                    </td>
+                    <td>
+                      <strong class="mb-1"> {{damage.description}}</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-        <div class="col-6">
-          <div class="card-header">
-            <div class="bg-custom-danger text-white p-2">
-              <strong>New Damage Information(if applicable)</strong>
-            </div>
+
+          <div class="col-6">
+            <!-- ✅ DAMAGE INFO FROM BACKEND -->
+            <h5>Vehicle Damage Info</h5>
+            <table class="table table-bordered" formArrayName="damageInfoIn">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Description</th>
+                  <th>Charge (USD)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let damage of damageInfoIn.controls; let i = index" [formGroupName]="i">
+                  <td>{{ damage.get('area')?.value }}</td>
+                  <td>{{ damage.get('description')?.value }}</td>
+                  <td>
+                    <input formControlName="charge" type="number" class="form-control" min="0" />
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- ✅ EXTRAS ADDED MANUALLY -->
+            <h5>Additional Charges / Extras</h5>
+            <table class="table table-bordered" formArrayName="extras">
+              <thead>
+                <tr>
+                  <th>Extra Name</th>
+                  <th>Details</th>
+                  <th>Amount (USD)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let extra of extras.controls; let a = index" [formGroupName]="a">
+                  <td>
+                    <input type="text" formControlName="extraArea" class="form-control" placeholder="Extra Item Name" />
+                  </td>
+                  <td>
+                    <input type="text" formControlName="extraDescription" class="form-control" placeholder="Details" />
+                  </td>
+                  <td>
+                    <input type="number" formControlName="extraCharge" class="form-control" min="0" />
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeExtra(a)">Remove</button>
+                  </td>
+                </tr>
+
+                <!-- ✅ BUTTON TO ADD EXTRAS -->
+                <tr>
+                  <td colspan="4">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="addExtra()">+ Add Extra</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="comment-list">
-            <!-- List each comment -->
-            <div *ngFor="let comment of comments; let i = index" class="card comment-card p-2 mb-2">
-              <div class="d-flex justify-content-between">
-                <strong>Area #{{i + 1}}</strong>
-                <button class="btn btn-danger btn-sm" (click)="deleteComment(i)">
-                  ×
-                </button>
-              </div>
-              <p class="mb-1"><strong>Description:</strong> {{comment.text}}</p>
-              <p><strong>Charge:</strong> <span class="text-muted">To be determined</span></p>
-              <small class="text-muted">
-                {{comment.timestamp | date:'short'}}
-              </small>
+
+
+      </div>
+
+      <br>
+      <br>
+      <br>
+      <div class="container mt-4 text-center">
+        <h5 class="mb-3"><strong>Upload Damage Images</strong></h5>
+
+        <!-- Upload Button with Icon -->
+        <label class="upload-btn">
+          <input type="file" multiple (change)="onFileSelected($event)" accept="image/*" hidden />
+          <i class="fa fa-upload"></i> Click to Upload Images
+        </label>
+
+        <!-- Image Previews (Centered) -->
+        <div class="row mt-3 justify-content-center">
+          <div class="col-md-3 text-center" *ngFor="let image of damageImages; let i = index">
+            <div class="card image-card">
+              <img [src]="image.previewUrl" class="img-fluid preview-img" alt="Damage Preview">
+              <button type="button" class="btn btn-danger btn-sm delete-btn" (click)="removeImage(i)">
+                <i class="fa fa-trash"></i>
+              </button>
             </div>
           </div>
         </div>
 
-
-
+        <!-- Submit Button (Only if Images Exist) -->
+        <button type="button" class="btn btn-primary mt-3" (click)="submitDamageImages()">
+          <i class="fa fa-upload"></i> Submit uploaded damaged Images
+        </button>
       </div>
 
-      <br>
-      <br>
-      <br>
-      <div>
+<br>
+<br>
+<br>
 
-      </div>
 
       <!-- Signature Section -->
       <div class="card p-3 mb-4">
@@ -480,20 +566,39 @@
               <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
 
             </div>
-            <div class="row">
-              <label class="form-label fw-bold">Hirer/Customer:</label>
-              <p>{{log.firstname}} {{log.surname}}</p>
+            <div class="row w-100">
+              <div class="col-12 d-flex justify-content-center">
+                <div class="form-group w-50">
+                  <label for="signatureInName" class="text-center w-100">Hirer Name</label>
+                  <div class="d-flex align-items-center justify-content-center">
+                    <!-- Display Input Field -->
+                    <input
+                      id="signatureInName"
+                      formControlName="signatureInName"
+                      class="form-control"
+                      placeholder="Enter hirer name"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div></div>
+
+
           <!-- Agreement Text -->
-          <div class="col">
-            <p>
-              For the vehicle provider to agree that the above report is a true record of the
-              received condition and has understood <a href="">the vehicle handover agreement
-                terms.</a>
-            </p>
-          </div>
+          <div class="row">
+              <div class="col">
+                <div class="row fuel-container d-flex align-items-center justify-content-between ">
+                  <div class="col">
+                    <p>
+                       Vehicle provider to agree that the above report is a true record of the
+                      received condition and has understood <a href="">the vehicle handover agreement
+                        terms.</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+             </div>
         </div>
 
 
@@ -524,6 +629,7 @@
           <button
           type="submit"
           class="btn btn-primary btn-lg px-5 py-2"
+          (click)="captureScreenshot()"
           [disabled]="!returnForm.get('acknowledgeTerms')?.value"
           >
           Complete vehicle check
@@ -818,7 +924,7 @@
 <ng-template #signatureModal let-modal>
   <div class="modal-dialog" tabindex="-1" role="dialog" aria-labelledby="signatureModalTitle" aria-hidden="false">
     <div class="modal-content">
-      <div class="modal-header">
+      <div class="modal-header bg-white">
         <h5 id="signatureModalTitle" class="modal-title">Customer Signature</h5>
         <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
       </div>
@@ -826,7 +932,7 @@
         <!-- Canvas for signature -->
         <canvas #signatureCanvas width="500" height="200" class="border"></canvas>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer bg-white">
         <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
         <button type="button" class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
       </div>

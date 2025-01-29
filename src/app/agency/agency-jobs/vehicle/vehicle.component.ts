@@ -1,6 +1,8 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { Component, OnInit } from '@angular/core';
 import {
+  FormArray,
+  FormGroup,
   UntypedFormArray,
   UntypedFormBuilder,
   UntypedFormGroup,
@@ -31,13 +33,14 @@ export class VehicleComponent implements OnInit {
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
+  submitted = false;
 
   locationFilter: number = null;
 
-  addForm: UntypedFormGroup;
+  addForm: FormGroup;
   private maxDailyMileage$ = new Subscription();
 
-  editForm: UntypedFormGroup;
+  editForm: FormGroup;
 
   page = 1;
   pageSize = 20;
@@ -53,6 +56,8 @@ export class VehicleComponent implements OnInit {
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
+  maxAddOns = 6; // Limit the number of add-ons
+
 
   carMakes = [
     'Toyota',
@@ -84,6 +89,8 @@ export class VehicleComponent implements OnInit {
   ngOnInit(): void {
     this.getVehicles();
 
+    this.addAddOn(); // Add initial input field
+
 
     this.editForm = this.fb.group({
       id: 0,
@@ -94,9 +101,31 @@ export class VehicleComponent implements OnInit {
     );
   }
 
+
+
+
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
   }
+
+  get addOns(): FormArray {
+    return this.addForm.get('addOns') as FormArray;
+  }
+
+  addAddOn(): void {
+    if (this.addOns.length < this.maxAddOns) {
+      this.addOns.push(this.fb.group({ name: ['', Validators.required] }));
+    }
+  }
+
+  removeAddOn(index: number): void {
+    if (this.addOns.length > 1) {
+      this.addOns.removeAt(index);
+    }
+  }
+
+
+
 
   onDoorSelected(door: string) {
     console.log('Selected Door:', door);
@@ -123,6 +152,8 @@ export class VehicleComponent implements OnInit {
       regno: [''],
       version: [''],
       color: [''],
+      addOns: this.fb.array([])
+
     });
 
     this.openModal(modal);
@@ -136,37 +167,39 @@ export class VehicleComponent implements OnInit {
           Validators.required,
         ],
       }),
+
+      addOns: this.fb.array([]),
       name: ['', Validators.required],
       notes: [''],
       status: ['AVAILABLE'],
       stock: [''],
-      model: [''],
-      regno: [''],
+      model: ['', Validators.required],
+      regno: ['', Validators.required],
       version: [''],
-      color: [''],
+      color: ['', Validators.required],
       capacity: [''],
 
       carType: [''],
-      doors: [''],
-      engineNumber: [''],
-      engineSize: [''],
+      doors: ['', Validators.required],
+      engineNumber: ['', Validators.required],
+      engineSize: ['', Validators.required],
       forRental: [true],
-      fuelType: [''],
+      fuelType: ['', Validators.required],
       locationId: ['', Validators.required],
       location: this.fb.group({
         id: ['', Validators.required],
       }),
       mainPhoto: [''],
       maxAge: [''],
-      depositAmt: [''],
+      depositAmt: ['0'],
       airConditioning: [false],
-      maxDailyMileage: ['0'],
-      excessMileageRate: [''],
+      maxDailyMileage: ['0', Validators.required],
+      excessMileageRate: ['0', Validators.required],
       minAge: [''],
-      seats: [''],
-      trackerId: [''],
+      seats: ['', Validators.required],
+      trackerId: ['', Validators.required],
       transmissionType: ['', Validators.required],
-      type: [''],
+      type: ['', Validators.required],
       vehicleRates: this.fb.array([
         this.fb.group({
           rate: ['', Validators.required],
@@ -216,6 +249,8 @@ export class VehicleComponent implements OnInit {
       ],
     };
 
+
+
     // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
     const maxDailyMileageControl = this.addForm.get('maxDailyMileage');
     if (maxDailyMileageControl) {
@@ -232,6 +267,9 @@ export class VehicleComponent implements OnInit {
 
     this.openModal(modal);
   }
+
+
+
 
   track(item: any, index: number) {
     return index;
@@ -300,7 +338,7 @@ export class VehicleComponent implements OnInit {
   }
 
   createVehicle(form: UntypedFormGroup) {
-    console.table(form.value);
+    this.submitted = true;
     form.patchValue({
       location: { id: form.value.locationId },
     });
@@ -312,7 +350,7 @@ export class VehicleComponent implements OnInit {
         this.toast.success('Vehicle Added Successfully');
       });
     } else {
-      this.toast.warning('Missing Required Info');
+      this.toast.warning('Please add the required information');
     }
   }
 

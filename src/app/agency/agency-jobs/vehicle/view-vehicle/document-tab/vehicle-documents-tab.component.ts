@@ -110,16 +110,12 @@ export class VehicleTab2Component implements OnChanges {
   nextTab() {
     console.log(this.tabindex);
     this.tabindex = 'inventory';
-    // this.tabindex++;
-    // if (this.tabindex > 4) this.tabindex = 4;
     this.tabindexO.emit(this.tabindex);
   }
 
   prevTab() {
     console.log(this.tabindex);
     this.tabindex = 'about';
-    // this.tabindex--;
-    // if (this.tabindex < 1) this.tabindex = 1;
     this.tabindexO.emit(this.tabindex);
   }
 
@@ -142,6 +138,35 @@ export class VehicleTab2Component implements OnChanges {
   onFileSelected(event) {
     this.selectedFile = <File>event.target.files[0];
   }
+
+  deleteDocument(id: any): void {
+    if (id) {
+      this.documentService.deleteDocument(id).subscribe(
+        resp => {
+          console.log(resp);
+          this.toast.success('Document Deleted Successfully');
+          this.updateDocumentList(); 
+          this.modalService.dismissAll(); 
+        },
+        // err => {
+        //   if (err.status === 0) {
+        //     this.toast.error('Network Connection Failure');
+        //   } else if (err.error?.message) {
+        //     this.toast.error(err.error.message);
+        //   } else if (err.status === 500) {
+        //     this.toast.error('Internal Server Error');
+        //   } else {
+        //     this.toast.error(`Error: ${err.message}`);
+        //   }
+        // }
+      );
+    }
+  }
+
+  updateDocumentList() {
+    this.documentService.updateDocument(document);
+  }
+
   onUpload() {
     const fd = new FormData();
     fd.append('image', this.selectedFile, this.selectedFile.name);

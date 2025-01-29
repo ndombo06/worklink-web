@@ -2,7 +2,7 @@
   <div class="d-flex">
     <h5>Vehicle Details</h5>
     <button
-      *ngIf="!form.enabled && userType == 'agency'"
+      *ngIf="!form.enabled && userType == 'agency' || 'admin'"
       type="button"
       class="btn-primary btn ml-auto"
       (click)="enableEdit()"

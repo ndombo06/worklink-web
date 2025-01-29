@@ -1,10 +1,9 @@
-import { HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http'; // Add HttpClient import
 import {
   Component,
   EventEmitter,
   Input,
   OnChanges,
-  OnInit,
   Output,
 } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
@@ -58,7 +57,6 @@ export class VehicleInventoryTabComponent implements OnChanges {
   nextCheckDate;
   Actions;
   selectedFile: File = null;
-  http: any;
   inventoryPics = [];
 
   constructor(
@@ -71,7 +69,8 @@ export class VehicleInventoryTabComponent implements OnChanges {
     private modalService: NgbModal,
     private inventoryService: InventoryService,
     private compressImage: CompressImageService,
-    private authService: AuthService
+    private authService: AuthService,
+    private http: HttpClient // Inject HttpClient here
   ) {
     this.userType = authService.getUserType();
   }
@@ -116,14 +115,18 @@ export class VehicleInventoryTabComponent implements OnChanges {
         this.nextCheckDate,
         null
       )
-      .subscribe((event) => {
-        if (event instanceof HttpResponse) {
+      .subscribe(
+        (response: HttpResponse<any>) => { // Directly handle the response
+          this.toast.info('Successfully uploaded.');
+          this.modalService.dismissAll();
+          this.tabindexO.emit(this.tabindex);
+        },
+        error => {
+          this.toast.error('Failed to upload inventory.');
         }
-        this.toast.info('Sucessfully uploaded.');
-        this.modalService.dismissAll();
-        this.tabindexO.emit(this.tabindex);
-      });
+      );
   }
+  
 
   openModalFunction(content: any) {
     this.modalService.open(content, { centered: true, size: 'sm' });
@@ -142,14 +145,37 @@ export class VehicleInventoryTabComponent implements OnChanges {
     this.inventoryService.updateInventory(newItem);
   }
 
-  deleteInventoryItem(item: any): void {
-    const index = this.job.inventory.indexOf(item);
-    if (index > -1) {
-      this.job.inventory.splice(index, 1);
+  deleteInventoryItem(id: any): void {
+    if (id) {
+      this.inventoryService.deleteInventoryItem(id).subscribe(
+        resp => {
+          console.log(resp);
+          this.toast.success('Inventory Item Deleted Successfully');
+          this.updateInventoryList();
+          this.modalService.dismissAll();
+        },
+        // err => {
+        //   if (err.status == 0) {
+        //     this.toast.error('Network Connection Failure');
+        //   } else if (err.error?.message) {
+        //     this.toast.error(err.error.message);
+        //   } else if (err.status == 500) {
+        //     this.toast.error('Internal Server Error');
+        //   } else {
+        //     this.toast.error(`Error: ${err.message}`);
+        //   }
+        // }
+      );
     }
   }
   
-  
+  updateInventory(inventory: any) {
+    this.inventoryService.updateInventory(inventory);
+  }
+
+  private updateInventoryList() {
+    // Implement the logic to refresh the inventory list
+  }
 
   handlePageChange(event: string) {
     if (event === 'next') {
@@ -162,8 +188,6 @@ export class VehicleInventoryTabComponent implements OnChanges {
   nextTab() {
     console.log(this.tabindex);
     this.tabindex = 'logs';
-    // ++this.tabindex;
-    // if (this.tabindex > 4) this.tabindex = 4;
     this.tabindexO.emit(this.tabindex);
     this.formO.emit(this.form);
   }
@@ -171,7 +195,6 @@ export class VehicleInventoryTabComponent implements OnChanges {
   prevTab() {
     console.log(this.tabindex);
     this.tabindex = 'docs';
-    // --this.tabindex;
     this.tabindexO.emit(this.tabindex);
     this.formO.emit(this.form);
   }
@@ -191,8 +214,6 @@ export class VehicleInventoryTabComponent implements OnChanges {
   goNext() {
     this.nextTab();
   }
-
-  /* Ng template */
 
   onFileSelected(event) {
     this.selectedFile = <File>event.target.files[0];

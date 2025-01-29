@@ -1,16 +1,26 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DocumentService {
+
+  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  userType: string;
+
   private documentSource = new BehaviorSubject<any>(null);
   currentDocument = this.documentSource.asObservable();
 
-  constructor() {}
+  constructor(private http: HttpClient) {}
 
-  updateInventory(inventory: any) {
-    this.documentSource.next(inventory);
+  deleteDocument(id: any) {
+    return this.http.delete(`${this.base_url}/vehicle/addons/document/${id}`);
+  }
+
+  updateDocument(document: any) {
+    this.documentSource.next(document);
   }
 }

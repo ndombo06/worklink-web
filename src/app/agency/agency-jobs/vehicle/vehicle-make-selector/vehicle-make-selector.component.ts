@@ -82,7 +82,7 @@ export class VehicleMakeSelectorComponent implements ControlValueAccessor {
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(
-            'input[placeholder="Search vehicle make..."]'
+            'input[placeholder="Search Body Type..."]'
           )
           ?.focus();
       });

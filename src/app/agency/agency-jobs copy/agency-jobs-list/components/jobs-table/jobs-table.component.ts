@@ -17,9 +17,10 @@ export class JobsTableComponent implements OnChanges {
   @Input() startDateFilter: string = '';
   @Input() endDateFilter: string = '';
   @Input('transportStatus') transportStatus = '';
+  @Input() log: any[] = []; // Receives filtered bookings
+
   @Output() updated = new EventEmitter<boolean>();
 
-  bookings: any[] = [];
   selectedBookings: any[] = [];
   selectedJob: any;
   isLoading: boolean = false; // Loading state
@@ -56,6 +57,10 @@ bookingId: any;
     console.log(this.transportStatus);
     this.vehicles = [];
     this.getVehicleBookingStatus();
+
+    if (changes['log']) {
+      console.log('Updated Bookings:', this.log);
+    }
    }
 
   //  getVehicleBookingStatus(){
