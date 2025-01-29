@@ -10,56 +10,6 @@
 
   <!-- Content -->
   <section class="content mt-2">
-    <div class="container-fluid">
-      <div class="container mt-3">
-        <h3>Find Booking by ID</h3>
-
-        <div class="input-group mb-3">
-          <input
-            type="number"
-            [(ngModel)]="bookingId"
-            class="form-control"
-            placeholder="Enter Booking ID"
-          />
-          <button class="btn btn-primary" (click)="fetchFilteredBookings()">Search</button>
-        </div>
-
-        <!-- Pass filtered bookings to child component -->
-      </div>
-
-      <!-- <div class="row">
-
-        <div class="form-group col-3">
-          <input
-            type="number"
-            id="bookingId"
-            [(ngModel)]="bookingId"
-            class="form-control"
-            placeholder="Enter Reg No"
-          />
-          <button
-            class="btn btn-primary mt-2"
-            (click)="getBookingById(bookingId)"
-          >
-            Fetch Booking
-          </button>
-        </div>
-        <div class="col-2">
-          <select name="" class="form-control" [(ngModel)]="clientFilter">
-            <option value="" selected disabled>Booking Id</option>
-            <option *ngFor="let c of clients" [value]="c.id">{{ c.name }}</option>
-          </select>
-        </div>
-        <div class="col-2">
-          <div class="input-group">
-            <input type="date" class="form-control" [(ngModel)]="startDateFilter" />
-          </div>
-        </div>
-      </div> -->
-    </div>
-
-    <br />
-
     <!-- Status Tabs with Counts -->
     <div class="container-fluid">
       <div class="">
