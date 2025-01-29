@@ -70,7 +70,6 @@ baseUrl: string = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency/1/0/2
 
   ngOnInit(): void {
     this.getStats();
-    this.fetchBookings();
 
 
   }
