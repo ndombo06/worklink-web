@@ -395,12 +395,13 @@
     <div class="container mt-4">
       <div class="row">
           <div class="col-6">
+            <label for="">Recorded Damage Information</label>
             <div class="table-responsive mt-2">
               <table class="table table-bordered">
                 <thead class="bg-custom-danger text-white p-2">
                   <tr class="card-header">
-                    <th># Area (Recorded)</th>
-                    <th>Description (Recorded)</th>
+                    <th style="width: 10%;">Area</th>
+                    <th style="width: 90%;">Description</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -420,14 +421,14 @@
 
           <div class="col-6">
             <!-- ✅ DAMAGE INFO FROM BACKEND -->
-            <h5>Vehicle Damage Info</h5>
+            <label>Vehicle Damage Info</label>
             <table class="table table-bordered" formArrayName="damageInfoIn">
               <thead>
                 <tr>
-                  <th>Area</th>
-                  <th>Description</th>
-                  <th>Charge (USD)</th>
-                  <th>Actions</th>
+                  <th style="width: 5%;">Area</th>
+                  <th style="width: 55%;">Description</th>
+                  <th style="width: 20%;">Charge (USD)</th>
+                  <th style="width: 20%;">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -444,32 +445,23 @@
               </tbody>
             </table>
 
-            <!-- ✅ extraCharges ADDED MANUALLY -->
-            <h5>Additional Charges / extraCharges</h5>
+            <label>Additional Charges / extraCharges</label>
             <table class="table table-bordered" formArrayName="extraCharges">
               <thead>
                 <tr>
-                  <th>Extra Name</th>
-                  <th>Details</th>
-                  <th>Amount (USD)</th>
-                  <th>Type</th>
+                  <th style="width: 60%;">Description</th>
+                  <th style="width: 20%;">Amount (USD)</th>
+                  <th style="width: 20%;"> Actions</th>
                 </tr>
               </thead>
               <tbody>
                 <tr *ngFor="let extra of extraCharges.controls; let a = index" [formGroupName]="a">
-                  <td>
-                    <input type="text" formControlName="area" class="form-control" placeholder="Extra Item Name" />
-                  </td>
+
                   <td>
                     <input type="text" formControlName="description" class="form-control" placeholder="Details" />
                   </td>
                   <td>
                     <input type="number" formControlName="charge" class="form-control" min="0" />
-                  </td>
-                  <td class="pe-3">
-                    <select class="form-control" formControlName="type">
-                      <option value="EXTRA">EXTRA</option>
-                    </select>
                   </td>
                   <td>
                     <button type="button" class="btn btn-danger btn-sm" (click)="removeExtra(a)">Remove</button>
@@ -498,7 +490,7 @@
         <!-- Upload Button with Icon -->
         <label class="upload-btn">
           <input type="file" multiple (change)="onFileSelected($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg" hidden />
-          <i class="fa fa-upload"></i> Click to Upload Images (Max 1MB each)
+          <i class="fa fa-upload"></i> Click to Upload Images
         </label>
 
         <!-- Image Previews (Centered) -->

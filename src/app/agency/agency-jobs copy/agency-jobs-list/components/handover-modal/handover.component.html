@@ -329,15 +329,17 @@
             <table class="table table-bordered">
               <thead class="bg-custom-danger text-white p-2">
                 <tr class="card-header">
-                  <th># Area</th>
-                  <th>Description</th>
-                  <th>Actions</th>
+                  <th style="width: 10%;">Area</th> <!-- Reduce width -->
+                  <th style="width: 65%;">Description</th> <!-- Increase width -->
+                  <th style="width: 20%;">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 <tr *ngFor="let comment of damageInfoOut.controls; let i = index" [formGroup]="comment">
                   <td><strong>{{ i + 1 }}</strong></td>
-                  <td><strong class="mb-1">{{ comment.value.description }}</strong></td>
+                  <td>
+                    <strong class="mb-1 d-block text-wrap">{{ comment.value.description }}</strong>
+                  </td>
                   <td class="text-center">
                     <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
                       Remove
@@ -345,7 +347,6 @@
                   </td>
                 </tr>
               </tbody>
-
             </table>
           </div>
         </div>
@@ -380,28 +381,28 @@
             </div>
           </div>
 
-          <!-- Hirer Name Section -->
-          <div class="row w-100">
+          <!-- Hirer Name and Date Section -->
+          <div class="row w-100 mt-2">
             <div class="col-12 d-flex justify-content-center">
-              <div class="form-group w-50">
-                <label for="signatureInName" class="text-center w-100">Hirer Name</label>
-                <div class="d-flex align-items-center justify-content-center">
-                  <!-- Display Input Field -->
+              <div class="w-100" style="max-width: 300px;"> <!-- Ensures the input aligns with the signature box width -->
+                <label for="signatureOutName" class="text-center w-100">Vehicle Provider</label>
+                <div class="d-flex align-items-center">
                   <input
                     id="signatureOutName"
                     formControlName="signatureOutName"
                     class="form-control"
                     placeholder="Enter hirer name"
+                    style="flex: 1;"
                   />
+                  <span class="ms-2">{{ today | date }}</span> <!-- Date appears next to input -->
                 </div>
               </div>
             </div>
           </div>
-
         </div>
-
-
-        <div class="row">
+        <br>
+        <br>
+        <div class="row d-flex flex-column align-items-center justify-content-center mt-4 gap-3">
           <p>
             Vehicle Provider to agree that the above report is a true record of the
             received condition and has understood <a href="">the vehicle handover agreement
