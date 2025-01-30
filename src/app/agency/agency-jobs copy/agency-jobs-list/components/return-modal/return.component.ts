@@ -65,7 +65,7 @@ export class ReturnComponent implements OnInit,OnChanges {
       damageInfoIn: this.fb.array([]),
       damageImageIn: ['', Validators.required],
       items: this.fb.array([]), // FormArray for checkout items
-      extras: this.fb.array([]),       // Stores manually added extras
+      extraCharges: this.fb.array([]),       // Stores manually added extraCharges
       newCommentText: ['', Validators.required],
       acknowledgeTerms: [false, Validators.requiredTrue],
 
@@ -196,23 +196,24 @@ export class ReturnComponent implements OnInit,OnChanges {
     return this.returnForm.get('items') as FormArray;
   }
 
-  get extras(): FormArray {
-    return this.returnForm.get('extras') as FormArray;
+  get extraCharges(): FormArray {
+    return this.returnForm.get('extraCharges') as FormArray;
   }
 
   addExtra(): void {
-    this.extras.push(
+    this.extraCharges.push(
       this.fb.group({
-        extraArea: ['', Validators.required],  // Allow custom input for extra area
-        extraDescription: ['', Validators.required], // Custom description
-        extraCharge: [0, [Validators.required, Validators.min(0)]], // Charge input
+        area: ['', Validators.required],  // Allow custom input for extra area
+        description: ['', Validators.required], // Custom description
+        charge: [0, [Validators.required, Validators.min(0)]], // Charge input
+        type: ['EXTRA', Validators.required],
       })
     );
   }
 
-  // ✅ Remove Extras without affecting Damage Info
+  // ✅ Remove extraCharges without affecting Damage Info
   removeExtra(index: number): void {
-    this.extras.removeAt(index);
+    this.extraCharges.removeAt(index);
   }
 
 
@@ -239,15 +240,15 @@ export class ReturnComponent implements OnInit,OnChanges {
 
 
 
-  savesignatureInName(): void {
-    const signatureInName = this.returnForm.get('signatureInName')?.value;
+  // savesignatureInName(): void {
+  //   const signatureInName = this.returnForm.get('signatureInName')?.value;
 
-    if (!signatureInName || signatureInName.trim() === '') {
-      this.toast.error('Hirer name cannot be empty!');
-      return;
-    }
-    this.toast.success('Hirer name saved successfully!');
-  }
+  //   if (!signatureInName || signatureInName.trim() === '') {
+  //     this.toast.error('Hirer name cannot be empty!');
+  //     return;
+  //   }
+  //   this.toast.success('Hirer name saved successfully!');
+  // }
 
 
   isChecked(itemName: string): boolean {
@@ -289,11 +290,12 @@ updateSliderValueIn(event: Event) {
           description: 'It is so big',
         },
       ],
-      extras: [
+      extraCharges: [
         {
-          extraArea: '1',
-          extraCharge: 50, // Add a charge for the damage
-          extraDescription: 'It is so big',
+          area: '1',
+          charge: 50, // Add a charge for the damage
+          description: 'It is so big',
+          type: 'EXTRA'
         },
       ],
     };
@@ -318,12 +320,14 @@ updateSliderValueIn(event: Event) {
       )
     );
 
-    initialData.extras.forEach((extra) =>
+    initialData.extraCharges.forEach((extra) =>
       this.damageInfoIn.push(
         this.fb.group({
-          extraArea: [extra.extraArea, Validators.required],
-          extraCharge: [extra.extraCharge, [Validators.required, Validators.min(0)]],
-          extraDescription: [extra.extraDescription, Validators.required],
+          area: [extra.area, Validators.required],
+          charge: [extra.charge, [Validators.required, Validators.min(0)]],
+          description: [extra.description, Validators.required],
+          type: [extra.type, Validators.required],
+
         })
       )
     );
@@ -652,11 +656,11 @@ updateSliderValueIn(event: Event) {
 
   async handleSubmit(): Promise<void> {
 
-        // 🚨 **Check if signatureInName is missing**
-        if (!this.signatureInName || this.signatureInName.trim() === '') {
-          this.toast.error('Hirer name (Signature) is required before submitting.');
-          return; // Stop submission
-      }
+    if (!this.returnForm.get('signatureIn')?.value) {
+      alert("Signature is required!"); // You can replace this with a Bootstrap alert or other UI feedback
+      return;
+    }
+
     try {
         console.log("Starting submission process...");
 
@@ -672,17 +676,19 @@ updateSliderValueIn(event: Event) {
 
         this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
 
-       // ✅ Extract damage info and extras separately
+       // ✅ Extract damage info and extraCharges separately
         const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
           area: item.area,
           description: item.description,
           charge: item.charge || 0 // Ensure charge is always a number
       }));
 
-      const extrasData = this.extras.value.map((item: any) => ({
-          area: item.extraArea,
-          description: item.extraDescription,
-          charge: item.extraCharge || 0
+      const extraData = this.extraCharges.value.map((item: any) => ({
+          area: item.area,
+          description: item.description,
+          charge: item.charge || 0,
+          type: item.type,
+
       }));
 
 
@@ -699,10 +705,10 @@ updateSliderValueIn(event: Event) {
             signatureInName,
             checkoutItems: selectedItems,
             damageInfoIn: damageInfoData,
-            extras: extrasData
+            extraCharges: extraData
           };
 
-      return  console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
+        console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
 
         this.bookingService.returnVehicle(payload).subscribe({
             next: (response) => {

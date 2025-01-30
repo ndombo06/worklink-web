@@ -612,7 +612,7 @@ async handleSubmit(): Promise<void> {
     };
 
     // Log the final payload
-   return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+     console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
     // Submit the payload
     this.bookingService.handoverVehicle(payload).subscribe({

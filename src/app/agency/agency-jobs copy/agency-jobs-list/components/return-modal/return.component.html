@@ -444,34 +444,39 @@
               </tbody>
             </table>
 
-            <!-- ✅ EXTRAS ADDED MANUALLY -->
-            <h5>Additional Charges / Extras</h5>
-            <table class="table table-bordered" formArrayName="extras">
+            <!-- ✅ extraCharges ADDED MANUALLY -->
+            <h5>Additional Charges / extraCharges</h5>
+            <table class="table table-bordered" formArrayName="extraCharges">
               <thead>
                 <tr>
                   <th>Extra Name</th>
                   <th>Details</th>
                   <th>Amount (USD)</th>
-                  <th>Actions</th>
+                  <th>Type</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let extra of extras.controls; let a = index" [formGroupName]="a">
+                <tr *ngFor="let extra of extraCharges.controls; let a = index" [formGroupName]="a">
                   <td>
-                    <input type="text" formControlName="extraArea" class="form-control" placeholder="Extra Item Name" />
+                    <input type="text" formControlName="area" class="form-control" placeholder="Extra Item Name" />
                   </td>
                   <td>
-                    <input type="text" formControlName="extraDescription" class="form-control" placeholder="Details" />
+                    <input type="text" formControlName="description" class="form-control" placeholder="Details" />
                   </td>
                   <td>
-                    <input type="number" formControlName="extraCharge" class="form-control" min="0" />
+                    <input type="number" formControlName="charge" class="form-control" min="0" />
+                  </td>
+                  <td class="pe-3">
+                    <select class="form-control" formControlName="type">
+                      <option value="EXTRA">EXTRA</option>
+                    </select>
                   </td>
                   <td>
                     <button type="button" class="btn btn-danger btn-sm" (click)="removeExtra(a)">Remove</button>
                   </td>
                 </tr>
 
-                <!-- ✅ BUTTON TO ADD EXTRAS -->
+                <!-- ✅ BUTTON TO ADD extraCharges -->
                 <tr>
                   <td colspan="4">
                     <button type="button" class="btn btn-primary btn-sm" (click)="addExtra()">+ Add Extra</button>
@@ -534,6 +539,17 @@
               />
               <p *ngIf="!log.signatureOut" class="text-muted">No signature available</p>
             </div>
+
+            <div class="row w-100">
+              <div class="col-12 d-flex justify-content-center">
+                <div class="form-group w-50">
+                  <div class="d-flex align-items-center justify-content-center">
+                    <!-- Display Input Field -->
+                    <div>{{log.signatureOutName}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Center Vertical Line -->
@@ -551,7 +567,7 @@
 
           <!-- Signature In -->
           <div class="col-5 d-flex flex-column">
-            <small>Tap to sign</small>
+            <small>Signature In</small>
             <div
               class="border border-dark rounded p-3 flex-grow-1"
               style="cursor: pointer;"
