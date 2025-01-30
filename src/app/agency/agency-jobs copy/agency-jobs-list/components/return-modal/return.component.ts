@@ -145,10 +145,14 @@ export class ReturnComponent implements OnInit,OnChanges {
   }
 
 
-  onFileSelected(event: any): void {
+  async onFileSelected(event: any): Promise<void> {
     const files = event.target.files;
     if (files) {
       for (let file of files) {
+        if (file.size > 1024 * 1024) { // If file > 1MB, compress it
+          file = await this.compressImage(file, 1024, 1024, 0.7); // Resize to 1024x1024, 70% quality
+        }
+
         const reader = new FileReader();
         reader.onload = (e: any) => {
           this.damageImages.push({
@@ -161,15 +165,62 @@ export class ReturnComponent implements OnInit,OnChanges {
     }
   }
 
-  // Remove an Image
+  // Compress image using canvas
+  compressImage(file: File, maxWidth: number, maxHeight: number, quality: number): Promise<File> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const reader = new FileReader();
+
+      reader.onload = (event: any) => {
+        img.src = event.target.result;
+      };
+
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth || height > maxHeight) {
+          if (width > height) {
+            height = Math.floor((maxHeight / width) * height);
+            width = maxWidth;
+          } else {
+            width = Math.floor((maxWidth / height) * width);
+            height = maxHeight;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Remove an image from the list
   removeImage(index: number): void {
     this.damageImages.splice(index, 1);
   }
 
-  // Submit Images to Backend
+  // Submit compressed images to backend
   async submitDamageImages(): Promise<void> {
     if (this.damageImages.length === 0) {
-      alert('Please upload at least one image.');
+      this.toast.warning('Please upload at least one image.');
       return;
     }
 
@@ -182,10 +233,10 @@ export class ReturnComponent implements OnInit,OnChanges {
       const response = await this.bookingService.uploadDamagedImages(formData).toPromise();
       this.uploadUrls = response.fileUrl; // Assume backend returns file URLs
       console.log('Uploaded URLs:', this.uploadUrls);
-      alert('Damage images uploaded successfully!');
+      this.toast.success('Damage images uploaded successfully!');
     } catch (error) {
       console.error('Upload failed:', error);
-      alert('Failed to upload damage images.');
+      this.toast.error('Failed to upload damage images.');
     }
   }
 

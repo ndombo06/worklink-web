@@ -497,8 +497,8 @@
 
         <!-- Upload Button with Icon -->
         <label class="upload-btn">
-          <input type="file" multiple (change)="onFileSelected($event)" accept="image/*" hidden />
-          <i class="fa fa-upload"></i> Click to Upload Images
+          <input type="file" multiple (change)="onFileSelected($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg" hidden />
+          <i class="fa fa-upload"></i> Click to Upload Images (Max 1MB each)
         </label>
 
         <!-- Image Previews (Centered) -->

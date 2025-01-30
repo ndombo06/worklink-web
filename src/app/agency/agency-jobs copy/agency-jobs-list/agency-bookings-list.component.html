@@ -33,7 +33,6 @@
     <div >
       <app-bookings-table
       [transportStatus] = "selectedTab"
-      [log]="filteredBookings"
       (updated)="refreshPage($event)"
       ></app-bookings-table>
     </div>
