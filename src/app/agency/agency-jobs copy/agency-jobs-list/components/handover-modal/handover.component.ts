@@ -200,6 +200,7 @@ get damageInfoOut(): FormArray {
 
 
 
+
 private setInitialFormData(): void {
   const initialData = {
     fuelOut: 8,
@@ -249,24 +250,35 @@ addDamage(): void {
 }
 
 removeDamage(index: number): void {
-  this.damageInfoOut.removeAt(index);
+  if (index >= 0 && index < this.comments.length) {
+    this.comments.splice(index, 1); // Remove from comments array
+    this.damageInfoOut.removeAt(index); // Remove from FormArray
+    this.cdr.detectChanges(); // Force UI update
+    this.toast.success('Damage entry removed successfully.');
+  } else {
+    this.toast.error('Unable to remove damage entry.');
+  }
 }
+
 
 
 // Map comments to form data
 updateDamageInfoOut(): void {
-  this.damageInfoOut.clear(); // Clear the existing form array
+  this.damageInfoOut.clear(); // Clear existing FormArray
 
   this.comments.forEach((comment) => {
     this.damageInfoOut.push(
       this.fb.group({
         area: [comment.id, Validators.required], // Comment ID as area
-        charge: ['To be determined by the return form', Validators.required], // Placeholder for charge
+        charge: ['To be determined by return form', Validators.required],
         description: [comment.text, Validators.required], // Comment text as description
       })
     );
   });
+
+  this.cdr.detectChanges(); // Ensure UI updates
 }
+
 
 
 handleImageClick(event: MouseEvent): void {
@@ -569,12 +581,6 @@ saveSignature(modal: any): void {
 
 async handleSubmit(): Promise<void> {
 
-
-        // 🚨 **Check if signatureInName is missing**
-        if (!this.signatureOutName || this.signatureOutName.trim() === '') {
-          this.toast.error('Hirer name (Signature) is required before submitting.');
-          return; // Stop submission
-      }
   try {
     const formValue = this.vehicleForm.value;
 

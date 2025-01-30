@@ -335,24 +335,17 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let comment of comments; let i = index" [formGroup]="comment">
-                  <td>
-                    <strong>{{ i + 1 }}</strong>
-                  </td>
-                  <td>
-                    <strong class="mb-1"> {{comment.text}}</strong>
-                  </td>
+                <tr *ngFor="let comment of damageInfoOut.controls; let i = index" [formGroup]="comment">
+                  <td><strong>{{ i + 1 }}</strong></td>
+                  <td><strong class="mb-1">{{ comment.value.description }}</strong></td>
                   <td class="text-center">
-                    <button
-                    type="button"
-                      class="btn btn-danger btn-sm"
-                      (click)="removeDamage(i)"
-                    >
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeDamage(i)">
                       Remove
                     </button>
                   </td>
                 </tr>
               </tbody>
+
             </table>
           </div>
         </div>
