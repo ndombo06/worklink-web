@@ -34,6 +34,7 @@ export class AgencyJobsListComponent implements OnInit {
   transportStatus: any;
 
   selectedTab: string = 'BOOKED';
+  searchTerm: string = ''; // User's search term
   clients: any;
 
   page: number =1;

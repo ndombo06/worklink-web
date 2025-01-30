@@ -8,6 +8,19 @@
     </div>
   </div>
 
+  <div class="container-fluid  ">
+    <div class="row">
+      <div class="col-3 text-left">
+        <input
+        type="text"
+        class="form-control text-center"
+        [(ngModel)]="searchTerm"
+        placeholder="Search by ID, vehicle name, model, or reg number...">
+      </div>
+    </div>
+  </div>
+
+
   <!-- Content -->
   <section class="content mt-2">
     <!-- Status Tabs with Counts -->
@@ -32,6 +45,8 @@
 
     <div >
       <app-bookings-table
+      [searchTerm]="searchTerm"
+       [selectedTab]="selectedTab"
       [transportStatus] = "selectedTab"
       (updated)="refreshPage($event)"
       ></app-bookings-table>
