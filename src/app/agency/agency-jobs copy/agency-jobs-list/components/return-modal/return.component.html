@@ -153,34 +153,39 @@
     <div class="col">
       <div formArrayName="items">
         <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="mb-2">
-          <div class="form-check">
+          <div class="row gap-4">
             <!-- Pre-checked box (disabled) -->
-            <input
-              type="checkbox"
-              class="form-check-input"
-              formControlName="systemChecked"
-              checked
-              disabled
-            />
-            <input
-              type="checkbox"
-              class="form-check-input ms-4"
-              formControlName="userChecked"
-            />
-            <label class="form-check-label">
-              {{ item.get('name')?.value }}
-            </label>
-
+            <div class="col-auto">
+              <input
+                type="checkbox"
+                class="form-check-input disabled-checkbox"
+                formControlName="systemChecked"
+                checked
+                disabled
+              />
+            </div>
 
             <!-- User confirmation checkbox -->
+            <div class="col-auto">
+              <input
+                type="checkbox"
+                class="confirm"
+                formControlName="userChecked"
+              />
+            </div>
 
-            <!-- <label class="form-check-label ms-4">
-              Confirm
-            </label> -->
+            <!-- Item Name -->
+            <div class="col">
+              <label class="form-check-label">
+                {{ item.get('name')?.value }}
+              </label>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+
   </div>
 </div>
 
@@ -397,8 +402,7 @@
     <div class="container mt-4">
       <div class="row">
           <div class="col-6">
-            <label for="">Recorded Damage Information</label>
-            <div class="table-responsive mt-2">
+              <label for="">Recorded Damage Information</label>
               <table class="table table-bordered">
                 <thead class="bg-custom-danger text-white p-2">
                   <tr class="card-header">
@@ -417,7 +421,6 @@
                   </tr>
                 </tbody>
               </table>
-            </div>
           </div>
 
 
@@ -599,7 +602,7 @@
                 <div class="row fuel-container d-flex align-items-center justify-content-between ">
                   <div class="col">
                     <p>
-                       Vehicle provider to agree that the above report is a true record of the
+                       Vehicle provider agrees that the above report is a true record of the
                       received condition and has understood <a href="">the vehicle handover agreement
                         terms.</a>
                     </p>
