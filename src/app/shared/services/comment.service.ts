@@ -9,6 +9,12 @@ export class CommentService {
   private comments = new BehaviorSubject<Comment[]>([]);
   comments$ = this.comments.asObservable();
 
+   // ✅ Method to update comments
+   updateComments(newComments: Comment[]) {
+    this.comments.next(newComments); // ✅ Now you can use .next()
+  }
+
+
   addComment(x: number, y: number, text: string) {
     const newComment: Comment = {
       id: Date.now(),

@@ -225,20 +225,29 @@ export class ReturnComponent implements OnInit,OnChanges {
     }
 
     const formData = new FormData();
+
+    // ✅ Use 'file' as the key for each image
     this.damageImages.forEach((imageObj) => {
-      formData.append('files', imageObj.file);
+      formData.append('file', imageObj.file); // ✅ Ensure the key matches backend expectations
     });
 
     try {
       const response = await this.bookingService.uploadDamagedImages(formData).toPromise();
-      this.uploadUrls = response.fileUrl; // Assume backend returns file URLs
-      console.log('Uploaded URLs:', this.uploadUrls);
-      this.toast.success('Damage images uploaded successfully!');
+
+      if (response && response.fileUrl) {
+        this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
+        console.log('Uploaded URLs:', this.uploadUrls);
+        this.toast.success('Damage images uploaded successfully!');
+      } else {
+        console.error('Unexpected response:', response);
+        this.toast.error('Failed to upload damage images.');
+      }
     } catch (error) {
       console.error('Upload failed:', error);
       this.toast.error('Failed to upload damage images.');
     }
   }
+
 
 
 
@@ -764,13 +773,14 @@ updateSliderValueIn(event: Event) {
         this.bookingService.returnVehicle(payload).subscribe({
             next: (response) => {
                 console.log('✅ Form Submitted Successfully:', response);
-                this.toast.success('Vehicle handover details submitted successfully!');
+                this.toast.success('Vehicle return details submitted successfully!');
             },
             error: (error) => {
                 console.error('❌ Error Submitting Form:', error);
                 this.toast.error('An error occurred while submitting the form.');
             },
         });
+        this.resetForm();
 
     } catch (error) {
         console.error('❌ Error during submission:', error);
@@ -781,13 +791,21 @@ updateSliderValueIn(event: Event) {
 
 
 
-  //Reset the form
+resetForm(): void {
+  this.returnForm.reset(); // Reset the main form
+  this.damageInfoIn.clear(); // Clear the dynamic FormArray
+  this.savedSignature = null; // Clear the saved signature
+  this.comments = []; // Clear the comments list
+  this.newCommentText = '';
+  this.newCommentPosition = null;
 
-  // resetForm(): void {
-  //   this.returnForm.reset();
-  //   this.damageInfoIn.clear();
-  //   this.comments = [];
-  //   this.newCommentText = '';
-  //   this.newCommentPosition = null;
-  // }
+  // ✅ Notify commentService to clear stored comments
+  this.commentService.updateComments([]);
+
+  // ✅ Force UI update
+  this.cdr.detectChanges();
+
+  this.toast.success('Form and comments reset successfully!');
+}
+
 }

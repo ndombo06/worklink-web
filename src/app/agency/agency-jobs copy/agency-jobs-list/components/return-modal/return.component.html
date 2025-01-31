@@ -411,12 +411,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let damage of log.damageInfoOut; let i = index" class="mb-3">
+                  <tr *ngFor="let log of log.damageInfoOut; let i = index" class="mb-3">
                     <td>
                       <strong>{{ i + 1 }}</strong>
                     </td>
                     <td>
-                      <strong class="mb-1"> {{damage.description}}</strong>
+                      <strong class="mb-1"> {{log.description}}</strong>
                     </td>
                   </tr>
                 </tbody>
@@ -437,7 +437,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let damage of damageInfoIn.controls; let i = index" [formGroupName]="i">
+                <tr *ngFor="let damage of  damageInfoIn.controls; let i = index" [formGroupName]="i">
                   <td>{{ damage.get('area')?.value }}</td>
                   <td>{{ damage.get('description')?.value }}</td>
                   <td>
@@ -586,7 +586,7 @@
                       id="signatureInName"
                       formControlName="signatureInName"
                       class="form-control"
-                      placeholder="Enter hirer name"
+                      placeholder="Enter vehicle provider name"
                       style="flex: 1;"
                     />
                     <span class="ms-2">{{ today | date }}</span> <!-- Today's date next to input -->
@@ -603,7 +603,7 @@
                   <div class="col">
                     <p>
                        Vehicle provider agrees that the above report is a true record of the
-                      received condition and has understood <a href="">the vehicle handover agreement
+                      received condition and has understood <a href="#">the vehicle handover agreement
                         terms.</a>
                     </p>
                   </div>
