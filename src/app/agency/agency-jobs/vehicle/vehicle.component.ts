@@ -352,7 +352,7 @@ export class VehicleComponent implements OnInit {
       location: { id: form.value.locationId },
     });
 
-    return console.log("🚀 Form Data Before Submission:", JSON.stringify(form.value, null, 2));
+    // return console.log("🚀 Form Data Before Submission:", JSON.stringify(form.value, null, 2));
 
     if (form.valid) {
       this.assetService.createAsset(form.value).subscribe((resp) => {
