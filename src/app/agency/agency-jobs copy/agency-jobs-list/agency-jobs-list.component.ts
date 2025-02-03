@@ -34,6 +34,7 @@ export class AgencyJobsListComponent implements OnInit {
   transportStatus: any;
 
   selectedTab: string = 'BOOKED';
+  searchTerm: string = ''; // User's search term
   clients: any;
 
   page: number =1;
@@ -48,10 +49,6 @@ export class AgencyJobsListComponent implements OnInit {
   link = environment.baseUrl+'/guest/transport/request/'+localStorage.getItem('agentId')+'#guest-land';
   bookingDetails: any;
   errorMessage: any;
-
-filteredBookings: any[] = [];  // Store API response
-bookingId: number | null = null; // Input for filtering
-baseUrl: string = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency/1/0/20';
 
 
   constructor(
@@ -76,44 +73,8 @@ baseUrl: string = 'http://94.72.116.223:8300/api/v1/vehicle-booking/agency/1/0/2
 
 
 
-    // Fetch bookings by transport status
-    fetchBookings(): void {
-      this.bookingService.getVehicleBookingsByStatus(this.selectedTab).subscribe(
-        (response) => {
-          if (response && response.content) {
-            this.filteredBookings = response.content; // Ensure it's an array
-          } else {
-            this.filteredBookings = [];
-          }
-        },
-        (error) => {
-          console.error('Error fetching bookings:', error);
-          this.filteredBookings = [];
-        }
-      );
-    }
 
-    // Fetch a booking by ID and update filteredBookings
-    fetchFilteredBookings(): void {
-      if (!this.bookingId) {
-        alert('Please enter a valid Booking ID');
-        return;
-      }
 
-      this.bookingService.getVehicleBookingById(this.bookingId).subscribe(
-        (response) => {
-          if (response) {
-            this.filteredBookings = [response]; // Store as array for consistency
-          } else {
-            this.filteredBookings = [];
-          }
-        },
-        (error) => {
-          console.error('Error fetching booking:', error);
-          this.filteredBookings = [];
-        }
-      );
-    }
 
 
   getBookingById(id: number): void {

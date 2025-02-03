@@ -18,6 +18,8 @@ export class JobsTableComponent implements OnChanges {
   @Input() endDateFilter: string = '';
   @Input('transportStatus') transportStatus = '';
   @Input() log: any[] = []; // Receives filtered bookings
+  @Input() selectedTab: string = ''; // Receives selectedTab from Parent
+  @Input() searchTerm: string = ''; // Receives search term from Parent
 
   @Output() updated = new EventEmitter<boolean>();
 
@@ -30,12 +32,14 @@ export class JobsTableComponent implements OnChanges {
   showin = 0;
   first: boolean;
   last: boolean;
-  vehicles: [];
+ // vehicles: [];
   selectedVehicle: any;
   userType: any;
   bookingDetails: any;
   errorMessage: null;
 bookingId: any;
+vehicles: any[] = []; // Vehicles displayed in the table
+  allVehicles: any[] = []; // All vehicles fetched
 
 
 
@@ -54,6 +58,7 @@ bookingId: any;
     // if (changes['transportStatus']) {
     //   this.fetchBookings();
     // }
+    this.filterVehicles();
     console.log(this.transportStatus);
     this.vehicles = [];
     this.getVehicleBookingStatus();
@@ -81,34 +86,38 @@ bookingId: any;
 
   getVehicleBookingStatus() {
     this.bookingService.getAgencyLogsByStatus(
-      this.transportStatus,
-      this.storageService.decrypt(localStorage.getItem('agentId')),
-      this.page - 1,
-      this.pageSize,
+      this.selectedTab,
+      localStorage.getItem('agentId'),
+      0,
+      10,
       null,
       null,
       null,
       null
     ).subscribe(data => {
-      this.totalItems = data.totalElements;
-      this.first = data.first;
-      this.last = data.last;
-
-      if (this.page * this.pageSize > data.totalElements)
-        this.showin = data.totalElements;
-      else
-        this.showin = this.page * this.pageSize;
-
-      // Assign vehicles and calculate days hired
-      this.vehicles = data.content.map(vehicle => {
-        // Calculate days hired
+      this.allVehicles = data.content.map(vehicle => {
         vehicle.daysHired = this.calculateDaysHired(vehicle.start, vehicle.end);
         return vehicle;
       });
 
-      console.log('Vehicles with days hired:', this.vehicles);
+      this.filterVehicles();
     });
   }
+
+  // Filter vehicles based on searchTerm and selectedTab
+  filterVehicles() {
+    this.vehicles = this.allVehicles.filter(vehicle =>
+      vehicle.status === this.selectedTab &&
+      (
+        !this.searchTerm || // If searchTerm is empty, don't filter by text
+        vehicle.id.toString().includes(this.searchTerm) ||
+        vehicle.vehicle.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        vehicle.vehicle.model.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        vehicle.vehicle.regno.toLowerCase().includes(this.searchTerm.toLowerCase())
+      )
+    );
+  }
+
 
   // Helper function to calculate days hired
   calculateDaysHired(start: string, end: string): number {

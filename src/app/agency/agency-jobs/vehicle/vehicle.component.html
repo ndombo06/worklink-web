@@ -556,30 +556,39 @@
         </div>
 
 
-        <div class="vehicle-addons-container">
-          <h4 class="title">Vehicle Add-ons <span class="subtitle">(e.g Baby seater, Cooler Box)</span></h4>
-
-          <div class="row addon-wrapper" formArrayName="addOns">
-            <div *ngFor="let addOn of addOns.controls; let i = index" [formGroupName]="i" class="col-md-2 add-on-item">
-              <!-- Add-on Input -->
-              <div class="input-group">
-                <input type="text" class="form-control addon-input" formControlName="name" placeholder="Enter add-on" />
-
-                <!-- Remove Button -->
-                <button type="button" class="btn btn-remove" (click)="removeAddOn(i)">
-                  <i class="fas fa-minus-circle remove-icon"></i>
-                </button>
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <div class="">
+              <div class="">
+                <i class="bi bi-info-circle"></i>
+                <span class="ml-2">Vehicle Add-Ons</span><span class="subtitle">(e.g Baby Seater, Cooler Box)</span>
+                <hr class="bg-black mt-0" />
               </div>
-            </div>
 
-            <!-- Add Button (Appears only on last row) -->
-            <div class="col-md-2 add-on-item" *ngIf="addOns.controls.length < maxAddOns">
-              <button type="button" class="btn btn-add" (click)="addAddOn()">
-                <i class="fas fa-plus-circle add-icon"></i> Add item
-              </button>
+              <div class="row addon-wrapper" formArrayName="vehicleAddons">
+                <div *ngFor="let addOn of vehicleAddons.controls; let i = index" [formGroupName]="i" class="col-md-3 add-on-item">
+                  <!-- Add-on Input Group -->
+                  <div class="input-group">
+                    <input type="text" class="form-control addon-input" formControlName="name" placeholder="Enter add-on" />
+                    <input type="number" class="form-control addon-price" formControlName="price" placeholder="Price" min="0" />
+                    <!-- Remove Button -->
+                    <button type="button" class="btn btn-remove" (click)="removeAddOn(i)">
+                      <i class="fas fa-minus-circle remove-icon"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Add Button (Appears only if max limit not reached) -->
+                <div class="col-md-3 add-on-item" *ngIf="vehicleAddons.controls.length < maxvehicleAddons">
+                  <button type="button" class="btn btn-add" (click)="addAddOn()">
+                    <i class="fas fa-plus-circle add-icon"></i> Add item
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
 
 
 

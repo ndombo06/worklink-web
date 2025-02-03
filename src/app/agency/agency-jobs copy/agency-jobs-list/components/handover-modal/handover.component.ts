@@ -200,6 +200,7 @@ get damageInfoOut(): FormArray {
 
 
 
+
 private setInitialFormData(): void {
   const initialData = {
     fuelOut: 8,
@@ -211,7 +212,7 @@ private setInitialFormData(): void {
     damageInfoOut: [
       {
         area: '1',
-        charge: 'Big dent',
+        charge: 0,
         description: 'It is so big',
       },
     ],
@@ -242,31 +243,42 @@ addDamage(): void {
   this.damageInfoOut.push(
     this.fb.group({
       area: ['', Validators.required],
-      charge: ['', Validators.required],
+      charge: [0, Validators.required],
       description: ['', Validators.required],
     })
   );
 }
 
 removeDamage(index: number): void {
-  this.damageInfoOut.removeAt(index);
+  if (index >= 0 && index < this.comments.length) {
+    this.comments.splice(index, 1); // Remove from comments array
+    this.damageInfoOut.removeAt(index); // Remove from FormArray
+    this.cdr.detectChanges(); // Force UI update
+    this.toast.success('Damage entry removed successfully.');
+  } else {
+    this.toast.error('Unable to remove damage entry.');
+  }
 }
+
 
 
 // Map comments to form data
 updateDamageInfoOut(): void {
-  this.damageInfoOut.clear(); // Clear the existing form array
+  this.damageInfoOut.clear(); // Clear existing FormArray
 
   this.comments.forEach((comment) => {
     this.damageInfoOut.push(
       this.fb.group({
         area: [comment.id, Validators.required], // Comment ID as area
-        charge: ['To be determined by the return form', Validators.required], // Placeholder for charge
+        charge: [0, Validators.required],
         description: [comment.text, Validators.required], // Comment text as description
       })
     );
   });
+
+  this.cdr.detectChanges(); // Ensure UI updates
 }
+
 
 
 handleImageClick(event: MouseEvent): void {
@@ -312,7 +324,7 @@ addComment(): void {
   damageInfoOut.push(
     this.fb.group({
       area: [newComment.id, Validators.required], // Use comment ID for the area
-      charge: ['To be determined', Validators.required], // Placeholder for charge
+      charge: [0, Validators.required], // Placeholder for charge
       description: [newComment.text, Validators.required], // Assign the description from newComment.text
     })
   );
@@ -569,12 +581,6 @@ saveSignature(modal: any): void {
 
 async handleSubmit(): Promise<void> {
 
-
-        // 🚨 **Check if signatureInName is missing**
-        if (!this.signatureOutName || this.signatureOutName.trim() === '') {
-          this.toast.error('Hirer name (Signature) is required before submitting.');
-          return; // Stop submission
-      }
   try {
     const formValue = this.vehicleForm.value;
 
@@ -596,7 +602,7 @@ async handleSubmit(): Promise<void> {
     // Ensure the charge field is a string and set it to an empty string if undefined
     const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
       ...item,
-      charge: item.charge || '', // Default charge to empty string
+      charge: item.charge || 0, // Default charge to empty string
     }));
 
     // Create the payload object
@@ -612,7 +618,7 @@ async handleSubmit(): Promise<void> {
     };
 
     // Log the final payload
-   return  console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
+     console.log('Form Data to be Submitted (JSON):', JSON.stringify(payload, null, 2));
 
     // Submit the payload
     this.bookingService.handoverVehicle(payload).subscribe({
@@ -625,7 +631,10 @@ async handleSubmit(): Promise<void> {
         console.error('Error Submitting Form:', error);
         this.toast.error('An error occurred while submitting the form.');
       },
+
     });
+    this.resetForm(); // Call reset function here
+
   } catch (error) {
     console.error('Error during submission:', error);
     this.toast.error('An error occurred during the image upload or form submission.');
@@ -640,6 +649,16 @@ resetForm(): void {
   this.comments = []; // Clear the comments list
   this.newCommentText = '';
   this.newCommentPosition = null;
+
+  // ✅ Notify commentService to clear stored comments
+  this.commentService.updateComments([]);
+
+  // ✅ Force UI update
+  this.cdr.detectChanges();
+
+  this.toast.success('Form and comments reset successfully!');
 }
+
+
 
 }
