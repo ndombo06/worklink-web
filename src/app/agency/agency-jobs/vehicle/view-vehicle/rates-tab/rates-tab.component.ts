@@ -24,7 +24,7 @@ import { environment } from 'src/environments/environment';
 })
 export class RatesTabComponent implements OnInit {
   @Input('form') form: UntypedFormGroup;
-  @Input('job') job: any;
+  // @Input('job') job: any;
   @Input('showExcessMileageRate') showExcessMileageRate: boolean;
   @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
