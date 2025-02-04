@@ -1023,7 +1023,6 @@
     >
       <div class="collapse-inner rounded">
         <a
-          *ngIf="'UPDATE_VEHICLE_BOOKING' | permission"
           class="collapse-item text-white"
           routerLink="/agency/bookings/agency-list"
           routerLinkActive="active"
@@ -1031,13 +1030,20 @@
           >Vehicle Bookings</a
         >
         <a
-          *ngIf="'UPDATE_FLEET' | permission"
           class="collapse-item text-white"
           routerLink="/agency/jobs/agency-vehicles"
           routerLinkActive="active"
           #rate2="routerLinkActive"
           >Fleet Management</a
         >
+        <!-- <a
+                    class="collapse-item text-white"
+                    routerLink="/agency/jobs/agency-logs-list"
+                    routerLinkActive="active"
+                    #rate3="routerLinkActive"
+                    >General Logs</a
+                > -->
+        <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
       </div>
     </div>
     <input type="hidden" #job1 />
@@ -1252,6 +1258,14 @@
           routerLinkActive="active"
           #bill1="routerLinkActive"
           >{{ appName }} Billing</a
+        >
+        <a
+          class="collapse-item text-white"
+          *ngIf="'VIEW_WORKLINK_BILLING' | permission"
+          routerLink="/agency/billing/my-transactions"
+          routerLinkActive="active"
+          #bill1="routerLinkActive"
+          >My Transactions</a
         >
         <a
           class="collapse-item text-white"
