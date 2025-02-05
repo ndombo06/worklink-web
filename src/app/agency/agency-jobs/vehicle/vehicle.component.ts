@@ -56,7 +56,7 @@ export class VehicleComponent implements OnInit {
   clients: any;
   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
-  maxAddOns = 6; // Limit the number of add-ons
+  maxvehicleAddons = 6; // Limit the number of add-ons
 
 
   carMakes = [
@@ -108,21 +108,30 @@ export class VehicleComponent implements OnInit {
     this.maxDailyMileage$.unsubscribe();
   }
 
-  get addOns(): FormArray {
-    return this.addForm.get('addOns') as FormArray;
+  get vehicleAddons(): FormArray {
+    return this.addForm.get('vehicleAddons') as FormArray;
   }
 
-  addAddOn(): void {
-    if (this.addOns.length < this.maxAddOns) {
-      this.addOns.push(this.fb.group({ name: ['', Validators.required] }));
+   // Method to create a new add-on form group
+   createAddOn(): FormGroup {
+    return this.fb.group({
+      name: ['', Validators.required], // Add-on name
+      price: ['', [Validators.required, Validators.min(0)]], // Add-on price
+    });
+  }
+
+   // Add a new add-on item
+   addAddOn(): void {
+    if (this.vehicleAddons.length < this.maxvehicleAddons) {
+      this.vehicleAddons.push(this.createAddOn());
     }
   }
 
-  removeAddOn(index: number): void {
-    if (this.addOns.length > 1) {
-      this.addOns.removeAt(index);
-    }
-  }
+
+ // Remove an add-on item by index
+ removeAddOn(index: number): void {
+  this.vehicleAddons.removeAt(index);
+}
 
 
 
@@ -152,7 +161,7 @@ export class VehicleComponent implements OnInit {
       regno: [''],
       version: [''],
       color: [''],
-      addOns: this.fb.array([])
+      vehicleAddons: this.fb.array([])
 
     });
 
@@ -168,7 +177,7 @@ export class VehicleComponent implements OnInit {
         ],
       }),
 
-      addOns: this.fb.array([]),
+      vehicleAddons: this.fb.array([]),
       name: ['', Validators.required],
       notes: [''],
       status: ['AVAILABLE'],
@@ -342,6 +351,8 @@ export class VehicleComponent implements OnInit {
     form.patchValue({
       location: { id: form.value.locationId },
     });
+
+    // return console.log("🚀 Form Data Before Submission:", JSON.stringify(form.value, null, 2));
 
     if (form.valid) {
       this.assetService.createAsset(form.value).subscribe((resp) => {

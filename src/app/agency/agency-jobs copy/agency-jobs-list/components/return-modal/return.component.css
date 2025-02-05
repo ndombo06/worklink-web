@@ -63,3 +63,98 @@
   padding: 5px 8px;
   font-size: 14px;
 }
+
+
+/* Ensure consistent checkbox sizing */
+.form-check-input {
+  width: 18px;  /* Standard checkbox size */
+  height: 18px; /* Standard checkbox size */
+  cursor: pointer;
+  border: 2px solid #333; /* Dark border for visibility */
+  transition: all 0.2s ease-in-out;
+}
+
+.confirm{
+  width: 18px;  /* Standard checkbox size */
+  height: 18px; /* Standard checkbox size */
+  cursor: pointer;
+  border: 2px solid #333; /* Dark border for visibility */
+  transition: all 0.2s ease-in-out;
+}
+
+
+/* Style for disabled checkboxes */
+.confirm:disabled {
+  background-color: #ddd;
+  border-color: #999;
+  cursor: not-allowed;
+}
+
+/* Custom style for checked checkbox */
+.confirm:checked {
+  background-color: #007bff; /* Bootstrap primary blue */
+  border-color: #0056b3;
+}
+
+/* Hover effect */
+.confirm :hover {
+  transform: scale(1.1); /* Slight increase for interactivity */
+}
+
+/* Focused (when clicked or navigated using keyboard) */
+.confirm:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Blue glow */
+}
+
+/* Confirm ends here */
+
+/* Increase spacing between checkboxes */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Adjust spacing between elements */
+}
+
+/* Adjust label spacing */
+.form-check-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-left: 5px;
+}
+
+/* Style for disabled checkboxes */
+.form-check-input:disabled {
+  background-color: #ddd;
+  border-color: #999;
+  cursor: not-allowed;
+}
+
+/* Custom style for checked checkbox */
+.form-check-input:checked {
+  background-color: #007bff; /* Bootstrap primary blue */
+  border-color: #0056b3;
+}
+
+/* Hover effect */
+.form-check-input:hover {
+  transform: scale(1.1); /* Slight increase for interactivity */
+}
+
+/* Focused (when clicked or navigated using keyboard) */
+.form-check-input:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Blue glow */
+}
+
+/* Adjust alignment inside form groups */
+.form-group {
+  margin-bottom: 15px;
+}
+
+
+.disabled-checkbox {
+  opacity: 0.5; /* Makes it appear greyed out */
+  pointer-events: none; /* Ensures it's unclickable */
+}

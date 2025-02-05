@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, forkJoin} from 'rxjs';
-import { map } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { Observable, forkJoin, throwError} from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: 'root',
@@ -116,11 +116,18 @@ export class VehicleBookingService {
     return this.http.post<{ fileUrl: string }>(apiUrl, formData);
   }
 
-  uploadDamagedImages(formData: FormData): Observable<any> {
+ // Upload damage images to the server
+ uploadDamagedImages(formData: FormData): Observable<{ fileUrl: string[] }> {
+  return this.http.post<{ fileUrl: string[] }>(`${this.base_url}/files/upload`, formData).pipe(
+    catchError(this.handleError)
+  );
+}
 
-    const apiUrl = `${this.base_url}/files/upload`;
-    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
-  }
+// Handle HTTP errors
+private handleError(error: HttpErrorResponse) {
+  console.error('Upload Error:', error);
+  return throwError(() => new Error('Failed to upload damage images. Please try again.'));
+}
 
 
 

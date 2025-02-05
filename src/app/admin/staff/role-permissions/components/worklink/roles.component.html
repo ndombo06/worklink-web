@@ -347,6 +347,34 @@
                     </tr>
                    </table>
                   </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Vehicle Bookings</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Vehicle Bookings</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(93)"  type="checkbox" value="93" > </td>
+                      <td><input (click)="updatePermissions($event, 93)"   [checked]="checkRole(94)"  type="checkbox" value="94" > </td>
+                    </tr>
+                   </table>
+                  </div>
+                  <div class="col-md-4 mt-1">
+                    <table style="width:100%" align="left">
+                       <tr>
+                        <th>Fleet Management</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                      <td>Fleet Management</td>
+                      <td><input (click)="updatePermissions($event )"   [checked]="checkRole(78)"  type="checkbox" value="91" > </td>
+                      <td><input (click)="updatePermissions($event, 91)"   [checked]="checkRole(92)"  type="checkbox" value="92" > </td>
+                    </tr>
+                   </table>
+                  </div>
                 </div>
               </div>
             </div>
