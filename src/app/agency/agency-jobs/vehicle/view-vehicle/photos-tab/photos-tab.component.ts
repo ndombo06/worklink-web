@@ -11,15 +11,13 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { ChangeDetectorRef } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { NgxImageCompressService } from 'ngx-image-compress';
 import imageCompression from 'browser-image-compression';
 
-
 @Component({
-    selector: 'app-photos-tab',
-    templateUrl: './photos-tab.component.html',
-    styleUrls: ['./photos-tab.component.css'],
-    standalone: false
+  selector: 'app-photos-tab',
+  templateUrl: './photos-tab.component.html',
+  styleUrls: ['./photos-tab.component.css'],
+  standalone: false
 })
 export class PhotosTabComponent implements OnChanges {
   @Input('form') form: UntypedFormGroup;
@@ -53,8 +51,10 @@ export class PhotosTabComponent implements OnChanges {
     private authService: AuthService,
     private compressImage: CompressImageService,
     private modalService: NgbModal,
-    private cdr: ChangeDetectorRef // Added ChangeDetectorRef
-  ) {     this.userType = authService.getUserType();}
+    private cdr: ChangeDetectorRef
+  ) {
+    this.userType = authService.getUserType();
+  }
 
   ngOnChanges(): void {}
 
@@ -69,8 +69,6 @@ export class PhotosTabComponent implements OnChanges {
     this.formO.emit(this.form);
   }
 
-
-
   prevTab() {
     console.log(this.tabindex);
     this.tabindex = "logs";
@@ -78,25 +76,24 @@ export class PhotosTabComponent implements OnChanges {
     this.formO.emit(this.form);
   }
 
-
-
   async onFileSelected(event: Event) {
-    // debugger;
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length) {
       this.selectedFile = input.files[0];
+    }
+
+    if (this.job?.photos?.length + input.files.length > 9) {
+      this.toast.error('You can only upload a maximum of 9 images.');
+      return;
     }
 
     var compressedFile = await this.compressAndConvertImage();
 
     this.pics = [];
 
-    const renamedFile = new File( [compressedFile],
-      `compressed_${this.selectedFile.name}`,
-      { type: compressedFile.type } );
+    const renamedFile = new File([compressedFile], `compressed_${this.selectedFile.name}`, { type: compressedFile.type });
 
-      console.log(`compressed_${this.selectedFile.name}`,
-      { type: compressedFile.type } );
+    console.log(`compressed_${this.selectedFile.name}`, { type: compressedFile.type });
 
     this.pics.push(renamedFile);
     console.log(this.pics);
@@ -111,12 +108,11 @@ export class PhotosTabComponent implements OnChanges {
 
     console.log('Original Image Size:', this.selectedFile.size);
 
-    // Compress the image
     const options = {
-      maxSizeMB: 1,  // Maximum size in MB
-      maxWidthOrHeight: 1920,  // Keep dimensions within 1920x1920
+      maxSizeMB: 1,
+      maxWidthOrHeight: 1920,
       useWebWorker: true,
-      fileType: 'image/webp'  // Convert to WebP
+      fileType: 'image/webp'
     };
 
     try {
@@ -125,7 +121,6 @@ export class PhotosTabComponent implements OnChanges {
 
       if (compressedFile.size < 1024 * 1024) {
         console.log('WebP Image Size:', compressedFile.size);
-        // Now you can use the WebP image
       } else {
         console.error('Unable to compress to less than 1 MB');
       }
@@ -134,12 +129,15 @@ export class PhotosTabComponent implements OnChanges {
     } catch (error) {
       console.error('Error during image compression:', error);
     }
-
   }
 
   onChange(event) {
     console.log(event.target.files);
 
+    if (this.job?.photos?.length + event.target.files.length > 9) {
+      this.toast.error('You can only upload a maximum of 9 images.');
+      return;
+    }
 
     let done = false;
 
@@ -156,11 +154,9 @@ export class PhotosTabComponent implements OnChanges {
           console.log(this.pics);
           this.submitInventories();
 
-          // Trigger change detection after adding the image
           this.cdr.detectChanges();
         });
     }
-
 
     this.ngOnChanges();
   }
@@ -170,7 +166,7 @@ export class PhotosTabComponent implements OnChanges {
       event => {
         this.pics = [];
         if (event instanceof HttpResponse) {
-        };
+        }
         this.toast.info("Successfully uploaded.");
         this.modalService.dismissAll();
         this.tabindexO.emit(this.tabindex);

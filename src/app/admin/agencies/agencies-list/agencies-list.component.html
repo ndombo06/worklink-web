@@ -48,6 +48,7 @@
                 <thead>
                     <tr class="text-left">
                         <th>Provider Name</th>
+                        <th>No. of vehicles</th>
                         <!-- <th >Service Type</th> -->
                         <th>Phone</th>
                         <th>Email</th>
@@ -58,6 +59,7 @@
                 <tbody>
                     <tr *ngFor="let a of agencies">
                         <td>{{ a.name }}</td>
+                        <td>{{ a.vehicles ? a.vehicles.length : 0 }}</td> 
                         <!-- <td>
                             {{
                                 a.agencyType == 'DEFAULT'

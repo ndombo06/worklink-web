@@ -164,18 +164,18 @@ export class TransportService {
   }
 
 
-  uploadVehicleImage(file: File[], vehicleId): Observable<any> {
+  uploadVehicleImage(files: File[], vehicleId: string): Observable<any> {
     const formData: FormData = new FormData();
-    console.log(file);
+    console.log(files);
 
-    for (const f of file) {
-        formData.append("file", f);
-        console.log(f);
+    for (const file of files) {
+        formData.append("files", file);
+        console.log(file);
     }
     formData.append('vehicleId', vehicleId);
 
     return this.http.post(`${this.base_url}/vehicle/addons/photo`, formData);
-  }
+}
 
 
   saveDocument(file: File, form ): Observable<any> {

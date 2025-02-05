@@ -447,3 +447,4 @@ export class VehicleComponent implements OnInit {
     modal.close();
   }
 }
+
