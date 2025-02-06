@@ -1,4 +1,15 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,36 +24,23 @@ import { CommentService } from 'src/app/shared/services/comment.service';
   standalone: false,
 })
 export class CompleteComponent implements OnInit, OnChanges {
-
-
-
   @Input() log: any = {}; // Booking log details
   @Output() updated = new EventEmitter<boolean>();
-  @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('signatureCanvas')
+  signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
   @Input() checkoutItems: string = ''; // Input from backend
 
   returnForm: FormGroup;
   vehicleForm: FormGroup;
   isSliderDisabled = false; // Default state: editable
 
-
-
-  constructor(
-    private fb: FormBuilder,
-    private cdr: ChangeDetectorRef,
-
-
-  ) {}
+  constructor(private fb: FormBuilder, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-
-
-
-
     if (!this.returnForm) {
       console.log('Form is not initialized!');
     }
-    console.log("Log Data:",this.log);
+    console.log('Log Data:', this.log);
     if (this.log && this.log.status === 'COMPLETE') {
       this.isSliderDisabled = true; // Disable the slider
     }
@@ -74,13 +72,11 @@ export class CompleteComponent implements OnInit, OnChanges {
     });
 
     console.log('Checkout Items from Log:', this.log.checkoutItems);
-  // Call patchCheckoutItems if `log.checkoutItems` is available
+    // Call patchCheckoutItems if `log.checkoutItems` is available
     if (this.log?.checkoutItems) {
       this.patchCheckoutItems();
     }
-
   }
-
 
   initializeForm(): void {
     this.returnForm = this.fb.group({
@@ -97,10 +93,7 @@ export class CompleteComponent implements OnInit, OnChanges {
     });
   }
 
-
-
   ngOnChanges(): void {
-
     if (this.returnForm && this.log?.checkoutItems) {
       this.patchCheckoutItems();
     }
@@ -118,7 +111,7 @@ export class CompleteComponent implements OnInit, OnChanges {
       console.log('Form patched with log data:', this.returnForm.value);
     }
 
-    if (this.log && this.log.id && this.vehicleForm)  {
+    if (this.log && this.log.id && this.vehicleForm) {
       this.vehicleForm.patchValue({
         fuelOut: this.log.fuelOut,
         id: this.log.id,
@@ -129,59 +122,48 @@ export class CompleteComponent implements OnInit, OnChanges {
       });
 
       console.log('Form patched with log data:', this.vehicleForm.value);
-
     }
   }
 
-
   handleSubmit() {
     throw new Error('Method not implemented.');
+  }
+
+  get items(): FormArray {
+    return this.returnForm?.get('items') as FormArray;
+  }
+
+  patchCheckoutItems(): void {
+    if (this.returnForm && this.log && this.log.checkoutItems) {
+      const itemsArray = this.returnForm.get('items') as FormArray;
+
+      // Clear existing items in the FormArray
+      itemsArray.clear();
+
+      // Split the `checkoutItems` string from the backend
+      const checkoutItemsArray = this.log.checkoutItems
+        .split(',')
+        .map((item) => item.trim());
+
+      // Add each item to the FormArray
+      checkoutItemsArray.forEach((item) => {
+        itemsArray.push(
+          this.fb.group({
+            name: [item], // Item name from the backend
+            systemChecked: [true], // Pre-checked (disabled)
+          })
+        );
+      });
+
+      console.log('FormArray after patching:', itemsArray.value);
+    } else {
+      console.warn('No checkout items available or form is not initialized.');
     }
+  }
 
-
-
-    get items(): FormArray {
-      return this.returnForm?.get('items') as FormArray;
+  removeDamage(index: number): void {
+    if (this.log.damageInfoIn) {
+      this.log.damageInfoIn.splice(index, 1); // Remove the item at the specified index
     }
-
-
-
-
-
-    patchCheckoutItems(): void {
-      if (this.returnForm && this.log && this.log.checkoutItems) {
-        const itemsArray = this.returnForm.get('items') as FormArray;
-
-        // Clear existing items in the FormArray
-        itemsArray.clear();
-
-        // Split the `checkoutItems` string from the backend
-        const checkoutItemsArray = this.log.checkoutItems.split(',').map(item => item.trim());
-
-        // Add each item to the FormArray
-        checkoutItemsArray.forEach(item => {
-          itemsArray.push(
-            this.fb.group({
-              name: [item], // Item name from the backend
-              systemChecked: [true], // Pre-checked (disabled)
-            })
-          );
-        });
-
-        console.log('FormArray after patching:', itemsArray.value);
-      } else {
-        console.warn('No checkout items available or form is not initialized.');
-      }
-    }
-
-
-    removeDamage(index: number): void {
-      if (this.log.damageInfoIn) {
-        this.log.damageInfoIn.splice(index, 1); // Remove the item at the specified index
-      }
-    }
-
-
-
-
+  }
 }
