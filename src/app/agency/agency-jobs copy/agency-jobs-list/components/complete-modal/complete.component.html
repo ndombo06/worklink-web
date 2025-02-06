@@ -348,7 +348,12 @@
 
             <div class="col-6">
               <div class="table-responsive mt-2">
-                <div *ngIf="log.damageInfoIn && log.damageInfoIn.length > 0">
+                <div
+                  *ngIf="
+                    (log.damageInfoIn && log.damageInfoIn.length > 0) ||
+                    (log.extraCharges && log.extraCharges.length > 0)
+                  "
+                >
                   <table class="table table-bordered">
                     <thead class="bg-custom-danger text-white p-2">
                       <tr class="card-header">
@@ -364,6 +369,13 @@
                         <td>{{ damage.area }}</td>
                         <td>{{ damage.description }}</td>
                         <td>{{ damage.charge }}</td>
+                      </tr>
+                      <tr
+                        *ngFor="let charge of log.extraCharges; let i = index"
+                      >
+                        <td>-</td>
+                        <td>{{ charge.description }}</td>
+                        <td>{{ charge.charge }}</td>
                       </tr>
                     </tbody>
                   </table>

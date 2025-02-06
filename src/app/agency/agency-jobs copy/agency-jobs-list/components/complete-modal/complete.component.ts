@@ -37,6 +37,7 @@ export class CompleteComponent implements OnInit, OnChanges {
   constructor(private fb: FormBuilder, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
+    console.log('==== Booking ====', this.log);
     if (!this.returnForm) {
       console.log('Form is not initialized!');
     }
