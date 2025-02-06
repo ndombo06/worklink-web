@@ -154,3 +154,25 @@
   opacity: 0.5; /* Makes it appear greyed out */
   pointer-events: none; /* Ensures it's unclickable */
 }
+
+.inventory-items-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.inventory-item {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+
+  .inventory-item-check {
+    font-size: 0.8rem;
+  }
+
+  label {
+    padding-top: 1px;
+    margin-bottom: -3px;
+  }
+}

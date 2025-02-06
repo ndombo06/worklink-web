@@ -148,46 +148,37 @@
       <div class="card bg-light p-3 mb-3">
         <div class="row">
           <div class="col-md-3 text-end pe-3 border-end">
-            <h6 class="text-muted">Check out items</h6>
+            <h6 class="text-core-blue">Check in items</h6>
           </div>
-
-          <div class="col">
-            <div formArrayName="items">
-              <div
-                *ngFor="let item of items.controls; let i = index"
-                [formGroupName]="i"
-                class="mb-2"
-              >
-                <div class="row gap-4">
-                  <!-- Pre-checked box (disabled) -->
-                  <div class="col-auto">
-                    <input
-                      type="checkbox"
-                      class="form-check-input disabled-checkbox"
-                      formControlName="systemChecked"
-                      checked
-                      disabled
-                    />
-                  </div>
-
-                  <!-- User confirmation checkbox -->
-                  <div class="col-auto">
-                    <input
-                      type="checkbox"
-                      class="confirm"
-                      formControlName="userChecked"
-                    />
-                  </div>
-
-                  <!-- Item Name -->
-                  <div class="col">
-                    <label class="form-check-label">
-                      {{ item.get("name")?.value }}
-                    </label>
-                  </div>
-                </div>
-              </div>
+        </div>
+        <div class="inventory-items-grid row px-3" formArrayName="items">
+          <div
+            *ngFor="let item of items.controls; let i = index"
+            [formGroupName]="i"
+            class="inventory-item"
+          >
+            <!-- Pre-checked box (disabled) -->
+            <div class="inventory-item-check d-flex flex-column">
+              <span>Out</span>
+              <input
+                type="checkbox"
+                class="disabled-checkbox"
+                formControlName="systemChecked"
+                checked
+                disabled
+              />
             </div>
+
+            <!-- User confirmation checkbox -->
+            <div class="inventory-item-check d-flex flex-column">
+              <span>In</span>
+              <input type="checkbox" formControlName="userChecked" />
+            </div>
+
+            <!-- Item Name -->
+            <label class="ml-0 mr-0 mt-0">
+              {{ item.get("name")?.value }}
+            </label>
           </div>
         </div>
       </div>
