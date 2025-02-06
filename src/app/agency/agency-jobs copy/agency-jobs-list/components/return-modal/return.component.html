@@ -211,7 +211,6 @@
 
           <!-- Middle Section: Slider -->
           <div class="col slider-container text-center">
-            <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
               <input
                 type="range"
@@ -541,10 +540,19 @@
             <div class="row w-100 mt-2">
               <div class="col-12 d-flex justify-content-center">
                 <div class="form-group w-75">
-                  <label for="signatureOutName" class="text-center w-100">Vehicle Provider Name</label>
                   <div class="d-flex align-items-center">
-                    <span>{{log.signatureOutName}}</span>
-                    <span class="ms-2">{{ log.signatureOutDate | date }}</span> <!-- Today's date next to input -->
+                    <div class="row">
+                      <div class="col">
+                        <label>{{log.firstname}} {{log.surname}}</label>
+                      </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                      <div class="col">
+                        <label class="ms-2">{{ log.signatureOutDate | date }}</label> <!-- Today's date next to input -->
+
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -614,7 +622,7 @@
 
 
         <div class="card mt-2">
-          <div class="card-body text-center">
+          <div class="card-body d-flex justify-content-center">
             <div class="form-check">
               <input
               type="checkbox"
@@ -623,7 +631,7 @@
               name="acknowledgeTerms"
               formControlName="acknowledgeTerms"
               />
-              <label for="acknowledgeTerms" class="form-check-label">
+              <label for="acknowledgeTerms" class="form-check-label d-flex ">
                 I acknowledge and accept the condition the vehicle has been
                 returned in
               </label>

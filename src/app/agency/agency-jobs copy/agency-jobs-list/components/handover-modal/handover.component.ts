@@ -254,7 +254,6 @@ removeDamage(index: number): void {
     this.comments.splice(index, 1); // Remove from comments array
     this.damageInfoOut.removeAt(index); // Remove from FormArray
     this.cdr.detectChanges(); // Force UI update
-    this.toast.success('Damage entry removed successfully.');
   } else {
     this.toast.error('Unable to remove damage entry.');
   }
@@ -335,7 +334,6 @@ addComment(): void {
   this.newCommentText = '';
   this.newCommentPosition = null;
 
-  this.toast.success('Comment added successfully.');
 }
 
 
@@ -358,7 +356,6 @@ deleteComment(index: number): void {
   const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
   damageInfoOut.removeAt(index);
 
-  this.toast.success('Comment deleted successfully.');
 }
 
 
@@ -419,7 +416,6 @@ captureScreenshot(): Promise<void> {
               if (response && response.fileUrl) {
                 this.vehicleForm.get('damageImage')?.setValue(response.fileUrl); // Save the file URL to the form
                 console.log('Annotated Image URL saved:', response.fileUrl);
-                this.toast.success('Annotated image saved and uploaded successfully!');
                 resolve(); // Resolve the promise
               } else {
                 console.error('API response does not contain fileUrl:', response);
@@ -562,7 +558,6 @@ saveSignature(modal: any): void {
           this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
           console.log('Signature URL saved:', response.fileUrl);
-          this.toast.success('Signature saved and uploaded successfully!');
         } else {
           console.error('API response does not contain fileUrl:', response);
           this.toast.error('Failed to retrieve the signature URL.');
@@ -624,7 +619,6 @@ async handleSubmit(): Promise<void> {
     this.bookingService.handoverVehicle(payload).subscribe({
       next: (response) => {
         console.log('Form Submitted Successfully:', response);
-        this.toast.success('Vehicle handover details submitted successfully!');
         this.resetForm();
       },
       error: (error) => {
@@ -633,6 +627,7 @@ async handleSubmit(): Promise<void> {
       },
 
     });
+    this.closeModal();
     this.resetForm(); // Call reset function here
 
   } catch (error) {
@@ -656,7 +651,6 @@ resetForm(): void {
   // ✅ Force UI update
   this.cdr.detectChanges();
 
-  this.toast.success('Form and comments reset successfully!');
 }
 
 
