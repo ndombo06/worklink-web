@@ -592,18 +592,10 @@
               </p>
             </div>
 
-            <div class="row w-100 mt-2">
-              <div class="col-12 d-flex justify-content-center">
-                <div class="form-group w-75">
-                  <label for="signatureOutName" class="text-center w-100"
-                    >Vehicle Provider Name</label
-                  >
-                  <div class="d-flex align-items-center">
-                    <span>{{ log.signatureOutName }}</span>
-                    <span class="ms-2">{{ log.signatureOutDate | date }}</span>
-                    <!-- Today's date next to input -->
-                  </div>
-                </div>
+            <div class="row w-100 mt-2 px-3">
+              <div class="d-flex flex-column">
+                <span>{{ log.signatureOutName }}</span>
+                <span>{{ log.signatureOutDate | date }}</span>
               </div>
             </div>
           </div>
@@ -641,24 +633,15 @@
 
             <!-- Hirer Name & Date Section -->
             <div class="row w-100 mt-2">
-              <div class="col-12 d-flex justify-content-center">
-                <div class="form-group w-75">
-                  <label
-                    for="signatureInName"
-                    class="text-center w-100"
-                  ></label>
-                  <div class="d-flex align-items-center">
-                    <input
-                      id="signatureInName"
-                      formControlName="signatureInName"
-                      class="form-control"
-                      placeholder="Enter vehicle provider name"
-                      style="flex: 1"
-                    />
-                    <span class="ms-2">{{ today | date }}</span>
-                    <!-- Today's date next to input -->
-                  </div>
-                </div>
+              <div class="d-flex flex-column px-3 w-100">
+                <input
+                  id="signatureInName"
+                  formControlName="signatureInName"
+                  class="form-control mb-1"
+                  placeholder="Enter name of representative"
+                  style="flex: 1"
+                />
+                <span>{{ today | date }}</span>
               </div>
             </div>
           </div>
