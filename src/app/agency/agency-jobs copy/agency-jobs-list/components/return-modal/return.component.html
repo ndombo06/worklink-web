@@ -311,6 +311,17 @@
               class="form-control"
               placeholder="Enter mileage"
             />
+            <div
+              *ngIf="returnForm.get('mileageIn')?.invalid && hasSubmitted()"
+              class="text-danger mt-1"
+            >
+              <div *ngIf="returnForm.get('mileageIn')?.hasError('required')">
+                Mileage In is required
+              </div>
+              <div *ngIf="returnForm.get('mileageIn')?.hasError('min')">
+                Mileage In must be greater than mileage out
+              </div>
+            </div>
           </div>
         </div>
       </div>
