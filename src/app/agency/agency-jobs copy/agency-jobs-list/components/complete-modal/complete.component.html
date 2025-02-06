@@ -409,6 +409,13 @@
                     No signature available
                   </p>
                 </div>
+
+                <div class="row w-100 mt-2 px-3">
+                  <div class="d-flex flex-column">
+                    <span>{{ log.signatureOutName }}</span>
+                    <span>{{ log.signatureOutDate | date }}</span>
+                  </div>
+                </div>
               </div>
 
               <!-- Center Vertical Line -->
@@ -438,33 +445,16 @@
                     No signature available
                   </p>
                 </div>
+                <div class="row w-100 mt-2 px-3">
+                  <div class="d-flex flex-column">
+                    <span>{{ log.signatureInName }}</span>
+                    <span>{{ log.signatureInDate | date }}</span>
+                  </div>
+                </div>
               </div>
             </div>
             <div></div>
 
-            <div class="row">
-              <div class="col">
-                <div class="row">
-                  <div class="col">
-                    <h6>{{ log.signatureOutDate | date }}</h6>
-                  </div>
-                  <div class="col">
-                    <h6>{{ log.signatureOutName }}</h6>
-                  </div>
-                </div>
-              </div>
-              <div class="col-2 d-flex justify-content-center"></div>
-              <div class="col">
-                <div class="row">
-                  <div class="col">
-                    <h6>{{ log.signatureInDate | date }}</h6>
-                  </div>
-                  <div class="col">
-                    <h6>{{ log.signatureInName }}</h6>
-                  </div>
-                </div>
-              </div>
-            </div>
             <!-- Agreement Text -->
             <div class="row">
               <div class="col">
