@@ -8,7 +8,7 @@
   position: absolute;
   width: 24px;
   height: 24px;
-  background-color: #007bff;
+  background-color: #ff6900;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   cursor: pointer;
@@ -19,7 +19,6 @@
   color: white;
   font-size: 12px;
 }
-
 
 /* Centered Upload Button */
 .upload-btn {
@@ -64,24 +63,22 @@
   font-size: 14px;
 }
 
-
 /* Ensure consistent checkbox sizing */
 .form-check-input {
-  width: 18px;  /* Standard checkbox size */
+  width: 18px; /* Standard checkbox size */
   height: 18px; /* Standard checkbox size */
   cursor: pointer;
   border: 2px solid #333; /* Dark border for visibility */
   transition: all 0.2s ease-in-out;
 }
 
-.confirm{
-  width: 18px;  /* Standard checkbox size */
+.confirm {
+  width: 18px; /* Standard checkbox size */
   height: 18px; /* Standard checkbox size */
   cursor: pointer;
   border: 2px solid #333; /* Dark border for visibility */
   transition: all 0.2s ease-in-out;
 }
-
 
 /* Style for disabled checkboxes */
 .confirm:disabled {
@@ -152,7 +149,6 @@
 .form-group {
   margin-bottom: 15px;
 }
-
 
 .disabled-checkbox {
   opacity: 0.5; /* Makes it appear greyed out */
