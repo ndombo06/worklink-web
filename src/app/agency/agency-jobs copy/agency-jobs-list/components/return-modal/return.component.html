@@ -468,7 +468,7 @@
             </tbody>
           </table>
 
-          <label>Additional Charges / extraCharges</label>
+          <label>Additional / extra Charges</label>
           <table class="table table-bordered" formArrayName="extraCharges">
             <thead>
               <tr>
@@ -642,6 +642,16 @@
               <p *ngIf="!savedSignature" class="text-muted">Tap to sign</p>
             </div>
 
+            <!-- Validation error for signatureIn -->
+            <div
+              class="text-danger mt-1"
+              *ngIf="returnForm.get('signatureIn')?.invalid && hasSubmitted()"
+            >
+              <div *ngIf="returnForm.get('signatureIn')?.hasError('required')">
+                Signature In is required
+              </div>
+            </div>
+
             <!-- Hirer Name & Date Section -->
             <div class="row w-100 mt-2">
               <div class="d-flex flex-column px-3 w-100">
@@ -652,6 +662,21 @@
                   placeholder="Enter name of representative"
                   style="flex: 1"
                 />
+                <!-- Validation error for signatureInName -->
+                <div
+                  class="text-danger mt-1"
+                  *ngIf="
+                    returnForm.get('signatureInName')?.invalid && hasSubmitted()
+                  "
+                >
+                  <div
+                    *ngIf="
+                      returnForm.get('signatureInName')?.hasError('required')
+                    "
+                  >
+                    Representative name is required
+                  </div>
+                </div>
                 <span>{{ today | date }}</span>
               </div>
             </div>

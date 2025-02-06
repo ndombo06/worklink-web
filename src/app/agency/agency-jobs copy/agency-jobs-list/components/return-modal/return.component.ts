@@ -72,10 +72,10 @@ export class ReturnComponent implements OnInit, OnChanges {
       signatureIn: [null, Validators.required],
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
-      damageImageIn: ['', Validators.required],
+      damageImageIn: [''],
       items: this.fb.array([]), // FormArray for checkout items
       extraCharges: this.fb.array([]), // Stores manually added extraCharges
-      newCommentText: ['', Validators.required],
+      newCommentText: [''],
       acknowledgeTerms: [false, Validators.requiredTrue],
     });
 
@@ -263,10 +263,10 @@ export class ReturnComponent implements OnInit, OnChanges {
   addExtra(): void {
     this.extraCharges.push(
       this.fb.group({
-        area: ['', Validators.required], // Allow custom input for extra area
+        area: [''], // Allow custom input for extra area
         description: ['', Validators.required], // Custom description
         charge: [0, [Validators.required, Validators.min(0)]], // Charge input
-        type: ['EXTRA', Validators.required],
+        type: ['EXTRA'],
       })
     );
   }
@@ -711,23 +711,11 @@ export class ReturnComponent implements OnInit, OnChanges {
   async handleSubmit(): Promise<void> {
     this.hasSubmitted.set(true);
     if (this.returnForm.invalid) {
-      const invalidFields: string[] = [];
-      Object.keys(this.returnForm.controls).forEach((key) => {
-        const control = this.returnForm.get(key);
-        if (control && control.invalid) {
-          invalidFields.push(key);
-          console.log(`Validation errors for ${key}:`, control.errors);
-        }
-      });
-      console.log('Invalid fields:', invalidFields);
-
       this.toast.error('Please fill out all required fields.');
       return;
     }
 
     try {
-      console.log('Starting submission process...');
-
       const selectedItems = this.items.controls
         .filter((control) => control.get('userChecked')?.value)
         .map((control) => control.get('name')?.value)
@@ -786,7 +774,6 @@ export class ReturnComponent implements OnInit, OnChanges {
       });
       this.resetForm();
     } catch (error) {
-      console.error('❌ Error during submission:', error);
       this.toast.error(
         'An error occurred during the image upload or form submission.'
       );
