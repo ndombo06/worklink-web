@@ -1,0 +1,35 @@
+<table class="table table-striped mb-0 styled-table text-center">
+  <thead class="">
+    <tr class="text-center">
+      <th>Ref</th>
+      <th>Date Requested</th>
+      <th>Number of Bookings</th>
+      <th>Payout</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (payout of payouts; track payout.ref) {
+    <tr>
+      <td>{{ payout.ref }}</td>
+      <td>
+        {{ payout.date }}
+      </td>
+      <td>{{ payout.bookingsCount }}</td>
+      <td>{{ payout.payOut }}</td>
+      <td>
+        <span
+          class="m-1 text-primary-custom pointer"
+          (click)="viewPendingPayoutDetails(payout, content)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<ng-template #content let-modal>
+  <app-payout-invoice />
+</ng-template>
