@@ -87,15 +87,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
 
 
   submitInventories(){
-    this.transporService.saveInventoryUrl(this.inventoryPics,this.job.id,this.selectedItem,this.dateInstalled, this.nextCheckDate, null  ).subscribe(
-      event => {
-        if(event instanceof HttpResponse) {
-        };
-        this.toast.info("Sucessfully uploaded.");
-        this.modalService.dismissAll();
-        this.tabindexO.emit(this.tabindex);
-      }
-    );
+
   }
 
 

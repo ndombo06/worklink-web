@@ -72,7 +72,7 @@ export class AboutVehicleTabComponent implements OnChanges {
   }
 
   enableEdit() {
-    if (this.job.status === 'AWAITING' || this.job.status === 'REJECTED') {
+    if (this.job.status === 'AWAITING' || this.job.status === 'REJECTED' || this.userType =='admin') {
       // Enable all fields
       this.form.enable();
     } else if (['AVAILABLE', 'EDITED', 'DISABLED'].includes(this.job.status)) {

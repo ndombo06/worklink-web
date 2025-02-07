@@ -17,6 +17,7 @@ import { InventoryService } from 'src/app/shared/services/inventory.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-vehicle-inventory-tab',
@@ -44,20 +45,17 @@ export class VehicleInventoryTabComponent implements OnChanges {
   clients: any;
   searchCriteria: string = null;
   isModalOpen = false;
-  items = [
-    'High Visibility Vest',
-    'Fire Extinguisher',
-    'Spanners',
-    'Jumpers',
-    'Warning Triangle',
-    'Jack',
-  ];
+  items = [];
   selectedItem = '';
   dateInstalled;
+  description;
+  isAddon = false;
+  price;
   nextCheckDate;
   Actions;
   selectedFile: File = null;
   inventoryPics = [];
+  currency = environment.currency
 
   constructor(
     private toast: ToastrService,
@@ -84,6 +82,13 @@ export class VehicleInventoryTabComponent implements OnChanges {
     });
   }
 
+  get filteredInventory() {
+    return this.job.inventory.filter(item => !item.price);
+  }
+  get filteredAddons() {
+    return this.job.inventory.filter(item => item.price);
+  }
+
   onChange(event) {
     console.log(event.target.files);
 
@@ -106,14 +111,20 @@ export class VehicleInventoryTabComponent implements OnChanges {
   }
 
   submitInventories() {
+
+        let data = {
+          'vehicle': {'id':  this.job.id},
+          'vehicleId': this.job.id,
+          'name': this.selectedItem,
+          'dateInstalled': this.dateInstalled,
+          'nextCheckDate': this.nextCheckDate,
+          'price': this.price,
+          'description': this.description,
+        }
+
     this.transporService
       .saveInventoryUrl(
-        this.inventoryPics,
-        this.job.id,
-        this.selectedItem,
-        this.dateInstalled,
-        this.nextCheckDate,
-        null
+        data
       )
       .subscribe(
         (response: HttpResponse<any>) => { // Directly handle the response
@@ -126,9 +137,25 @@ export class VehicleInventoryTabComponent implements OnChanges {
         }
       );
   }
-  
 
-  openModalFunction(content: any) {
+
+  openModalFunction(content: any, isAddon) {
+    this.isAddon = isAddon;
+    this.items = isAddon ?
+    [
+      'Cooleer Box',
+      'Trailer',
+      'Canopy',
+      'Baby Seat'
+    ]:
+    [
+      'High Visibility Vest',
+      'Fire Extinguisher',
+      'Spanners',
+      'Jumpers',
+      'Warning Triangle',
+      'Jack',
+    ];
     this.modalService.open(content, { centered: true, size: 'sm' });
   }
 
@@ -168,7 +195,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
       );
     }
   }
-  
+
   updateInventory(inventory: any) {
     this.inventoryService.updateInventory(inventory);
   }

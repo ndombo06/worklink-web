@@ -1,10 +1,11 @@
-  <div class="d-flex my-1">
-    <span><h5>Inventory</h5></span>
-    <button  *ngIf=" userType =='agency' || 'admin'" class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory)">Add new</button>
-  </div>
+
 
 
 <section class="">
+  <div class="d-flex my-1">
+    <span><h5>Inventory</h5></span>
+    <button  *ngIf=" userType =='agency' " class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory, false)">Add new</button>
+  </div>
   <table class="table table-striped mb-0 styled-table text-left">
     <thead>
       <tr class="text-left">
@@ -15,7 +16,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let d of job.inventory;">
+      <tr *ngFor="let d of filteredInventory;" >
         <td>{{d.name}}</td>
         <td>{{d.dateInstalled | date: 'dd/MM/yy'}}</td>
         <td>{{d.nextCheckDate | date: 'dd/MM/yy'}}</td>
@@ -27,32 +28,43 @@
       </tr>
     </tbody>
   </table>
-  <section class="pagination-container" *ngIf="directorates">
-    <div class="container-fluid">
-      <div class="row m-0">
-        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-          Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 text-right">
-          <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
-            <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
-          </button>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
-          <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
-            Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <div class="d-flex mt-2">
-    <div class="ml-auto btn-group">
-      <button type="button" class="btn-secondary btn" (click)="goBack()">Back</button>
-      <button type="button" class="btn-primary btn ml-1" (click)="goNext()">Next</button>
-    </div>
+
+
+  <div class="d-flex my-1 mt-3">
+    <span><h5>Vehicle Addons</h5></span>
+    <button  *ngIf=" userType =='agency'" class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory, true)">Add new</button>
   </div>
+  <table class="table table-striped mb-0 styled-table text-left">
+    <thead>
+      <tr class="text-left">
+        <th>Item</th>
+        <th>Description</th>
+        <th>Price {{currency}}</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of filteredAddons;">
+        <td>{{d.name}}</td>
+        <td>{{d.description }}</td>
+        <td>{{d.price }}</td>
+        <td>
+          <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
+            <i class="fa fa-trash-alt" title="Delete"></i>
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </section>
+
+
+<div class="d-flex mt-2">
+  <div class="ml-auto btn-group">
+    <button type="button" class="btn-secondary btn" (click)="goBack()">Back</button>
+    <button type="button" class="btn-primary btn ml-1" (click)="goNext()">Next</button>
+  </div>
+</div>
 
 <ng-template #inventory let-modal>
   <div>
@@ -78,24 +90,30 @@
                                               </select>
                                           </div>
                                       </div>
-                                      <div class="">
+                                      <div class="" *ngIf="!isAddon">
                                           <div class="form-group">
                                               <label>Date Installed</label>
                                               <input type="date" name="dateInstalled" [(ngModel)]="dateInstalled" class="form-control" name="date" required />
                                           </div>
                                       </div>
-                                      <div  class="">
+                                      <div class="" *ngIf="isAddon">
+                                          <div class="form-group">
+                                              <label>Description</label>
+                                              <input type="text" name="description" [(ngModel)]="description" class="form-control" name="date" required />
+                                          </div>
+                                      </div>
+                                      <div class="" *ngIf="isAddon">
+                                          <div class="form-group">
+                                              <label>Price</label>
+                                              <input type="number" name="price" [(ngModel)]="price" class="form-control" name="date" required />
+                                          </div>
+                                      </div>
+                                      <div  class="" *ngIf="!isAddon">
                                           <div class="form-group">
                                               <label>Next Check Date</label>
                                               <input type="date" name="nextCheckDate" [(ngModel)]="nextCheckDate" class="form-control" name="date" required />
                                           </div>
                                       </div>
-                                      <!-- <div class="">
-                                          <div class="form-group">
-                                              <label for="">Upload Images</label><br>
-                                              <input     type="file" id="files" name="files[]" multiple="multiple" (change)="onChange($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg">
-                                          </div>
-                                      </div> -->
                                   </div>
                               </div>
                               <div align="right" class="mt-3">

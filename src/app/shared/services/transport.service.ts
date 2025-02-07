@@ -151,16 +151,8 @@ export class TransportService {
     return this.http.put(`${this.base_url}/book-transport/${transport}/${worker}/${agency}`, null);
   }
 
-  saveInventoryUrl(file: File[], vehicleId,inventoryName,dateInstalled,nextCheckDate, inventoryId ): Observable<any> {
-    const formData: FormData = new FormData();
-    //if(file!=null) formData.append('file', file, file.name);
-    if(inventoryId!=null)formData.append('inventoryId', inventoryId);
-    formData.append('inventoryName', inventoryName);
-    formData.append('vehicleId', vehicleId);
-    formData.append('dateInstalled', dateInstalled);
-    formData.append('nextCheckDate', nextCheckDate);
-
-    return this.http.post(`${this.base_url}/vehicle/addons/inventory`, formData);
+  saveInventoryUrl(data ): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle/addons/inventory`, data);
   }
 
 
