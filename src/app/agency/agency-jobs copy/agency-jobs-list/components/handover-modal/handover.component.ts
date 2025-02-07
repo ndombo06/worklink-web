@@ -590,20 +590,37 @@ export class HandOverComponent implements OnInit {
 
       // Submit the payload
       this.bookingService.handoverVehicle(payload).subscribe({
-        next: () => {
+        next: (response) => {
           this.toast.success(
             'Vehicle handover details submitted successfully!'
           );
           this.modalService.dismissAll();
+          this.resetForm();
         },
         error: () => {
           this.toast.error('An error occurred while submitting the form.');
         },
       });
+      this.resetForm(); // Call reset function here
     } catch (error) {
       this.toast.error(
         'An error occurred during the image upload or form submission.'
       );
     }
+  }
+
+  resetForm(): void {
+    this.vehicleForm.reset(); // Reset the main form
+    this.damageInfoOut.clear(); // Clear the dynamic FormArray
+    this.savedSignature = null; // Clear the saved signature
+    this.comments = []; // Clear the comments list
+    this.newCommentText = '';
+    this.newCommentPosition = null;
+
+    // ✅ Notify commentService to clear stored comments
+    this.commentService.updateComments([]);
+
+    // ✅ Force UI update
+    this.cdr.detectChanges();
   }
 }

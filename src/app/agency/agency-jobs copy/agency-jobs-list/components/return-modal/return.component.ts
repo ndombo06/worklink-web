@@ -721,10 +721,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         .map((control) => control.get('name')?.value)
         .join(', '); // Convert to comma-separated string
 
-      console.log('Selected Checkout Items:', selectedItems);
-
       const uploadedImageUrl = await this.captureScreenshot();
-      console.log('Captured and uploaded image URL:', uploadedImageUrl);
 
       this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
 
@@ -757,22 +754,16 @@ export class ReturnComponent implements OnInit, OnChanges {
         extraCharges: extraData,
       };
 
-      console.log(
-        '📌 Final Payload to Submit:',
-        JSON.stringify(payload, null, 2)
-      );
-
       this.bookingService.returnVehicle(payload).subscribe({
-        next: (response) => {
-          console.log('✅ Form Submitted Successfully:', response);
+        next: () => {
           this.toast.success('Vehicle return details submitted successfully!');
+          this.modalService.dismissAll();
+          this.resetForm();
         },
-        error: (error) => {
-          console.error('❌ Error Submitting Form:', error);
+        error: () => {
           this.toast.error('An error occurred while submitting the form.');
         },
       });
-      this.resetForm();
     } catch (error) {
       this.toast.error(
         'An error occurred during the image upload or form submission.'
@@ -793,7 +784,5 @@ export class ReturnComponent implements OnInit, OnChanges {
 
     // ✅ Force UI update
     this.cdr.detectChanges();
-
-    this.toast.success('Form and comments reset successfully!');
   }
 }
