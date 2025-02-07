@@ -196,6 +196,17 @@
               class="form-control"
               placeholder="Enter mileage"
             />
+            <div
+              *ngIf="vehicleForm.get('mileageOut')?.invalid && hasSubmitted()"
+              class="text-danger mt-1"
+            >
+              <div *ngIf="vehicleForm.get('mileageOut')?.hasError('required')">
+                Mileage out is required
+              </div>
+              <div *ngIf="vehicleForm.get('mileageOut')?.hasError('min')">
+                Mileage In must be 0 or greater
+              </div>
+            </div>
           </div>
           <div class="col d-flex align-items-center">
             <span class="text-muted ms-2">
@@ -372,7 +383,7 @@
           <div class="row w-100">
             <div class="col-12 d-flex justify-content-center">
               <div
-                class="border border-dark rounded p-3 d-flex align-items-center justify-content-center"
+                class="border border-dark rounded p-3 d-flex flex-column align-items-center justify-content-center"
                 style="
                   cursor: pointer;
                   width: 300px;
@@ -401,6 +412,20 @@
               <div class="w-100" style="max-width: 300px">
                 <!-- Ensures the input aligns with the signature box width -->
                 <div class="d-flex flex-column">
+                  <div
+                    class="text-danger mt-0"
+                    *ngIf="
+                      vehicleForm.get('signatureOut')?.invalid && hasSubmitted()
+                    "
+                  >
+                    <div
+                      *ngIf="
+                        vehicleForm.get('signatureOut')?.hasError('required')
+                      "
+                    >
+                      Signature Out is required
+                    </div>
+                  </div>
                   <span> {{ log.firstname }} {{ log.surname }}</span>
                   <span>{{ today | date }}</span>
                   <!-- Date appears next to input -->
