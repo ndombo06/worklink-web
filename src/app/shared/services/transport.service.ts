@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { StorageService } from './storage.service';
+import { UntypedFormGroup } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -156,17 +157,14 @@ export class TransportService {
   }
 
 
-  uploadVehicleImage(files: File[], vehicleId: string): Observable<any> {
-    const formData: FormData = new FormData();
-    console.log(files);
+  uploadImage(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
 
-    for (const file of files) {
-        formData.append("files", file);
-        console.log(file);
-    }
-    formData.append('vehicleId', vehicleId);
 
-    return this.http.post(`${this.base_url}/vehicle/addons/photo`, formData);
+  uploadVehicleImage(form): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle/addons/photo/${form.vehicleId}`,form);
 }
 
 
