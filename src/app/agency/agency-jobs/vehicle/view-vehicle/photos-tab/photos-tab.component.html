@@ -17,8 +17,8 @@
             <i class="bi bi-upload"></i>
           </h1>
           <input type="file" (change)="onFileChange($event)" />
-          <button (click)="compressAndUploadFile()">Upload and compress Image</button>
-          <img [src]="imgResult" *ngIf="imgResult" style="width: 50px;" />
+          <img [src]="imgResult" *ngIf="imgResult" style="width: 150px;" />
+          <button (click)="compressAndUploadFile()">Upload Image</button>
 
           <!-- <input type="file" id="files" name="files[]" multiple
                  (change)="onFileSelected($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg"> -->
