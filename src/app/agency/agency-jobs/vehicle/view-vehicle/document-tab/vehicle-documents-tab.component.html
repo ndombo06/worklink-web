@@ -29,7 +29,7 @@
                 <span class="text-danger pointer" (click)="deleteDocument(d.id)">
                   <i class="fa fa-trash-alt" title="Delete"></i>
                 </span>
-                
+
               </td>
           </tr>
       </tbody>
@@ -90,8 +90,8 @@
                                         <input type="date"class="form-control" formControlName="expiryDate" required />
                                       </div>
                                       <div class="form-group">
-                                        <label>Select Document</label><br>
-                                        <input type="file" formControlName="files" class="form-control" (change)="onChange($event)" class="file-input">
+                                        <label>Select Document (Select pdf or image)</label><br>
+                                        <input type="file" formControlName="files" accept="application/pdf,image/*" class="form-control" (change)="onChange($event)" class="file-input">
                                       </div>
                                     </div>
                                     <div class="col-6">
