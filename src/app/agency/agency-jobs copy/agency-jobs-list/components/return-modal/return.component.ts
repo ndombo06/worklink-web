@@ -64,6 +64,8 @@ export class ReturnComponent implements OnInit,OnChanges {
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
       damageImageIn: ['', Validators.required],
+      damageImageUploaded:['', Validators.required],
+      damagePhotos: this.fb.array([]), // ✅ Add damagePhotos to FormArray
       items: this.fb.array([]), // FormArray for checkout items
       extraCharges: this.fb.array([]),       // Stores manually added extraCharges
       newCommentText: ['', Validators.required],
@@ -123,6 +125,8 @@ export class ReturnComponent implements OnInit,OnChanges {
         signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
         signatureInName: this.log.signatureInName || this.returnForm.value.signatureInName,
         damageImageIn: this.log.damageImageIn || this.returnForm.value.damageImageIn,
+        damageImageUploaded: this.log.damageImageUploaded || this.returnForm.value.damageImageUploaded,
+
 
       });
 
@@ -237,7 +241,6 @@ export class ReturnComponent implements OnInit,OnChanges {
       if (response && response.fileUrl) {
         this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
         console.log('Uploaded URLs:', this.uploadUrls);
-        this.toast.success('Damage images uploaded successfully!');
       } else {
         console.error('Unexpected response:', response);
         this.toast.error('Failed to upload damage images.');
@@ -343,6 +346,7 @@ updateSliderValueIn(event: Event) {
       signatureIn: '',
       signatureInName: '',
       damageImageIn: '',
+      damageImageUploaded: '',
       damageInfoIn: [
         {
           area: '1',
@@ -367,6 +371,7 @@ updateSliderValueIn(event: Event) {
       signatureIn: initialData.signatureIn,
       signatureInName: initialData.signatureInName,
       damageImageIn: initialData.damageImageIn,
+      damageImageUploaded: initialData.damageImageUploaded,
 
     });
 
@@ -405,6 +410,7 @@ updateSliderValueIn(event: Event) {
         signatureIn: this.log.signatureIn,
         signatureInName: this.log.signatureInName,
         damageImageIn: this.log.damageImageIn,
+        damageImageUploaded: this.log.damageImageUploaded,
       });
 
       // Patch damageInfoIn
@@ -453,7 +459,6 @@ updateSliderValueIn(event: Event) {
   removeDamage(index: number): void {
     this.damageInfoIn.removeAt(index); // Remove from FormArray
     this.comments.splice(index, 1); // Optionally remove from comments array
-    this.toast.success('Comment removed successfully.');
   }
 
 
@@ -520,7 +525,6 @@ updateSliderValueIn(event: Event) {
     this.newCommentText = '';
     this.newCommentPosition = null;
 
-    this.toast.success('Comment added successfully.');
     console.log(this.damageInfoIn)
   }
 
@@ -540,7 +544,6 @@ updateSliderValueIn(event: Event) {
 
     this.damageInfoIn.removeAt(index);
 
-    this.toast.success('Comment deleted successfully.');
   }
 
   dataURLToBlob(dataURL: string): Promise<Blob> {
@@ -698,7 +701,6 @@ updateSliderValueIn(event: Event) {
             this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
             this.returnForm.get('signatureIn')?.setValue(response.fileUrl);
             console.log('Signature URL saved:', response.fileUrl);
-            this.toast.success('Signature saved and uploaded successfully!');
           } else {
             console.error('API response does not contain fileUrl:', response);
             this.toast.error('Failed to retrieve the signature URL.');
@@ -724,6 +726,23 @@ updateSliderValueIn(event: Event) {
     try {
         console.log("Starting submission process...");
 
+
+        await this.submitDamageImages();
+
+          // ✅ Ensure uploadUrls is an array
+          if (!Array.isArray(this.uploadUrls)) {
+            this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
+        }
+
+
+
+        console.log("🖼️ Upload URLs after conversion:", this.uploadUrls);
+
+        const damagePhotos = this.uploadUrls.map(url => ({ url }));
+
+        console.log("📸 Uploaded Damage Photos:", damagePhotos);
+
+
         const selectedItems = this.items.controls
             .filter((control) => control.get('userChecked')?.value)
             .map((control) => control.get('name')?.value)
@@ -734,7 +753,8 @@ updateSliderValueIn(event: Event) {
         const uploadedImageUrl = await this.captureScreenshot();
         console.log("Captured and uploaded image URL:", uploadedImageUrl);
 
-        this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
+
+        this.returnForm.patchValue({ damageImageIn: uploadedImageUrl});
 
        // ✅ Extract damage info and extraCharges separately
         const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
@@ -765,7 +785,9 @@ updateSliderValueIn(event: Event) {
             signatureInName,
             checkoutItems: selectedItems,
             damageInfoIn: damageInfoData,
-            extraCharges: extraData
+            extraCharges: extraData,
+            damagePhotos // ✅ Sending the damage photos as an array
+
           };
 
         console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
@@ -773,13 +795,13 @@ updateSliderValueIn(event: Event) {
         this.bookingService.returnVehicle(payload).subscribe({
             next: (response) => {
                 console.log('✅ Form Submitted Successfully:', response);
-                this.toast.success('Vehicle return details submitted successfully!');
             },
             error: (error) => {
                 console.error('❌ Error Submitting Form:', error);
                 this.toast.error('An error occurred while submitting the form.');
             },
         });
+        this.closeModal();
         this.resetForm();
 
     } catch (error) {
@@ -805,7 +827,6 @@ resetForm(): void {
   // ✅ Force UI update
   this.cdr.detectChanges();
 
-  this.toast.success('Form and comments reset successfully!');
 }
 
 }
