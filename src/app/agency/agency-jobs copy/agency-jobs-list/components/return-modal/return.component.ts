@@ -1,4 +1,16 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  signal,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,14 +25,15 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./return.component.css'],
   standalone: false,
 })
-export class ReturnComponent implements OnInit,OnChanges {
-
+export class ReturnComponent implements OnInit, OnChanges {
   @Input() log: any = {}; // Booking log details
   @Output() updated = new EventEmitter<boolean>();
-  @ViewChild('signatureCanvas') signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('signatureCanvas')
+  signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
   @Input() checkoutItems: string = ''; // Input from backend
 
+  hasSubmitted = signal(false);
   returnForm: FormGroup;
   checkoutForm!: FormGroup;
   comments: Comment[] = [];
@@ -37,16 +50,12 @@ export class ReturnComponent implements OnInit,OnChanges {
   today: Date = new Date(); // Add today property
   acknowledgeTerms: boolean = false;
 
-   // Editable name state
-   hirerName: string = '';
-   signatureInName: string = '';
+  // Editable name state
+  hirerName: string = '';
+  signatureInName: string = '';
 
-   damageImages: any[] = []; // Stores images
+  damageImages: any[] = []; // Stores images
   uploadUrls: string[] = []; // Stores uploaded image URLs
-
-
-
-
 
   constructor(
     private fb: FormBuilder,
@@ -54,21 +63,20 @@ export class ReturnComponent implements OnInit,OnChanges {
     private modalService: NgbModal,
     private bookingService: VehicleBookingService,
     private commentService: CommentService,
-    private cdr: ChangeDetectorRef,
+    private cdr: ChangeDetectorRef
   ) {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
       id: [null, Validators.required],
       mileageIn: [null, [Validators.required, Validators.min(0)]],
-      signatureIn: ['', Validators.required],
+      signatureIn: [null, Validators.required],
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
-      damageImageIn: ['', Validators.required],
+      damageImageIn: [''],
       items: this.fb.array([]), // FormArray for checkout items
-      extraCharges: this.fb.array([]),       // Stores manually added extraCharges
-      newCommentText: ['', Validators.required],
+      extraCharges: this.fb.array([]), // Stores manually added extraCharges
+      newCommentText: [''],
       acknowledgeTerms: [false, Validators.requiredTrue],
-
     });
 
     this.commentService.comments$.subscribe((comments) => {
@@ -78,32 +86,11 @@ export class ReturnComponent implements OnInit,OnChanges {
   }
 
   ngOnInit(): void {
-
-    if (!this.returnForm) {
-      console.error('returnForm is not initialized.');
-      return;
-    }
-
-
     this.patchCheckoutItems();
-
-
-
-
-    console.log('Form initialized:', this.returnForm.value);
-    console.log("Log Data:",this.log);
-
-      if (this.log.damageImage) {
-        console.log('Damage Image URL:', this.log.damageImage);
-      } else {
-        console.log('Using placeholder image.');
-      }
-
 
     if (this.log && this.log.status === 'WAITINGAUTH') {
       this.isSliderDisabled = true; // Disable the slider
     }
-
 
     this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
       (inventory) => ({
@@ -111,6 +98,15 @@ export class ReturnComponent implements OnInit,OnChanges {
         selected: this.isChecked(inventory.name), // Logic to determine checked status
       })
     );
+
+    // Change the validation for mileage in
+    this.returnForm
+      .get('mileageIn')
+      ?.setValidators([
+        Validators.required,
+        Validators.min(this.log.mileageOut),
+      ]);
+    this.returnForm.get('mileageIn')?.updateValueAndValidity();
   }
 
   ngOnChanges(): void {
@@ -121,9 +117,10 @@ export class ReturnComponent implements OnInit,OnChanges {
         fuelIn: this.log.fuelIn || this.returnForm.value.fuelIn,
         mileageIn: this.log.mileageIn || this.returnForm.value.mileageIn,
         signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
-        signatureInName: this.log.signatureInName || this.returnForm.value.signatureInName,
-        damageImageIn: this.log.damageImageIn || this.returnForm.value.damageImageIn,
-
+        signatureInName:
+          this.log.signatureInName || this.returnForm.value.signatureInName,
+        damageImageIn:
+          this.log.damageImageIn || this.returnForm.value.damageImageIn,
       });
 
       // Preserve comments or damage info
@@ -144,12 +141,12 @@ export class ReturnComponent implements OnInit,OnChanges {
     }
   }
 
-
   async onFileSelected(event: any): Promise<void> {
     const files = event.target.files;
     if (files) {
       for (let file of files) {
-        if (file.size > 1024 * 1024) { // If file > 1MB, compress it
+        if (file.size > 1024 * 1024) {
+          // If file > 1MB, compress it
           file = await this.compressImage(file, 1024, 1024, 0.7); // Resize to 1024x1024, 70% quality
         }
 
@@ -166,7 +163,12 @@ export class ReturnComponent implements OnInit,OnChanges {
   }
 
   // Compress image using canvas
-  compressImage(file: File, maxWidth: number, maxHeight: number, quality: number): Promise<File> {
+  compressImage(
+    file: File,
+    maxWidth: number,
+    maxHeight: number,
+    quality: number
+  ): Promise<File> {
     return new Promise((resolve) => {
       const img = new Image();
       const reader = new FileReader();
@@ -219,11 +221,6 @@ export class ReturnComponent implements OnInit,OnChanges {
 
   // Submit compressed images to backend
   async submitDamageImages(): Promise<void> {
-    if (this.damageImages.length === 0) {
-      this.toast.warning('Please upload at least one image.');
-      return;
-    }
-
     const formData = new FormData();
 
     // ✅ Use 'file' as the key for each image
@@ -232,12 +229,13 @@ export class ReturnComponent implements OnInit,OnChanges {
     });
 
     try {
-      const response = await this.bookingService.uploadDamagedImages(formData).toPromise();
+      const response = await this.bookingService
+        .uploadDamagedImages(formData)
+        .toPromise();
 
       if (response && response.fileUrl) {
         this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
         console.log('Uploaded URLs:', this.uploadUrls);
-        this.toast.success('Damage images uploaded successfully!');
       } else {
         console.error('Unexpected response:', response);
         this.toast.error('Failed to upload damage images.');
@@ -247,10 +245,6 @@ export class ReturnComponent implements OnInit,OnChanges {
       this.toast.error('Failed to upload damage images.');
     }
   }
-
-
-
-
 
   get items(): FormArray {
     return this.returnForm.get('items') as FormArray;
@@ -263,10 +257,10 @@ export class ReturnComponent implements OnInit,OnChanges {
   addExtra(): void {
     this.extraCharges.push(
       this.fb.group({
-        area: ['', Validators.required],  // Allow custom input for extra area
+        area: [''], // Allow custom input for extra area
         description: ['', Validators.required], // Custom description
         charge: [0, [Validators.required, Validators.min(0)]], // Charge input
-        type: ['EXTRA', Validators.required],
+        type: ['EXTRA'],
       })
     );
   }
@@ -276,14 +270,15 @@ export class ReturnComponent implements OnInit,OnChanges {
     this.extraCharges.removeAt(index);
   }
 
-
   patchCheckoutItems(): void {
     if (this.log && this.log.checkoutItems) {
       // Clear any existing items
       this.items.clear();
 
       // Split the checkoutItems string from the backend and map to FormArray
-      const checkoutItemsArray = this.log.checkoutItems.split(',').map((item: string) => item.trim());
+      const checkoutItemsArray = this.log.checkoutItems
+        .split(',')
+        .map((item: string) => item.trim());
       checkoutItemsArray.forEach((item: string) => {
         this.items.push(
           this.fb.group({
@@ -298,8 +293,6 @@ export class ReturnComponent implements OnInit,OnChanges {
     }
   }
 
-
-
   // savesignatureInName(): void {
   //   const signatureInName = this.returnForm.get('signatureInName')?.value;
 
@@ -310,30 +303,23 @@ export class ReturnComponent implements OnInit,OnChanges {
   //   this.toast.success('Hirer name saved successfully!');
   // }
 
-
   isChecked(itemName: string): boolean {
     const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
     return preCheckedItems.includes(itemName);
   }
 
-
-// Slider
-updateSliderValueIn(event: Event) {
-  const value = parseInt((event.target as HTMLInputElement).value,10);
-  this.returnForm.get('fuelIn')?.setValue(value);
-  console.log('Fuel Level Out Updated:', value);
-
-}
-
-
+  // Slider
+  updateSliderValueIn(event: Event) {
+    const value = parseInt((event.target as HTMLInputElement).value, 10);
+    this.returnForm.get('fuelIn')?.setValue(value);
+    console.log('Fuel Level Out Updated:', value);
+  }
 
   //Vehicle Image
 
   get damageInfoIn(): FormArray {
     return this.returnForm.get('damageInfoIn') as FormArray;
   }
-
-
 
   private setInitialFormData(): void {
     const initialData = {
@@ -343,6 +329,7 @@ updateSliderValueIn(event: Event) {
       signatureIn: '',
       signatureInName: '',
       damageImageIn: '',
+      damageImageUploaded: '',
       damageInfoIn: [
         {
           area: '1',
@@ -355,7 +342,7 @@ updateSliderValueIn(event: Event) {
           area: '1',
           charge: 50, // Add a charge for the damage
           description: 'It is so big',
-          type: 'EXTRA'
+          type: 'EXTRA',
         },
       ],
     };
@@ -367,7 +354,6 @@ updateSliderValueIn(event: Event) {
       signatureIn: initialData.signatureIn,
       signatureInName: initialData.signatureInName,
       damageImageIn: initialData.damageImageIn,
-
     });
 
     initialData.damageInfoIn.forEach((damage) =>
@@ -387,13 +373,10 @@ updateSliderValueIn(event: Event) {
           charge: [extra.charge, [Validators.required, Validators.min(0)]],
           description: [extra.description, Validators.required],
           type: [extra.type, Validators.required],
-
         })
       )
     );
   }
-
-
 
   patchLogData(): void {
     if (this.log) {
@@ -405,6 +388,7 @@ updateSliderValueIn(event: Event) {
         signatureIn: this.log.signatureIn,
         signatureInName: this.log.signatureInName,
         damageImageIn: this.log.damageImageIn,
+        damageImageUploaded: this.log.damageImageUploaded,
       });
 
       // Patch damageInfoIn
@@ -423,7 +407,9 @@ updateSliderValueIn(event: Event) {
 
       // Patch items (check-out items)
       if (this.log.checkoutItems) {
-        const checkoutItemsArray = this.log.checkoutItems.split(',').map((item: string) => item.trim());
+        const checkoutItemsArray = this.log.checkoutItems
+          .split(',')
+          .map((item: string) => item.trim());
         this.items.clear();
         checkoutItemsArray.forEach((item: string) => {
           this.items.push(
@@ -453,10 +439,7 @@ updateSliderValueIn(event: Event) {
   removeDamage(index: number): void {
     this.damageInfoIn.removeAt(index); // Remove from FormArray
     this.comments.splice(index, 1); // Optionally remove from comments array
-    this.toast.success('Comment removed successfully.');
   }
-
-
 
   // Map comments to form data
   updateDamageInfoIn(): void {
@@ -466,13 +449,15 @@ updateSliderValueIn(event: Event) {
       this.damageInfoIn.push(
         this.fb.group({
           area: [comment.id, Validators.required], // Comment ID as area
-          charge: [comment.charge || 0, [Validators.required, Validators.min(0)]], // Comment charge
+          charge: [
+            comment.charge || 0,
+            [Validators.required, Validators.min(0)],
+          ], // Comment charge
           description: [comment.text, Validators.required], // Comment text as description
         })
       );
     });
   }
-
 
   handleImageClick(event: MouseEvent) {
     if (event.target instanceof HTMLImageElement) {
@@ -487,7 +472,6 @@ updateSliderValueIn(event: Event) {
       console.error('Click event target is not an image.');
     }
   }
-
 
   addComment(): void {
     if (!this.newCommentPosition || !this.newCommentText.trim()) {
@@ -506,14 +490,13 @@ updateSliderValueIn(event: Event) {
 
     this.comments.push(newComment);
 
-
-  this.damageInfoIn.push(
-    this.fb.group({
-      area: [newComment.id, Validators.required],
-      description: [newComment.text, Validators.required],
-      charge: [0, [Validators.required, Validators.min(0)]],
-    })
-  );
+    this.damageInfoIn.push(
+      this.fb.group({
+        area: [newComment.id, Validators.required],
+        description: [newComment.text, Validators.required],
+        charge: [0, [Validators.required, Validators.min(0)]],
+      })
+    );
 
     console.log('Updated damageInfoIn:', this.damageInfoIn.value);
 
@@ -521,9 +504,8 @@ updateSliderValueIn(event: Event) {
     this.newCommentPosition = null;
 
     this.toast.success('Comment added successfully.');
-    console.log(this.damageInfoIn)
+    console.log(this.damageInfoIn);
   }
-
 
   cancelNewComment() {
     this.newCommentPosition = null;
@@ -539,8 +521,6 @@ updateSliderValueIn(event: Event) {
     this.comments.splice(index, 1);
 
     this.damageInfoIn.removeAt(index);
-
-    this.toast.success('Comment deleted successfully.');
   }
 
   dataURLToBlob(dataURL: string): Promise<Blob> {
@@ -563,33 +543,35 @@ updateSliderValueIn(event: Event) {
         windowWidth: document.documentElement.scrollWidth,
         windowHeight: document.documentElement.scrollHeight,
       });
-      const base64Image = canvas.toDataURL("image/jpeg");
+      const base64Image = canvas.toDataURL('image/jpeg');
       const blob = await this.dataURLToBlob(base64Image);
-      const file = new File([blob], "annotated-image.jpg", { type: "image/jpeg" });
+      const file = new File([blob], 'annotated-image.jpg', {
+        type: 'image/jpeg',
+      });
 
       const formData = new FormData();
-      formData.append("file", file);
-      const response = await this.bookingService.uploadImage(formData).toPromise();
+      formData.append('file', file);
+      const response = await this.bookingService
+        .uploadImage(formData)
+        .toPromise();
 
       if (response && response.fileUrl) {
         return response.fileUrl;
       } else {
-        console.error("Image upload failed.");
+        console.error('Image upload failed.');
         return null;
       }
     } catch (error) {
-      console.error("Error capturing screenshot:", error);
+      console.error('Error capturing screenshot:', error);
       return null;
     }
   }
 
-
-
-
-
-
   openSignatureModal(modal: any): void {
-    const modalRef = this.modalService.open(modal, { size: 'lg', centered: true });
+    const modalRef = this.modalService.open(modal, {
+      size: 'lg',
+      centered: true,
+    });
 
     modalRef.result.then(
       (result) => {
@@ -613,9 +595,6 @@ updateSliderValueIn(event: Event) {
       }
     }, 100);
   }
-
-
-
 
   closeModal(): void {
     this.modalService.dismissAll();
@@ -644,20 +623,24 @@ updateSliderValueIn(event: Event) {
     canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
   }
 
-
-
   startDrawing(event: MouseEvent): void {
     if (!this.canvasContext) return;
     this.drawing = true;
     const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
     this.canvasContext.beginPath();
-    this.canvasContext.moveTo(event.clientX - rect.left, event.clientY - rect.top);
+    this.canvasContext.moveTo(
+      event.clientX - rect.left,
+      event.clientY - rect.top
+    );
   }
 
   draw(event: MouseEvent): void {
     if (!this.drawing || !this.canvasContext) return;
     const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.lineTo(event.clientX - rect.left, event.clientY - rect.top);
+    this.canvasContext.lineTo(
+      event.clientX - rect.left,
+      event.clientY - rect.top
+    );
     this.canvasContext.strokeStyle = 'black';
     this.canvasContext.lineWidth = 2;
     this.canvasContext.stroke();
@@ -669,7 +652,12 @@ updateSliderValueIn(event: Event) {
 
   clearSignature(): void {
     if (!this.canvasContext) return;
-    this.canvasContext.clearRect(0, 0, this.signatureCanvasRef.nativeElement.width, this.signatureCanvasRef.nativeElement.height);
+    this.canvasContext.clearRect(
+      0,
+      0,
+      this.signatureCanvasRef.nativeElement.width,
+      this.signatureCanvasRef.nativeElement.height
+    );
   }
 
   saveSignature(modal: any): void {
@@ -698,7 +686,6 @@ updateSliderValueIn(event: Event) {
             this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
             this.returnForm.get('signatureIn')?.setValue(response.fileUrl);
             console.log('Signature URL saved:', response.fileUrl);
-            this.toast.success('Signature saved and uploaded successfully!');
           } else {
             console.error('API response does not contain fileUrl:', response);
             this.toast.error('Failed to retrieve the signature URL.');
@@ -713,99 +700,95 @@ updateSliderValueIn(event: Event) {
     }, 'image/jpeg');
   }
 
-
   async handleSubmit(): Promise<void> {
-
-    if (!this.returnForm.get('signatureIn')?.value) {
-      alert("Signature is required!"); // You can replace this with a Bootstrap alert or other UI feedback
+    this.hasSubmitted.set(true);
+    if (this.returnForm.invalid) {
+      this.toast.error('Please fill out all required fields.');
       return;
     }
 
     try {
-        console.log("Starting submission process...");
+      await this.submitDamageImages();
 
-        const selectedItems = this.items.controls
-            .filter((control) => control.get('userChecked')?.value)
-            .map((control) => control.get('name')?.value)
-            .join(', '); // Convert to comma-separated string
+      // ✅ Ensure uploadUrls is an array
+      if (!Array.isArray(this.uploadUrls)) {
+        this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
+      }
 
-        console.log("Selected Checkout Items:", selectedItems);
+      console.log('🖼️ Upload URLs after conversion:', this.uploadUrls);
 
-        const uploadedImageUrl = await this.captureScreenshot();
-        console.log("Captured and uploaded image URL:", uploadedImageUrl);
+      const damagePhotos = this.uploadUrls.map((url) => ({ url }));
 
-        this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
+      console.log('📸 Uploaded Damage Photos:', damagePhotos);
 
-       // ✅ Extract damage info and extraCharges separately
-        const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
-          area: item.area,
-          description: item.description,
-          charge: item.charge || 0 // Ensure charge is always a number
+      const selectedItems = this.items.controls
+        .filter((control) => control.get('userChecked')?.value)
+        .map((control) => control.get('name')?.value)
+        .join(', '); // Convert to comma-separated string
+
+      const uploadedImageUrl = await this.captureScreenshot();
+
+      this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
+
+      // ✅ Extract damage info and extraCharges separately
+      const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
+        area: item.area,
+        description: item.description,
+        charge: item.charge || 0, // Ensure charge is always a number
       }));
 
       const extraData = this.extraCharges.value.map((item: any) => ({
-          area: item.area,
-          description: item.description,
-          charge: item.charge || 0,
-          type: item.type,
-
+        area: item.area,
+        description: item.description,
+        charge: item.charge || 0,
+        type: item.type,
       }));
 
+      const { fuelIn, id, mileageIn, signatureIn, signatureInName } =
+        this.returnForm.value;
 
+      const payload = {
+        fuelIn,
+        id,
+        damageImageIn: uploadedImageUrl, // Ensure image is updated
+        mileageIn,
+        signatureIn,
+        signatureInName,
+        checkoutItems: selectedItems,
+        damageInfoIn: damageInfoData,
+        extraCharges: extraData,
+        damagePhotos, // ✅ Sending the damage photos as an array
+      };
 
-
-        const { fuelIn, id, mileageIn, signatureIn, signatureInName } = this.returnForm.value;
-
-        const payload = {
-            fuelIn,
-            id,
-            damageImageIn: uploadedImageUrl, // Ensure image is updated
-            mileageIn,
-            signatureIn,
-            signatureInName,
-            checkoutItems: selectedItems,
-            damageInfoIn: damageInfoData,
-            extraCharges: extraData
-          };
-
-        console.log('📌 Final Payload to Submit:', JSON.stringify(payload, null, 2));
-
-        this.bookingService.returnVehicle(payload).subscribe({
-            next: (response) => {
-                console.log('✅ Form Submitted Successfully:', response);
-                this.toast.success('Vehicle return details submitted successfully!');
-            },
-            error: (error) => {
-                console.error('❌ Error Submitting Form:', error);
-                this.toast.error('An error occurred while submitting the form.');
-            },
-        });
-        this.resetForm();
-
+      this.bookingService.returnVehicle(payload).subscribe({
+        next: () => {
+          this.toast.success('Vehicle return details submitted successfully!');
+          this.modalService.dismissAll();
+          this.resetForm();
+        },
+        error: () => {
+          this.toast.error('An error occurred while submitting the form.');
+        },
+      });
     } catch (error) {
-        console.error('❌ Error during submission:', error);
-        this.toast.error('An error occurred during the image upload or form submission.');
+      this.toast.error(
+        'An error occurred during the image upload or form submission.'
+      );
     }
-}
+  }
 
+  resetForm(): void {
+    this.returnForm.reset(); // Reset the main form
+    this.damageInfoIn.clear(); // Clear the dynamic FormArray
+    this.savedSignature = null; // Clear the saved signature
+    this.comments = []; // Clear the comments list
+    this.newCommentText = '';
+    this.newCommentPosition = null;
 
+    // ✅ Notify commentService to clear stored comments
+    this.commentService.updateComments([]);
 
-
-resetForm(): void {
-  this.returnForm.reset(); // Reset the main form
-  this.damageInfoIn.clear(); // Clear the dynamic FormArray
-  this.savedSignature = null; // Clear the saved signature
-  this.comments = []; // Clear the comments list
-  this.newCommentText = '';
-  this.newCommentPosition = null;
-
-  // ✅ Notify commentService to clear stored comments
-  this.commentService.updateComments([]);
-
-  // ✅ Force UI update
-  this.cdr.detectChanges();
-
-  this.toast.success('Form and comments reset successfully!');
-}
-
+    // ✅ Force UI update
+    this.cdr.detectChanges();
+  }
 }

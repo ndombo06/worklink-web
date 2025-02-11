@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { StorageService } from './storage.service';
+import { UntypedFormGroup } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -151,31 +152,20 @@ export class TransportService {
     return this.http.put(`${this.base_url}/book-transport/${transport}/${worker}/${agency}`, null);
   }
 
-  saveInventoryUrl(file: File[], vehicleId,inventoryName,dateInstalled,nextCheckDate, inventoryId ): Observable<any> {
-    const formData: FormData = new FormData();
-    //if(file!=null) formData.append('file', file, file.name);
-    if(inventoryId!=null)formData.append('inventoryId', inventoryId);
-    formData.append('inventoryName', inventoryName);
-    formData.append('vehicleId', vehicleId);
-    formData.append('dateInstalled', dateInstalled);
-    formData.append('nextCheckDate', nextCheckDate);
-
-    return this.http.post(`${this.base_url}/vehicle/addons/inventory`, formData);
+  saveInventoryUrl(data ): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle/addons/inventory`, data);
   }
 
 
-  uploadVehicleImage(file: File[], vehicleId): Observable<any> {
-    const formData: FormData = new FormData();
-    console.log(file);
-
-    for (const f of file) {
-        formData.append("file", f);
-        console.log(f);
-    }
-    formData.append('vehicleId', vehicleId);
-
-    return this.http.post(`${this.base_url}/vehicle/addons/photo`, formData);
+  uploadImage(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
   }
+
+
+  uploadVehicleImage(form): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle/addons/photo/${form.vehicleId}`,form);
+}
 
 
   saveDocument(file: File, form ): Observable<any> {

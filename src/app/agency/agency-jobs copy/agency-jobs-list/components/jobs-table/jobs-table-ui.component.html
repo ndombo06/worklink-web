@@ -9,7 +9,7 @@
           <th>Model</th>
           <th>Reg Number</th>
           <th> Days Hired</th>
-          <th>Amount </th>
+          <th>Amount ({{currency}}) </th>
           <th> Condition Form Out</th>
       </tr>
   </thead>
@@ -20,7 +20,7 @@
         <td>{{ log.vehicle.name + ' ' + log.vehicle.model }}</td>
         <td>{{ log.vehicle.regno }}</td>
         <td>{{log.daysHired}}</td>
-        <td>{{log.vehicle.depositAmt}}</td>
+        <td>{{(log.invoices[0].totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
         <td>
               <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'BOOKED'" (click)="viewDetails(log, vehicleHandOver)">
                   <i class="fa fa-eye" title="view"></i>

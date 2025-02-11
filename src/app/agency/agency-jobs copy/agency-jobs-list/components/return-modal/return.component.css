@@ -8,7 +8,7 @@
   position: absolute;
   width: 24px;
   height: 24px;
-  background-color: #007bff;
+  background-color: #ff6900;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   cursor: pointer;
@@ -19,7 +19,6 @@
   color: white;
   font-size: 12px;
 }
-
 
 /* Centered Upload Button */
 .upload-btn {
@@ -64,24 +63,22 @@
   font-size: 14px;
 }
 
-
 /* Ensure consistent checkbox sizing */
 .form-check-input {
-  width: 18px;  /* Standard checkbox size */
+  width: 18px; /* Standard checkbox size */
   height: 18px; /* Standard checkbox size */
   cursor: pointer;
   border: 2px solid #333; /* Dark border for visibility */
   transition: all 0.2s ease-in-out;
 }
 
-.confirm{
-  width: 18px;  /* Standard checkbox size */
+.confirm {
+  width: 18px; /* Standard checkbox size */
   height: 18px; /* Standard checkbox size */
   cursor: pointer;
   border: 2px solid #333; /* Dark border for visibility */
   transition: all 0.2s ease-in-out;
 }
-
 
 /* Style for disabled checkboxes */
 .confirm:disabled {
@@ -153,8 +150,29 @@
   margin-bottom: 15px;
 }
 
-
 .disabled-checkbox {
   opacity: 0.5; /* Makes it appear greyed out */
   pointer-events: none; /* Ensures it's unclickable */
+}
+
+.inventory-items-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.inventory-item {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+
+  .inventory-item-check {
+    font-size: 0.8rem;
+  }
+
+  label {
+    padding-top: 1px;
+    margin-bottom: -3px;
+  }
 }

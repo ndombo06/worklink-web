@@ -19,3 +19,25 @@
   color: white;
   font-size: 12px;
 }
+
+.inventory-items-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.inventory-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  label {
+    padding-top: 1px;
+  }
+}
+
+/* TODO: Remove this */
+.test-style-1 {
+  color: red;
+}

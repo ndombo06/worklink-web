@@ -58,7 +58,6 @@ export class VehicleComponent implements OnInit {
   isCarRental = environment.isCarRental;
   maxvehicleAddons = 6; // Limit the number of add-ons
 
-
   carMakes = [
     'Toyota',
     'Honda',
@@ -91,7 +90,6 @@ export class VehicleComponent implements OnInit {
 
     this.addAddOn(); // Add initial input field
 
-
     this.editForm = this.fb.group({
       id: 0,
     });
@@ -101,9 +99,6 @@ export class VehicleComponent implements OnInit {
     );
   }
 
-
-
-
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
   }
@@ -112,29 +107,25 @@ export class VehicleComponent implements OnInit {
     return this.addForm.get('vehicleAddons') as FormArray;
   }
 
-   // Method to create a new add-on form group
-   createAddOn(): FormGroup {
+  // Method to create a new add-on form group
+  createAddOn(): FormGroup {
     return this.fb.group({
       name: ['', Validators.required], // Add-on name
       price: ['', [Validators.required, Validators.min(0)]], // Add-on price
     });
   }
 
-   // Add a new add-on item
-   addAddOn(): void {
+  // Add a new add-on item
+  addAddOn(): void {
     if (this.vehicleAddons.length < this.maxvehicleAddons) {
       this.vehicleAddons.push(this.createAddOn());
     }
   }
 
-
- // Remove an add-on item by index
- removeAddOn(index: number): void {
-  this.vehicleAddons.removeAt(index);
-}
-
-
-
+  // Remove an add-on item by index
+  removeAddOn(index: number): void {
+    this.vehicleAddons.removeAt(index);
+  }
 
   onDoorSelected(door: string) {
     console.log('Selected Door:', door);
@@ -161,8 +152,7 @@ export class VehicleComponent implements OnInit {
       regno: [''],
       version: [''],
       color: [''],
-      vehicleAddons: this.fb.array([])
-
+      vehicleAddons: this.fb.array([]),
     });
 
     this.openModal(modal);
@@ -258,8 +248,6 @@ export class VehicleComponent implements OnInit {
       ],
     };
 
-
-
     // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
     const maxDailyMileageControl = this.addForm.get('maxDailyMileage');
     if (maxDailyMileageControl) {
@@ -277,9 +265,6 @@ export class VehicleComponent implements OnInit {
     this.openModal(modal);
   }
 
-
-
-
   track(item: any, index: number) {
     return index;
   }
@@ -289,6 +274,9 @@ export class VehicleComponent implements OnInit {
   }
 
   handlePageChange(event) {
+    if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
+      return (this.page = 0);
+
     if (event == 'next') {
       this.page += 1;
     } else if (event == 'prev' && this.page != 1) {

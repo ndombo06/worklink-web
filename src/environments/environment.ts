@@ -16,44 +16,36 @@ export const environment = {
   // API_url: 'https://api.myworklink.uk', // dev server
   // baseUrl:'https://online.myworklink.uk', // dev server
 
-
-
   // primarycustom : "#04459C",
   // appName : "Worklink",
   // dangercustom : "#FF008C",
   // primarymaincustom : "#032755",
   // primaryaccentcustom : "#04469c2e",
   isCarRental: true,
-  currency: "$",
+  currency: '$',
 
+  appName: 'KarLink',
+  primarycustom: '#082255',
+  dangercustom: '#e76c1b',
+  dangerAccentCustom: '#ff6d612e',
+  primarymaincustom: '#131f3a',
+  primaryaccentcustom: '#04469c2e',
 
-  appName : "KarLink",
-  primarycustom: "#082255",
-  dangercustom: "#e76c1b",
-  dangerAccentCustom: "#ff6d612e",
-  primarymaincustom: "#131f3a",
-  primaryaccentcustom: "#04469c2e",
+  firebaseConfig: {
+    apiKey: 'AIzaSyCIVLmP9vbK__6R7qOq3rQ7Rj6Inw3mzZA',
 
+    authDomain: 'angularbyprocademy-dbe68.firebaseapp.com',
 
-  firebaseConfig : {
+    databaseURL: 'https://angularbyprocademy-dbe68-default-rtdb.firebaseio.com',
 
-    apiKey: "AIzaSyCIVLmP9vbK__6R7qOq3rQ7Rj6Inw3mzZA",
+    projectId: 'angularbyprocademy-dbe68',
 
-    authDomain: "angularbyprocademy-dbe68.firebaseapp.com",
+    storageBucket: 'angularbyprocademy-dbe68.appspot.com',
 
-    databaseURL: "https://angularbyprocademy-dbe68-default-rtdb.firebaseio.com",
+    messagingSenderId: '32199822480',
 
-    projectId: "angularbyprocademy-dbe68",
-
-    storageBucket: "angularbyprocademy-dbe68.appspot.com",
-
-    messagingSenderId: "32199822480",
-
-    appId: "1:32199822480:web:ce41399dbd6057d1535c15"
-
-  }
-
-
+    appId: '1:32199822480:web:ce41399dbd6057d1535c15',
+  },
 };
 
 /*

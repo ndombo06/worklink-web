@@ -3,6 +3,7 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-bookings-table',
@@ -40,6 +41,7 @@ export class JobsTableComponent implements OnChanges {
 bookingId: any;
 vehicles: any[] = []; // Vehicles displayed in the table
   allVehicles: any[] = []; // All vehicles fetched
+currency = environment.currency;
 
 
 

@@ -1,0 +1,69 @@
+<main class="mt-5">
+  <!-- Header Part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-3 text-left">
+        <h3>My Transactions</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-2">
+    <!-- Status Tabs with Counts -->
+    <div class="container-fluid">
+      <div class="">
+        <div class="row text-center mx-0 my-1">
+          <div
+            class="col-6 pointer col-sm-4 col-md-3"
+            (click)="selectTab('DUE')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab() == 'DUE',
+              'bg-custom-unselected': selectedTab() != 'DUE'
+            }"
+            style="border-top-left-radius: 5px"
+          >
+            Due payments
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'NEW'}" >{{shiftsSummary?.newShift!=0?shiftsSummary?.newShift:null}}</span> -->
+          </div>
+          <div
+            class="col-6 col-sm-4 col-md-4 pointer text"
+            (click)="selectTab('PENDING')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab() == 'PENDING',
+              'bg-custom-unselected': selectedTab() != 'PENDING'
+            }"
+          >
+            Pending payout Requests
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'WAITING_APPROVAL'}" >{{shiftsSummary?.awaiting!=0?shiftsSummary?.awaiting:null}}</span> -->
+          </div>
+          <div
+            class="col-6 col-sm-4 col-md-3 pointer"
+            (click)="selectTab('PAID')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab() == 'PAID',
+              'bg-custom-unselected': selectedTab() != 'PAID'
+            }"
+            style="border-top-right-radius: 5px"
+          >
+            Paid
+            <!-- <br><span  class="badge  btn-dark"  [ngClass]="{'badge-light': selectedTab == 'APPROVED'}" >{{shiftsSummary?.closed!=0?shiftsSummary?.closed:null}}</span> -->
+          </div>
+        </div>
+      </div>
+      <div>
+        @if(selectedTab() === 'DUE') {
+        <app-due-payments-table />
+        } @else if(selectedTab() === 'PENDING') {
+        <app-pending-payouts-table />
+        } @else if(selectedTab() === 'PAID') {
+        <app-paid-payouts-table />
+        }
+      </div>
+    </div>
+
+    <!-- Jobs Table -->
+
+    <!-- Processing Placeholder -->
+  </section>
+</main>

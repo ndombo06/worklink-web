@@ -1,9 +1,0 @@
-.zoom-box {
-  background-color: #CF4B32;
-  margin: 32px auto;
-  transition: transform 0.2s; /* Animation duration */
-}
-
-.zoom-box:hover {
-  transform: scale(1.2) !important; /* 150% zoom */
-}

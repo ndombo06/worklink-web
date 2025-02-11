@@ -167,7 +167,6 @@
           <app-rates-tab
             *ngIf="selectedTab == 'rates'"
             [form]="vehicleForm"
-            [job]="vehicle"
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"
             [showExcessMileageRate]="showExcessMileageRate"
