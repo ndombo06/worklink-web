@@ -31,7 +31,7 @@
 
 
   <div class="d-flex my-1 mt-3">
-    <span><h5>Vehicle Addons</h5></span>
+    <span><h5>Vehicle Add-ons</h5></span>
     <button  *ngIf=" userType =='agency'" class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory, true)">Add new</button>
   </div>
   <table class="table table-striped mb-0 styled-table text-left">
@@ -69,7 +69,7 @@
 <ng-template #inventory let-modal>
   <div>
       <div class="modal-header bg-main text-white">
-          <h5 class="modal-title text-center w-100">Add Inventory Item</h5>
+          <h5 class="modal-title text-center w-100">{{isAddon? "Add Extras":"Add Inventory Item"}}</h5>
           <span class="close bg-transparent text-white shadow-none" role="button" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
             <span aria-hidden="true">&times;</span>
           </span>

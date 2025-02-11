@@ -143,9 +143,12 @@ export class VehicleInventoryTabComponent implements OnChanges {
     this.isAddon = isAddon;
     this.items = isAddon ?
     [
-      'Cooleer Box',
+      'Cooler box',
       'Trailer',
       'Canopy',
+      'Camping chairs',
+      'Chauffeur',
+      'Jerry can',
       'Baby Seat'
     ]:
     [
