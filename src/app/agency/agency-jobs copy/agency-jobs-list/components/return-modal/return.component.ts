@@ -221,11 +221,6 @@ export class ReturnComponent implements OnInit, OnChanges {
 
   // Submit compressed images to backend
   async submitDamageImages(): Promise<void> {
-    if (this.damageImages.length === 0) {
-      this.toast.warning('Please upload at least one image.');
-      return;
-    }
-
     const formData = new FormData();
 
     // ✅ Use 'file' as the key for each image
