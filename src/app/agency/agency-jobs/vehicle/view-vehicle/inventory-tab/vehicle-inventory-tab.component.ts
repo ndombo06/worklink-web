@@ -140,6 +140,12 @@ export class VehicleInventoryTabComponent implements OnChanges {
 
 
   openModalFunction(content: any, isAddon) {
+    this.price = null;
+    this.description = null;
+    this.dateInstalled = null;
+    this.nextCheckDate = null;
+    this.selectedItem = null;
+
     this.isAddon = isAddon;
     this.items = isAddon ?
     [
