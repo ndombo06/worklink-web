@@ -1,4 +1,12 @@
-import { Component, Input, OnChanges, Output, EventEmitter, SimpleChanges, TemplateRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  Output,
+  EventEmitter,
+  SimpleChanges,
+  TemplateRef,
+} from '@angular/core';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -6,10 +14,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-    selector: 'app-bookings-table',
-    templateUrl: './jobs-table-ui.component.html',
-    styleUrls: ['./jobs-table.component.css'],
-    standalone: false
+  selector: 'app-bookings-table',
+  templateUrl: './jobs-table-ui.component.html',
+  styleUrls: ['./jobs-table.component.css'],
+  standalone: false,
 })
 export class JobsTableComponent implements OnChanges {
   @Input() agencyFilter: string = '';
@@ -33,27 +41,23 @@ export class JobsTableComponent implements OnChanges {
   showin = 0;
   first: boolean;
   last: boolean;
- // vehicles: [];
+  // vehicles: [];
   selectedVehicle: any;
   userType: any;
   bookingDetails: any;
   errorMessage: null;
-bookingId: any;
-vehicles: any[] = []; // Vehicles displayed in the table
+  bookingId: any;
+  vehicles: any[] = []; // Vehicles displayed in the table
   allVehicles: any[] = []; // All vehicles fetched
-currency = environment.currency;
-
-
+  currency = environment.currency;
 
   constructor(
     private authService: AuthService,
     private bookingService: VehicleBookingService,
     private modalService: NgbModal,
-    private storageService: StorageService,
-
+    private storageService: StorageService
   ) {
     this.userType = authService.getUserType();
-
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -68,7 +72,7 @@ currency = environment.currency;
     if (changes['log']) {
       console.log('Updated Bookings:', this.log);
     }
-   }
+  }
 
   //  getVehicleBookingStatus(){
   //   this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
@@ -87,54 +91,53 @@ currency = environment.currency;
   // }
 
   getVehicleBookingStatus() {
-    this.bookingService.getAgencyLogsByStatus(
-      this.selectedTab,
-      localStorage.getItem('agentId'),
-      0,
-      10,
-      null,
-      null,
-      null,
-      null
-    ).subscribe(data => {
-      this.allVehicles = data.content.map(vehicle => {
-        vehicle.daysHired = this.calculateDaysHired(vehicle.start, vehicle.end);
-        return vehicle;
-      });
+    this.bookingService
+      .getAgencyLogsByStatus(
+        this.selectedTab,
+        localStorage.getItem('agentId'),
+        0,
+        10,
+        null,
+        null,
+        null,
+        null
+      )
+      .subscribe((data) => {
+        this.allVehicles = data.content.map((vehicle) => {
+          vehicle.daysHired = this.calculateDaysHired(vehicle);
+          return vehicle;
+        });
 
-      this.filterVehicles();
-    });
+        this.filterVehicles();
+      });
   }
 
   // Filter vehicles based on searchTerm and selectedTab
   filterVehicles() {
-    this.vehicles = this.allVehicles.filter(vehicle =>
-      vehicle.status === this.selectedTab &&
-      (
-        !this.searchTerm || // If searchTerm is empty, don't filter by text
-        vehicle.id.toString().includes(this.searchTerm) ||
-        vehicle.vehicle.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        vehicle.vehicle.model.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        vehicle.vehicle.regno.toLowerCase().includes(this.searchTerm.toLowerCase())
-      )
+    this.vehicles = this.allVehicles.filter(
+      (vehicle) =>
+        vehicle.status === this.selectedTab &&
+        (!this.searchTerm || // If searchTerm is empty, don't filter by text
+          vehicle.id.toString().includes(this.searchTerm) ||
+          vehicle.vehicle.name
+            .toLowerCase()
+            .includes(this.searchTerm.toLowerCase()) ||
+          vehicle.vehicle.model
+            .toLowerCase()
+            .includes(this.searchTerm.toLowerCase()) ||
+          vehicle.vehicle.regno
+            .toLowerCase()
+            .includes(this.searchTerm.toLowerCase()))
     );
   }
 
-
   // Helper function to calculate days hired
-  calculateDaysHired(start: string, end: string): number {
-    const startDate = new Date(start);
-    const endDate = new Date(end);
-
-    // Calculate difference in time (milliseconds)
-    const differenceInTime = endDate.getTime() - startDate.getTime();
-
-    // Convert milliseconds to days
-    const differenceInDays = differenceInTime / (1000 * 3600 * 24);
-
-    return Math.ceil(differenceInDays); // Round up to include partial days as full days
+  calculateDaysHired(booking): number {
+    const items = booking.invoices[0].invoiceItemResult;
+    return items.filter(
+      (item) => item.description && item.description.includes('Car rental for')
+    ).length; // Round up to include partial days as full days
   }
-
 
   //   // Fetch records filtered by transportStatus
   //   fetchBookings(): void {
@@ -180,9 +183,12 @@ currency = environment.currency;
   viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
     // this.selectedJob = booking;
     this.selectedVehicle = vehicles;
-    this.modalService.open(modalContent, { ariaLabelledBy: 'modal-basic-title', backdrop: true, centered: true });
+    this.modalService.open(modalContent, {
+      ariaLabelledBy: 'modal-basic-title',
+      backdrop: true,
+      centered: true,
+    });
   }
-
 
   getBookingById(id: number): void {
     this.bookingService.getVehicleBookingById(id).subscribe(
@@ -203,11 +209,9 @@ currency = environment.currency;
     this.getVehicleBookingStatus();
   }
 
-
   // // Refresh table data
   // refresh(): void {
   //   this.fetchBookings();
   //   this.updated.emit(true);
   // }
-
 }
