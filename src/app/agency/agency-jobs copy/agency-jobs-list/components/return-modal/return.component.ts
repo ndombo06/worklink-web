@@ -241,7 +241,6 @@ export class ReturnComponent implements OnInit, OnChanges {
       if (response && response.fileUrl) {
         this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
         console.log('Uploaded URLs:', this.uploadUrls);
-        this.toast.success('Damage images uploaded successfully!');
       } else {
         console.error('Unexpected response:', response);
         this.toast.error('Failed to upload damage images.');
@@ -335,6 +334,7 @@ export class ReturnComponent implements OnInit, OnChanges {
       signatureIn: '',
       signatureInName: '',
       damageImageIn: '',
+      damageImageUploaded: '',
       damageInfoIn: [
         {
           area: '1',
@@ -393,6 +393,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         signatureIn: this.log.signatureIn,
         signatureInName: this.log.signatureInName,
         damageImageIn: this.log.damageImageIn,
+        damageImageUploaded: this.log.damageImageUploaded,
       });
 
       // Patch damageInfoIn
@@ -443,7 +444,6 @@ export class ReturnComponent implements OnInit, OnChanges {
   removeDamage(index: number): void {
     this.damageInfoIn.removeAt(index); // Remove from FormArray
     this.comments.splice(index, 1); // Optionally remove from comments array
-    this.toast.success('Comment removed successfully.');
   }
 
   // Map comments to form data
@@ -526,8 +526,6 @@ export class ReturnComponent implements OnInit, OnChanges {
     this.comments.splice(index, 1);
 
     this.damageInfoIn.removeAt(index);
-
-    this.toast.success('Comment deleted successfully.');
   }
 
   dataURLToBlob(dataURL: string): Promise<Blob> {
@@ -693,7 +691,6 @@ export class ReturnComponent implements OnInit, OnChanges {
             this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
             this.returnForm.get('signatureIn')?.setValue(response.fileUrl);
             console.log('Signature URL saved:', response.fileUrl);
-            this.toast.success('Signature saved and uploaded successfully!');
           } else {
             console.error('API response does not contain fileUrl:', response);
             this.toast.error('Failed to retrieve the signature URL.');
@@ -716,6 +713,19 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
 
     try {
+      await this.submitDamageImages();
+
+      // ✅ Ensure uploadUrls is an array
+      if (!Array.isArray(this.uploadUrls)) {
+        this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
+      }
+
+      console.log('🖼️ Upload URLs after conversion:', this.uploadUrls);
+
+      const damagePhotos = this.uploadUrls.map((url) => ({ url }));
+
+      console.log('📸 Uploaded Damage Photos:', damagePhotos);
+
       const selectedItems = this.items.controls
         .filter((control) => control.get('userChecked')?.value)
         .map((control) => control.get('name')?.value)
@@ -752,6 +762,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         checkoutItems: selectedItems,
         damageInfoIn: damageInfoData,
         extraCharges: extraData,
+        damagePhotos, // ✅ Sending the damage photos as an array
       };
 
       this.bookingService.returnVehicle(payload).subscribe({

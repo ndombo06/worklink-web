@@ -12,6 +12,8 @@ import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { ChangeDetectorRef } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import imageCompression from 'browser-image-compression';
+import { NgxImageCompressService } from 'ngx-image-compress';
+
 
 @Component({
   selector: 'app-photos-tab',
@@ -40,6 +42,7 @@ export class PhotosTabComponent implements OnChanges {
   pics = [];
   selectedImage: any;
   selectedFile: File;
+  imgResult: string;
 
   constructor(
     private toast: ToastrService,
@@ -47,6 +50,7 @@ export class PhotosTabComponent implements OnChanges {
     private storageService: StorageService,
     private agencyService: AgencyService,
     private fb: UntypedFormBuilder,
+    private imageCompress: NgxImageCompressService,
     private router: Router,
     private authService: AuthService,
     private compressImage: CompressImageService,
@@ -76,29 +80,29 @@ export class PhotosTabComponent implements OnChanges {
     this.formO.emit(this.form);
   }
 
-  async onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length) {
-      this.selectedFile = input.files[0];
-    }
+  // async onFileSelected(event: Event) {
+  //   const input = event.target as HTMLInputElement;
+  //   if (input.files && input.files.length) {
+  //     this.selectedFile = input.files[0];
+  //   }
 
-    if (this.job?.photos?.length + input.files.length > 9) {
-      this.toast.error('You can only upload a maximum of 9 images.');
-      return;
-    }
+  //   if (this.job?.photos?.length + input.files.length > 9) {
+  //     this.toast.error('You can only upload a maximum of 9 images.');
+  //     return;
+  //   }
 
-    var compressedFile = await this.compressAndConvertImage();
+  //   var compressedFile = await this.compressAndConvertImage();
 
-    this.pics = [];
+  //   this.pics = [];
 
-    const renamedFile = new File([compressedFile], `compressed_${this.selectedFile.name}`, { type: compressedFile.type });
+  //   const renamedFile = new File([compressedFile], `compressed_${this.selectedFile.name}`, { type: compressedFile.type });
 
-    console.log(`compressed_${this.selectedFile.name}`, { type: compressedFile.type });
+  //   console.log(`compressed_${this.selectedFile.name}`, { type: compressedFile.type });
 
-    this.pics.push(renamedFile);
-    console.log(this.pics);
-    this.submitInventories();
-  }
+  //   this.pics.push(renamedFile);
+  //   console.log(this.pics);
+  //   this.submitInventories();
+  // }
 
   async compressAndConvertImage() {
     if (!this.selectedFile) {
@@ -131,48 +135,113 @@ export class PhotosTabComponent implements OnChanges {
     }
   }
 
-  onChange(event) {
-    console.log(event.target.files);
+  // onChange(event) {
+  //   console.log(event.target.files);
 
-    if (this.job?.photos?.length + event.target.files.length > 9) {
-      this.toast.error('You can only upload a maximum of 9 images.');
-      return;
+  //   if (this.job?.photos?.length + event.target.files.length > 9) {
+  //     this.toast.error('You can only upload a maximum of 9 images.');
+  //     return;
+  //   }
+
+  //   let done = false;
+
+  //   for (let i = 0; i < event.target.files.length; i++) {
+  //     let image = event.target.files[i];
+
+  //     console.log(`Image size before compressed: ${image.size} bytes.`);
+  //     this.compressImage.compress(image)
+  //       .pipe(take(1))
+  //       .subscribe(compressedImage => {
+  //         this.pics = [];
+  //         console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
+  //         this.pics.push(compressedImage);
+  //         console.log(this.pics);
+  //         this.submitInventories();
+
+  //         this.cdr.detectChanges();
+  //       });
+  //   }
+
+  //   this.ngOnChanges();
+  // }
+
+
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
     }
-
-    let done = false;
-
-    for (let i = 0; i < event.target.files.length; i++) {
-      let image = event.target.files[i];
-
-      console.log(`Image size before compressed: ${image.size} bytes.`);
-      this.compressImage.compress(image)
-        .pipe(take(1))
-        .subscribe(compressedImage => {
-          this.pics = [];
-          console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
-          this.pics.push(compressedImage);
-          console.log(this.pics);
-          this.submitInventories();
-
-          this.cdr.detectChanges();
-        });
-    }
-
-    this.ngOnChanges();
   }
 
-  submitInventories() {
-    this.transporService.uploadVehicleImage(this.pics, this.job.id).subscribe(
-      event => {
-        this.pics = [];
-        if (event instanceof HttpResponse) {
-        }
-        this.toast.info("Successfully uploaded.");
-        this.modalService.dismissAll();
-        this.tabindexO.emit(this.tabindex);
-      }
-    );
+  compressAndUploadFile() {
+    if (this.selectedFile) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const image = e.target.result;
+        const MAX_MEGABYTE = 1; // Set the maximum size to 1MB
+
+        this.imageCompress.compressFile(image, -1, 50, 50).then(
+          (compressedImage: string) => {
+            this.imgResult = compressedImage;
+            const blob = this.dataURItoBlob(compressedImage);
+            const file = this.blobToFile(blob, this.selectedFile!.name);
+            this.pics.push(file);
+            const formData = new FormData();
+            formData.append('file', file);
+
+
+
+
+            this.transporService.uploadImage(formData).subscribe(
+              data => {
+
+                console.log(data);
+                let bankForm: UntypedFormGroup;
+
+                bankForm = this.fb.group({
+                  url: [data.fileUrl],
+                  vehicleId: [this.job.id]
+                });
+                this.transporService.uploadVehicleImage(bankForm.value  ).subscribe(
+                  data => {
+
+                    console.log(data);
+                    this.pics = [];
+                    if (event instanceof HttpResponse) {
+                    }
+                    this.toast.info("Successfully uploaded.");
+                    this.modalService.dismissAll();
+                    this.tabindexO.emit(this.tabindex);
+                  }
+                );
+              }
+            );
+          }
+        );
+      };
+      reader.readAsDataURL(this.selectedFile);
+    } else {
+      this.toast.warning('No file selected.');
+    }
   }
+
+  dataURItoBlob(dataURI: string): Blob {
+    const byteString = atob(dataURI.split(',')[1]);
+    const mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+    const arrayBuffer = new ArrayBuffer(byteString.length);
+    const intArray = new Uint8Array(arrayBuffer);
+    for (let i = 0; i < byteString.length; i++) {
+      intArray[i] = byteString.charCodeAt(i);
+    }
+    return new Blob([intArray], { type: mimeString });
+  }
+
+  blobToFile(blob: Blob, fileName: string): File {
+    return new File([blob], fileName, { type: blob.type });
+  }
+
+
+
 
   deletePhoto() {
     this.transporService.deletePhoto(this.selectedImage.id).subscribe(
@@ -202,11 +271,11 @@ export class PhotosTabComponent implements OnChanges {
     }
   }
 
-  updateMileage() {
-    this.transporService.updateMileage(this.form.value).subscribe(
-      data => { this.toast.success("Info updated") }
-    );
-  }
+  // updateMileage() {
+  //   this.transporService.updateMileage(this.form.value).subscribe(
+  //     data => { this.toast.success("Info updated") }
+  //   );
+  // }
 
   openModal(mod, pic) {
     this.selectedImage = pic;

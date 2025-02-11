@@ -352,6 +352,30 @@ export class HandOverComponent implements OnInit {
     this.toast.success('Comment deleted successfully.');
   }
 
+  // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+  //     const formData = new FormData();
+  //     formData.append('file', file);
+
+  //     // Call API to upload the signature
+  //     this.bookingService.uploadSignature(formData).subscribe({
+  //       next: (response) => {
+  //         if (response && response.fileUrl) {
+  //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+  //           console.log('Signature URL saved:', response.fileUrl);
+  //           this.toast.success('Signature saved and uploaded successfully!');
+  //         } else {
+  //           console.error('API response does not contain fileUrl:', response);
+  //           this.toast.error('Failed to retrieve the signature URL.');
+  //         }
+  //         modal.close();
+  //       },
+  //       error: (error) => {
+  //         console.error('Error uploading signature:', error);
+  //         this.toast.error('Failed to upload the signature.');
+  //       },
+  //     });
+  //   }, 'image/jpeg');
+
   dataURLToBlob(dataURL: string): Promise<Blob> {
     return fetch(dataURL)
       .then((res) => res.blob())
