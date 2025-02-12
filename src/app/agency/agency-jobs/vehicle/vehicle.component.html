@@ -5,28 +5,34 @@
       <div class="col-12 col-sm-12 col-md-4 text-left">
         <h3 class="mb-0">Fleet Management</h3>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 text-left">
-        <span>
-          <div class="input-group">
-            <input
-              type="text"
-              class="form-control border-right-0"
-              placeholder="Search"
-              aria-describedby="inputGroupPrepend2"
-              required
-              [(ngModel)]="searchCriteria"
-            />
-            <div class="input-group-prepend" (click)="getVehicles()">
-              <span
-                class="input-group-text bg-transparent border-left-0"
-                id="inputGroupPrepend2"
-              >
-                <i class="fa fa-search"></i>
-              </span>
-            </div>
-          </div>
-        </span>
+
+      <div class="row mb-3">
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Make" [(ngModel)]="searchTerm.make" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <select class="form-control" [(ngModel)]="searchTerm.status" (change)="applyFilter()">
+            <option value="">All Status</option>
+            <option value="AVAILABLE">Available</option>
+            <option value="AWAITING">Awaiting</option>
+            <option value="EDITED">Edited</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Color" [(ngModel)]="searchTerm.color" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
+        </div>
       </div>
+
+
       <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
@@ -69,7 +75,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let d of vehicles">
+          <tr *ngFor="let d of filteredVehicles">
             <td *ngIf="userType === 'admin' && isCarRental">
               {{ d.agency.name }}
             </td>

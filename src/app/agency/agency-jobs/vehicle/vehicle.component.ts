@@ -28,6 +28,18 @@ declare var $: any;
   standalone: false,
 })
 export class VehicleComponent implements OnInit {
+
+  searchTerm= {
+    make: '',
+    regno: '',
+    status: '',
+    model: '',
+    color: '',
+    provider: ''
+  };
+
+  filteredVehicles: any[] = [];
+
   vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
 
   vehicles: any;
@@ -54,7 +66,7 @@ export class VehicleComponent implements OnInit {
   shareLink: string = '';
   userType: string;
   clients: any;
-  searchCriteria: string = null;
+   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
   maxvehicleAddons = 6; // Limit the number of add-ons
 
@@ -318,7 +330,36 @@ export class VehicleComponent implements OnInit {
         });
 
         this.vehicles = array;
+        this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
+        console.log(this.filteredVehicles);
+
       });
+
+
+  }
+
+
+  applyFilter(): void {
+    if (
+      !this.searchTerm.make &&
+      !this.searchTerm.regno &&
+      !this.searchTerm.status &&
+      !this.searchTerm.model &&
+      !this.searchTerm.color &&
+      !this.searchTerm.provider
+    ) {
+      this.filteredVehicles = [...this.vehicles]; // Reset if no filter input
+      return;
+    }
+
+    this.filteredVehicles = this.vehicles.filter(vehicle =>
+      (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
+      (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
+      (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
+      (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
+      (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
+      (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+    );
   }
 
   getLocations() {
