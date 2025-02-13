@@ -36,7 +36,7 @@ export class JobsTableComponent implements OnChanges {
   selectedJob: any;
   isLoading: boolean = false; // Loading state
   page = 1;
-  pageSize = 100;
+  pageSize = 25;
   totalItems = 0;
   showin = 0;
   first: boolean;
@@ -90,19 +90,43 @@ export class JobsTableComponent implements OnChanges {
   //   );
   // }
 
+
+  handlePageChange(event) {
+    if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
+      return (this.page = 0);
+
+    if (event == 'next') {
+      this.page += 1;
+    } else if (event == 'prev' && this.page != 1) {
+      this.page -= 1;
+    }
+
+    this.getVehicleBookingStatus();
+  }
+
   getVehicleBookingStatus() {
     this.bookingService
       .getAgencyLogsByStatus(
         this.selectedTab,
         localStorage.getItem('agentId'),
-        0,
-        10,
+        this.page-1,
+        this.pageSize,
         null,
         null,
         null,
         null
       )
       .subscribe((data) => {
+        this.totalItems = data.totalElements;
+        this.first = data.first;
+        this.last = data.last;
+
+        if (this.page * this.pageSize > data.totalElements) {
+          this.showin = data.totalElements;
+        } else {
+          this.showin = this.page * this.pageSize;
+        }
+
         this.allVehicles = data.content.map((vehicle) => {
           vehicle.daysHired = this.calculateDaysHired(vehicle);
           return vehicle;
