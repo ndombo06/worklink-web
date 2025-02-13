@@ -38,6 +38,10 @@ export class VehicleComponent implements OnInit {
     provider: ''
   };
 
+  // Sorting state
+  sortColumn: string = '';
+  sortDirection: 'asc' | 'desc' = 'asc';
+
   filteredVehicles: any[] = [];
 
   vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
@@ -360,6 +364,33 @@ export class VehicleComponent implements OnInit {
       (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
       (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
     );
+  }
+
+  // Sort function
+  sortBy(field: string): void {
+    if (this.sortColumn === field) {
+      // Toggle sorting direction
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      // Set new column to sort by
+      this.sortColumn = field;
+      this.sortDirection = 'asc';
+    }
+
+    // Sorting logic
+    this.filteredVehicles.sort((a, b) => {
+      const valueA = this.getFieldValue(a, field);
+      const valueB = this.getFieldValue(b, field);
+
+      if (valueA < valueB) return this.sortDirection === 'asc' ? -1 : 1;
+      if (valueA > valueB) return this.sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }
+
+  // Helper function to access nested fields like `agency.name`
+  getFieldValue(obj: any, field: string): any {
+    return field.includes('.') ? field.split('.').reduce((o, i) => o[i], obj) : obj[field];
   }
 
   getLocations() {

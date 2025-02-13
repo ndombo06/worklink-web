@@ -65,12 +65,22 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType === 'admin' && isCarRental">Provider</th>
-            <th>Make</th>
-            <th>Model</th>
-            <th>Reg No</th>
-            <th>Colour</th>
-            <th>Status</th>
+            <th *ngIf="userType === 'admin' && isCarRental">Provider <span *ngIf="sortColumn === 'agency.name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+            </th>
+            <th>Make <span *ngIf="sortColumn === 'name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+            </th>
+            <th>Model<span *ngIf="sortColumn === 'Model'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Reg No <span *ngIf="sortColumn === 'regno'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Colour <span *ngIf="sortColumn === 'color'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Status <span *ngIf="sortColumn === 'status'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
             <th>Actions</th>
           </tr>
         </thead>

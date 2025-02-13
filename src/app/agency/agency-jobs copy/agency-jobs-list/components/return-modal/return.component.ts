@@ -100,13 +100,21 @@ export class ReturnComponent implements OnInit, OnChanges {
     );
 
     // Change the validation for mileage in
-    this.returnForm
-      .get('mileageIn')
-      ?.setValidators([
-        Validators.required,
-        Validators.min(this.log.mileageOut),
-      ]);
-    this.returnForm.get('mileageIn')?.updateValueAndValidity();
+    // this.returnForm
+    //   .get('mileageIn')
+    //   ?.setValidators([
+    //     Validators.required,
+    //     Validators.min(this.log.mileageOut),
+    //   ]);
+    // this.returnForm.get('mileageIn')?.updateValueAndValidity();
+
+    // Listen for changes in mileageIn
+  this.returnForm.get('mileageIn')?.valueChanges.subscribe((mileageIn) => {
+    this.calculateExcessMileageFee(mileageIn);
+  });
+
+
+
   }
 
   ngOnChanges(): void {
@@ -140,6 +148,37 @@ export class ReturnComponent implements OnInit, OnChanges {
       this.cdr.detectChanges(); // Ensure UI updates after patching
     }
   }
+
+  calculateExcessMileageFee(mileageIn: number): void {
+    const mileageOut = this.log.mileageOut || 0;
+    const maxDailyMileage = this.log.maxDailyMileage || 0;
+    const excessMileageRate = this.log.excessMileageRate || 0;
+
+    if (!mileageIn || mileageIn <= mileageOut) {
+      return; // Exit if mileageIn is not entered or less than mileageOut
+    }
+
+    // Calculate the allowed mileage limit
+    const allowedMileage = mileageOut + maxDailyMileage;
+
+    // Calculate excess mileage
+    const excessMileage =mileageIn - mileageOut
+
+    if (excessMileage > 0) {
+      // Compute the total excess cost
+      const totalExcessCost = excessMileage * excessMileageRate;
+
+      // Show warning message
+      this.toast.warning(
+        `⚠️ Warning: Excess mileage is now **${excessMileage} km**.
+        You will be charged **$${totalExcessCost.toLocaleString()}** (${excessMileage} km × $${excessMileageRate} per km).`
+      );
+
+      console.log(`Excess Mileage: ${excessMileage} km`);
+      console.log(`Total Excess Cost: $${totalExcessCost}`);
+    }
+  }
+
 
   async onFileSelected(event: any): Promise<void> {
     const files = event.target.files;
