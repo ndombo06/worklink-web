@@ -46,7 +46,9 @@
         <div class="row">
           <!-- Booking Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Booking Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">
+              Booking Details
+            </h5>
             <p class="mb-1">
               <strong>Booking ID: </strong>
 
@@ -64,7 +66,7 @@
 
           <!-- Hirer Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Hirer Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">Hirer Details</h5>
             <p class="mb-1">
               <strong>Name: </strong>
               <span class="fw-bold">{{ log.firstname }} {{ log.surname }}</span>
@@ -81,13 +83,17 @@
 
           <!-- Vehicle Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Vehicle Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">
+              Vehicle Details
+            </h5>
             <p class="mb-1">
-              <strong>Body Type: </strong>
-              <span class="fw-bold">{{ log.vehicle?.name }}</span>
+              <strong>Make & Model: </strong>
+              <span class="fw-bold"
+                >{{ log.vehicle?.name }} {{ log.vehicle?.model }}</span
+              >
             </p>
             <p class="mb-1">
-              <strong>Vehicle Type: </strong>
+              <strong>Body Type: </strong>
               <span class="fw-bold">{{ log.vehicle?.type }}</span>
             </p>
             <p class="mb-1">
@@ -103,7 +109,7 @@
         <!-- Side Heading -->
         <div class="row">
           <div class="col-md-3 text-end pe-3 border-end">
-            <h6 class="text-core-blue">Check out items</h6>
+            <h5 class="text-core-blue font-weight-bold">Check out items</h5>
           </div>
         </div>
         <div class="inventory-items-grid">
@@ -305,7 +311,9 @@
               satisfied with the condition of the vehicle before you drive away
               from the location in line with the damage thresholds Any
               discrepancies must be emailed immediately to:
-              <a href="mailto:support@karlink.uk">support&#64;karlink.uk.</a>
+              <a href="mailto:support@karlink.uk" class="text-primary"
+                >support&#64;karlink.uk.</a
+              >
             </p>
           </div>
         </div>
@@ -442,10 +450,14 @@
           <p>
             Vehicle Provider agrees that the above report is a true record of
             the received condition and has understood
-            <a href="#">the vehicle handover agreement terms.</a>
+            <a href="#" class="text-primary"
+              >the vehicle handover agreement terms.</a
+            >
             Vehicle hirer agrees that the above report is a true record of the
             received condition and has understood
-            <a href="#">the vehicle handover agreement terms.</a>
+            <a href="#" class="text-primary"
+              >the vehicle handover agreement terms.</a
+            >
           </p>
         </div>
 
