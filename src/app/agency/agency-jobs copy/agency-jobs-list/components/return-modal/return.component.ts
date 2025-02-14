@@ -18,7 +18,6 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { Comment } from 'src/app/shared/services/types';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import html2canvas from 'html2canvas';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'return-modal',
@@ -35,7 +34,8 @@ export class ReturnComponent implements OnInit, OnChanges {
   @Input() checkoutItems: string = ''; // Input from backend
 
   hasSubmitted = signal(false);
-  returnForm: FormGroup;
+  mileageError: string = ''; // Error message for mileage validation
+  returnForm!: FormGroup;
   checkoutForm!: FormGroup;
   comments: Comment[] = [];
   newCommentPosition: { x: number; y: number } | null = null;
@@ -69,7 +69,7 @@ export class ReturnComponent implements OnInit, OnChanges {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
       id: [null, Validators.required],
-      mileageIn: [null, [Validators.required, Validators.min(0)]],
+      mileageIn: ['', [Validators.required, Validators.min(0)]],
       signatureIn: [null, Validators.required],
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
@@ -107,8 +107,10 @@ export class ReturnComponent implements OnInit, OnChanges {
         Validators.required,
         Validators.min(this.log.mileageOut),
       ]);
-    this.returnForm.get('mileageIn')?.updateValueAndValidity();
-
+  // Watch for changes in mileageIn
+  this.returnForm.get('mileageIn')?.valueChanges.subscribe((mileageIn) => {
+    this.validateMileage(mileageIn);
+  });
 
 
 
@@ -146,6 +148,23 @@ export class ReturnComponent implements OnInit, OnChanges {
       this.cdr.detectChanges(); // Ensure UI updates after patching
     }
   }
+
+
+  validateMileage(mileageIn: number): void {
+    const mileageOut = this.log.mileageOut || 0;
+    const mileageControl = this.returnForm.get('mileageIn');
+
+    if (mileageIn === 0  || mileageIn === undefined) {
+      mileageControl?.setErrors(null); // Remove error when input is 0
+    } else if (mileageIn < mileageOut) {
+      mileageControl?.setErrors({ min: true });
+    } else {
+      mileageControl?.setErrors(null); // Remove validation error when correct
+    }
+  }
+
+
+
 
   calculateMileageCharges() {
     const rentalDays = this.log.daysHired || 1; // Ensure a minimum of 1 day
@@ -265,18 +284,17 @@ export class ReturnComponent implements OnInit, OnChanges {
     });
 
     try {
-      const images = [];
-      this.damageImages.forEach(async (imageObj) => {
-        const formData = new FormData();
-        formData.append('file', imageObj.file);
-        const response = await firstValueFrom(
-          this.bookingService.uploadDamagedImages(formData)
-        );
-        images.push(response.fileUrl);
-      });
+      const response = await this.bookingService
+        .uploadDamagedImages(formData)
+        .toPromise();
 
-      this.uploadUrls = images;
-      this.toast.success('Damage images successfuly saved');
+      if (response && response.fileUrl) {
+        this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
+        console.log('Uploaded URLs:', this.uploadUrls);
+      } else {
+        console.error('Unexpected response:', response);
+        this.toast.error('Failed to upload damage images.');
+      }
     } catch (error) {
       console.error('Upload failed:', error);
       this.toast.error('Failed to upload damage images.');
@@ -739,19 +757,24 @@ export class ReturnComponent implements OnInit, OnChanges {
 
   async handleSubmit(): Promise<void> {
     this.hasSubmitted.set(true);
-    if (this.returnForm.invalid) {
+    if (this.returnForm.invalid ||  this.mileageError) {
       this.toast.error('Please fill out all required fields.');
       return;
     }
 
     try {
-      // Why are we submitting the damage images a second time?
-      //   await this.submitDamageImages();
+      await this.submitDamageImages();
 
-      // Map this.uploadUrls to damage photos
+      // ✅ Ensure uploadUrls is an array
+      if (!Array.isArray(this.uploadUrls)) {
+        this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
+      }
+
+      console.log('🖼️ Upload URLs after conversion:', this.uploadUrls);
+
       const damagePhotos = this.uploadUrls.map((url) => ({ url }));
 
-      console.log('++++ damage photos ++++', damagePhotos);
+      console.log('📸 Uploaded Damage Photos:', damagePhotos);
 
       const selectedItems = this.items.controls
         .filter((control) => control.get('userChecked')?.value)
@@ -828,7 +851,6 @@ export class ReturnComponent implements OnInit, OnChanges {
         },
       });
     } catch (error) {
-      console.log('Error submitting the form:', error);
       this.toast.error(
         'An error occurred during the image upload or form submission.'
       );
@@ -842,6 +864,8 @@ export class ReturnComponent implements OnInit, OnChanges {
     this.comments = []; // Clear the comments list
     this.newCommentText = '';
     this.newCommentPosition = null;
+    this.mileageError = '';
+
 
     // ✅ Notify commentService to clear stored comments
     this.commentService.updateComments([]);
