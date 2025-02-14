@@ -100,18 +100,15 @@ export class ReturnComponent implements OnInit, OnChanges {
     );
 
     // Change the validation for mileage in
-    // this.returnForm
-    //   .get('mileageIn')
-    //   ?.setValidators([
-    //     Validators.required,
-    //     Validators.min(this.log.mileageOut),
-    //   ]);
-    // this.returnForm.get('mileageIn')?.updateValueAndValidity();
+    this.returnForm
+      .get('mileageIn')
+      ?.setValidators([
+        Validators.required,
+        Validators.min(this.log.mileageOut),
+      ]);
+    this.returnForm.get('mileageIn')?.updateValueAndValidity();
 
-    // Listen for changes in mileageIn
-  this.returnForm.get('mileageIn')?.valueChanges.subscribe((mileageIn) => {
-    this.calculateExcessMileageFee(mileageIn);
-  });
+
 
 
 
@@ -149,35 +146,34 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
   }
 
-  calculateExcessMileageFee(mileageIn: number): void {
-    const mileageOut = this.log.mileageOut || 0;
+  calculateMileageCharges() {
+    const rentalDays = this.log.daysHired || 1; // Ensure a minimum of 1 day
+    const mileageIn = this.returnForm.get('mileageIn')?.value || 0;
+    const mileageOut = this.log.mileageOut  || 0;
     const maxDailyMileage = this.log.maxDailyMileage || 0;
-    const excessMileageRate = this.log.excessMileageRate || 0;
+    const excessMileageRate = this.log.vehicle.excessMileageRate || 0;
+    console.log('We are testin to see the excessMileage rate',excessMileageRate)
+    let deposit = this.log.depositAmt || 0;
 
-    if (!mileageIn || mileageIn <= mileageOut) {
-      return; // Exit if mileageIn is not entered or less than mileageOut
-    }
+    // 1️⃣ Calculate allowed mileage & actual usage
+    const allowedMileage = maxDailyMileage * rentalDays;
+    const mileageUsed = mileageIn - mileageOut;
+    const excessMileage = Math.max(mileageUsed - allowedMileage, 0);
+    console.log('Heres the Excess MileAge',excessMileage);
 
-    // Calculate the allowed mileage limit
-    const allowedMileage = mileageOut + maxDailyMileage;
+    // 2️⃣ Compute excess charge
+    const excessCharge = excessMileage * excessMileageRate;
+    console.log('Heres the excess charge:',excessCharge);
 
-    // Calculate excess mileage
-    const excessMileage =mileageIn - mileageOut
+    // 3️⃣ Deduct charge from deposit
+    const finalDeposit = Math.max(deposit - excessCharge, 0);
+    console.log('Heres the Final Deposit',finalDeposit);
 
-    if (excessMileage > 0) {
-      // Compute the total excess cost
-      const totalExcessCost = excessMileage * excessMileageRate;
-
-      // Show warning message
-      this.toast.warning(
-        `⚠️ Warning: Excess mileage is now **${excessMileage} km**.
-        You will be charged **$${totalExcessCost.toLocaleString()}** (${excessMileage} km × $${excessMileageRate} per km).`
-      );
-
-      console.log(`Excess Mileage: ${excessMileage} km`);
-      console.log(`Total Excess Cost: $${totalExcessCost}`);
-    }
+    return excessCharge;
   }
+
+
+
 
 
   async onFileSelected(event: any): Promise<void> {
@@ -767,6 +763,27 @@ export class ReturnComponent implements OnInit, OnChanges {
 
       const uploadedImageUrl = await this.captureScreenshot();
 
+      const excessCharge = this.calculateMileageCharges();
+      console.log('Excess Charge to be added:', excessCharge);
+
+      // ✅ Ensure excess charge is not zero before adding
+      if (excessCharge > 0) {
+        // Remove any previous excess charge entry before adding a new one
+        this.extraCharges.controls = this.extraCharges.controls.filter(
+          (control) => control.get('description')?.value !== 'Excess Mileage Cost'
+        );
+
+        // ✅ Add to extraCharges FormArray
+        this.extraCharges.push(
+          this.fb.group({
+            area: ['Mileage'], // Define it under "Mileage"
+            description: ['Excess Mileage Cost'], // Fixed description
+            charge: [excessCharge, [Validators.required, Validators.min(0)]], // Amount
+            type: ['EXTRA'], // Mark it as an extra charge
+          })
+        );
+      }
+
       this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
 
       // ✅ Extract damage info and extraCharges separately
@@ -797,7 +814,11 @@ export class ReturnComponent implements OnInit, OnChanges {
         damageInfoIn: damageInfoData,
         extraCharges: extraData,
         damagePhotos, // ✅ Sending the damage photos as an array
+
       };
+
+  console.log('Final Payload:', payload);
+
 
       this.bookingService.returnVehicle(payload).subscribe({
         next: () => {

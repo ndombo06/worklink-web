@@ -38,6 +38,8 @@ export class VehicleComponent implements OnInit {
     provider: ''
   };
 
+  displayedVehicles: any[] = []; // Stores currently displayed records
+
   // Sorting state
   sortColumn: string = '';
   sortDirection: 'asc' | 'desc' = 'asc';
@@ -300,7 +302,16 @@ export class VehicleComponent implements OnInit {
     }
 
     this.getVehicles();
+    this.paginateVehicles(); // 🔹 Now calls pagination instead of fetching again
+
   }
+
+  paginateVehicles(): void {
+    const startIndex = (this.page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayedVehicles = this.filteredVehicles.slice(startIndex, endIndex);
+  }
+
 
   getVehicles() {
     this.assetService
@@ -336,12 +347,38 @@ export class VehicleComponent implements OnInit {
         this.vehicles = array;
         this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
         console.log(this.filteredVehicles);
+        this.paginateVehicles(); // Apply pagination correctly
+
 
       });
 
 
   }
 
+
+  // applyFilter(): void {
+  //   if (
+  //     !this.searchTerm.make &&
+  //     !this.searchTerm.regno &&
+  //     !this.searchTerm.status &&
+  //     !this.searchTerm.model &&
+  //     !this.searchTerm.color &&
+  //     !this.searchTerm.provider
+  //   ) {
+  //     this.filteredVehicles = [...this.vehicles]; // Reset if no filter input
+  //     return;
+  //   }
+
+  //   this.filteredVehicles = this.vehicles.filter(vehicle =>
+  //     (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
+  //     (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
+  //     (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
+  //     (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
+  //     (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
+  //     (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+  //   );
+
+  // }
 
   applyFilter(): void {
     if (
@@ -352,21 +389,23 @@ export class VehicleComponent implements OnInit {
       !this.searchTerm.color &&
       !this.searchTerm.provider
     ) {
-      this.filteredVehicles = [...this.vehicles]; // Reset if no filter input
-      return;
+      this.filteredVehicles = [...this.vehicles]; // Reset to full data
+    } else {
+      this.filteredVehicles = this.vehicles.filter(vehicle =>
+        (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
+        (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
+        (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
+        (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
+        (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
+        (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+      );
     }
 
-    this.filteredVehicles = this.vehicles.filter(vehicle =>
-      (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
-      (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
-      (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
-      (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
-      (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
-      (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
-    );
+    this.page = 1; // Reset to first page after filtering
+    this.paginateVehicles(); // Refresh pagination after filtering
   }
 
-  // Sort function
+
   sortBy(field: string): void {
     if (this.sortColumn === field) {
       // Toggle sorting direction
