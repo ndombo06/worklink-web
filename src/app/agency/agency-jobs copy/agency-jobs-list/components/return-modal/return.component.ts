@@ -18,6 +18,7 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { Comment } from 'src/app/shared/services/types';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import html2canvas from 'html2canvas';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'return-modal',
@@ -264,17 +265,18 @@ export class ReturnComponent implements OnInit, OnChanges {
     });
 
     try {
-      const response = await this.bookingService
-        .uploadDamagedImages(formData)
-        .toPromise();
+      const images = [];
+      this.damageImages.forEach(async (imageObj) => {
+        const formData = new FormData();
+        formData.append('file', imageObj.file);
+        const response = await firstValueFrom(
+          this.bookingService.uploadDamagedImages(formData)
+        );
+        images.push(response.fileUrl);
+      });
 
-      if (response && response.fileUrl) {
-        this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
-        console.log('Uploaded URLs:', this.uploadUrls);
-      } else {
-        console.error('Unexpected response:', response);
-        this.toast.error('Failed to upload damage images.');
-      }
+      this.uploadUrls = images;
+      this.toast.success('Damage images successfuly saved');
     } catch (error) {
       console.error('Upload failed:', error);
       this.toast.error('Failed to upload damage images.');
@@ -743,18 +745,13 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
 
     try {
-      await this.submitDamageImages();
+      // Why are we submitting the damage images a second time?
+      //   await this.submitDamageImages();
 
-      // ✅ Ensure uploadUrls is an array
-      if (!Array.isArray(this.uploadUrls)) {
-        this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
-      }
-
-      console.log('🖼️ Upload URLs after conversion:', this.uploadUrls);
-
+      // Map this.uploadUrls to damage photos
       const damagePhotos = this.uploadUrls.map((url) => ({ url }));
 
-      console.log('📸 Uploaded Damage Photos:', damagePhotos);
+      console.log('++++ damage photos ++++', damagePhotos);
 
       const selectedItems = this.items.controls
         .filter((control) => control.get('userChecked')?.value)
@@ -831,6 +828,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         },
       });
     } catch (error) {
+      console.log('Error submitting the form:', error);
       this.toast.error(
         'An error occurred during the image upload or form submission.'
       );
