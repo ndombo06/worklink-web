@@ -102,6 +102,19 @@
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
                         <i class="fa fa-trash-alt" title="delete"></i>
                     </span> -->
+
+                       <!-- Warning Icon if Inventory is Expiring Soon -->
+          <!-- Warning Icon for Expiring Inventory -->
+         <!-- Orange Warning Triangle for Expiring Inventory -->
+          <span
+          *ngIf="isInventoryExpiringSoon(d.inventory)"
+          class="text-warning ml-2 pointer"
+          title="Inventory expiring soon"
+          (click)="openInventoryModal(d.inventory[0], inventoryWarningModal)"
+        >
+          <i class="fa fa-exclamation-triangle fa-lg"></i>
+        </span>
+
             </td>
           </tr>
         </tbody>
@@ -137,6 +150,28 @@
     </div>
   </section>
 </main>
+
+<ng-template #inventoryWarningModal let-modal>
+  <div class="modal-header bg-custom-danger text-white">
+    <h5 class="modal-title ">Inventory Expiry Warning</h5>
+    <!-- <button
+      type="button"
+      class="close text-white"
+      aria-label="Close"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button> -->
+  </div>
+  <div class="modal-body">
+    <p><strong>Date Installed:</strong> {{ selectedInventory?.dateInstalled | date: 'yyyy-MM-dd' }}</p>
+    <p><strong>Next Check Date:</strong> {{ selectedInventory?.nextCheckDate | date: 'yyyy-MM-dd' }}</p>
+    <p class="text-danger">This inventory item is expiring soon!</p>
+    <div class="modal-footer bg-white ">
+      <button type="button" class="btn  btn-success" (click)="modal.dismiss()">Close</button>
+    </div>
+  </div>
+</ng-template>
 
 <ng-template class="modal fade" #add let-modal>
   <div class="">
