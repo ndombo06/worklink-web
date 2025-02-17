@@ -85,13 +85,18 @@
             <td>{{ d.location?.city }}</td>
             <td>{{ d.status }}</td>
             <td>
-              <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
+              <!-- <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
                 <span class="mr-3 text-primary-custom pointer">
                   <i class="fa fa-eye" title="edit"></i>
                 </span>
-              </a>
+              </a> -->
 
-              <!-- Warning Icon if Inventory is Expiring Soon -->
+              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
+                ><span class="mr-3 text-primary-custom pointer">
+                  <i class="fa fa-eye" title="edit"></i> </span
+              ></a>
+
+              <!-- Warning Icon if item is Expiring Soon -->
               <span
                 *ngIf="d.inventory?.length && isInventoryExpiringSoon(d.inventory)"
                 class="text-warning ml-2 pointer"
@@ -100,10 +105,7 @@
               >
                 <i class="fa fa-exclamation-triangle fa-lg"></i>
               </span>
-              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
-                ><span class="mr-3 text-primary-custom pointer">
-                  <i class="fa fa-eye" title="edit"></i> </span
-              ></a>
+
 
               <i class="fas fa-calendar-alt"></i>
 
@@ -150,7 +152,7 @@
 
 <ng-template #inventoryWarningModal let-modal>
   <div class="modal-header bg-custom-danger text-white">
-    <h5 class="modal-title ">Inventory Expiry Warning</h5>
+    <h5 class="modal-title ">Item Expiry Warning</h5>
     <!-- <button
       type="button"
       class="close text-white"
@@ -163,7 +165,7 @@
   <div class="modal-body">
     <p><strong>Date Installed:</strong> {{ selectedInventory?.dateInstalled | date: 'yyyy-MM-dd' }}</p>
     <p><strong>Next Check Date:</strong> {{ selectedInventory?.nextCheckDate | date: 'yyyy-MM-dd' }}</p>
-    <p class="text-danger">This inventory item is expiring soon!</p>
+    <p class="text-danger">This Item item is expiring soon!</p>
     <div class="modal-footer bg-white ">
       <button type="button" class="btn  btn-success" (click)="modal.dismiss()">Close</button>
     </div>
@@ -510,6 +512,10 @@
                   </div>
                 </div>
               </div>
+
+
+
+
               <div class="col-md-4">
                 <div class="form-group">
                   <input
@@ -522,6 +528,7 @@
                   <label> &nbsp;Air conditioning</label>
                 </div>
               </div>
+
               <div class="col-12">
                 <h4>Vehicle Daily Rate</h4>
                 <div class="form-group row">

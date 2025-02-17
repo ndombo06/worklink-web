@@ -195,6 +195,13 @@ export class VehicleComponent implements OnInit {
       }),
 
       vehicleAddons: this.fb.array([]),
+      description: [
+        '', // Initial value
+        [
+          Validators.required, // Field is required
+          Validators.maxLength(160), // Maximum 160 characters
+        ],
+      ],
       name: ['', Validators.required],
       notes: [''],
       status: ['AVAILABLE'],
