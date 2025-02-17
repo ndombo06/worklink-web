@@ -45,6 +45,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     'agency',
     'mileage',
     'location',
+    'description',
   ];
   page = 1;
   pageSize = 20;
