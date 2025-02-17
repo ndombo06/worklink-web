@@ -29,6 +29,7 @@
                 <span class="text-danger pointer" (click)="deleteDocument(d.id)">
                   <i class="fa fa-trash-alt" title="Delete"></i>
                 </span>
+                <app-warning-icon *ngIf="job" [job]="job"></app-warning-icon>
 
               </td>
           </tr>
