@@ -7,7 +7,7 @@ import {
   UrlTree,
   Router,
 } from '@angular/router';
-import { Observable } from 'rxjs';
+import { firstValueFrom, lastValueFrom, Observable } from 'rxjs';
 import { StorageService } from '../services/storage.service';
 import Cookies from 'js-cookie';
 @Injectable({
@@ -21,18 +21,22 @@ export class AuthGuard {
     private toast: ToastrService
   ) {}
 
-  canActivate(
+  async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
-  ):
-    | Observable<boolean | UrlTree>
-    | Promise<boolean | UrlTree>
-    | boolean
-    | UrlTree {
+  ): Promise<boolean | UrlTree> {
     const url: string = state.url;
     let currentUrl = window.location.pathname;
-    this.transferAuth();
-    console.log('++++ isLoggedIn ++++', this.authService.isLoggedIn);
+
+    const redirected = route.queryParams['redirected'] === 'true';
+    if (redirected) {
+      await this.transferAuth();
+      const urlTree = this.router.createUrlTree([], {
+        queryParams: { redirected: null },
+        queryParamsHandling: 'merge',
+      });
+      this.router.navigateByUrl(urlTree, { replaceUrl: true });
+    }
 
     if (this.authService.isLoggedIn !== true) {
       this.toast.error('Access not allowed!');
@@ -63,9 +67,14 @@ export class AuthGuard {
     );
   }
 
-  transferAuth() {
-    console.log('++++ Transferring Auth ++++');
+  async transferAuth() {
     const cookies = this.getAuthCookies();
+
+    // load the permissions
+    const user: any = await lastValueFrom(
+      this.authService.getLoggedInUser(cookies.accessToken)
+    );
+
     localStorage.setItem(
       'access_token',
       this.storageService.encrypt(cookies.accessToken)
@@ -88,7 +97,7 @@ export class AuthGuard {
     );
     localStorage.setItem(
       'permissions',
-      this.storageService.encrypt(cookies.permissions)
+      this.storageService.encrypt(JSON.stringify(user.roles[0].permissions))
     );
     this.clearAuthCookies();
   }

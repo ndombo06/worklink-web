@@ -67,4 +67,13 @@ export class AuthService {
   doLogoutWithoutRedirect() {
     localStorage.clear();
   }
+
+  getLoggedInUser(token: string) {
+    const endpoint = '/user-service/api/v1/user-management/users/logged-in';
+    return this.http.get(`${environment.API_url}${endpoint}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 }
