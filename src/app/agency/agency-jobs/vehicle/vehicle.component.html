@@ -25,7 +25,7 @@
           <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
         </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Color" [(ngModel)]="searchTerm.color" (input)="applyFilter()" />
+          <input type="text" class="form-control" placeholder="Location" [(ngModel)]="searchTerm.location.city" (input)="applyFilter()" />
         </div>
         <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
@@ -65,60 +65,46 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType === 'admin' && isCarRental">Provider <span *ngIf="sortColumn === 'agency.name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-            </th>
-            <th>Make <span *ngIf="sortColumn === 'name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-            </th>
-            <th>Model<span *ngIf="sortColumn === 'Model'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-
-            </th>
-            <th>Reg No <span *ngIf="sortColumn === 'regno'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-
-            </th>
-            <th>Colour <span *ngIf="sortColumn === 'color'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-
-            </th>
-            <th>Status <span *ngIf="sortColumn === 'status'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-
-            </th>
+            <th >Provider</th>
+            <th>Fuel Type</th>
+            <th>Model</th>
+            <th>Reg No</th>
+            <th>Location</th>
+            <th>Status</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let d of filteredVehicles">
-            <td *ngIf="userType === 'admin' && isCarRental">
+            <td>
               {{ d.agency.name }}
             </td>
-            <td>{{ d.name }}</td>
+            <td>{{ d.fuelType }}</td>
             <td>{{ d.model }}</td>
             <td>{{ d.regno }}</td>
-            <td>{{ d.color }}</td>
+            <td>{{ d.location?.city }}</td>
             <td>{{ d.status }}</td>
             <td>
-              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
-                ><span class="mr-3 text-primary-custom pointer">
-                  <i class="fa fa-eye" title="edit"></i> </span
-              ></a>
-              <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
-                        <i class="fa fa-trash-alt" title="delete"></i>
-                    </span> -->
+              <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
+                <span class="mr-3 text-primary-custom pointer">
+                  <i class="fa fa-eye" title="edit"></i>
+                </span>
+              </a>
 
-                       <!-- Warning Icon if Inventory is Expiring Soon -->
-          <!-- Warning Icon for Expiring Inventory -->
-         <!-- Orange Warning Triangle for Expiring Inventory -->
-          <span
-          *ngIf="isInventoryExpiringSoon(d.inventory)"
-          class="text-warning ml-2 pointer"
-          title="Inventory expiring soon"
-          (click)="openInventoryModal(d.inventory[0], inventoryWarningModal)"
-        >
-          <i class="fa fa-exclamation-triangle fa-lg"></i>
-        </span>
-
+              <!-- Warning Icon if Inventory is Expiring Soon -->
+              <span
+                *ngIf="d.inventory?.length && isInventoryExpiringSoon(d.inventory)"
+                class="text-warning ml-2 pointer"
+                title="Inventory expiring soon"
+                (click)="openInventoryModal(d.inventory[0], inventoryWarningModal)"
+              >
+                <i class="fa fa-exclamation-triangle fa-lg"></i>
+              </span>
             </td>
           </tr>
         </tbody>
       </table>
+
       <section class="pagination-container" *ngIf="vehicles">
         <div class="container-fluid">
           <div class="row m-0">

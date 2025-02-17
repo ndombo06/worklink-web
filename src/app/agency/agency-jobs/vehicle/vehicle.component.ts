@@ -29,12 +29,14 @@ declare var $: any;
 })
 export class VehicleComponent implements OnInit {
 
-  searchTerm= {
+  searchTerm = {
     make: '',
     regno: '',
     status: '',
     model: '',
-    color: '',
+    location: {
+      city: ''
+    },
     provider: ''
   };
 
@@ -428,29 +430,26 @@ export class VehicleComponent implements OnInit {
   // }
 
   applyFilter(): void {
-    if (
-      !this.searchTerm.make &&
-      !this.searchTerm.regno &&
-      !this.searchTerm.status &&
-      !this.searchTerm.model &&
-      !this.searchTerm.color &&
-      !this.searchTerm.provider
-    ) {
+    const { make, regno, status, model, location, provider } = this.searchTerm;
+
+    if (!make && !regno && !status && !model && (!location || !location.city) && !provider) {
       this.filteredVehicles = [...this.vehicles]; // Reset to full data
     } else {
       this.filteredVehicles = this.vehicles.filter(vehicle =>
-        (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
-        (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
-        (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
-        (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
-        (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
-        (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+        (make ? vehicle.name.toLowerCase().includes(make.toLowerCase()) : true) &&
+        (regno ? vehicle.regno.toLowerCase().includes(regno.toLowerCase()) : true) &&
+        (status ? vehicle.status.toLowerCase().includes(status.toLowerCase()) : true) &&
+        (model ? vehicle.model.toLowerCase().includes(model.toLowerCase()) : true) &&
+        (location && location.city ? vehicle.location.city.toLowerCase().includes(location.city.toLowerCase()) : true) &&
+        (provider ? vehicle.agency.name.toLowerCase().includes(provider.toLowerCase()) : true)
       );
     }
 
     this.page = 1; // Reset to first page after filtering
     this.paginateVehicles(); // Refresh pagination after filtering
   }
+
+
 
 
   sortBy(field: string): void {
