@@ -52,6 +52,7 @@ export class HandOverComponent implements OnInit {
   @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
   hasSubmitted = signal(false);
+  isGeneratingPDF = signal(false);
   agencyId: any;
   vehicleForm: FormGroup;
   signatureOutName: string = '';
@@ -652,6 +653,7 @@ export class HandOverComponent implements OnInit {
   }
 
   async downloadPDF() {
+    this.isGeneratingPDF.set(true);
     try {
       await this.pdfService.generatePDF('handover-form', 'handover-form');
       this.toast.success('PDF generated successfully. Check your downloads');
@@ -659,6 +661,8 @@ export class HandOverComponent implements OnInit {
       console.log('Error downloading the PDF');
       console.log(error);
       this.toast.error('Failed to generate PDF');
+    } finally {
+      this.isGeneratingPDF.set(false);
     }
   }
 }
