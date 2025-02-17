@@ -5,28 +5,34 @@
       <div class="col-12 col-sm-12 col-md-4 text-left">
         <h3 class="mb-0">Fleet Management</h3>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 text-left">
-        <span>
-          <div class="input-group">
-            <input
-              type="text"
-              class="form-control border-right-0"
-              placeholder="Search"
-              aria-describedby="inputGroupPrepend2"
-              required
-              [(ngModel)]="searchCriteria"
-            />
-            <div class="input-group-prepend" (click)="getVehicles()">
-              <span
-                class="input-group-text bg-transparent border-left-0"
-                id="inputGroupPrepend2"
-              >
-                <i class="fa fa-search"></i>
-              </span>
-            </div>
-          </div>
-        </span>
+
+      <div class="row mb-3">
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Make" [(ngModel)]="searchTerm.make" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <select class="form-control" [(ngModel)]="searchTerm.status" (change)="applyFilter()">
+            <option value="">All Status</option>
+            <option value="AVAILABLE">Available</option>
+            <option value="AWAITING">Awaiting</option>
+            <option value="EDITED">Edited</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Color" [(ngModel)]="searchTerm.color" (input)="applyFilter()" />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
+        </div>
       </div>
+
+
       <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
@@ -59,17 +65,27 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType === 'admin' && isCarRental">Provider</th>
-            <th>Make</th>
-            <th>Model</th>
-            <th>Reg No</th>
-            <th>Colour</th>
-            <th>Status</th>
+            <th *ngIf="userType === 'admin' && isCarRental">Provider <span *ngIf="sortColumn === 'agency.name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+            </th>
+            <th>Make <span *ngIf="sortColumn === 'name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+            </th>
+            <th>Model<span *ngIf="sortColumn === 'Model'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Reg No <span *ngIf="sortColumn === 'regno'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Colour <span *ngIf="sortColumn === 'color'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
+            <th>Status <span *ngIf="sortColumn === 'status'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+
+            </th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let d of vehicles">
+          <tr *ngFor="let d of filteredVehicles">
             <td *ngIf="userType === 'admin' && isCarRental">
               {{ d.agency.name }}
             </td>
@@ -90,9 +106,6 @@
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
                         <i class="fa fa-trash-alt" title="delete"></i>
                     </span> -->
-            
-
-                    
             </td>
           </tr>
         </tbody>
@@ -128,6 +141,28 @@
     </div>
   </section>
 </main>
+
+<ng-template #inventoryWarningModal let-modal>
+  <div class="modal-header bg-custom-danger text-white">
+    <h5 class="modal-title ">Inventory Expiry Warning</h5>
+    <!-- <button
+      type="button"
+      class="close text-white"
+      aria-label="Close"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button> -->
+  </div>
+  <div class="modal-body">
+    <p><strong>Date Installed:</strong> {{ selectedInventory?.dateInstalled | date: 'yyyy-MM-dd' }}</p>
+    <p><strong>Next Check Date:</strong> {{ selectedInventory?.nextCheckDate | date: 'yyyy-MM-dd' }}</p>
+    <p class="text-danger">This inventory item is expiring soon!</p>
+    <div class="modal-footer bg-white ">
+      <button type="button" class="btn  btn-success" (click)="modal.dismiss()">Close</button>
+    </div>
+  </div>
+</ng-template>
 
 <ng-template class="modal fade" #add let-modal>
   <div class="">

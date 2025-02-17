@@ -34,7 +34,8 @@ export class ReturnComponent implements OnInit, OnChanges {
   @Input() checkoutItems: string = ''; // Input from backend
 
   hasSubmitted = signal(false);
-  returnForm: FormGroup;
+  mileageError: string = ''; // Error message for mileage validation
+  returnForm!: FormGroup;
   checkoutForm!: FormGroup;
   comments: Comment[] = [];
   newCommentPosition: { x: number; y: number } | null = null;
@@ -68,7 +69,7 @@ export class ReturnComponent implements OnInit, OnChanges {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
       id: [null, Validators.required],
-      mileageIn: [null, [Validators.required, Validators.min(0)]],
+      mileageIn: ['', [Validators.required, Validators.min(0)]],
       signatureIn: [null, Validators.required],
       signatureInName: ['', Validators.required], // Hirer Name field
       damageInfoIn: this.fb.array([]),
@@ -106,7 +107,14 @@ export class ReturnComponent implements OnInit, OnChanges {
         Validators.required,
         Validators.min(this.log.mileageOut),
       ]);
-    this.returnForm.get('mileageIn')?.updateValueAndValidity();
+  // Watch for changes in mileageIn
+  this.returnForm.get('mileageIn')?.valueChanges.subscribe((mileageIn) => {
+    this.validateMileage(mileageIn);
+  });
+
+
+
+
   }
 
   ngOnChanges(): void {
@@ -140,6 +148,53 @@ export class ReturnComponent implements OnInit, OnChanges {
       this.cdr.detectChanges(); // Ensure UI updates after patching
     }
   }
+
+
+  validateMileage(mileageIn: number): void {
+    const mileageOut = this.log.mileageOut || 0;
+    const mileageControl = this.returnForm.get('mileageIn');
+
+    if (mileageIn === 0  || mileageIn === undefined) {
+      mileageControl?.setErrors(null); // Remove error when input is 0
+    } else if (mileageIn < mileageOut) {
+      mileageControl?.setErrors({ min: true });
+    } else {
+      mileageControl?.setErrors(null); // Remove validation error when correct
+    }
+  }
+
+
+
+
+  calculateMileageCharges() {
+    const rentalDays = this.log.daysHired || 1; // Ensure a minimum of 1 day
+    const mileageIn = this.returnForm.get('mileageIn')?.value || 0;
+    const mileageOut = this.log.mileageOut  || 0;
+    const maxDailyMileage = this.log.maxDailyMileage || 0;
+    const excessMileageRate = this.log.vehicle.excessMileageRate || 0;
+    console.log('We are testin to see the excessMileage rate',excessMileageRate)
+    let deposit = this.log.depositAmt || 0;
+
+    // 1️⃣ Calculate allowed mileage & actual usage
+    const allowedMileage = maxDailyMileage * rentalDays;
+    const mileageUsed = mileageIn - mileageOut;
+    const excessMileage = Math.max(mileageUsed - allowedMileage, 0);
+    console.log('Heres the Excess MileAge',excessMileage);
+
+    // 2️⃣ Compute excess charge
+    const excessCharge = excessMileage * excessMileageRate;
+    console.log('Heres the excess charge:',excessCharge);
+
+    // 3️⃣ Deduct charge from deposit
+    const finalDeposit = Math.max(deposit - excessCharge, 0);
+    console.log('Heres the Final Deposit',finalDeposit);
+
+    return excessCharge;
+  }
+
+
+
+
 
   async onFileSelected(event: any): Promise<void> {
     const files = event.target.files;
@@ -702,7 +757,7 @@ export class ReturnComponent implements OnInit, OnChanges {
 
   async handleSubmit(): Promise<void> {
     this.hasSubmitted.set(true);
-    if (this.returnForm.invalid) {
+    if (this.returnForm.invalid ||  this.mileageError) {
       this.toast.error('Please fill out all required fields.');
       return;
     }
@@ -727,6 +782,27 @@ export class ReturnComponent implements OnInit, OnChanges {
         .join(', '); // Convert to comma-separated string
 
       const uploadedImageUrl = await this.captureScreenshot();
+
+      const excessCharge = this.calculateMileageCharges();
+      console.log('Excess Charge to be added:', excessCharge);
+
+      // ✅ Ensure excess charge is not zero before adding
+      if (excessCharge > 0) {
+        // Remove any previous excess charge entry before adding a new one
+        this.extraCharges.controls = this.extraCharges.controls.filter(
+          (control) => control.get('description')?.value !== 'Excess Mileage Cost'
+        );
+
+        // ✅ Add to extraCharges FormArray
+        this.extraCharges.push(
+          this.fb.group({
+            area: ['Mileage'], // Define it under "Mileage"
+            description: ['Excess Mileage Cost'], // Fixed description
+            charge: [excessCharge, [Validators.required, Validators.min(0)]], // Amount
+            type: ['EXTRA'], // Mark it as an extra charge
+          })
+        );
+      }
 
       this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
 
@@ -758,7 +834,11 @@ export class ReturnComponent implements OnInit, OnChanges {
         damageInfoIn: damageInfoData,
         extraCharges: extraData,
         damagePhotos, // ✅ Sending the damage photos as an array
+
       };
+
+  console.log('Final Payload:', payload);
+
 
       this.bookingService.returnVehicle(payload).subscribe({
         next: () => {
@@ -784,6 +864,8 @@ export class ReturnComponent implements OnInit, OnChanges {
     this.comments = []; // Clear the comments list
     this.newCommentText = '';
     this.newCommentPosition = null;
+    this.mileageError = '';
+
 
     // ✅ Notify commentService to clear stored comments
     this.commentService.updateComments([]);

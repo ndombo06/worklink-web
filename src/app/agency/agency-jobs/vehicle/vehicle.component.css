@@ -87,3 +87,12 @@ button.example-custom-date-class {
   margin-right: 5px;
 }
 
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  color: blue;
+  text-decoration: underline;
+}

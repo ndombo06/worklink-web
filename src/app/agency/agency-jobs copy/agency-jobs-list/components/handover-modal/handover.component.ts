@@ -105,6 +105,7 @@ export class HandOverComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
+    console.log('Initial Data',this.log)
     this.vehicleForm.patchValue({
       signatureOutName: this.log.client.name,
     });

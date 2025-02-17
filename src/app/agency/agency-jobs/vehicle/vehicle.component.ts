@@ -1,5 +1,5 @@
 import { AuthService } from './../../../shared/services/auth.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import {
   FormArray,
   FormGroup,
@@ -28,6 +28,29 @@ declare var $: any;
   standalone: false,
 })
 export class VehicleComponent implements OnInit {
+
+  searchTerm= {
+    make: '',
+    regno: '',
+    status: '',
+    model: '',
+    color: '',
+    provider: ''
+  };
+
+  selectedInventory: any = null; // Store selected inventory item for modal
+
+
+  warningThreshold = 30;
+
+  displayedVehicles: any[] = []; // Stores currently displayed records
+
+  // Sorting state
+  sortColumn: string = '';
+  sortDirection: 'asc' | 'desc' = 'asc';
+
+  filteredVehicles: any[] = [];
+
   vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
 
   vehicles: any;
@@ -54,7 +77,7 @@ export class VehicleComponent implements OnInit {
   shareLink: string = '';
   userType: string;
   clients: any;
-  searchCriteria: string = null;
+   searchCriteria: string = null;
   isCarRental = environment.isCarRental;
   maxvehicleAddons = 6; // Limit the number of add-ons
 
@@ -102,6 +125,8 @@ export class VehicleComponent implements OnInit {
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();
   }
+
+
 
   get vehicleAddons(): FormArray {
     return this.addForm.get('vehicleAddons') as FormArray;
@@ -273,18 +298,38 @@ export class VehicleComponent implements OnInit {
     return <UntypedFormArray>this.addForm.get('vehicleRates');
   }
 
-  handlePageChange(event) {
-    if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
-      return (this.page = 0);
+  // handlePageChange(event) {
+  //   if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
+  //     return (this.page = 0);
 
-    if (event == 'next') {
+  //   if (event == 'next') {
+  //     this.page += 1;
+  //   } else if (event == 'prev' && this.page != 1) {
+  //     this.page -= 1;
+  //   }
+
+  //   this.getVehicles();
+  //   this.paginateVehicles(); // 🔹 Now calls pagination instead of fetching again
+
+  // }
+
+  handlePageChange(event) {
+    if (event === 'next' && !this.last) {
       this.page += 1;
-    } else if (event == 'prev' && this.page != 1) {
+    } else if (event === 'prev' && this.page > 1) {
       this.page -= 1;
     }
 
-    this.getVehicles();
+    this.paginateVehicles();
   }
+
+
+  paginateVehicles(): void {
+    const startIndex = (this.page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayedVehicles = this.filteredVehicles.slice(startIndex, endIndex);
+  }
+
 
   getVehicles() {
     this.assetService
@@ -318,7 +363,120 @@ export class VehicleComponent implements OnInit {
         });
 
         this.vehicles = array;
+        this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
+        console.log(this.filteredVehicles);
+        this.calculateExpiryWarnings(); // ✅ Call here after getting vehicles
+        this.paginateVehicles();
+
       });
+
+
+  }
+
+  isInventoryExpiringSoon(inventory: any[]): boolean {
+    return inventory?.some((item) => item.isExpiringSoon);
+  }
+
+  openInventoryModal(inventoryItem: any, modal: TemplateRef<any>): void {
+    this.selectedInventory = inventoryItem;
+    this.modalService.open(modal, { centered: true });
+  }
+
+
+  calculateExpiryWarnings(): void {
+    const today = new Date();
+
+    this.filteredVehicles.forEach((vehicle: any) => {
+      if (vehicle.inventory && vehicle.inventory.length > 0) {
+        vehicle.inventory.forEach((item: any) => {
+          const nextCheckDate = new Date(item.nextCheckDate);
+          const timeDiff = nextCheckDate.getTime() - today.getTime();
+          const daysRemaining = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+          // Add warning flags to each inventory item
+          item.isExpiringSoon = daysRemaining <= this.warningThreshold;
+          item.daysRemaining = daysRemaining;
+        });
+      }
+    });
+  }
+
+
+
+  // applyFilter(): void {
+  //   if (
+  //     !this.searchTerm.make &&
+  //     !this.searchTerm.regno &&
+  //     !this.searchTerm.status &&
+  //     !this.searchTerm.model &&
+  //     !this.searchTerm.color &&
+  //     !this.searchTerm.provider
+  //   ) {
+  //     this.filteredVehicles = [...this.vehicles]; // Reset if no filter input
+  //     return;
+  //   }
+
+  //   this.filteredVehicles = this.vehicles.filter(vehicle =>
+  //     (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
+  //     (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
+  //     (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
+  //     (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
+  //     (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
+  //     (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+  //   );
+
+  // }
+
+  applyFilter(): void {
+    if (
+      !this.searchTerm.make &&
+      !this.searchTerm.regno &&
+      !this.searchTerm.status &&
+      !this.searchTerm.model &&
+      !this.searchTerm.color &&
+      !this.searchTerm.provider
+    ) {
+      this.filteredVehicles = [...this.vehicles]; // Reset to full data
+    } else {
+      this.filteredVehicles = this.vehicles.filter(vehicle =>
+        (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
+        (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
+        (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
+        (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
+        (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
+        (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
+      );
+    }
+
+    this.page = 1; // Reset to first page after filtering
+    this.paginateVehicles(); // Refresh pagination after filtering
+  }
+
+
+  sortBy(field: string): void {
+    if (this.sortColumn === field) {
+      // Toggle sorting direction
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      // Set new column to sort by
+      this.sortColumn = field;
+      this.sortDirection = 'asc';
+    }
+
+    // Sorting logic
+    this.filteredVehicles.sort((a, b) => {
+      const valueA = this.getFieldValue(a, field);
+      const valueB = this.getFieldValue(b, field);
+
+      if (valueA < valueB) return this.sortDirection === 'asc' ? -1 : 1;
+      if (valueA > valueB) return this.sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+  }
+
+  // Helper function to access nested fields like `agency.name`
+  getFieldValue(obj: any, field: string): any {
+    return field.includes('.') ? field.split('.').reduce((o, i) => o[i], obj) : obj[field];
   }
 
   getLocations() {

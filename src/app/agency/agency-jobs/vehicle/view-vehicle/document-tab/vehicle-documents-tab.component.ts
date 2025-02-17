@@ -145,8 +145,9 @@ export class VehicleTab2Component implements OnChanges {
         resp => {
           console.log(resp);
           this.toast.success('Document Deleted Successfully');
-          this.updateDocumentList(); 
-          this.modalService.dismissAll(); 
+          this.updateDocumentList();
+          this.modalService.dismissAll();
+          this.tabindexO.emit(this.tabindex);
         },
         // err => {
         //   if (err.status === 0) {

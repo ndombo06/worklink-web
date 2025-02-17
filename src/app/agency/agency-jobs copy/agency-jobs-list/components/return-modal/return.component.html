@@ -51,7 +51,9 @@
         <div class="row">
           <!-- Booking Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Booking Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">
+              Booking Details
+            </h5>
             <p class="mb-1">
               <strong>Booking ID: </strong>
 
@@ -69,7 +71,7 @@
 
           <!-- Hirer Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Hirer Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">Hirer Details</h5>
             <p class="mb-1">
               <strong>Name: </strong>
               <span class="fw-bold">{{ log.firstname }} {{ log.surname }}</span>
@@ -86,13 +88,17 @@
 
           <!-- Vehicle Details Section -->
           <div class="col-md-4">
-            <h6 class="text-core-blue mb-3">Vehicle Details</h6>
+            <h5 class="text-core-blue mb-3 font-weight-bold">
+              Vehicle Details
+            </h5>
             <p class="mb-1">
-              <strong>Body Type: </strong>
-              <span class="fw-bold">{{ log.vehicle?.name }}</span>
+              <strong>Make & Model: </strong>
+              <span class="fw-bold"
+                >{{ log.vehicle?.name }} {{ log?.vehicle.model }}</span
+              >
             </p>
             <p class="mb-1">
-              <strong>Vehicle Type: </strong>
+              <strong>Body Type: </strong>
               <span class="fw-bold">{{ log.vehicle?.type }}</span>
             </p>
             <p class="mb-1">
@@ -148,7 +154,7 @@
       <div class="card bg-light p-3 mb-3">
         <div class="row">
           <div class="col-md-3 text-end pe-3 border-end">
-            <h6 class="text-core-blue">Check in items</h6>
+            <h5 class="text-core-blue font-weight-bold">Check in items</h5>
           </div>
         </div>
         <div class="inventory-items-grid row px-3" formArrayName="items">
@@ -242,7 +248,6 @@
 
           <!-- Middle Section: Slider -->
           <div class="col-6 slider-container text-center">
-            <p class="slider-text">Move slider</p>
             <div class="slider-wrapper">
               <input
                 type="range"
@@ -268,6 +273,7 @@
                 <span class="text-success">10</span>
               </div>
             </div>
+            <p class="slider-text">Move slider</p>
           </div>
         </div>
       </div>
@@ -308,17 +314,17 @@
               type="number"
               formControlName="mileageIn"
               class="form-control"
-              placeholder="Enter mileage"
+              [ngClass]="{
+                'is-invalid': returnForm.get('mileageIn')?.invalid && (returnForm.get('mileageIn')?.dirty || returnForm.get('mileageIn')?.touched)
+              }"
+               placeholder="Enter mileage"
             />
-            <div
-              *ngIf="returnForm.get('mileageIn')?.invalid && hasSubmitted()"
-              class="text-danger mt-1"
-            >
+            <div *ngIf="returnForm.get('mileageIn')?.invalid && (returnForm.get('mileageIn')?.dirty || returnForm.get('mileageIn')?.touched)" class="text-danger mt-1">
               <div *ngIf="returnForm.get('mileageIn')?.hasError('required')">
-                Mileage In is required
+                Mileage In is required.
               </div>
               <div *ngIf="returnForm.get('mileageIn')?.hasError('min')">
-                Mileage In must be greater than mileage out
+                Mileage In must be greater than Mileage Out ({{ log.mileageOut }}).
               </div>
             </div>
           </div>
@@ -604,7 +610,7 @@
 
             <div class="row w-100 mt-2 px-3">
               <div class="d-flex flex-column">
-                <span>{{ log.signatureOutName }}</span>
+                <span>{{ log.firstname }} {{ log.surname }}</span>
                 <span>{{ log.signatureOutDate | date }}</span>
               </div>
             </div>
@@ -691,7 +697,9 @@
                   <p>
                     Vehicle provider agrees that the above report is a true
                     record of the received condition and has understood
-                    <a href="#">the vehicle handover agreement terms.</a>
+                    <a href="#" class="text-primary"
+                      >the vehicle handover agreement terms.</a
+                    >
                   </p>
                 </div>
               </div>
