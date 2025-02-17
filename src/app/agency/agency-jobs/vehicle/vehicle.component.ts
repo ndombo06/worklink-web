@@ -314,21 +314,19 @@ export class VehicleComponent implements OnInit {
   // }
 
   handlePageChange(event) {
+    if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
+      return (this.page = 0);
+
     if (event === 'next' && !this.last) {
       this.page += 1;
     } else if (event === 'prev' && this.page > 1) {
       this.page -= 1;
     }
 
-    this.paginateVehicles();
+    this.getVehicles();
   }
 
 
-  paginateVehicles(): void {
-    const startIndex = (this.page - 1) * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
-    this.displayedVehicles = this.filteredVehicles.slice(startIndex, endIndex);
-  }
 
 
   getVehicles() {
@@ -341,13 +339,15 @@ export class VehicleComponent implements OnInit {
         this.pageSize
       )
       .subscribe((data) => {
+
         this.totalItems = data.totalElements;
         this.first = data.first;
         this.last = data.last;
 
-        if (this.page * this.pageSize > data.totalElements) {
+        if(this.page * this.pageSize > data.totalElements){
           this.showin = data.totalElements;
-        } else {
+        }
+        else{
           this.showin = this.page * this.pageSize;
         }
 
@@ -366,7 +366,7 @@ export class VehicleComponent implements OnInit {
         this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
         console.log(this.filteredVehicles);
         this.calculateExpiryWarnings(); // ✅ Call here after getting vehicles
-        this.paginateVehicles();
+
 
       });
 
@@ -449,7 +449,7 @@ export class VehicleComponent implements OnInit {
     }
 
     this.page = 1; // Reset to first page after filtering
-    this.paginateVehicles(); // Refresh pagination after filtering
+    this.getVehicles(); // Refresh pagination after filtering
   }
 
 
