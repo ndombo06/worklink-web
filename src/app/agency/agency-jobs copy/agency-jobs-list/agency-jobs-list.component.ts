@@ -180,8 +180,8 @@ export class AgencyJobsListComponent implements OnInit {
     }
   }
 
-  openModal(modal: any){
-    this.modalService.open(modal, {centered: true});
+  openModal(modal: any) {
+    this.modalService.open(modal, { centered: true, size: 'md' }); 
   }
 
   clearFilters(){

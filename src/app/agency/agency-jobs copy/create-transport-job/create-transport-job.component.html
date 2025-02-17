@@ -1,19 +1,70 @@
 <div class="">
-  <!-- <div class="modal-header bg-main text-white">
-  </div> -->
   <div *ngIf="requestSent==false" class="modal-body">
       <form (keydown.enter)="$event.preventDefault()" [formGroup]="addForm" (ngSubmit)="createJob(addForm)" class="example-form">
         <div class="bg-modal card-body">
           <div class="container-fluid">
             <div class="row">
-              <div class="col-12 mb-1">
+              <!-- Heading and Description -->
+              <div class="col-12">
+                <h2 class="mb-2">Complete your booking</h2>
+                <p class="mb-4">Fill in your details below to proceed with the booking</p>
+              </div>
+
+              <!-- First Name -->
+              <div class="col-12 mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" formControlName="firstName" class="form-control form-control-sm half-width-input" placeholder="Enter your first name">
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-12 mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" formControlName="lastName" class="form-control form-control-sm half-width-input" placeholder="Enter your last name">
+              </div>
+
+              <!-- Email -->
+              <div class="col-12 mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" formControlName="email" class="form-control form-control-sm half-width-input" placeholder="Enter your email">
+              </div>
+
+              <!-- Phone Number -->
+              <div class="col-12 mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" formControlName="phoneNumber" class="form-control form-control-sm half-width-input" placeholder="Enter your phone number">
+              </div>
+
+              <!-- Terms Checkbox -->
+              <div class="col-12 mb-4">
+                <div class="form-check">
+                  <input type="checkbox" formControlName="acceptTerms" class="form-check-input" id="termsCheck">
+                  <label class="form-check-label" for="termsCheck">
+                    I accept the terms and conditions in addition to the $350.00 deposit for <br> booking this vehicle
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary btn-sm">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+  </div>
+</div>
+
+              <!-- <div class="col-12 mb-1">
                 Mandatory Fields Are Marked Red
               </div>
-              <div class="col-12">
+              <div class="col-12"> -->
 
-                <div class="  text-white  ">
+                <!-- <div class="  text-white  ">
                   <h5 class=" bg-main border radius-2  py-2 px-4 w-80" style="border-radius: 5px;"h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
-                    New Secure Transport Booking</h5>
+                    New Secure Transport Booking1</h5>
                 </div>
                 <div class="row">
                   <div class="col-12">
@@ -155,30 +206,30 @@
                     </div>
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any known allergies</Label>
-                      <!-- &nbsp;<input   type="radio" name="allergies" (click)="toggleTrue('allergies')"  [value]="true"/>
+                      &nbsp;<input   type="radio" name="allergies" (click)="toggleTrue('allergies')"  [value]="true"/>
                       <label  (click)="allergies=true"> &nbsp;Yes</label>&nbsp;
                       <input  type="radio" name="allergies" (click)="toggleFalse('allergies')" [value]="false"/>
-                      <label  (click)="allergies=false"> &nbsp;No</label> -->
+                      <label  (click)="allergies=false"> &nbsp;No</label>
                       <input type="text" formControlName="allergies"   placeholder="Allergies" class="form-control date">
                     </div>
 
 
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any medication administered to the patient within 4 hours to transfer</Label>
-                      <!-- <br>
+                      <br>
                       <input   type="radio"  name="meds" (click)="toggleTrue('meds')"  />
                       <label for="meds" > &nbsp;Yes</label>&nbsp;
                       <input  type="radio" name="meds" (click)="toggleFalse('meds')"/>
-                      <label for="meds" > &nbsp;No</label> -->
+                      <label for="meds" > &nbsp;No</label>
                       <textarea  type="text" formControlName="medication"   placeholder="" class="form-control date" placeholder="Medication description">
                         </textarea>
                     </div>
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any physical health issues or concerns</Label>
-                      <!-- <br><input   type="radio" (click)="toggleTrue('phealth')" name="phealth" [value]="true"/>
+                      <br><input   type="radio" (click)="toggleTrue('phealth')" name="phealth" [value]="true"/>
                       <label  (click)="phealth=true"> &nbsp;Yes</label>&nbsp;
                       <input  type="radio" name="phealth" (click)="toggleFalse('phealth')" [value]="false"/>
-                      <label  (click)="phealth=false"> &nbsp;No</label> -->
+                      <label  (click)="phealth=false"> &nbsp;No</label>
                       <textarea type="text" formControlName="physicalHealth"   placeholder="Physical Health Issues" class="form-control date">
                       </textarea>
                     </div>
@@ -188,10 +239,10 @@
 
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any specific infection control concerns</Label>
-                      <!-- <br><input   type="radio" name="infection" (click)="toggleTrue('infection')"  [value]="true"/>
+                      <br><input   type="radio" name="infection" (click)="toggleTrue('infection')"  [value]="true"/>
                       <label  (click)="infection=true"> &nbsp;Yes</label>&nbsp;
                       <input  type="radio" name="infection" (click)="toggleFalse('infection')" [value]="false"/>
-                      <label  (click)="infection=false"> &nbsp;No</label> -->
+                      <label  (click)="infection=false"> &nbsp;No</label>
                       <textarea  type="text" formControlName="infectionControl"   placeholder="Infection Control Concerns" class="form-control date">
                       </textarea>
                     </div>
@@ -234,10 +285,10 @@
 
                     <div class="mt-1 col-12 col-md-12">
                       <Label>List any known present medication</Label>
-                      <!-- &nbsp;<input   type="radio"  (click)="toggleTrue('pmeds')"  formControlName="patientMedication"  [value]="true"/>
+                      &nbsp;<input   type="radio"  (click)="toggleTrue('pmeds')"  formControlName="patientMedication"  [value]="true"/>
                       <label   (click)="pmeds=true"> &nbsp;Yes</label>&nbsp;
                       <input  type="radio"  (click)="toggleFalse('pmeds')"  formControlName="patientMedication"  [value]="false"/>
-                      <label   (click)="pmeds=false"> &nbsp;No</label> -->
+                      <label   (click)="pmeds=false"> &nbsp;No</label>
                       <textarea  type="text" formControlName="pmeds"   placeholder="Present medication" class="form-control date">
                         </textarea>
                     </div>
@@ -542,8 +593,8 @@
                       </div>
                     </div>
 
-                    <!-- DIv for table ends here
-                    -->
+                    DIv for table ends here
+                   
                 </div>
             </div>
             <br>
@@ -558,10 +609,10 @@
 
               <div class="mt-1 col-12 col-md-12 btn-group">
                 <Label>If ward staff are escorting the patient enter number of staff</Label>
-                <!-- &nbsp;<input   type="radio" (click)="toggleTrue('wardEscort')"  formControlName="areStaffEscortingPatient"  [value]="true"/>
+                &nbsp;<input   type="radio" (click)="toggleTrue('wardEscort')"  formControlName="areStaffEscortingPatient"  [value]="true"/>
                 <label > &nbsp;Yes</label>&nbsp;
                 <input  type="radio" (click)="toggleFalse('wardEscort')"  formControlName="areStaffEscortingPatient"  [value]="false"/>
-                <label   > &nbsp;No</label> -->
+                <label   > &nbsp;No</label>
                 <span>
                   <input type="number" maxlength="255"   formControlName="wardEscort" class="form-control mx-2" placeholder="Number of staff">
                 </span>
@@ -582,9 +633,9 @@
                     <div class="mt-1 col-sm-12 col-md-6">
                       <label>Job Description</label>
                     </div>
-                    <!-- <div class="mt-1 col-sm-12 col-md-4">
+                    <div class="mt-1 col-sm-12 col-md-4">
                       <Label>Gender</Label>
-                    </div> -->
+                    </div>
                     <div class="mt-1 col-sm-12 col-md-6">
                       <Label>Number Of Staff</Label>
                     </div>
@@ -604,24 +655,24 @@
                         </option>
                       </select>
                     </div>
-                    <!-- <div class="mt-1 col-sm-12 col-md-3">
+                    <div class="mt-1 col-sm-12 col-md-3">
                       <select class="form-control" formControlName="gender" placeholder="Gender">
                         <option value="" selected disabled> Select Gender</option>
                         <option value="MALE">Male</option>
                         <option value="FEMALE">Female</option>
                         <option value="NO_PREFERENCE">NO PREFERENCE</option>
                       </select>
-                    </div> -->
+                    </div>
                     <div class="mt-1 col-sm-12 col-md-6">
                       <input type="number"  placeholder="" formControlName="numberOfStaff" placeholder="Number of Staff" class="form-control">
                     </div>
-                    <!-- <div *ngIf="i!=0" class="d-flex col-md-2">
+                    <div *ngIf="i!=0" class="d-flex col-md-2">
                       <span></span>
                       <span class="m-auto"></span>
                       <button class="btn btn-danger ml-4" (click)="removeEscort(i)">
                         Remove
                       </button>
-                    </div> -->
+                    </div>
 
 
                 </div>
@@ -629,9 +680,9 @@
 
             </div>
 
-            <!-- <button type="button" class="btn btn-success  mb-2" (click)="addEscort()">
+            <button type="button" class="btn btn-success  mb-2" (click)="addEscort()">
               <i class="fa fa-plus"></i>&nbsp;Add More Staff
-            </button> -->
+            </button>
             <br>
 
             <div class="  text-white  ">
@@ -672,64 +723,14 @@
                 <input type="text" formControlName="bemail"   placeholder="" class="form-control date">
               </div>
 
-              <!-- <div class="mt-1 col-12 col-md-4">
+              <div class="mt-1 col-12 col-md-4">
                 <Label>Account Name</Label>
                 <input type="text" formControlName="accountName"   placeholder="" class="form-control date">
-              </div> -->
+              </div>
 
-              <!-- <div class="mt-1 col-12 col-md-4">
+              <div class="mt-1 col-12 col-md-4">
                 <Label>Account Number</Label>
                 <input type="text" formControlName="accountNumber"   placeholder="" class="form-control date">
-              </div> -->
-
-              <!-- <div class="mt-1 col-12 col-md-4">
-                <Label>Sort Code</Label>
-                <input type="text" formControlName="sortCode"   placeholder="" class="form-control date">
-              </div> -->
-
-            </div>
-
-
-
-
-            <div class="row">
-              <div class="mt-1 col-12 col-md-4">
-                <Label>Form submitted by</Label>
-                <input type="text" formControlName="submittedBy"   placeholder="" class="form-control date">
               </div>
-              <div class="mt-1 col-12 col-md-4">
-                <Label>Submitter Email</Label>
-                <input type="text" formControlName="semail"   placeholder="" class="form-control date">
-              </div>
-              <div class="mt-1 col-12 col-md-4">
-                <Label>Submitter Phone</Label>
-                <input type="text" formControlName="sphone"   placeholder="" class="form-control date">
-              </div>
-              <div class="mt-1 col-12 col-md-">
-                <Label>By ticking the box below, I have full authority to place this booking and once this service is booked an invoice will be raised for the full amount.
-                  <span>
-                    <input type="checkbox" class="checkbox" formControlName="disclaimer"   [value]="true" >
-                  </span>
-                </Label>&nbsp;
 
-              </div>
-            </div>
-            <div class="form-group col-12 col-sm-12 col-md-12">
-              <div class="mt-4" align="right" >
-                <button type="button" class="btn btn-danger btn-sm mr-3" (click)="closeModals()">
-                  Cancel
-                  </button>
-                  <button type="submit" class="btn btn-success  mx-2">Submit </button>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </form>
-  </div>
-
-  <div *ngIf="requestSent==true" class="p-4">
-    <h2 class="text-success">Request was received successfully. We will be in touch soon.</h2>
-  </div>
-
-</div>
+               -->
