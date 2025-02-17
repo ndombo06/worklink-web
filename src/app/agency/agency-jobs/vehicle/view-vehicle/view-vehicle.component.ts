@@ -83,6 +83,7 @@ export class ViewVehicleComponent implements OnInit {
         maxDailyMileage: [''],
         excessMileageRate: [''],
         mileageRate: [''],
+        mileage: [''],
         hourlyRate: [''],
         vehicleRates: this.fb.array([
           this.fb.group({

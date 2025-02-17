@@ -1,137 +1,53 @@
-<div class=" ">
-  <div class=" " >
+<div class="">
+  <div class="">
+    <div class="">
+      <div class="">
+        <div class="mt-4"></div>
+        <div>
+          <div class="card text-left">
+            <div class="card-body">
+              <div class="row">
+                <!-- Left Column: Upload Logo and Choose File -->
+                <div class="col-md-6">
+                  <div class="mt-4">
+                    Upload Logo
+                  </div>
+                  <div class="mt-4">
+                    <div class="text-center bg-main my-2" style="max-width:150px">
+                      <img class="card-img-top w-75 my-3" [src]="agency?.logo" alt="worker pic" onError="this.src='assets/images/Placeholder_500x500.jpg'">
+                    </div>
+                    <input type="file" id="file" (change)="onChange($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg">
+                    <input type="hidden" [ngModel]="agencyId">
+                  </div>
+                </div>
 
-    <div class=" ">
-      <div class=" " >
-         <div class="mt-4">
-    </div>
-      <div>
-      <div class="card text-left">
-        <div class="card-body">
-          <div class="mt-4">
-            Upload Logo
-          </div>
-          <div class="mt-4">
-            <div class="text-center bg-main my-2" style=" max-width:150px">
-              <img class="card-img-top w-75 my-3" [src]="agency?.logo" alt="worker pic" onError="this.src='assets/images/Placeholder_500x500.jpg'">
+                <!-- Right Column: Business Address and Phone Number -->
+                <div class="col-md-6">
+                  <div class="mt-4">
+                    <label><b>Business Address</b></label>
+                    <input type="text" class="form-control" [(ngModel)]="agency.businessAddress" placeholder="Enter Business Address">
+                  </div>
+
+                  <div class="mt-4">
+                    <label><b>Phone Number</b></label>
+                    <input type="text" class="form-control" [(ngModel)]="agency.phoneNumber" placeholder="Enter Phone Number">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Save Settings Button -->
+              <button *ngIf="!loading && 'UPDATE_SETTINGS' | permission" (click)="uploadLogo()" class="btn btn-success mt-4">Save Settings</button>
             </div>
-            <input    type="file" id="file" (change)="onChange($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg">
-            <input  type="hidden" [ngModel]="agencyId">
-
           </div>
-          <button  *ngIf="!loading&&'UPDATE_SETTINGS' | permission" (click)=" uploadLogo()"  class="btn btn-success mt-4">Save Settings</button>
+
+          <!-- Loading Spinner -->
+          <div class="card text-left">
+            <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem; height: 1rem;">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="card text-left">
-      <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem;height: 1rem;">
-        <span class="sr-only">Loading...</span>
-      </div>
-  </div>
-
-
-            </div>
-          </div>
-          <section>
-            <div class="col-12" >
-              <form  [formGroup]="bankForm" (ngSubmit)="updateAgencyBankingDetails(bankForm)" *ngIf="edit==false">
-                <div class="  text-white mt-2 ">
-                  <h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
-                    Bank Details</h5>
-
-                </div>
-                <hr class="bg-black mt-0">
-
-                <div class="row form-group">
-                  <div class="mt-1 col-sm-12 col-md-6">
-                    <Label><b>Account Name</b></Label>
-                    <input type="text" maxlength="255" formControlName="accountName" disabled placeholder="" class="form-control">
-                  </div>
-                 </div>
-
-                 <div class="mt-0 col-sm-12 col-md-6">
-                  <Label><b>Account Number</b></Label>
-                  <div class="row">
-                    <input type="text" maxlength="255" formControlName="account1" disabled  placeholder="" class="form-control col-2" maxlength="3">
-                    <i class="fa fa-minus m-auto"></i>
-                    <input type="text" maxlength="255" formControlName="account2"  disabled placeholder="" class="form-control col-2" maxlength="3">
-                    <i class="fa fa-minus m-auto"></i>
-                    <input type="text" maxlength="255" formControlName="account3" disabled  placeholder="" class="form-control col-2" maxlength="2">
-                  </div>
-
-                </div>
-
-
-                  <div class="mt-0 col-sm-12 col-md-6">
-                    <Label><b>Sort Code</b></Label>
-                    <div class="row">
-                      <input type="text" maxlength="255" formControlName="code1" disabled placeholder="" class="form-control col-2" maxlength="2">
-                      <i class="fa fa-minus m-auto"></i>
-                      <input type="text" maxlength="255" formControlName="code2" disabled placeholder="" class="form-control col-2" maxlength="2">
-                      <i class="fa fa-minus m-auto"></i>
-                      <input type="text" maxlength="255" formControlName="code3" disabled placeholder="" class="form-control col-2" maxlength="2">
-                    </div>
-
-                  </div>
-              </form>
-              <form  [formGroup]="bankForm" (ngSubmit)="updateAgencyBankingDetails(bankForm)" *ngIf="edit==true">
-                <div class="  text-white  ">
-                  <h5 class=" bg-main border radius-3  py-2 px-4 w-80" style="border-radius: 5px;">
-                    Bank Details</h5>
-
-                </div>
-                <hr class="bg-black mt-0">
-
-                <div class="row form-group">
-                  <div class="mt-1 col-sm-12 col-md-6">
-                    <Label><b>Account Name</b></Label>
-                    <input type="text" maxlength="255" formControlName="accountName" [disabled]="!edit" placeholder="" class="form-control">
-                  </div>
-                 </div>
-
-                 <div class="mt-0 col-sm-12 col-md-6">
-                  <Label><b>Account Number</b></Label>
-                  <div class="row">
-                    <input type="text" maxlength="255" formControlName="account1" placeholder="" class="form-control col-2" maxlength="3">
-                    <i class="fa fa-minus m-auto"></i>
-                    <input type="text" maxlength="255" formControlName="account2" placeholder="" class="form-control col-2" maxlength="3">
-                    <i class="fa fa-minus m-auto"></i>
-                    <input type="text" maxlength="255" formControlName="account3" placeholder="" class="form-control col-2" maxlength="2">
-                  </div>
-
-                </div>
-
-
-                  <div class="mt-0 col-sm-12 col-md-6">
-                    <Label><b>Sort Code</b></Label>
-                    <div class="row">
-                      <input type="text" maxlength="255" formControlName="code1" placeholder="" class="form-control col-2" maxlength="2">
-                      <i class="fa fa-minus m-auto"></i>
-                      <input type="text" maxlength="255" formControlName="code2" placeholder="" class="form-control col-2" maxlength="2">
-                      <i class="fa fa-minus m-auto"></i>
-                      <input type="text" maxlength="255" formControlName="code3" placeholder="" class="form-control col-2" maxlength="2">
-                    </div>
-                    <div class="mt-3" align="right" >
-                      <button type="button" class="btn btn-danger mx-2"   (click)="toggleEdit()">Discard</button>
-                      <button *ngIf="'UPDATE_SETTINGS' | permission" type="submit" class="btn btn-success  mx-2" >Save </button>
-                    </div>
-
-                  </div>
-              </form>
-
-            </div>
-
-        </section>
-          <div class="col-12" *ngIf="edit==false">
-            <div align="right" class="mt-13">
-              <button type="button" class="btn btn-sm btn-success btn-sm mr-10" (click)="toggleEdit()">Edit
-            </button>
-            </div>
-      </div>
     </div>
-
-
-
-
-
-
-
+  </div>
+</div>

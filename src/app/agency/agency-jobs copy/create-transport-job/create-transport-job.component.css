@@ -3,6 +3,10 @@
   color: #FFF !important;
 }
 
+.half-width-input {
+  width: 40%;
+}
+
 .bg-default{
   background-color: rgb(229, 229, 229);
   margin: 10px;
@@ -45,9 +49,11 @@ input[type='checkbox'] {
   visibility: show;
 }
 
+
+
 input[type='radio']:after {
-  width: 15px;
-  height: 15px;
+  width: 10px;
+  height: 10px;
   border-radius: 15px;
   position: relative;
   background-color: #f5f3f3; /* Disabled color */

@@ -43,6 +43,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     'locationId',
     'contactAddress',
     'agency',
+    'mileage',
     'location',
   ];
   page = 1;
