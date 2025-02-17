@@ -1,15 +1,15 @@
 <main class="mt-5">
   <!-- Header part -->
   <div class="container-fluid">
-    <div class="row aitems-center">
+    <div class="row items-center">
       <div class="col-12 col-sm-12 col-md-4 text-left">
         <h3 class="mb-0">Fleet Management</h3>
       </div>
 
       <div class="row mb-3">
-        <div class="col-md-2">
+        <!-- <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Make" [(ngModel)]="searchTerm.make" (input)="applyFilter()" />
-        </div>
+        </div> -->
         <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
         </div>
@@ -25,15 +25,17 @@
           <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
         </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Location" [(ngModel)]="searchTerm.location.city" (input)="applyFilter()" />
+          <input type="text" class="form-control" placeholder="Location"
+                 [ngModel]="searchTerm.location.city"
+                 (ngModelChange)="searchTerm.location.city = $event; applyFilter()" />
         </div>
-        <div class="col-md-2">
+
+        <div class="col-md-2" *ngIf="userType == 'admin'">
           <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
         </div>
-      </div>
 
 
-      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
+
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
             Add Vehicle
@@ -56,6 +58,11 @@
           </button>
         </span>
       </div>
+
+
+      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
+
+      </div>
     </div>
   </div>
 
@@ -65,7 +72,7 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th >Provider</th>
+            <th *ngIf="userType == 'admin'" >Provider</th>
             <th>Fuel Type</th>
             <th>Model</th>
             <th>Reg No</th>
@@ -76,7 +83,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let d of filteredVehicles">
-            <td>
+            <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
             <td>{{ d.fuelType }}</td>
@@ -97,14 +104,16 @@
               ></a>
 
               <!-- Warning Icon if item is Expiring Soon -->
-              <span
+               <a routerLink="/{{userType}}/jobs/vehicle/view/{{d.id}}">
+                <span
                 *ngIf="d.inventory?.length && isInventoryExpiringSoon(d.inventory)"
                 class="text-warning ml-2 pointer"
                 title="Inventory expiring soon"
-                (click)="openInventoryModal(d.inventory[0], inventoryWarningModal)"
               >
                 <i class="fa fa-exclamation-triangle fa-lg"></i>
               </span>
+               </a>
+
 
 
               <i class="fas fa-calendar-alt"></i>

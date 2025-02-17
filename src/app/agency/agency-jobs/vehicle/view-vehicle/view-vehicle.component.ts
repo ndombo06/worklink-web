@@ -56,7 +56,7 @@ export class ViewVehicleComponent implements OnInit {
         notes: [''],
         regno: [''],
         description: [
-          '', // Initial value
+          '',
           [
             Validators.required, // Field is required
             Validators.maxLength(160), // Maximum 160 characters
