@@ -1,22 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { StorageService } from 'src/app/shared/services/storage.service';
-import { environment } from 'src/environments/environment';
+import { Component, inject, OnInit } from '@angular/core';
 
 @Component({
-    selector: 'app-agency-home',
-    templateUrl: './agency-home.component.html',
-    styleUrls: ['./agency-home.component.css'],
-    standalone: false
+  selector: 'app-agency-home',
+  templateUrl: './agency-home.component.html',
+  styleUrls: ['./agency-home.component.css'],
+  standalone: false,
 })
 export class AgencyHomeComponent implements OnInit {
+  constructor() {}
 
-
-  constructor(
-
-  ) { }
-
-  ngOnInit(): void {
-
-  }
-
+  ngOnInit(): void {}
 }
