@@ -5,12 +5,12 @@ import { HttpBackend, HttpClient } from '@angular/common/http';
 import { StorageService } from './storage.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
-  static getUserType // check if user is logged in
-    (): any {
-      throw new Error('Method not implemented.');
+  static getUserType(): any {
+    // check if user is logged in
+    throw new Error('Method not implemented.');
   }
 
   // base_url: string = environment.API_url + ':8203/api/v1';
@@ -20,9 +20,10 @@ export class AuthService {
     private http: HttpClient,
     private storageService: StorageService,
     private httpNew: HttpClient,
-    handler: HttpBackend ) {
+    handler: HttpBackend
+  ) {
     this.httpNew = new HttpClient(handler);
-}
+  }
 
   // authenticate user
   userLogin(data): Observable<any> {
@@ -30,16 +31,19 @@ export class AuthService {
   }
 
   refreshToken(token): Observable<any> {
-    return this.httpNew.post(`${this.base_url}/user-permission/refresh-token/${token}`, {});
+    return this.httpNew.post(
+      `${this.base_url}/user-permission/refresh-token/${token}`,
+      {}
+    );
   }
 
   // check if user is logged in
   get isLoggedIn(): boolean {
-
-    let authToken = this.storageService.decrypt(localStorage.getItem('access_token'));
-    return (authToken !== null) ? true : false;
+    let authToken = this.storageService.decrypt(
+      localStorage.getItem('access_token')
+    );
+    return authToken !== null ? true : false;
   }
-
   // get access token
   getToken() {
     return this.storageService.decrypt(localStorage.getItem('access_token'));
@@ -56,12 +60,20 @@ export class AuthService {
   }
 
   doLogout() {
-   localStorage.clear();
-   window.location.href = '/login';
+    localStorage.clear();
+    window.location.href = '/login';
   }
 
   doLogoutWithoutRedirect() {
-   localStorage.clear();
+    localStorage.clear();
   }
 
+  getLoggedInUser(token: string) {
+    const endpoint = '/user-service/api/v1/user-management/users/logged-in';
+    return this.http.get(`${environment.API_url}${endpoint}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 }

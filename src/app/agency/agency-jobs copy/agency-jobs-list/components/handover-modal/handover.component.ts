@@ -32,6 +32,7 @@ import { VehicleService } from '../../../../../shared/services/vehicle-service';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import { Comment } from 'src/app/shared/services/types';
 import html2canvas from 'html2canvas';
+import { PDFService } from 'src/app/shared/services/pdf.service';
 
 @Component({
   selector: 'handover-modal',
@@ -51,6 +52,7 @@ export class HandOverComponent implements OnInit {
   @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
   hasSubmitted = signal(false);
+  isGeneratingPDF = signal(false);
   agencyId: any;
   vehicleForm: FormGroup;
   signatureOutName: string = '';
@@ -79,7 +81,8 @@ export class HandOverComponent implements OnInit {
     private workerService: WorkerService,
     private bookingService: VehicleBookingService,
     private commentService: CommentService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private pdfService: PDFService
   ) {
     this.agencyId = this.storageService.decrypt(
       localStorage.getItem('agentId')
@@ -105,7 +108,7 @@ export class HandOverComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    console.log('Initial Data',this.log)
+    console.log('Initial Data', this.log);
     this.vehicleForm.patchValue({
       signatureOutName: this.log.client.name,
     });
@@ -647,5 +650,19 @@ export class HandOverComponent implements OnInit {
 
     // ✅ Force UI update
     this.cdr.detectChanges();
+  }
+
+  async downloadPDF() {
+    this.isGeneratingPDF.set(true);
+    try {
+      await this.pdfService.generatePDF('handover-form', 'handover-form');
+      this.toast.success('PDF generated successfully. Check your downloads');
+    } catch (error) {
+      console.log('Error downloading the PDF');
+      console.log(error);
+      this.toast.error('Failed to generate PDF');
+    } finally {
+      this.isGeneratingPDF.set(false);
+    }
   }
 }

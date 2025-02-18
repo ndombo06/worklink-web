@@ -7,15 +7,13 @@ import {
   OnChanges,
   OnInit,
   Output,
+  signal,
   TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
-import { Comment } from 'src/app/shared/services/types';
-import { CommentService } from 'src/app/shared/services/comment.service';
+import { PDFService } from 'src/app/shared/services/pdf.service';
 
 @Component({
   selector: 'complete-modal',
@@ -30,11 +28,17 @@ export class CompleteComponent implements OnInit, OnChanges {
   signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
   @Input() checkoutItems: string = ''; // Input from backend
 
+  isGeneratingPDF = signal(false);
   returnForm: FormGroup;
   vehicleForm: FormGroup;
   isSliderDisabled = false; // Default state: editable
 
-  constructor(private fb: FormBuilder, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef,
+    private pdfService: PDFService,
+    private toast: ToastrService
+  ) {}
 
   ngOnInit(): void {
     console.log('==== Booking ====', this.log);
@@ -165,6 +169,20 @@ export class CompleteComponent implements OnInit, OnChanges {
   removeDamage(index: number): void {
     if (this.log.damageInfoIn) {
       this.log.damageInfoIn.splice(index, 1); // Remove the item at the specified index
+    }
+  }
+
+  async downloadPDF() {
+    this.isGeneratingPDF.set(true);
+    try {
+      await this.pdfService.generatePDF('complete-form', 'complete-form');
+      this.toast.success('PDF generated successfully. Check your downloads');
+    } catch (error) {
+      console.log('Error downloading the PDF');
+      console.log(error);
+      this.toast.error('Failed to generate PDF');
+    } finally {
+      this.isGeneratingPDF.set(false);
     }
   }
 }
