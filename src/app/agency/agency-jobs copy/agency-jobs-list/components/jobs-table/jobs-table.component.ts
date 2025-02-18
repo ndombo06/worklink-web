@@ -12,6 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-bookings-table',
@@ -52,6 +53,7 @@ export class JobsTableComponent implements OnChanges {
   currency = environment.currency;
 
   constructor(
+        private router: Router,
     private authService: AuthService,
     private bookingService: VehicleBookingService,
     private modalService: NgbModal,
@@ -103,6 +105,13 @@ export class JobsTableComponent implements OnChanges {
 
     this.getVehicleBookingStatus();
   }
+
+
+  debitNote(ref: String){
+    // debugger;
+    this.router.navigate(['/agency/billing/invoice/'+ ref]);
+  }
+
 
   getVehicleBookingStatus() {
     this.bookingService
@@ -157,8 +166,8 @@ export class JobsTableComponent implements OnChanges {
 
   // Helper function to calculate days hired
   calculateDaysHired(booking): number {
-    const items = booking.invoices[0].invoiceItemResult;
-    return items.filter(
+    const items = booking.invoices[0]?.invoiceItemResult;
+    return items?.filter(
       (item) => item.description && item.description.includes('Car rental for')
     ).length; // Round up to include partial days as full days
   }

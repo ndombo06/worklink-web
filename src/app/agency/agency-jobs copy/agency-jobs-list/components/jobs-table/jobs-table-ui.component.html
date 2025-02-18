@@ -15,25 +15,28 @@
   </thead>
   <tbody>
       <tr  *ngFor="let log of vehicles">
-        <td>{{ log.id }}</td>
-        <td>{{ log?.start ? (log.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
-        <td>{{ log.vehicle.name + ' ' + log.vehicle.model }}</td>
-        <td>{{ log.vehicle.regno }}</td>
-        <td>{{log.daysHired}}</td>
-        <td>{{(log.invoices[0].totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
+        <td>{{ log?.id }}</td>
+        <td>{{ log?.start ? (log?.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
+        <td>{{ log?.vehicle.name + ' ' + log?.vehicle.model }}</td>
+        <td>{{ log?.vehicle.regno }}</td>
+        <td>{{log?.daysHired}}</td>
+        <td>{{(log?.invoices[0]?.totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
         <td>
-              <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'BOOKED'" (click)="viewDetails(log, vehicleHandOver)">
+              <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'BOOKED'" (click)="viewDetails(log, vehicleHandOver)">
                   <i class="fa fa-eye" title="view"></i>
               </span>
 
-              <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'WAITINGAUTH'" (click)="viewDetails(log, vehicleReturn)">
+              <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'WAITINGAUTH'" (click)="viewDetails(log, vehicleReturn)">
                 <i class="fa fa-eye" title="view"></i>
             </span>
 
-            <span class="m-1 text-primary-custom pointer" *ngIf="log.status === 'COMPLETE'" (click)="viewDetails(log, vehicleComplete)">
+            <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'COMPLETE'" (click)="viewDetails(log, vehicleComplete)">
               <i class="fa fa-eye" title="view"></i>
           </span>
 
+          <span class="m-1 text-primary-custom pointer"  (click)="viewDetails(log, invoicesModal)">
+              <i class="fa fa-file" title="view"></i>
+          </span>
           </td>
       </tr>
   </tbody>
@@ -69,6 +72,32 @@
       (updated)="refreshPage($event)">
     </handover-modal>
   </div>
+</ng-template>
+
+<ng-template #invoicesModal let-modal>
+
+  <div class="">
+    <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title text-center w-100">Booking Invoices</h5>
+        <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+          <span aria-hidden="true">&times;</span>
+        </span>
+    </div>
+    <div class="modal-body">
+        <div class="bg-modal card-body">
+            <div class="text-center">
+                <div *ngFor="let i of selectedVehicle?.invoices??[]">
+                  <i  class="text-primary-custom pointer fa fa-eye" title="View Items" (click)="debitNote(i.id); modal.dismiss()"></i>Invoice: {{i.id}}
+                </div>
+            </div>
+        </div>
+        <div align="right" class="mt-3">
+          <button class="btn btn-info btn-sm mr-3" (click)="modal.dismiss()">
+              Cancel
+          </button>
+        </div>
+    </div>
+</div>
 </ng-template>
 
 <ng-template #vehicleReturn>
