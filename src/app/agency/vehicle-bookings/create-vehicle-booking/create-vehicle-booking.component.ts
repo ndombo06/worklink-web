@@ -14,9 +14,8 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { WorkerService } from '../../../shared/services/worker.service';
 
 @Component({
-    selector: 'app-create-copy-transport-job',
-    templateUrl: './create-transport-job.component.html',
-    styleUrls: ['./create-transport-job.component.css'],
+    selector: 'app-create-vehicle-booking',
+    templateUrl: './create-vehicle-booking.component.html',
     standalone: false
 })
 export class CreateCopyTransportJobComponent implements OnInit {
