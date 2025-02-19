@@ -1,0 +1,51 @@
+import { JobsFilterPipe } from './jobs-filter.pipe';
+import { SafeUrl } from '@angular/platform-browser';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { NgModule } from '@angular/core';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { CommonModule, DatePipe } from '@angular/common';
+import { JobsRoutingModule } from './jobs-routing.module';
+import { ReactiveFormsModule } from '@angular/forms';
+ import { FormsModule } from '@angular/forms';
+import { PipesModule } from 'src/app/shared/pipes.module';
+import { NgSelectModule } from '@ng-select/ng-select';
+import {  CreateVehicleBookingComponent } from './create-vehicle-booking/create-vehicle-booking.component';
+import { MatSliderModule } from '@angular/material/slider';
+import { AgencyJobsListComponent } from './vehicle-bookings-list/agency-jobs-list.component';
+import { CompleteComponent } from './vehicle-bookings-list/components/complete-modal/complete.component';
+import { DeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
+import { HandOverComponent } from './vehicle-bookings-list/components/handover-modal/handover.component';
+import { TransportInfoModalComponent } from './vehicle-bookings-list/components/info-modal/transport-info-modal';
+import { JobsTableComponent } from './vehicle-bookings-list/components/jobs-table/jobs-table.component';
+import { ReportFormComponent } from './vehicle-bookings-list/components/report-form/report-form.component';
+import { ReturnComponent } from './vehicle-bookings-list/components/return-modal/return.component';
+import { VehicleCompletedComponent } from './vehicle-bookings-list/components/vehicle-completed-form/vehicle-completed-form.component';
+import { VehicleHandOverComponent } from './vehicle-bookings-list/components/vehicle-handover-form/vehicle-handover-form.component';
+import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
+@NgModule({
+  declarations: [AgencyJobsListComponent, TransportInfoModalComponent,DeleteTransportModalComponent,
+     JobsTableComponent,       JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent, CompleteComponent],
+  imports: [
+    CommonModule,
+    JobsRoutingModule,
+    ReactiveFormsModule,
+    NgxPaginationModule,
+    ReactiveFormsModule ,
+    FormsModule,
+    PipesModule,
+    NgSelectModule,
+    NgbModule,
+    MatSliderModule,      // For Angular Material slider
+
+  ],
+  exports: [
+    TransportInfoModalComponent,
+    VehicleCompletedComponent,
+    VehicleHandOverComponent,
+    VehicleReturnComponent,
+    DeleteTransportModalComponent,
+    JobsTableComponent,
+  ],
+  providers: [DatePipe]
+})
+export class AgencyBookingsModule { }

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TransportComponent } from './create-transport-job.component';
+import { TransportComponent } from './create-vehicle-booking.component';
 
 describe('TransportComponent', () => {
   let component: TransportComponent;
