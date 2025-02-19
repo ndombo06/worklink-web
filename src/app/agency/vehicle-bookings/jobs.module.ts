@@ -9,7 +9,7 @@ import { ReactiveFormsModule } from '@angular/forms';
  import { FormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { CreateCopyTransportJobComponent } from './create-vehicle-booking/create-vehicle-booking.component';
+import {  CreateVehicleBookingComponent } from './create-vehicle-booking/create-vehicle-booking.component';
 import { MatSliderModule } from '@angular/material/slider';
 import { AgencyJobsListComponent } from './vehicle-bookings-list/agency-jobs-list.component';
 import { CompleteComponent } from './vehicle-bookings-list/components/complete-modal/complete.component';
@@ -24,12 +24,13 @@ import { VehicleHandOverComponent } from './vehicle-bookings-list/components/veh
 import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
 @NgModule({
   declarations: [AgencyJobsListComponent, TransportInfoModalComponent,DeleteTransportModalComponent,
-     JobsTableComponent,       JobsFilterPipe, CreateCopyTransportJobComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent, CompleteComponent],
+     JobsTableComponent,       JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent, CompleteComponent],
   imports: [
     CommonModule,
     JobsRoutingModule,
     ReactiveFormsModule,
     NgxPaginationModule,
+    ReactiveFormsModule ,
     FormsModule,
     PipesModule,
     NgSelectModule,
