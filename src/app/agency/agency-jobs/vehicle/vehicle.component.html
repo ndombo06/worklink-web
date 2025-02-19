@@ -11,31 +11,23 @@
           <input type="text" class="form-control" placeholder="Make" [(ngModel)]="searchTerm.make" (input)="applyFilter()" />
         </div> -->
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
+          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="filterRegNo" (input)="filterVehicles()" />
         </div>
-        <div class="col-md-2">
-          <select class="form-control" [(ngModel)]="searchTerm.status" (change)="applyFilter()">
+        <div class="col-md-2" >
+          <select class="form-control"  [(ngModel)]="filterStatus" (change)="filterVehicles()">
             <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
             <option value="EDITED">Edited</option>
           </select>
         </div>
+        <div class="col-md-2" >
+          <input type="text" class="form-control" placeholder="city" [(ngModel)]="filterCity" (input)="filterVehicles()" />
+        </div>
+
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
+          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="filterModel" (input)="filterVehicles()" />
         </div>
-        <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Location"
-                 [ngModel]="searchTerm.location.city"
-                 (ngModelChange)="searchTerm.location.city = $event; applyFilter()" />
-        </div>
-
-        <div class="col-md-2" *ngIf="userType == 'admin'">
-          <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
-        </div>
-
-
-
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
             Add Vehicle
