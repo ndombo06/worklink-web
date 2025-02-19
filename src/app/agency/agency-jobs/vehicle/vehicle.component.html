@@ -28,8 +28,6 @@
         <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Model" [(ngModel)]="filterModel" (input)="filterVehicles()" />
         </div>
-
-
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
             Add Vehicle
