@@ -34,6 +34,8 @@ import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/ve
 import { LocationSelectorComponent } from './vehicle/location-selector/location-selector.component';
 import { DoorSelectorComponent } from './vehicle/doors-selector/doors-selector.component';
 import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.component';
+import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
+
 @NgModule({
   declarations: [
     AgencyJobsListComponent,
@@ -60,7 +62,8 @@ import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.c
     VehicleMakeSelectorComponent,
     LocationSelectorComponent,
     DoorSelectorComponent,
-    SeatSelectorComponent
+    SeatSelectorComponent,
+    WarningIconComponent,
   ],
   imports: [
     CommonModule,
@@ -86,6 +89,7 @@ import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.c
     CreateTransportJobComponent,
     DoorSelectorComponent,
     SeatSelectorComponent,
+    WarningIconComponent,
   ],
   providers: [DatePipe],
 })
