@@ -55,7 +55,13 @@ export class ViewVehicleComponent implements OnInit {
         name: [''],
         notes: [''],
         regno: [''],
-        description: [''],
+        description: [
+          '',
+          [
+            Validators.required, // Field is required
+            Validators.maxLength(160), // Maximum 160 characters
+          ],
+        ],
         stock: [''],
         status: [''],
         type: [''],
@@ -83,6 +89,7 @@ export class ViewVehicleComponent implements OnInit {
         maxDailyMileage: [''],
         excessMileageRate: [''],
         mileageRate: [''],
+        mileage: [''],
         hourlyRate: [''],
         vehicleRates: this.fb.array([
           this.fb.group({
@@ -152,7 +159,7 @@ export class ViewVehicleComponent implements OnInit {
   getVehicle() {
     this.transportService.findVehicleById(this.vehicleId).subscribe((data) => {
       this.vehicle = data;
-      console.log(data.agency);
+      console.log('Vehicle Data:', this.vehicle); // Verify the data
       this.vehicleForm.patchValue(data);
       this.vehicleForm.patchValue({
         locationId: data.location.id,

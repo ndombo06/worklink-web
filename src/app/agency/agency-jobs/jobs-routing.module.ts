@@ -6,6 +6,7 @@ import { AgencyJobsListComponent } from './agency-jobs-list/agency-jobs-list.com
 import { VehicleComponent } from './vehicle/vehicle.component';
 import { ViewVehicleComponent } from './vehicle/view-vehicle/view-vehicle.component';
 import { AgencyLogsListComponent } from './agency-logs-list/agency-logs-list.component';
+import { VehicleTab2Component } from './vehicle/view-vehicle/document-tab/vehicle-documents-tab.component';
 
 const routes: Routes = [
   // { path: '', redirectTo: 'list', pathMatch: 'full' },
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'applied/:id', component: JobsTableComponent },
   { path: 'vehicle/view/:id', component: ViewVehicleComponent },
   { path: 'agency-logs-list', component: AgencyLogsListComponent },
+  {path: 'vehicle/view/:id', component: VehicleTab2Component},
 
 
 ];

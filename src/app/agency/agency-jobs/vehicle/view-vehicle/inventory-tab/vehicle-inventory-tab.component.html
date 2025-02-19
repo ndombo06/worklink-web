@@ -24,6 +24,8 @@
           <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
             <i class="fa fa-trash-alt" title="Delete"></i>
           </span>
+          <app-warning-icon *ngIf="job" [job]="job"></app-warning-icon>
+
         </td>
       </tr>
     </tbody>
