@@ -5,43 +5,39 @@
         <div class="mt-4"></div>
         <div>
           <div class="card text-left">
-              <div class="card-body">
-                <div class="row">
-                  <!-- Left Column: Upload Logo and Choose File -->
-                  <div class="col-md-6">
-                    <div class="mt-4">
-                      Upload Logo
-                    </div>
-                    <div class="mt-4">
-                      <div class="text-center bg-main my-2" style="max-width:150px">
-                        <img class="card-img-top w-75 my-3" [src]="agency?.logo" alt="worker pic" onError="this.src='assets/images/Placeholder_500x500.jpg'">
-                      </div>
-                      <input type="file" id="file" (change)="onChange($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg">
-                      <input type="hidden" [ngModel]="agencyId">
-                    </div>
+            <div class="card-body">
+              <div class="row">
+                <!-- Left Column: Upload Logo and Choose File -->
+                <div class="col-md-6">
+                  <div class="mt-4">
+                    Upload Logo
                   </div>
-
-                  <!-- Right Column: Business Address and Phone Number -->
-                   <form  [formGroup]="bankForm" (ngSubmit)="createSettings(bankForm)">
-                    <div class="col-md-6">
-                      <div class="mt-4">
-                        <input type="text" class="form-control" formControlName="businessAddress" placeholder="Enter Business Address">
-                      </div>
-
-                      <div class="mt-4">
-                        <input type="text" class="form-control" formControlName="phoneNumber" placeholder="Enter Phone Number">
-                      </div>
-
-                      <button type="submit" class="btn btn-success mt-4">Save</button>
-
+                  <div class="mt-4">
+                    <div class="text-center bg-main my-2" style="max-width:150px">
+                      <img class="card-img-top w-75 my-3" [src]="agency?.logo" alt="worker pic" onError="this.src='assets/images/Placeholder_500x500.jpg'">
                     </div>
-                   </form>
-
+                    <input type="file" id="file" (change)="onChange($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg">
+                    <input type="hidden" [ngModel]="agencyId">
+                  </div>
                 </div>
 
-                <!-- Save Settings Button -->
-                <button *ngIf="!loading && 'UPDATE_SETTINGS' | permission" (click)="uploadLogo()" class="btn btn-success mt-4">Save Settings</button>
+                <!-- Right Column: Business Address and Phone Number -->
+                <div class="col-md-6">
+                  <div class="mt-4">
+                    <label><b>Business Address</b></label>
+                    <input type="text" class="form-control" [(ngModel)]="agency.businessAddress" placeholder="Enter Business Address">
+                  </div>
+
+                  <div class="mt-4">
+                    <label><b>Phone Number</b></label>
+                    <input type="text" class="form-control" [(ngModel)]="agency.phoneNumber" placeholder="Enter Phone Number">
+                  </div>
+                </div>
               </div>
+
+              <!-- Save Settings Button -->
+              <button *ngIf="!loading && 'UPDATE_SETTINGS' | permission" (click)="uploadLogo()" class="btn btn-success mt-4">Save Settings</button>
+            </div>
           </div>
 
           <!-- Loading Spinner -->
