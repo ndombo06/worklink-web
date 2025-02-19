@@ -1,32 +1,22 @@
 import {
   Component,
   Input,
+  Output,
+  EventEmitter,
   forwardRef,
   ElementRef,
   HostListener,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
-
-export interface Location {
-  id: number;
-  city: string;
-  cityAscii: string | null;
-  lng: number | null;
-  lat: number | null;
-  country: string;
-  iso3: string | null;
-  iso2: string | null;
-  capital: string | null;
-  adminName: string | null;
-}
+import { Vehicle } from 'src/app/shared/models/VehicleResponse';
 
 @Component({
-  selector: 'app-location-selector',
+  selector: 'app-vehicle-selector',
   standalone: false,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => LocationSelectorComponent),
+      useExisting: forwardRef(() => VehicleSelectorComponent),
       multi: true,
     },
   ],
@@ -61,7 +51,7 @@ export interface Location {
         <div class="dropdown-menu d-block w-100 position-relative border-0">
           <a
             class="dropdown-item"
-            *ngFor="let location of filteredLocations"
+            *ngFor="let location of filteredVehicles"
             (click)="selectLocation(location)"
           >
             {{ formatLocation(location) }}
@@ -80,25 +70,20 @@ export interface Location {
         right: 0 !important;
         margin-top: 0;
       }
-
       .dropdown-item:hover {
         background-color: #e9ecef;
         cursor: pointer;
       }
-
       .form-group {
         position: relative;
       }
-
       .search-container {
         z-index: 1000;
       }
-
       .form-control {
         background-color: #fff;
         cursor: pointer;
       }
-
       .form-control.disabled {
         background-color: #e9ecef;
         cursor: not-allowed;
@@ -106,14 +91,16 @@ export interface Location {
     `,
   ],
 })
-export class LocationSelectorComponent implements ControlValueAccessor {
-  @Input() locations: Location[] = [];
+export class VehicleSelectorComponent implements ControlValueAccessor {
+  @Input() vehicles: Vehicle[] = [];
   @Input() id: string =
     'location-combobox-' + Math.random().toString(36).substring(2);
   @Input() searchPlaceholder: string = 'Search locations...';
   @Input() placeholder: string = '';
 
-  filteredLocations: Location[] = [];
+  @Output() vehicleSelected: EventEmitter<Vehicle> = new EventEmitter();
+
+  filteredVehicles: Vehicle[] = [];
   searchText: string = '';
   selectedLocationDisplay: string = '';
   selectedLocationId: number | null = null;
@@ -126,7 +113,7 @@ export class LocationSelectorComponent implements ControlValueAccessor {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
-    this.filteredLocations = this.locations;
+    this.filteredVehicles = this.vehicles;
   }
 
   @HostListener('document:click', ['$event'])
@@ -136,24 +123,26 @@ export class LocationSelectorComponent implements ControlValueAccessor {
     }
   }
 
-  formatLocation(location: Location): string {
-    return `${location.city}, ${location.country}`;
+  formatLocation(location: Vehicle): string {
+    return `${location.name}, ${location.model}`;
   }
 
   onSearch() {
     const searchTerm = this.searchText.toLowerCase();
-    this.filteredLocations = this.locations.filter(
+    this.filteredVehicles = this.vehicles.filter(
       (location) =>
-        location.city.toLowerCase().includes(searchTerm) ||
-        location.country.toLowerCase().includes(searchTerm)
+        location.name.toLowerCase().includes(searchTerm) ||
+        location.model.toLowerCase().includes(searchTerm)
     );
   }
 
-  selectLocation(location: Location) {
+  selectLocation(location: Vehicle) {
     this.selectedLocationId = location.id;
     this.selectedLocationDisplay = this.formatLocation(location);
     this.searchText = '';
     this.isSearching = false;
+    // Emit value to parent
+    this.vehicleSelected.emit(location);
     this.onChange(location.id);
     this.onTouched();
   }
@@ -163,7 +152,7 @@ export class LocationSelectorComponent implements ControlValueAccessor {
 
     this.isSearching = !this.isSearching;
     if (this.isSearching) {
-      this.filteredLocations = this.locations;
+      this.filteredVehicles = this.vehicles;
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(
@@ -177,7 +166,7 @@ export class LocationSelectorComponent implements ControlValueAccessor {
   writeValue(locationId: number | null): void {
     this.selectedLocationId = locationId;
     if (locationId) {
-      const location = this.locations.find((loc) => loc.id === locationId);
+      const location = this.vehicles.find((loc) => loc.id === locationId);
       if (location) {
         this.selectedLocationDisplay = this.formatLocation(location);
       }

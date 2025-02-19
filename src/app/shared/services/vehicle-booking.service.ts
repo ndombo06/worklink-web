@@ -104,6 +104,11 @@ export class VehicleBookingService {
   }
 
 
+  createBooking(data: any): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle-booking/agency`, data);
+  }
+
+
 
   uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {
     const apiUrl = `${this.base_url}/files/upload`;
