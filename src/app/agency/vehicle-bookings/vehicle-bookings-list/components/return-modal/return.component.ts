@@ -19,6 +19,7 @@ import { Comment } from 'src/app/shared/services/types';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'return-modal',
@@ -191,23 +192,33 @@ export class ReturnComponent implements OnInit, OnChanges {
   }
 
   async onFileSelected(event: any): Promise<void> {
-    const files = event.target.files;
+    const files: File[] = event.target.files;
     if (files) {
-      for (let file of files) {
+      const fileProcessingPromises = Array.from(files).map(async (file) => {
+        let processedFile = file;
         if (file.size > 1024 * 1024) {
           // If file > 1MB, compress it
-          file = await this.compressImage(file, 1024, 1024, 0.7); // Resize to 1024x1024, 70% quality
+          processedFile = await this.compressImage(file, 1024, 1024, 0.7); // Resize to 1024x1024, 70% quality
         }
 
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.damageImages.push({
-            file: file,
-            previewUrl: e.target.result,
-          });
-        };
-        reader.readAsDataURL(file);
-      }
+        return new Promise<void>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e: any) => {
+            this.damageImages.push({
+              file: processedFile,
+              previewUrl: e.target.result,
+            });
+            resolve();
+          };
+          reader.readAsDataURL(processedFile);
+        });
+      });
+
+      // Wait for all files to be processed
+      await Promise.all(fileProcessingPromises);
+
+      // Now submit the images after all files are processed
+      await this.submitDamageImages();
     }
   }
 
@@ -270,25 +281,26 @@ export class ReturnComponent implements OnInit, OnChanges {
 
   // Submit compressed images to backend
   async submitDamageImages(): Promise<void> {
-    const formData = new FormData();
-
-    // ✅ Use 'file' as the key for each image
-    this.damageImages.forEach((imageObj) => {
-      formData.append('file', imageObj.file); // ✅ Ensure the key matches backend expectations
-    });
+    if (this.damageImages.length === 0) {
+      this.toast.success('No damage images to upload');
+      return;
+    }
 
     try {
-      const response = await this.bookingService
-        .uploadDamagedImages(formData)
-        .toPromise();
-
-      if (response && response.fileUrl) {
-        this.uploadUrls = response.fileUrl; // ✅ Store uploaded URLs
-        console.log('Uploaded URLs:', this.uploadUrls);
-      } else {
-        console.error('Unexpected response:', response);
-        this.toast.error('Failed to upload damage images.');
-      }
+      const promises = [];
+      this.damageImages.forEach((image) => {
+        const formData = new FormData();
+        formData.append('file', image.file);
+        const response = firstValueFrom(
+          this.bookingService.uploadDamagedImages(formData)
+        );
+        promises.push(response);
+      });
+      const images = (await Promise.all(promises)).map(
+        (image) => image.fileUrl
+      );
+      this.uploadUrls = images;
+      this.toast.success('Damage images successfuly saved');
     } catch (error) {
       console.error('Upload failed:', error);
       this.toast.error('Failed to upload damage images.');
@@ -757,19 +769,7 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
 
     try {
-      await this.submitDamageImages();
-
-      // ✅ Ensure uploadUrls is an array
-      if (!Array.isArray(this.uploadUrls)) {
-        this.uploadUrls = [this.uploadUrls]; // Convert single URL to an array
-      }
-
-      console.log('🖼️ Upload URLs after conversion:', this.uploadUrls);
-
       const damagePhotos = this.uploadUrls.map((url) => ({ url }));
-
-      console.log('📸 Uploaded Damage Photos:', damagePhotos);
-
       const selectedItems = this.items.controls
         .filter((control) => control.get('userChecked')?.value)
         .map((control) => control.get('name')?.value)

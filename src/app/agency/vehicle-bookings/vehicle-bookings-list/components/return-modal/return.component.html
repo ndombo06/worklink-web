@@ -573,7 +573,7 @@
                 type="file"
                 multiple
                 (change)="onFileSelected($event)"
-                accept="image/png, image/webp, image/svg, image/jpg, image/jpeg"
+                accept="image/png, image/jpg, image/jpeg"
                 hidden
               />
               <i class="fa fa-upload"></i> Click to Upload Images
@@ -601,15 +601,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Submit Button (Only if Images Exist) -->
-            <button
-              type="button"
-              class="btn btn-primary mt-3"
-              (click)="submitDamageImages()"
-            >
-              <i class="fa fa-upload"></i> Submit uploaded damaged Images
-            </button>
           </div>
 
           <br />
