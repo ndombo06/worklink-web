@@ -50,9 +50,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
     .ml-2 { margin-left: 0.5rem; }
   `],
 })
+// warning-icon.component.ts
 export class WarningIconComponent {
   @Input() job: any;
-  @Input() selectedTab: string = ''; // Add this input property
 
   @ViewChild('warningModal', { static: true })
   warningModal!: TemplateRef<any>;
@@ -61,32 +61,29 @@ export class WarningIconComponent {
 
   /** Determines if the warning icon should be displayed */
   shouldDisplayWarning(): boolean {
-    if (this.selectedTab === 'docs') {
-      return this.hasExpiredDocs() || this.hasExpiringSoonDocs();
-    } else if (this.selectedTab === 'inventory') {
-      return this.hasExpiredInventory() || this.hasExpiringSoonInventory();
+    return this.hasExpiredItems() || this.hasExpiringSoonItems();
+  }
+
+  /** Checks if any item in documents or inventory has expired */
+  hasExpiredItems(): boolean {
+    if (this.job?.documents) {
+      return this.job.documents.some((doc: any) => this.isExpired(doc.expiryDate));
+    }
+    if (this.job?.inventory) {
+      return this.job.inventory.some((item: any) => this.isExpired(item.nextCheckDate));
     }
     return false;
   }
 
-  /** Checks if any document has expired */
-  hasExpiredDocs(): boolean {
-    return this.job?.documents?.some((doc: any) => this.isExpired(doc.expiryDate));
-  }
-
-  /** Checks if any document is expiring soon */
-  hasExpiringSoonDocs(): boolean {
-    return this.job?.documents?.some((doc: any) => this.isExpiringSoon(doc.expiryDate));
-  }
-
-  /** Checks if any inventory item has expired */
-  hasExpiredInventory(): boolean {
-    return this.job?.inventory?.some((item: any) => this.isExpired(item.nextCheckDate));
-  }
-
-  /** Checks if any inventory item is expiring soon */
-  hasExpiringSoonInventory(): boolean {
-    return this.job?.inventory?.some((item: any) => this.isExpiringSoon(item.nextCheckDate));
+  /** Checks if any item in documents or inventory is expiring soon */
+  hasExpiringSoonItems(): boolean {
+    if (this.job?.documents) {
+      return this.job.documents.some((doc: any) => this.isExpiringSoon(doc.expiryDate));
+    }
+    if (this.job?.inventory) {
+      return this.job.inventory.some((item: any) => this.isExpiringSoon(item.nextCheckDate));
+    }
+    return false;
   }
 
   /** Checks if a given date is expired */
@@ -107,26 +104,6 @@ export class WarningIconComponent {
     return diffDays > 0 && diffDays <= 30;
   }
 
-  /** Checks if there are any expired items (documents or inventory) */
-  hasExpiredItems(): boolean {
-    if (this.selectedTab === 'docs') {
-      return this.hasExpiredDocs();
-    } else if (this.selectedTab === 'inventory') {
-      return this.hasExpiredInventory();
-    }
-    return false;
-  }
-
-  /** Checks if there are any items (documents or inventory) expiring soon */
-  hasExpiringSoonItems(): boolean {
-    if (this.selectedTab === 'docs') {
-      return this.hasExpiringSoonDocs();
-    } else if (this.selectedTab === 'inventory') {
-      return this.hasExpiringSoonInventory();
-    }
-    return false;
-  }
-
   /** Returns CSS classes for the icon based on expiration status */
   getIconClasses(): string {
     if (this.hasExpiredItems()) {
@@ -138,14 +115,19 @@ export class WarningIconComponent {
     return '';
   }
 
-  /** Determines the item type based on the selected tab */
+  /** Determines the item type based on the job object */
   getItemType(): string {
-    return this.selectedTab === 'docs' ? 'document' : 'inventory';
+    if (this.job?.documents) {
+      return 'document';
+    } else if (this.job?.inventory) {
+      return 'inventory';
+    }
+    return '';
   }
 
   /** Provides tooltip text for the icon */
   getTooltipText(): string {
-    const itemLabel = this.getItemType();
+    const itemLabel = this.getItemType() === 'document' ? 'Document' : 'Inventory';
     if (this.hasExpiredItems()) {
       return `${itemLabel} expired`;
     }
@@ -162,7 +144,7 @@ export class WarningIconComponent {
 
   /** Returns the modal title based on expiration status */
   getModalTitle(): string {
-    const itemLabel = this.getItemType();
+    const itemLabel = this.getItemType() === 'document' ? 'Document' : 'Inventory';
     if (this.hasExpiredItems()) {
       return `${itemLabel} Expired`;
     }
@@ -190,7 +172,7 @@ export class WarningIconComponent {
 
   /** Provides the message displayed in the modal body */
   getModalMessage(): string {
-    const itemLabel = this.getItemType();
+    const itemLabel = this.getItemType() === 'document' ? 'document' : 'inventory item';
     if (this.hasExpiredItems()) {
       return `This ${itemLabel} has expired!`;
     }
