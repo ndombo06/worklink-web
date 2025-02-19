@@ -13,28 +13,30 @@ import { take } from 'rxjs/operators';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
-  selector: 'app-config-account',
-  templateUrl: './config-account.component.html',
-  styleUrls: ['./config-account.component.css'],
-  standalone: false
+    selector: 'app-config-account',
+    templateUrl: './config-account.component.html',
+    styleUrls: ['./config-account.component.css'],
+    standalone: false
 })
+
 export class ConfigAccountComponent implements OnInit {
 
-  vatForm: UntypedFormGroup;
-  bankForm: UntypedFormGroup;
-  currentRate: any;
-  profilePic = environment.API_url + "/worklink-api/tina/worklink/agency/" + localStorage.getItem('agentId') + "/profile.png";
-  agencyId: string;
-  toogle = new UntypedFormControl('', []);
-  newToogleValue: any;
-  settings: any;
-  loading: boolean = true;
+    vatForm: UntypedFormGroup;
+    bankForm: UntypedFormGroup;
+    currentRate:any;
+    profilePic = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
+    agencyId: string;
+    toogle = new UntypedFormControl('', []);
+    newToogleValue:any;
+    settings:any;
+    loading:boolean= true;
   agencyLogo: any;
   agency: any;
   baseUrl: string;
   edit = false;
   edit2 = false;
-  selectedFile: File;
+
+
 
     constructor(
       private agencyService: AgencyService,
@@ -64,139 +66,169 @@ export class ConfigAccountComponent implements OnInit {
 
     }
 
-  toggleEdit() {
-    this.edit = !this.edit;
-  }
+    toggleEdit(){
+      this.edit = !this.edit;
+    }
+    public userType: string;
 
-  public userType: string;
+    ngOnInit(): void {
+      this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+      this.baseUrl = environment.baseUrl;
 
-  ngOnInit(): void {
-    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
-    this.baseUrl = environment.baseUrl;
-    this.getAgency();
-    this.getAgencySettings();
-    this.toogle.valueChanges.subscribe(newToogleValue => {
-      console.log("toogleValue", newToogleValue);
-      this.newToogleValue = newToogleValue;
-    });
+      this.getAgency();
 
-    this.vatForm = this.fb.group({
-      agencyId: ['', Validators.required],
-      chargeVat: ['', Validators.required],
-      vatPercentage: ['', Validators.required]
-    });
+      this.getAgencySettings();
 
-    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
-  }
+      this.toogle.valueChanges.subscribe(newToogleValue=> {
+        console.log("toogleValue", newToogleValue);
+        this.newToogleValue = newToogleValue
+      });
 
-  sendSettings(form: UntypedFormGroup) {
-    this.createAgencySettings(form);
-  }
+      this.vatForm = this.fb.group({
+        agencyId: ['', Validators.required],
+        chargeVat: ['' , Validators.required],
+        vatPercentage: ['', Validators.required]
+      });
+      // this.getVatRate();
+      this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'))
 
-  createAgencySettings(form: UntypedFormGroup) {
-    console.log(form.value);
-    this.agencyService.createAgencySettings(form.value).subscribe(
-      data => {
-        console.table(data);
-        this.toast.success('VAT Rate Added Successfully');
-      },
-      err => {
-        if (err.status == 0) {
-          this.toast.error('Network Connection Failure');
-        } else if (err.error?.message) {
-          this.toast.error(err.error.message);
-        } else if (err.status == 500) {
-          this.toast.error('Internal Server Error');
-        }
-      }
-    );
-  }
+    }
 
-  updateAgencySettings(form: UntypedFormGroup) {
-    console.log(form.value);
-    this.agencyService.updateAgencySettings(form.value, this.settings.id).subscribe(
-      data => {
-        console.table(data);
-        this.toast.success('VAT Rate Added Successfully');
-      },
-      err => {
-        if (err.status == 0) {
-          this.toast.error('Network Connection Failure');
-        } else if (err.error?.message) {
-          this.toast.error(err.error.message);
-        } else if (err.status == 500) {
-          this.toast.error('Internal Server Error');
-        }
-      }
-    );
-  }
+    sendSettings(form:UntypedFormGroup){
+        this.createAgencySettings(form);
 
-  updateAgencyBankingDetails(form: UntypedFormGroup) {
-    form.patchValue({
-      sortCode: form.value.account1 + "-" + form.value.account2 + "-" + form.value.account3,
-      accountNumber: form.value.code1 + "-" + form.value.code2 + "-" + form.value.code3
-    });
+    }
 
-    console.log(form);
-    if (form.valid) {
-      this.agencyService.updateAgencyBankingDetails(form.value, this.agencyId).subscribe(
+    createAgencySettings(form:UntypedFormGroup){
+      console.log(form.value)
+      this.agencyService.createAgencySettings(form.value).subscribe(
         data => {
-          this.toast.success('Bank details updated');
-          this.ngOnInit();
+          console.table(data);
+
+          this.toast.success('VAT Rate Added Successfully');
+
         },
         err => {
-          if (err.status == 0) {
+
+          if(err.status == 0){
             this.toast.error('Network Connection Failure');
-          } else if (err.error?.message) {
-            this.toast.error(err.error.message);
-          } else if (err.status == 500) {
-            this.toast.error('Internal Server Error');
-          } else {
-            this.toast.error('Request Failed: ' + err.status);
           }
+           else if(err.error?.message){
+            this.toast.error(err.error.message);
+          }else if(err.status == 500){
+            this.toast.error('Internal Server Error')
+          }
+
         }
       );
-    } else {
-      this.toast.warning('Missing required info');
+
+
     }
-  }
 
-  getAgencySettings() {
-    this.agencyService.getAgencySettings(this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
-      data => {
-        if (data) {
-          this.settings = data;
-          this.newToogleValue = this.settings.chargeVat;
-          this.currentRate = this.settings.vatPercentage;
-          this.loading = false;
-        } else {
-          this.currentRate = 0;
-          this.loading = false;
-        }
-      },
-      err => {
-        if (err.status == 0) {
-          this.toast.error('Network Connection Failure');
-        } else if (err.error?.message) {
-          this.toast.error(err.error.message);
-        } else if (err.status == 500) {
-          this.toast.error('Internal Server Error');
-        }
-      }
-    );
-  }
+    updateAgencySettings(form:UntypedFormGroup){
+      console.log(form.value)
+      this.agencyService.updateAgencySettings(form.value, this.settings.id).subscribe(
+        data => {
+          console.table(data);
 
-  onChange(event) {
-    let image: File = event.target.files[0];
-    this.selectedFile = image;
-    console.log(`Image size before compressed: ${image.size} bytes.`);
-    this.compressImage.compress(image)
-      .pipe(take(1))
-      .subscribe(compressedImage => {
-        console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
-        this.agencyLogo = compressedImage;
+          this.toast.success('VAT Rate Added Successfully');
+
+        },
+        err => {
+
+          if(err.status == 0){
+            this.toast.error('Network Connection Failure');
+          }
+           else if(err.error?.message){
+            this.toast.error(err.error.message);
+          }else if(err.status == 500){
+            this.toast.error('Internal Server Error')
+          }
+
+        }
+      );
+
+
+    }
+
+    updateAgencyBankingDetails(form:UntypedFormGroup){
+
+      form.patchValue({
+        sortCode: form.value.account1+"-"+form.value.account2+"-"+form.value.account3,
+        accountNumber: form.value.code1+"-"+form.value.code2+"-"+form.value.code3
       });
-  }
+
+      console.log(form);
+      if(form.valid){
+        this.agencyService.updateAgencyBankingDetails(form.value, this.agencyId).subscribe(
+          data => {
+
+            this.toast.success('Bank details updated');
+            this.ngOnInit();
+
+          },
+          err => {
+
+            if(err.status == 0){
+              this.toast.error('Network Connection Failure');
+            }
+             else if(err.error?.message){
+              this.toast.error(err.error.message);
+            }else if(err.status == 500){
+              this.toast.error('Internal Server Error')
+            }
+            else{
+              this.toast.error('Request Failed: ' + err.status);
+            }
+          }
+        );
+
+      }else{
+        this.toast.warning('Missing required info');
+
+      }
+
+    }
+
+    getAgencySettings(){
+      this.agencyService.getAgencySettings(this.storageService.decrypt(localStorage.getItem('agentId')) ).subscribe(
+        data => {
+          // console.table(data);
+          if(data){
+            this.settings = data;
+            this.newToogleValue = this.settings.chargeVat;
+            this.currentRate= this.settings.vatPercentage;
+            this.loading = false;
+          }else{
+            this.currentRate= 0;
+            this.loading = false;
+          }
+        },
+        err => {
+
+          if(err.status == 0){
+            this.toast.error('Network Connection Failure');
+          }
+           else if(err.error?.message){
+            this.toast.error(err.error.message);
+          }else if(err.status == 500){
+            this.toast.error('Internal Server Error')
+          }
+
+        }
+      );
+    }
+
+    onChange(event) {
+      let image: File = event.target.files[0]
+      console.log(`Image size before compressed: ${image.size} bytes.`)
+      this.compressImage.compress(image)
+        .pipe(take(1))
+        .subscribe(compressedImage => {
+          console.log(`Image size after compressed: ${compressedImage.size} bytes.`)
+          this.agencyLogo = compressedImage;
+        })
+    }
 
     uploadLogo(){
       this.fileService.agencyUploadLogo(this.agencyLogo, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
