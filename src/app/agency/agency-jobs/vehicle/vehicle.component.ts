@@ -392,9 +392,6 @@ export class VehicleComponent implements OnInit {
 
       });
 
-      console.log('Total Vehicles Fetched:', this.vehicles.length);
-
-
   }
 
   paginateVehicles() {

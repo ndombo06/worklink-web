@@ -3,7 +3,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { VatRateService } from './../../../shared/services/vat-rate.service';
 import { ToastrService } from 'ngx-toastr';
-import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl, FormGroup } from '@angular/forms';
 import { FileService } from '../../../shared/services/file.service';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,28 +36,33 @@ export class ConfigAccountComponent implements OnInit {
   edit2 = false;
   selectedFile: File;
 
-  constructor(
-    private agencyService: AgencyService,
-    private fileService: FileService,
-    private toast: ToastrService,
-    private fb: UntypedFormBuilder,
-    private modalService: NgbModal,
-    private storageService: StorageService,
-    private authService: AuthService,
-    private compressImage: CompressImageService
-  ) {
-    this.bankForm = this.fb.group({
-      accountName: ['', Validators.required],
-      accountNumber: ['', Validators.required],
-      account1: ['', Validators.required],
-      account2: ['', Validators.required],
-      account3: ['', Validators.required],
-      sortCode: ['', Validators.required],
-      code1: ['', Validators.required],
-      code2: ['', Validators.required],
-      code3: ['', Validators.required],
-    });
-  }
+    constructor(
+      private agencyService: AgencyService,
+      private fileService: FileService,
+      private toast: ToastrService,
+      private fb: UntypedFormBuilder,
+      private modalService: NgbModal,
+      private storageService: StorageService,
+      private authService: AuthService,
+      private compressImage: CompressImageService
+
+    ) {
+
+      this.bankForm = this.fb.group({
+        accountName: ['', Validators.required],
+        accountNumber: ['', Validators.required],
+        account1: ['', Validators.required],
+        account2: ['', Validators.required],
+        account3: ['', Validators.required],
+        sortCode: ['', Validators.required],
+        code1: ['', Validators.required],
+        code2: ['', Validators.required],
+        code3: ['', Validators.required],
+        businessAddress: ['', Validators.required], // Add this line
+        phoneNumber: ['', Validators.required] // Add this line
+      });
+
+    }
 
   toggleEdit() {
     this.edit = !this.edit;
@@ -193,76 +198,63 @@ export class ConfigAccountComponent implements OnInit {
       });
   }
 
-  uploadLogo() {
-    if (!this.agency) return;
+    uploadLogo(){
+      this.fileService.agencyUploadLogo(this.agencyLogo, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+        event => {
+          if(event instanceof HttpResponse) {
 
-    const formData = new FormData();
+          };
+          this.toast.info("Sucessfully uploaded.");
+          this.modalService.dismissAll();
 
-    // Append logo file if available
-    if (this.selectedFile) {
-      formData.append('logo', this.selectedFile);
+          this.ngOnInit();
+        }
+      );
     }
 
-    // Append business address and phone number
-    formData.append('businessAddress', this.agency.businessAddress);
-    formData.append('phoneNumber', this.agency.phoneNumber);
-
-    this.loading = true;
-
-    this.fileService.agencyUploadLogo(this.agencyLogo, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
-      event => {
-        if (event instanceof HttpResponse) {
-          this.agencyService.updateAgency(formData).subscribe(
-            response => {
-              this.loading = false;
-              this.toast.success('Settings updated successfully!');
-              this.modalService.dismissAll();
-              this.ngOnInit(); // Refresh data
-            },
-            error => {
-              this.loading = false;
-              this.toast.error('Failed to update settings.');
-            }
-          );
-        }
-      },
-      error => {
-        this.loading = false;
-        this.toast.error('Failed to upload logo.');
+    createSettings(form: FormGroup) {
+      if (form.valid) {
+        console.log(form.value); // This will now include businessAddress and phoneNumber
+        // Add logic to save the form data
+      } else {
+        this.toast.warning('Please add the required information');
       }
-    );
+    }
+
+    getAgency() {
+      this.agencyService.getAgencyById(this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+        data => {
+          this.agency = data;
+
+          this.bankForm = this.fb.group({
+            accountName: [data.bankDetails?.accountName, Validators.required],
+            accountNumber: [data.bankDetails?.accountNumber, Validators.required],
+            sortCode: [data.bankDetails?.sortCode, Validators.required],
+            code1: [data.bankDetails?.accountNumber.split("-")[0], Validators.required],
+            code2: [data.bankDetails?.accountNumber.split("-")[1], Validators.required],
+            code3: [data.bankDetails?.accountNumber.split("-")[2], Validators.required],
+            account1: [data.bankDetails?.sortCode.split("-")[0], Validators.required],
+            account2: [data.bankDetails?.sortCode.split("-")[1], Validators.required],
+            account3: [data.bankDetails?.sortCode.split("-")[2], Validators.required],
+            businessAddress: [data.businessAddress, Validators.required], // Add this line
+            phoneNumber: [data.phoneNumber, Validators.required] // Add this line
+          });
+
+          console.log(data);
+        },
+        err => {
+          if (err.status == 0) {
+            this.toast.error('Network Connection Failure');
+          } else if (err.error?.message) {
+            this.toast.error(err.error.message);
+          } else if (err.error?.error?.message) {
+            this.toast.error(err.error.error.message);
+          } else if (err.status == 500) {
+            this.toast.error('Internal Server Error');
+          }
+        }
+      );
+    }
+
   }
 
-  getAgency() {
-    this.agencyService.getAgencyById(this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
-      data => {
-        this.agency = data;
-
-        this.bankForm = this.fb.group({
-          accountName: [data.bankDetails?.accountName, Validators.required],
-          accountNumber: [data.bankDetails?.accountNumber, Validators.required],
-          sortCode: [data.bankDetails?.sortCode, Validators.required],
-          code1: [data.bankDetails?.accountNumber.split("-")[0], Validators.required],
-          code2: [data.bankDetails?.accountNumber.split("-")[1], Validators.required],
-          code3: [data.bankDetails?.accountNumber.split("-")[2], Validators.required],
-          account1: [data.bankDetails?.sortCode.split("-")[0], Validators.required],
-          account2: [data.bankDetails?.sortCode.split("-")[1], Validators.required],
-          account3: [data.bankDetails?.sortCode.split("-")[2], Validators.required],
-        });
-
-        console.log(data);
-      },
-      err => {
-        if (err.status == 0) {
-          this.toast.error('Network Connection Failure');
-        } else if (err.error?.message) {
-          this.toast.error(err.error.message);
-        } else if (err.error?.error?.message) {
-          this.toast.error(err.error.error.message);
-        } else if (err.status == 500) {
-          this.toast.error('Internal Server Error');
-        }
-      }
-    );
-  }
-}
