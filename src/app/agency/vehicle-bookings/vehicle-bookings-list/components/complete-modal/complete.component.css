@@ -1,3 +1,11 @@
+.complete-form {
+  pointer-events: none;
+}
+
+.complete-form input {
+  pointer-events: none;
+}
+
 .damage-images-container {
   display: grid;
   gap: 1.5rem;
