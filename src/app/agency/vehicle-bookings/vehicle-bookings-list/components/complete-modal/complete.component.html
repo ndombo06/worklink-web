@@ -11,11 +11,8 @@
   </div>
   <div id="complete-form">
     <div class="container mt-5">
-      <form
-        *ngIf="returnForm"
-        [formGroup]="returnForm"
-        [class.disabled]="log.status === 'COMPLETE'"
-      >
+      <!-- [class.disabled]="log.status === 'COMPLETE'" -->
+      <form *ngIf="returnForm" [formGroup]="returnForm">
         <div id="formContent" class="container mt-4">
           <div class="row align-items-center justify-content-between">
             <!-- Left Section: Title -->
@@ -428,7 +425,22 @@
               <br />
               <br />
               <br />
-              <div></div>
+              <div class="damage-images-container">
+                <h5 class="text-core-blue font-weight-bold mb-0 text-center">
+                  Vehicle damage photos
+                </h5>
+                <div class="damage-images">
+                  @for(photo of log.damagePhotos; track photo.id) {
+                  <div>
+                    <img [src]="photo.url" alt="Damage Preview" />
+                  </div>
+                  } @empty {
+                  <div class="text-center">
+                    Vehicle does not have damage photos
+                  </div>
+                  }
+                </div>
+              </div>
 
               <!-- Signature Section -->
               <div class="card p-3 mb-4">
