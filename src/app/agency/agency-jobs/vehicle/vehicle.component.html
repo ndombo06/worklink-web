@@ -103,19 +103,6 @@
                   <i class="fa fa-eye" title="edit"></i> </span
               ></a>
 
-              <!-- Warning Icon if item is Expiring Soon -->
-               <a routerLink="/{{userType}}/jobs/vehicle/view/{{d.id}}">
-                <span
-                *ngIf="d.inventory?.length && isInventoryExpiringSoon(d.inventory)"
-                class="text-warning ml-2 pointer"
-                title="Inventory expiring soon"
-              >
-                <i class="fa fa-exclamation-triangle fa-lg"></i>
-              </span>
-               </a>
-
-
-
               <i class="fas fa-calendar-alt"></i>
 
 
