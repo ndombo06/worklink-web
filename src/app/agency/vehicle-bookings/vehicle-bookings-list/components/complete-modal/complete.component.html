@@ -100,15 +100,17 @@
 
                 <!-- Vehicle Details Section -->
                 <div class="col-md-4">
-                  <h5 class="text-core-blue font-weight-bold mb-3">
+                  <h5 class="text-core-blue mb-3 font-weight-bold">
                     Vehicle Details
                   </h5>
                   <p class="mb-1">
-                    <strong>Body Type: </strong>
-                    <span class="fw-bold">{{ log.vehicle?.name }}</span>
+                    <strong>Make & Model: </strong>
+                    <span class="fw-bold"
+                      >{{ log.vehicle?.name }} {{ log?.vehicle.model }}</span
+                    >
                   </p>
                   <p class="mb-1">
-                    <strong>Vehicle Type: </strong>
+                    <strong>Body Type: </strong>
                     <span class="fw-bold">{{ log.vehicle?.type }}</span>
                   </p>
                   <p class="mb-1">
