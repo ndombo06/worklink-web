@@ -111,10 +111,6 @@ export class ReturnComponent implements OnInit, OnChanges {
         Validators.required,
         Validators.min(this.log.mileageOut),
       ]);
-    // Watch for changes in mileageIn
-    this.returnForm.get('mileageIn')?.valueChanges.subscribe((mileageIn) => {
-      this.validateMileage(mileageIn);
-    });
   }
 
   ngOnChanges(): void {
@@ -149,46 +145,25 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
   }
 
-  validateMileage(mileageIn: number): void {
-    const mileageOut = this.log.mileageOut || 0;
-    const mileageControl = this.returnForm.get('mileageIn');
-
-    if (mileageIn === 0 || mileageIn === undefined) {
-      mileageControl?.setErrors(null); // Remove error when input is 0
-    } else if (mileageIn < mileageOut) {
-      mileageControl?.setErrors({ min: true });
-    } else {
-      mileageControl?.setErrors(null); // Remove validation error when correct
-    }
-  }
-
   calculateMileageCharges() {
-    const rentalDays = this.log.daysHired || 1; // Ensure a minimum of 1 day
-    const mileageIn = this.returnForm.get('mileageIn')?.value || 0;
-    const mileageOut = this.log.mileageOut || 0;
-    const maxDailyMileage = this.log.maxDailyMileage || 0;
-    const excessMileageRate = this.log.vehicle.excessMileageRate || 0;
-    console.log(
-      'We are testin to see the excessMileage rate',
-      excessMileageRate
-    );
-    let deposit = this.log.depositAmt || 0;
+    if (this.log.vehicle.maxDailyMileage === 0) {
+      return 0;
+    }
 
-    // 1️⃣ Calculate allowed mileage & actual usage
-    const allowedMileage = maxDailyMileage * rentalDays;
-    const mileageUsed = mileageIn - mileageOut;
-    const excessMileage = Math.max(mileageUsed - allowedMileage, 0);
-    console.log('Heres the Excess MileAge', excessMileage);
+    const daysHired = this.log.daysHired || 1;
 
-    // 2️⃣ Compute excess charge
-    const excessCharge = excessMileage * excessMileageRate;
-    console.log('Heres the excess charge:', excessCharge);
+    const mileageUsed =
+      this.returnForm.get('mileageIn').value - this.log.mileageOut;
+    const mileageAllowed = this.log.vehicle.maxDailyMileage * daysHired;
+    const excessMileage = mileageUsed - mileageAllowed;
 
-    // 3️⃣ Deduct charge from deposit
-    const finalDeposit = Math.max(deposit - excessCharge, 0);
-    console.log('Heres the Final Deposit', finalDeposit);
+    if (excessMileage <= 0) {
+      return 0;
+    }
 
-    return excessCharge;
+    const excessMileageCharge =
+      excessMileage * this.log.vehicle.excessMileageRate;
+    return excessMileageCharge;
   }
 
   async onFileSelected(event: any): Promise<void> {
@@ -778,7 +753,6 @@ export class ReturnComponent implements OnInit, OnChanges {
       const uploadedImageUrl = await this.captureScreenshot();
 
       const excessCharge = this.calculateMileageCharges();
-      console.log('Excess Charge to be added:', excessCharge);
 
       // ✅ Ensure excess charge is not zero before adding
       if (excessCharge > 0) {
@@ -830,8 +804,6 @@ export class ReturnComponent implements OnInit, OnChanges {
         extraCharges: extraData,
         damagePhotos, // ✅ Sending the damage photos as an array
       };
-
-      console.log('Final Payload:', payload);
 
       this.bookingService.returnVehicle(payload).subscribe({
         next: () => {

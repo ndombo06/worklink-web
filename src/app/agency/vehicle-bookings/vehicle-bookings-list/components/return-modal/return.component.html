@@ -307,7 +307,7 @@
                   >Mileage Out</label
                 >
                 <input
-                  name="mileageIn"
+                  name="mileageOut"
                   type="number"
                   [value]="log.mileageOut"
                   class="form-control"
@@ -330,31 +330,19 @@
                   type="number"
                   formControlName="mileageIn"
                   class="form-control"
-                  [ngClass]="{
-                    'is-invalid':
-                      returnForm.get('mileageIn')?.invalid &&
-                      (returnForm.get('mileageIn')?.dirty ||
-                        returnForm.get('mileageIn')?.touched)
-                  }"
                   placeholder="Enter mileage"
                 />
                 <div
-                  *ngIf="
-                    returnForm.get('mileageIn')?.invalid &&
-                    (returnForm.get('mileageIn')?.dirty ||
-                      returnForm.get('mileageIn')?.touched)
-                  "
+                  *ngIf="returnForm.get('mileageIn')?.invalid && hasSubmitted()"
                   class="text-danger mt-1"
                 >
                   <div
                     *ngIf="returnForm.get('mileageIn')?.hasError('required')"
                   >
-                    Mileage In is required.
+                    Mileage In is required
                   </div>
                   <div *ngIf="returnForm.get('mileageIn')?.hasError('min')">
-                    Mileage In must be greater than Mileage Out ({{
-                      log.mileageOut
-                    }}).
+                    Mileage In must be greater than mileage out
                   </div>
                 </div>
               </div>
