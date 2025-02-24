@@ -10,7 +10,7 @@
       {{(training.id).toLocaleString('en-US', {minimumIntegerDigits: 6, useGrouping:false})}}
     </div>
     <div class="col-6 m-auto">
-      <img class="logo-sm my-auto" style="max-height: 2in; max-width: 4in;" alt="agency logo" src="{{training.agency.logo}}"  onError="this.src='assets/images/logo.png'">
+      <img class="logo-sm my-auto" style="max-height: 2in; max-width: 4in;" alt="agency logo" src="{{training.agency.logo}}" (error)="$event.target.src='/assets/images/'+companyName+'/logo.png'">
     </div>
     <div class="text-title mt-4 pt-4">
       THIS IS TO CERTIFY THAT
@@ -53,7 +53,7 @@
         Powered By <br>
         <img
           class="w-50"
-          src="assets/images/logo.png"
+          src="/assets/images/{{companyName}}/logo.png"
           alt="logo"
         />
       </div>

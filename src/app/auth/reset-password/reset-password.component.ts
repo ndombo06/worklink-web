@@ -2,6 +2,7 @@ import { UsersService } from './../../shared/services/users.service';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 @Component({
     selector: 'app-reset-password',
@@ -10,6 +11,7 @@ declare var $: any;
     standalone: false
 })
 export class ResetPasswordComponent implements OnInit {
+  companyName = environment.appName;
 
   constructor(
     private router: Router,

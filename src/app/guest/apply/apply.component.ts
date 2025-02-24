@@ -38,6 +38,7 @@ declare var $: any;
 export class ApplyComponent  implements OnInit {
   animal: string;
   name: string;
+  companyName = environment.appName;
 
 
   visible = true;

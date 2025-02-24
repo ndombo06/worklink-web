@@ -45,9 +45,8 @@
           </div>
           <div class="col-4 p-2" style="align-self: center;">
             <div class="m-1 p-2" >
-              <img class="logo-sm my-auto " [src]="payee?.logo" alt="worklink logo image"  onError="this.src='assets/images/logo.svg'">
+              <img class="logo-sm my-auto " [src]="payee?.logo" alt="worklink logo image" (error)="$event.target.src='/assets/images/' + companyName + '/logo.svg'">
 
-              <!-- <img [src]="profilePic" alt="worker pic" onError="this.src='assets/images/svg/small-logo.svg'" class="w-100"  alt="Agency" style="place-self: center;"> -->
             </div>
           </div>
         </div>

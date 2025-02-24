@@ -3,6 +3,7 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { UsersService } from 'src/app/shared/services/users.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -12,6 +13,7 @@ declare var $: any;
     standalone: false
 })
 export class SavePasswordComponent implements OnInit {
+  companyName = environment.appName;
 
   addForm: UntypedFormGroup;
   token: any;

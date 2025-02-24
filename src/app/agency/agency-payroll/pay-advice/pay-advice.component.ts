@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { WorkerService } from '../../../shared/services/worker.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-pay-advice',
@@ -26,6 +27,7 @@ export class PayAdviceComponent implements OnInit {
   endFilter: string
   ;
   refEdit: number ;
+  companyName = environment.appName;
 
 
   selectedClient: number;

@@ -42,6 +42,8 @@ export class CertificateComponent implements OnInit {
   updateTrainingForm: UntypedFormGroup;
   docLink = environment.API_url+environment.coreService+"/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
   updateComplianceForm: UntypedFormGroup;
+  companyName = environment.appName;
+
   // complianceInformationForm: FormGroup;
   addNoteForm: UntypedFormGroup;
   addJobForm: UntypedFormGroup;

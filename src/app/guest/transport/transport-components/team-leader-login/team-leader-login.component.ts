@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'team-leader-login',
@@ -17,6 +18,8 @@ export class TeamLeaderLogin implements OnInit {
   msg: string;
   otp: string;
   transportId: any;
+  companyName = environment.appName;
+
   transportJobId: any;
 
   constructor(
@@ -54,7 +57,7 @@ export class TeamLeaderLogin implements OnInit {
     this.router.navigate(['register']);
   }
 
-  resetPage(){    
+  resetPage(){
     this.router.navigate(['reset-password']);
   }
 

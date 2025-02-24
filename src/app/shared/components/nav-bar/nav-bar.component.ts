@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../services/auth.service';
 import { UsersService } from '../../services/users.service';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
@@ -17,6 +18,8 @@ export class NavBarComponent implements OnInit {
 
   myUser: string;
   @Input() public userType: string;
+  companyName = environment.appName;
+
 
   constructor(
     private authService: AuthService,

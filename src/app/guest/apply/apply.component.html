@@ -6,7 +6,6 @@
 
               <div class="row">
                 <div class="col-12 my-1 text-center"  id="guest-land">
-                  <!-- <img class="logo-md my-auto " [src]="agency?.logo"  onError="this.src='assets/images/new-logo.svg'"> -->
                   <img class="logo-md my-auto " [src]="agency?.logo" alt="agency logo image"  >
 
                   <h2><b>{{agency?.name}}</b></h2>
@@ -20,7 +19,7 @@
                   </small><span class="text-primary-custom" (click)='openModal(edit)'> Sign In</span></p>
                 </div>
                 <div class="col-md-3">
-                  <img class="logo-sm my-auto " src='assets/images/logo.png' alt="logo image" style=" max-width: 142px;">
+                  <img class="logo-sm my-auto " src="/assets/images/{{companyName}}/logo.png" alt="logo image" style=" max-width: 142px;">
 
                 </div>
               </div>

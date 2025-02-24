@@ -6,6 +6,7 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { FormsService } from 'src/app/shared/services/forms.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-application',
@@ -18,6 +19,8 @@ export class ApplicationComponent implements OnInit {
   worker: any;
   rde2 =false;
   restriction = false;
+  companyName = environment.appName;
+
   eHistory= [{}];
   nHistory:[UntypedFormGroup];
   education=[{}];

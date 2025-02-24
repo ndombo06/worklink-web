@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-report-form',
@@ -7,6 +8,8 @@ import { Component } from '@angular/core';
     standalone: false
 })
 export class ReportFormComponent {
+  companyName = environment.appName;
+
   report = {
     customer: 'Vin Petrol',
     regNumber: 'MC73TDX',
