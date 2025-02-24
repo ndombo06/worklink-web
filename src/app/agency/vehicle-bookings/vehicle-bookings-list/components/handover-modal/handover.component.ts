@@ -108,10 +108,21 @@ export class HandOverComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    console.log('Initial Data', this.log);
+
+    // Make the default value for signatureOutName the client's name and
+    // the default value for mileageOut the vehicle's mileage
     this.vehicleForm.patchValue({
       signatureOutName: this.log.client.name,
+      mileageOut: this.log.vehicle.mileage,
     });
+
+    // Add validation to prevent the user from setting a mileageOut less than the current mileage
+    this.vehicleForm
+      .get('mileageOut')
+      ?.setValidators([
+        Validators.required,
+        Validators.min(this.log.vehicle.mileage ?? 0),
+      ]);
 
     this.populateVehicleInventories();
 
