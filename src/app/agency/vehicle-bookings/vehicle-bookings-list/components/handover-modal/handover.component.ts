@@ -489,15 +489,52 @@ export class HandOverComponent implements OnInit {
       return;
     }
 
-    // Set the canvas background to white
     this.canvasContext.fillStyle = 'white';
     this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Attach event listeners for drawing
+    // Mouse events
     canvas.addEventListener('mousedown', this.startDrawing.bind(this));
     canvas.addEventListener('mousemove', this.draw.bind(this));
     canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
     canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+
+    // Touch events
+    canvas.addEventListener('touchstart', this.startDrawingTouch.bind(this), {
+      passive: false,
+    });
+    canvas.addEventListener('touchmove', this.drawTouch.bind(this), {
+      passive: false,
+    });
+    canvas.addEventListener('touchend', this.stopDrawing.bind(this));
+  }
+
+  // Handle touch start event
+  startDrawingTouch(event: TouchEvent): void {
+    if (!this.canvasContext) return;
+    event.preventDefault();
+    this.drawing = true;
+    const touch = event.touches[0];
+    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+    this.canvasContext.beginPath();
+    this.canvasContext.moveTo(
+      touch.clientX - rect.left,
+      touch.clientY - rect.top
+    );
+  }
+
+  // Handle touch move event
+  drawTouch(event: TouchEvent): void {
+    if (!this.drawing || !this.canvasContext) return;
+    event.preventDefault();
+    const touch = event.touches[0];
+    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+    this.canvasContext.lineTo(
+      touch.clientX - rect.left,
+      touch.clientY - rect.top
+    );
+    this.canvasContext.strokeStyle = 'black';
+    this.canvasContext.lineWidth = 2;
+    this.canvasContext.stroke();
   }
 
   startDrawing(event: MouseEvent): void {
