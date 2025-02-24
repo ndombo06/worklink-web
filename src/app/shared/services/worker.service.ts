@@ -10,7 +10,7 @@ import { map } from 'rxjs/operators';
 export class WorkerService {
 
   //base_url: string = environment.API_url + ':8300/api/v1';
-  base_url: string = environment. API_url + '/worklink-api/api/v1';
+  base_url: string = environment. API_url + environment.coreService+ '/api/v1';
 
   // constructor(
   //   private http: HttpClient
@@ -26,7 +26,7 @@ export class WorkerService {
     this.httpNew = new HttpClient(handler);
 }
 
-  /* 
+  /*
   getProfiles(): Observable<Profile[]> {
     return this.http.get<Profile[]>(`${this.baseUrl}/profiles`).pipe(
       map(profiles => {
@@ -42,7 +42,7 @@ export class WorkerService {
       })
     );
   }
-Ask should we create an api endpoint for update profile and 
+Ask should we create an api endpoint for update profile and
 
  updateProfile(profile: Profile): Observable<Profile> {
     return this.http.put<Profile>(`${this.baseUrl}/profiles/${profile.id}`, profile);

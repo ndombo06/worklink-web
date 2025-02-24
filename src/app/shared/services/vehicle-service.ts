@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 })
 export class VehicleService {
 
-  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
 
 
   constructor(private http: HttpClient) {}

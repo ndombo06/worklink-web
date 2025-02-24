@@ -110,9 +110,7 @@
 
       </div>
       <div class=" text-center mt-3">
-        <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE</a>
-
-        <!-- <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE </a> -->
+        <a class="btn btn-success mx-auto" href="{{api_url+coreService+'/api/v1/payadvice/bacs-payment-cvs/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE</a>
       </div>
     </div>
   </div>

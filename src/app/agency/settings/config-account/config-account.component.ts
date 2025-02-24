@@ -24,7 +24,7 @@ export class ConfigAccountComponent implements OnInit {
     vatForm: UntypedFormGroup;
     bankForm: UntypedFormGroup;
     currentRate:any;
-    profilePic = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
+    profilePic = environment.API_url+environment.coreService+"/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
     agencyId: string;
     toogle = new UntypedFormControl('', []);
     newToogleValue:any;

@@ -124,7 +124,7 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
   }
 
   formatLocation(location: Vehicle): string {
-    return `${location.name}, ${location.model}`;
+    return `${location.name}, ${location.model},  ${location.regno}`;
   }
 
   onSearch() {

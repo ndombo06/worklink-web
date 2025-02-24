@@ -130,7 +130,7 @@ export class WorkerAgencyComponent implements OnInit {
       this.agencyId = params["id"]
     });
     this.workerId = this.storageService.decrypt(localStorage.getItem('workerId'));
-    this.docLink = environment.API_url+"/worklink-api/tina/worklink/worker/"+this.workerId+"/";
+    this.docLink = environment.API_url+environment.coreService+"/tina/worklink/worker/"+this.workerId+"/";
 
     // console.log(this.agencyId)
     this.getWorker();

@@ -4,7 +4,7 @@ services:
   worklink-admin-frontend:
       build:
         context: .
-        dockerfile: Dockerfile
+        dockerfile: DockerfileWorklink
       image: tinashemk/myrepository:worklink-admin-frontend
       container_name: worklink-admin-frontend
       ports:

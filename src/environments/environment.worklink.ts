@@ -1,0 +1,14 @@
+export const environment = {
+  production: true,
+  API_url: 'https://api.myworklink.uk',
+  baseUrl:'https://online.myworklink.uk',
+  coreService: '/worklink-service',
+  primarycustom : "#04459C",
+  appName : "Worklink",
+  dangercustom : "#FF008C",
+  primarymaincustom : "#032755",
+  primaryaccentcustom : "#04469c2e",
+  isCarRental: false,
+  currency: '£',
+  dangerAccentCustom: '#ff6d612e'
+};

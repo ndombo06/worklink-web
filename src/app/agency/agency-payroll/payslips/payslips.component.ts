@@ -24,6 +24,7 @@ export class PayslipsComponent implements OnInit {
   payAdvices: any;
   startFilter: string ;
   api_url: string = environment.API_url;
+  coreService: string = environment.coreService;
   payslipFile : any;
   workerId = "";
   currency = environment.currency;

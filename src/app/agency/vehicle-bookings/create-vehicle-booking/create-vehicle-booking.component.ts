@@ -1,3 +1,4 @@
+import { query } from '@angular/animations';
 import { Component, OnInit, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { log } from 'console';
@@ -14,12 +15,26 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
   standalone: false
 })
 export class CreateVehicleBookingComponent implements OnInit {
-  addForm: FormGroup;
+
+  addForm: FormGroup = this.fb.group({
+    firstName: [''],
+    lastName: [''],
+    email: [''],
+    phoneNumber: [''],
+    vehicleId: [''],
+    dropoffTime: [new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().slice(0, 16)],
+    pickupTime: [new Date().toISOString().slice(0, 16)],
+    discount: [0],
+    addons: this.fb.array([]),
+    acceptTerms: [false]
+  });
+
   selectedVehicle: Vehicle;
   bookingSubmitted: boolean = false;
   bookingDetails: any = {};
   availableAddons: any[] = [];
   createdBooking: VehicleBookingResponse;
+  agencyId: any;
 
   constructor(
     private fb: FormBuilder,
@@ -27,35 +42,21 @@ export class CreateVehicleBookingComponent implements OnInit {
     private bookingService: VehicleBookingService,
     private storageService: StorageService,
     private toast: ToastrService
-  ) {}
+  ) {
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+   }
 
   ngOnInit(): void {
-    this.addForm = this.fb.group({
-      firstName: [''],
-      lastName: [''],
-      email: [''],
-      phoneNumber: [''],
-      vehicleId: [''],
-      pickupTime: [''],
-      dropoffTime: [''],
-      discount: [0],
-      addons: this.fb.array([]),
-      acceptTerms: [false]
-    });
+
   }
 
+  queryPickup = signal((new Date(this.addForm.get('pickupTime')?.value)).toISOString());
+  queryDropOff = signal(new Date(this.addForm.get('dropoffTime')?.value).toISOString());
 
-
-  query = signal('');
-  vehicles = resource<Vehicle[], { query: string }>({
-    request: () => ({ query: this.query() }),
+  vehicles = resource<Vehicle[], { queryPickup: string, queryDropOff: string }>({
+    request: () => ({ queryPickup: this.queryPickup(), queryDropOff: this.queryDropOff() }),
     loader: async ({request, abortSignal}) => {
-      const data = await this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId')),'VEHICLE',"", 0, 200).toPromise();
-      data.content.sort(function(a, b){
-          if(a.name < b.name) { return -1; }
-          if(a.name > b.name) { return 1; }
-          return 0;
-      });
+      const data = await this.assetService.getAgencyAvailableVehicles(this.agencyId,request.queryPickup, request.queryDropOff,"", 0, 200).toPromise();
       return data.content;
     }
   });
@@ -81,20 +82,19 @@ export class CreateVehicleBookingComponent implements OnInit {
   }
 
 
-  getVehicles(){
+  validateInput() {
+    const pickupTime = new Date(this.addForm.get('pickupTime')?.value);
+    const dropoffTime = new Date(this.addForm.get('dropoffTime')?.value);
 
-    this.assetService.getAgencyAssets(this.storageService.decrypt(localStorage.getItem('agentId')),'VEHICLE',"", 0, 2000).subscribe(
-      data => {
-        let array = data.content;
-        array.sort(function(a, b){
-            if(a.name < b.name) { return -1; }
-            if(a.name > b.name) { return 1; }
-            return 0;
-        })
-        this.vehicles = array;
-      }
-    );
+    if (pickupTime && dropoffTime && dropoffTime <= pickupTime) {
+      const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
+      this.addForm.patchValue({ dropoffTime: adjustedDropoffTime.toISOString().slice(0, 16) });
+      this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
+      this.vehicles.reload();
+    }
   }
+
+
 
 
   createBooking(form: FormGroup): void {
@@ -147,7 +147,7 @@ export class CreateVehicleBookingComponent implements OnInit {
     .map((ctrl, i) => (ctrl.value ? Number(this.availableAddons[i].id) : null))
     .filter((id): id is number => id !== null);
 
-    console.log(pickupTime, dropoffTime, vehicle, vehicleAddonsIds);
+    // console.log(pickupTime, dropoffTime, vehicle, vehicleAddonsIds);
     if (!pickupTime || !dropoffTime || !vehicle) {
       return 0;
     }
@@ -179,6 +179,7 @@ export class CreateVehicleBookingComponent implements OnInit {
       let rate:number = 0;
 
       let arrrr = Array.from(vehicle.vehicleRates);
+      if(arrrr.length == 0) break;
       const weekdayRate = arrrr.find(rate => rate.weekDay.toString() == "MTF").rate;
       const sunRate = arrrr.find(rate => rate.weekDay.toString() == "SUN").rate;
       const satRate = arrrr.find(rate => rate.weekDay.toString() == "SAT").rate;

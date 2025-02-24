@@ -10,7 +10,7 @@ import { StorageService } from './storage.service';
 })
 export class AssetService {
 
-  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
   userType: string;
 
   constructor(
@@ -33,6 +33,10 @@ export class AssetService {
     else   if(this.userType == "admin")
       return this.http.get(`${this.base_url}/vehicle/admin/${page}/${size}`);
 
+  }
+
+  getAgencyAvailableVehicles(agencyId, start,end ,searchCriteria: string, page, size): Observable<any> {
+      return this.http.get(`${this.base_url}/vehicle/agency/find-available/${agencyId}/${page}/${size}?searchCriteria=${searchCriteria??''}&start=${start??''}&end=${end??''}`);
   }
 
   getAsset(id: Int32Array): Observable<any> {

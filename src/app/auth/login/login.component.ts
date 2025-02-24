@@ -185,6 +185,7 @@ export class LoginComponent implements OnInit {
           }
         },
         (err) => {
+          console.error(err);
           if (err.status == 0) {
             this.toast.error('Network Connection Failure');
           } else if (err.error.message.includes('Bad credentials')) {
