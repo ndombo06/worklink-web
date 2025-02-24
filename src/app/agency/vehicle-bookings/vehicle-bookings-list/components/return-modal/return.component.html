@@ -334,7 +334,7 @@
                 />
                 <div
                   *ngIf="returnForm.get('mileageIn')?.invalid && hasSubmitted()"
-                  class="text-danger mt-1"
+                  class="text-danger mt-1 fs-small"
                 >
                   <div
                     *ngIf="returnForm.get('mileageIn')?.hasError('required')"
@@ -658,7 +658,7 @@
 
                 <!-- Validation error for signatureIn -->
                 <div
-                  class="text-danger mt-1"
+                  class="text-danger mt-1 fs-small"
                   *ngIf="
                     returnForm.get('signatureIn')?.invalid && hasSubmitted()
                   "
@@ -682,7 +682,7 @@
                     />
                     <!-- Validation error for signatureInName -->
                     <div
-                      class="text-danger mt-1"
+                      class="text-danger mt-1 fs-small"
                       *ngIf="
                         returnForm.get('signatureInName')?.invalid &&
                         hasSubmitted()
