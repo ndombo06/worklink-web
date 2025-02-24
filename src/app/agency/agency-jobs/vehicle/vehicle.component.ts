@@ -40,6 +40,13 @@ export class VehicleComponent implements OnInit {
     provider: ''
   };
 
+  // Filter criteria
+  filterRegNo: string = '';
+  filterCity: string = '';
+  filterStatus: string = '';
+  filterModel: string = '';
+
+
   selectedInventory: any = null; // Store selected inventory item for modal
 
 
@@ -112,6 +119,9 @@ export class VehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicles();
+
+    console.log('This is the agencyId for This booking:', this.agencyId)
+
 
     this.addAddOn(); // Add initial input field
 
@@ -333,6 +343,8 @@ export class VehicleComponent implements OnInit {
     }
 
     this.getVehicles();
+
+    this.paginateVehicles(); // Paginate already loaded data
   }
 
 
@@ -375,12 +387,35 @@ export class VehicleComponent implements OnInit {
         this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
         console.log(this.filteredVehicles);
         this.calculateExpiryWarnings(); // ✅ Call here after getting vehicles
+        this.paginateVehicles(); // Apply pagination
 
 
       });
 
+  }
+
+  paginateVehicles() {
+    const startIndex = (this.page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayedVehicles = this.filteredVehicles.slice(startIndex, endIndex);
+  }
+
+
+
+  filterVehicles() {
+    this.filteredVehicles = this.vehicles.filter(vehicle => {
+      return (
+        (!this.filterRegNo || (vehicle.regno && vehicle.regno.toLowerCase().includes(this.filterRegNo.toLowerCase()))) &&
+        (!this.filterCity || (vehicle.location?.city && vehicle.location.city.toLowerCase().includes(this.filterCity.toLowerCase()))) &&
+        (!this.filterStatus || (vehicle.status && vehicle.status.toLowerCase().includes(this.filterStatus.toLowerCase()))) &&
+        (!this.filterModel || (vehicle.model && vehicle.model.toLowerCase().includes(this.filterModel.toLowerCase())))
+      );
+    });
+
+    this.paginateVehicles(); // Reapply pagination
 
   }
+
 
   isInventoryExpiringSoon(inventory: any[]): boolean {
     return inventory?.some((item) => item.isExpiringSoon);

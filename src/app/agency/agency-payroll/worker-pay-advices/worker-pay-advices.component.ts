@@ -34,6 +34,8 @@ export class WorkerPayAdvicesComponent implements OnInit {
   last: boolean;
   agencyId: string;
   query: any;
+  coreService: string = environment.coreService;
+
 
   constructor(
     private toast: ToastrService,

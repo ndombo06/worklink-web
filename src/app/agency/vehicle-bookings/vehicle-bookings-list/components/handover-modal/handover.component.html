@@ -120,6 +120,10 @@
                   <strong>Reg Number: </strong>
                   <span class="fw-bold">{{ log.vehicle?.regno }}</span>
                 </p>
+                <p class="mb-1">
+                  <strong>Current Mileage: </strong>
+                  <span class="fw-bold">{{ log.vehicle?.mileage }}KM</span>
+                </p>
               </div>
             </div>
           </div>
@@ -227,7 +231,7 @@
                   *ngIf="
                     vehicleForm.get('mileageOut')?.invalid && hasSubmitted()
                   "
-                  class="text-danger mt-1"
+                  class="text-danger mt-1 fs-small"
                 >
                   <div
                     *ngIf="vehicleForm.get('mileageOut')?.hasError('required')"
@@ -235,7 +239,8 @@
                     Mileage out is required
                   </div>
                   <div *ngIf="vehicleForm.get('mileageOut')?.hasError('min')">
-                    Mileage In must be 0 or greater
+                    Mileage out must be greater than the current vehicle mileage
+                    ({{ log.vehicle?.mileage }}KM)
                   </div>
                 </div>
               </div>
@@ -456,7 +461,7 @@
                     <!-- Ensures the input aligns with the signature box width -->
                     <div class="d-flex flex-column">
                       <div
-                        class="text-danger mt-0"
+                        class="text-danger mt-0 fs-small"
                         *ngIf="
                           vehicleForm.get('signatureOut')?.invalid &&
                           hasSubmitted()
@@ -469,7 +474,7 @@
                               ?.hasError('required')
                           "
                         >
-                          Signature Out is required
+                          Signature out is required
                         </div>
                       </div>
                       <span> {{ log.firstname }} {{ log.surname }}</span>

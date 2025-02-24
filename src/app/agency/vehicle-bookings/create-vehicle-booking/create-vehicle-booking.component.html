@@ -1,93 +1,150 @@
-<div *ngIf="!bookingSubmitted; else bookingConfirmation">
+<div>
   <div class="modal-body">
-    <form (keydown.enter)="$event.preventDefault()" [formGroup]="addForm" (ngSubmit)="createJob(addForm)">
+    <form *ngIf="!bookingSubmitted" (keydown.enter)="$event.preventDefault()" [formGroup]="addForm"
+      (ngSubmit)="createBooking(addForm)">
       <div class="bg-modal card-body">
-        <div class="container-fluid">
+        <div>
           <div class="row">
             <!-- Heading and Description -->
-            <div [class]="selectedVehicle ? 'col-md-6 row' : 'col-md-12 row'">
-              <div class="col-12">
-                <h2 class="mb-2">Complete your booking</h2>
-                <p class="mb-4">Fill in your details below to proceed with the booking</p>
-              </div>
-              <!-- First Name -->
-              <div class="col-6 mb-3">
-                <label class="form-label">First Name</label>
-                <input type="text" formControlName="firstName" class="form-control form-control-sm half-width-input" placeholder="Enter your first name">
-              </div>
-              <!-- Last Name -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Last Name</label>
-                <input type="text" formControlName="lastName" class="form-control form-control-sm half-width-input" placeholder="Enter your last name">
-              </div>
-              <!-- Email -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" formControlName="email" class="form-control form-control-sm half-width-input" placeholder="Enter your email">
-              </div>
-              <!-- Phone Number -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" formControlName="phoneNumber" class="form-control form-control-sm half-width-input" placeholder="Enter your phone number">
-              </div>
-              <!-- Pickup Time -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Pickup Time</label>
-                <input type="datetime-local" formControlName="pickupTime" class="form-control form-control-sm" placeholder="Select pickup time">
-              </div>
-              <!-- Drop-off Time -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Drop-off Time</label>
-                <input type="datetime-local" formControlName="dropoffTime" class="form-control form-control-sm" placeholder="Select drop-off time">
-              </div>
-              <!-- Vehicle Selection -->
-              <div class="col-6 mb-3">
-                <label class="form-label">Select Vehicle</label>
-                <select formControlName="vehicleId" class="form-control form-control-sm" (change)="onVehicleSelect($event)">
-                  <option value="" disabled selected>Select a vehicle</option>
-                  <option *ngFor="let vehicle of vehicles" [value]="vehicle.id">{{ vehicle.name }}</option>
-                </select>
+            <div [class]="selectedVehicle ? 'col-md-7 ' : 'col-md-12 '">
+              <div class="row">
+                <div class="col-12">
+                  <h2 class="mb-2">Complete your booking</h2>
+                  <p class="mb-4">
+                    Fill in your details below to proceed with the booking
+                  </p>
+                </div>
+                <!-- First Name -->
+                <div class="col-6">
+                  <label class="form-label">Customer First Name</label>
+                  <input type="text" formControlName="firstName" class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer first name" />
+                </div>
+                <!-- Last Name -->
+                <div class="col-6">
+                  <label class="form-label">Customer Last Name</label>
+                  <input type="text" formControlName="lastName" class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer last name" />
+                </div>
+                <!-- Email -->
+                <div class="col-6">
+                  <label class="form-label">Customer Email</label>
+                  <input type="email" formControlName="email" class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer email" />
+                </div>
+                <!-- Phone Number -->
+                <div class="col-6">
+                  <label class="form-label">Customer Phone Number</label>
+                  <input type="tel" formControlName="phoneNumber" class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer phone number" />
+                </div>
+                <!-- Pickup Time -->
+                <div class="col-6">
+                  <label class="form-label">Pickup Time</label>
+                  <input type="datetime-local" formControlName="pickupTime" class="form-control form-control-sm"
+                    placeholder="Select pickup time" (change)="validateInput()" />
+                </div>
+                <!-- Drop-off Time -->
+                <div class="col-6">
+                  <label class="form-label">Drop-off Time</label>
+                  <input type="datetime-local" formControlName="dropoffTime" class="form-control form-control-sm"
+                    placeholder="Select drop-off time" (change)="validateInput()" />
+                </div>
+                <!-- Vehicle Selection -->
+                <div class="col-6 mt-1 text-danger" *ngIf="!(addForm.get('pickupTime').value && addForm.get('dropoffTime').value)">Select drop off and pickup dates to get available cars</div>
+                <div class="col-6" *ngIf="addForm.get('pickupTime').value && addForm.get('dropoffTime').value">
+                  <label class="form-label">Select Vehicle</label>
+                  @if (vehicles.isLoading()) {
+                  <mat-progress-bar mode="query" />
+                  } @if (vehicles.error()) {
+                  <div class="text-danger">An error occured while fetching your vehicles</div>
+                  } @if ( vehicles.hasValue()) {
+                  <app-vehicle-selector (vehicleSelected)="onVehicleSelect($event)" formControlName="vehicleId"
+                    [vehicles]="vehicles.value()" placeholder="Search reg number, make or model"></app-vehicle-selector>
+                  }
+                </div>
+
+                <div *ngIf="this.availableAddons.length" class="col-12 mt-4">
+                  <h4 class="form-label">Vehicle Addons</h4>
+                  <div formArrayName="addons">
+                    <div *ngFor="let addon of availableAddons; let i = index" class="form-check">
+                      <input type="checkbox" [formControlName]="i" class="form-check-input" id="addon{{ i }}" />
+                      <label class="form-check-label" for="addon{{ i }}">
+                        {{ availableAddons[i].name }}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                  <h4 class="form-label">SubTotal Amount: {{ getTotalAmount() }}</h4>
+                </div>
+                <div class="col-12">
+                  <h4 class="form-label">
+                    Discount:
+                    <span><input type="number" formControlName="discount" class="form-control" /></span>
+                  </h4>
+                </div>
+                <div class="col-12">
+                  <h4 class="form-label">Total Amount: {{ getAfterDiscountAmount() }}</h4>
+                </div>
               </div>
             </div>
-            <div *ngIf="selectedVehicle" class="col-md-6 row">
+            <div *ngIf="selectedVehicle" class="col-md-5 row">
               <div class="col-12 mb-3">
                 <h5>Selected Vehicle Details</h5>
-                <p><strong>Model:</strong> {{ selectedVehicle.model }}</p>
-                <p><strong>License Plate:</strong> {{ selectedVehicle.licensePlate }}</p>
-                <p><strong>Capacity:</strong> {{ selectedVehicle.capacity }}</p>
+                <p>
+                  <strong>Model:</strong> {{ selectedVehicle.model }}
+                  {{ selectedVehicle.name }}
+                </p>
+                <p>
+                  <strong>License Plate:</strong> {{ selectedVehicle.regno }}
+                </p>
+                <!-- <p><strong>Capacity:</strong> {{ selectedVehicle.capacity }}</p> -->
+                <p><strong>Images:</strong></p>
+                <img src="{{ selectedVehicle.mainPhoto }}" alt="Main image of the vehicle" class="img-fluid mb-3" />
+                <p><strong>Other Images:</strong></p>
+                <div class="row">
+                  <div class="col-4" *ngFor="let image of selectedVehicle.photos">
+                    <img [src]="image.url" alt="Vehicle image" class="img-fluid mb-2" />
+                  </div>
+                </div>
               </div>
-            </div>
-            <!-- Submit Button -->
-            <div class="col-12 text-end">
-              <button type="submit" class="btn btn-primary btn-sm">
-                Next
-              </button>
             </div>
           </div>
         </div>
+        <div class="mt-2">
+          <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+        </div>
       </div>
     </form>
-  </div>
-</div>
-<ng-template #bookingConfirmation>
-  <div class="container-fluid">
-    <div class="modal-body">
-      <div class="bg-modal card-body">
-        <h2 class="mb-3">Confirm Booking</h2>
-        <div class="mb-2">
-          <p><strong>Name:</strong> {{ bookingDetails.firstName }} {{ bookingDetails.lastName }}</p>
-          <p><strong>Email:</strong> {{ bookingDetails.email }}</p>
-          <p><strong>Phone Number:</strong> {{ bookingDetails.phoneNumber }}</p>
-          <p><strong>Pickup Time:</strong> {{ bookingDetails.pickupTime | date:'short' }}</p>
-          <p><strong>Drop-off Time:</strong> {{ bookingDetails.dropoffTime | date:'short' }}</p>
-        </div>
-        <div *ngIf="selectedVehicle">
-          <h5>Selected Vehicle Details</h5>
-          <p><strong>Model:</strong> {{ selectedVehicle.model }}</p>
-          <p><strong>License Plate:</strong> {{ selectedVehicle.licensePlate }}</p>
-          <p><strong>Capacity:</strong> {{ selectedVehicle.capacity }}</p>
-        </div>
+
+    <div *ngIf="bookingSubmitted" class="card-body bg-modal">
+      <!-- Booking Confirmation Modal -->
+      <div class="modal-header">
+        <h5 class="modal-title">Booking Confirmed</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeBookingModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Booking ID:</strong> {{ bookingDetails.id }}</p>
+        <p>
+          <strong>Pickup Time:</strong>
+          {{ bookingDetails.start | date : "short" }}
+        </p>
+        <p>
+          <strong>Drop-off Time:</strong>
+          {{ bookingDetails.end | date : "short" }}
+        </p>
+        <p>
+          <strong>Total Amount:</strong>
+          {{ bookingDetails.totalAmount | currency }}
+        </p>
+        <p>
+          <a [href]="bookingDetails.invoiceUrl" target="_blank">View Invoice</a>
+          |
+          <a [href]="bookingDetails.fullBookingUrl" target="_blank">View Full Details</a>
+        </p>
       </div>
     </div>
   </div>
-</ng-template>
+</div>

@@ -11,6 +11,7 @@ import { PipesModule } from 'src/app/shared/pipes.module';
 import { NgSelectModule } from '@ng-select/ng-select';
 import {  CreateVehicleBookingComponent } from './create-vehicle-booking/create-vehicle-booking.component';
 import { MatSliderModule } from '@angular/material/slider';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AgencyJobsListComponent } from './vehicle-bookings-list/agency-jobs-list.component';
 import { CompleteComponent } from './vehicle-bookings-list/components/complete-modal/complete.component';
 import { DeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
@@ -22,6 +23,7 @@ import { ReturnComponent } from './vehicle-bookings-list/components/return-modal
 import { VehicleCompletedComponent } from './vehicle-bookings-list/components/vehicle-completed-form/vehicle-completed-form.component';
 import { VehicleHandOverComponent } from './vehicle-bookings-list/components/vehicle-handover-form/vehicle-handover-form.component';
 import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
+import { AgencyJobsModule } from '../agency-jobs/jobs.module';
 @NgModule({
   declarations: [AgencyJobsListComponent, TransportInfoModalComponent,DeleteTransportModalComponent,
      JobsTableComponent,       JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent, CompleteComponent],
@@ -31,9 +33,11 @@ import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehic
     ReactiveFormsModule,
     NgxPaginationModule,
     ReactiveFormsModule ,
+    AgencyJobsModule,
     FormsModule,
     PipesModule,
     NgSelectModule,
+    MatProgressBarModule,
     NgbModule,
     MatSliderModule,      // For Angular Material slider
 

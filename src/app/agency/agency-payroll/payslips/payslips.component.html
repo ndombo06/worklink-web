@@ -121,13 +121,11 @@
 
       </div>
       <div class=" text-center mt-3">
-        <a *ngIf="download" class="btn mx-auto order"  href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-csv/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" >DOWNLOAD CSV FILE</a>
+        <a *ngIf="download" class="btn mx-auto order"  href="{{api_url+coreService+'/api/v1/payadvice/bacs-payment-csv/download/'+selected?.toLocaleDateString('sv')+'/'+agencyId}}" >DOWNLOAD CSV FILE</a>
         <a class="btn btn-success mx-auto" *ngIf="!loading && !download"   (click)="getCSV()" >PREPARE DOCUMENT</a>
         <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem;height: 1rem;">
           <span class="sr-only">Preparing File</span>
         </div>
-
-        <!-- <a class="btn btn-success mx-auto" href="{{api_url+'/worklink-api/api/v1/payadvice/bacs-payment-cvs/download/'+selected+'/'+agencyId}}" (click)="downloadCSV()" >DOWNLOAD CSV FILE </a> -->
       </div>
     </div>
   </div>

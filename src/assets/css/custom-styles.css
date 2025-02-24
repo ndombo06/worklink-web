@@ -1,10 +1,10 @@
-<<<<<<< Updated upstream ======= :root {
+:root {
   --primarycustom: #010932;
   --dangercustom: #e200e6;
   --primarymaincustom: #010932;
   --primaryaccentcustom: #85c2ff72;
 }
->>>>>>>Stashed changes body {
+body {
   font-size: 14px !important;
 }
 
@@ -729,3 +729,16 @@ input[type="range"]:disabled::-ms-thumb {
     page-break-before: always;
   }
 }
+
+.fs-small {
+  font-size: 0.8rem;
+} /* Small text */
+.fs-medium {
+  font-size: 1rem;
+} /* Default size */
+.fs-large {
+  font-size: 1.25rem;
+} /* Large text */
+.fs-xl {
+  font-size: 2rem;
+} /* Extra large text */

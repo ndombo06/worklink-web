@@ -3,7 +3,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { VatRateService } from './../../../shared/services/vat-rate.service';
 import { ToastrService } from 'ngx-toastr';
-import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl, FormGroup } from '@angular/forms';
 import { FileService } from '../../../shared/services/file.service';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -24,7 +24,7 @@ export class ConfigAccountComponent implements OnInit {
     vatForm: UntypedFormGroup;
     bankForm: UntypedFormGroup;
     currentRate:any;
-    profilePic = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
+    profilePic = environment.API_url+environment.coreService+"/tina/worklink/agency/"+localStorage.getItem('agentId')+"/profile.png";
     agencyId: string;
     toogle = new UntypedFormControl('', []);
     newToogleValue:any;
@@ -60,6 +60,8 @@ export class ConfigAccountComponent implements OnInit {
         code1: ['', Validators.required],
         code2: ['', Validators.required],
         code3: ['', Validators.required],
+        businessAddress: ['', Validators.required], // Add this line
+        phoneNumber: ['', Validators.required] // Add this line
       });
 
     }
@@ -242,10 +244,19 @@ export class ConfigAccountComponent implements OnInit {
       );
     }
 
-    getAgency(){
+    createSettings(form: FormGroup) {
+      if (form.valid) {
+        console.log(form.value); // This will now include businessAddress and phoneNumber
+        // Add logic to save the form data
+      } else {
+        this.toast.warning('Please add the required information');
+      }
+    }
+
+    getAgency() {
       this.agencyService.getAgencyById(this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
         data => {
-          this.agency=data;
+          this.agency = data;
 
           this.bankForm = this.fb.group({
             accountName: [data.bankDetails?.accountName, Validators.required],
@@ -257,25 +268,22 @@ export class ConfigAccountComponent implements OnInit {
             account1: [data.bankDetails?.sortCode.split("-")[0], Validators.required],
             account2: [data.bankDetails?.sortCode.split("-")[1], Validators.required],
             account3: [data.bankDetails?.sortCode.split("-")[2], Validators.required],
+            businessAddress: [data.businessAddress, Validators.required], // Add this line
+            phoneNumber: [data.phoneNumber, Validators.required] // Add this line
           });
 
           console.log(data);
-
         },
         err => {
-
-          if(err.status == 0){
+          if (err.status == 0) {
             this.toast.error('Network Connection Failure');
-          }
-          else if(err.error?.message){
+          } else if (err.error?.message) {
             this.toast.error(err.error.message);
-          }
-          else if(err.error?.error?.message){
+          } else if (err.error?.error?.message) {
             this.toast.error(err.error.error.message);
-          }else if(err.status == 500){
-            this.toast.error('Internal Server Error')
+          } else if (err.status == 500) {
+            this.toast.error('Internal Server Error');
           }
-
         }
       );
     }

@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 export class ClientService {
 
   //base_url: string = environment.API_url + ':8300/api/v1';
-  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
 
   constructor(
     private http: HttpClient

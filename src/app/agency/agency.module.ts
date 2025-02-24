@@ -9,6 +9,7 @@ import { ShiftsModule } from '../admin/shifts/shifts.module';
  import { PipesModule } from '../shared/pipes.module';
 import { WorkerComplianceComponent } from './worker-compliance/worker-compliance.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { AgencyJobsModule } from './agency-jobs/jobs.module';
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     AgencyRoutingModule,
     SharedModule,
     MatDialogModule,
+    AgencyJobsModule,
     PipesModule
   ]
 })

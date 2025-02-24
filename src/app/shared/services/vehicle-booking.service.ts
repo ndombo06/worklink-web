@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 })
 export class VehicleBookingService {
 
-  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
 
   constructor(private http: HttpClient) {}
 
@@ -101,6 +101,11 @@ export class VehicleBookingService {
 
   handoverVehicle(data: any): Observable<any> {
     return this.http.put(`${this.base_url}/vehicle-booking/handover`, data);
+  }
+
+
+  createBooking(data: any): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle-booking/agency`, data);
   }
 
 

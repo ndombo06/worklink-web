@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import * as CryptoJS from 'crypto-js';
 import { environment } from 'src/environments/environment';
 
-const SECRET_KEY = 'worklink-frontend@2022';
+const SECRET_KEY = 'worklink-frontend@2025';
 const prodMode = environment.production;
 
 
@@ -19,13 +19,13 @@ export class StorageService {
     // return data;
     if(!prodMode)
       return data;
-    
+
     data = CryptoJS.AES.encrypt(data, SECRET_KEY);
     let encData = data.toString();
 
-    // return encData;
+    return encData;
 
-    
+
 
   }
 
@@ -37,8 +37,14 @@ export class StorageService {
         return data;
 
       data = CryptoJS.AES.decrypt(data, SECRET_KEY);
-      let decData = data.toString(CryptoJS.enc.Utf8);
-      // return decData;
+      let decData;
+      try {
+        decData = data.toString(CryptoJS.enc.Utf8);
+      } catch (error) {
+        console.error('Decryption error:', error);
+        return null;
+      }
+      return decData;
 
     }
   }

@@ -76,22 +76,6 @@ export class JobsTableComponent implements OnChanges {
     }
   }
 
-  //  getVehicleBookingStatus(){
-  //   this.bookingService.getAgencyLogsByStatus(this.transportStatus,this.storageService.decrypt(localStorage.getItem('agentId')),this.page - 1, this.pageSize, null,null,null, null).subscribe(
-  //     data => {
-  //       this.totalItems = data.totalElements;
-  //       this.first = data.first;
-  //       this.last = data.last;
-  //       if(this.page * this.pageSize > data.totalElements)
-  //         this.showin = data.totalElements;
-  //       else
-  //         this.showin = this.page * this.pageSize;
-  //       this.vehicles = data.content;
-  //       console.log('Vehicles inside the api:',this.vehicles)
-  //     }
-  //   );
-  // }
-
 
   handlePageChange(event) {
     if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
@@ -117,7 +101,7 @@ export class JobsTableComponent implements OnChanges {
     this.bookingService
       .getAgencyLogsByStatus(
         this.selectedTab,
-        localStorage.getItem('agentId'),
+        this.storageService.decrypt(localStorage.getItem('agentId')),
         this.page-1,
         this.pageSize,
         null,

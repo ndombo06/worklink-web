@@ -35,11 +35,13 @@ import { LocationSelectorComponent } from './vehicle/location-selector/location-
 import { DoorSelectorComponent } from './vehicle/doors-selector/doors-selector.component';
 import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.component';
 import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
+import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-selector.component';
 
 @NgModule({
   declarations: [
     AgencyJobsListComponent,
     AgencyLogsListComponent,
+    VehicleSelectorComponent,
     TransportInfoModalComponent,
     DriverInfoModalComponent,
     DeleteTransportModalComponent,
@@ -86,6 +88,7 @@ import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.compon
     VehicleInventoryTabComponent,
     VehicleTab4Component,
     JobsTableComponent,
+    VehicleSelectorComponent,
     CreateTransportJobComponent,
     DoorSelectorComponent,
     SeatSelectorComponent,

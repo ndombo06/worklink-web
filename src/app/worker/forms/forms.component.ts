@@ -39,7 +39,7 @@ export class FormsComponent implements OnInit {
   addFormForm: UntypedFormGroup;
   addComplianceForm: UntypedFormGroup;
   updateFormForm: UntypedFormGroup;
-  docLink = environment.API_url+"/worklink-api/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
+  docLink = environment.API_url+environment.coreService+"/tina/worklink/agency/"+localStorage.getItem('agentId')+"/compliance-2.png";
   updateComplianceForm: UntypedFormGroup;
   // complianceInformationForm: FormGroup;
   addNoteForm: UntypedFormGroup;

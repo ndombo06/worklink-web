@@ -13,7 +13,7 @@ export class TransportService {
 
 
   //base_url: string = environment.API_url + ':8300/api/v1';
-  base_url: string = environment.API_url + '/worklink-api/api/v1';
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
   userType: string;
 
   constructor(
