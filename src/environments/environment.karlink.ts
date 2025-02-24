@@ -6,6 +6,7 @@ export const environment = {
   isCarRental: true,
   currency: '$',
   appName: 'KarLink',
+  companyName : "Worklink",
   primarycustom: '#082255',
   dangercustom: '#e76c1b',
   dangerAccentCustom: '#ff6d612e',

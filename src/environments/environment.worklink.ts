@@ -5,6 +5,7 @@ export const environment = {
   coreService: '/worklink-service',
   primarycustom : "#04459C",
   appName : "Worklink",
+  companyName : "Worklink",
   dangercustom : "#FF008C",
   primarymaincustom : "#032755",
   primaryaccentcustom : "#04469c2e",
