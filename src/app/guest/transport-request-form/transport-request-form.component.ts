@@ -25,7 +25,6 @@ export class TransportRequestFormComponent implements OnInit {
   agencyId:any;
   userType: any;
 appName = environment.appName;
-companyName = environment.appName;
 
 
   constructor(

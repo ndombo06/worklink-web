@@ -13,7 +13,7 @@ declare var $: any;
     standalone: false
 })
 export class SavePasswordComponent implements OnInit {
-  companyName = environment.appName;
+  appName = environment.appName;
 
   addForm: UntypedFormGroup;
   token: any;

@@ -23,7 +23,7 @@ export class InvoiceComponent implements OnInit {
     debitNotes: any;
     debitNoteId: any;
     clients: any;
-    companyName = environment.appName;
+    appName = environment.appName;
 
     sendEmail = false;
     invoiceItems: any;

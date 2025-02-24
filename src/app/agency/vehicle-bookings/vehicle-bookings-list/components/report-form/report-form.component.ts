@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
     standalone: false
 })
 export class ReportFormComponent {
-  companyName = environment.appName;
+  appName = environment.appName;
 
   report = {
     customer: 'Vin Petrol',

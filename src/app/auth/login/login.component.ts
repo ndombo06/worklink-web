@@ -21,7 +21,7 @@ export class LoginComponent implements OnInit {
   loginForm: UntypedFormGroup;
   msg: string;
   otp: string;
-  companyName = environment.appName;
+  appName = environment.appName;
 
   constructor(
     private router: Router,

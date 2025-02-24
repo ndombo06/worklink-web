@@ -38,7 +38,7 @@ declare var $: any;
 export class ApplyComponent  implements OnInit {
   animal: string;
   name: string;
-  companyName = environment.appName;
+  appName = environment.appName;
 
 
   visible = true;
@@ -84,7 +84,6 @@ export class ApplyComponent  implements OnInit {
   agencyId: any;
   msg: string;
   worker: any;
-appName = environment.appName;
 
   constructor(
     private router: Router,

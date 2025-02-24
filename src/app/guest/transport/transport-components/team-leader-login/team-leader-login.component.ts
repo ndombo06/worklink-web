@@ -18,7 +18,7 @@ export class TeamLeaderLogin implements OnInit {
   msg: string;
   otp: string;
   transportId: any;
-  companyName = environment.appName;
+  appName = environment.appName;
 
   transportJobId: any;
 

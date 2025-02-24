@@ -27,7 +27,7 @@ export class PayAdviceComponent implements OnInit {
   endFilter: string
   ;
   refEdit: number ;
-  companyName = environment.appName;
+  appName = environment.appName;
 
 
   selectedClient: number;

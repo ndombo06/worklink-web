@@ -19,7 +19,7 @@ export class ApplicationComponent implements OnInit {
   worker: any;
   rde2 =false;
   restriction = false;
-  companyName = environment.appName;
+  appName = environment.appName;
 
   eHistory= [{}];
   nHistory:[UntypedFormGroup];

@@ -11,7 +11,7 @@ declare var $: any;
     standalone: false
 })
 export class ResetPasswordComponent implements OnInit {
-  companyName = environment.appName;
+  appName = environment.appName;
 
   constructor(
     private router: Router,
