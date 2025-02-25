@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build-karlink": "ng build --configuration karlink",
+    "build-worklink": "ng build --configuration worklink",
     "build-prod": "ng build --configuration production",
     "test": "ng test",
     "lint": "ng lint",
