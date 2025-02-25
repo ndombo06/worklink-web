@@ -1,6 +1,6 @@
 export const environment = {
-  production: true,
-  API_url: 'http://locahost:8765',
+  production: false,
+  API_url: 'http://localhost:8765',
   baseUrl: 'https://mykarlink.com',
   coreService: '/worklink-api',
   isCarRental: true,
