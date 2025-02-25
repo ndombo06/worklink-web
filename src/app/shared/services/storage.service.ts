@@ -14,11 +14,8 @@ export class StorageService {
   constructor() { }
 
   encrypt(data) {
-    // console.log(prodMode);
-
-    // return data;
-    if(!prodMode)
-      return data;
+    // if(!prodMode)
+    //   return data;
 
     data = CryptoJS.AES.encrypt(data, SECRET_KEY);
     let encData = data.toString();
@@ -31,10 +28,8 @@ export class StorageService {
 
   decrypt(data) {
     if(data){
-      // return data;
-      // console.log(prodMode);
-      if(!prodMode)
-        return data;
+      // if(!prodMode)
+      //   return data;
 
       data = CryptoJS.AES.decrypt(data, SECRET_KEY);
       let decData;

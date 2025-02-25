@@ -17,13 +17,13 @@
                 <!-- First Name -->
                 <div class="col-6">
                   <label class="form-label">Customer First Name</label>
-                  <input type="text" formControlName="firstName" class="form-control form-control-sm half-width-input"
+                  <input type="text" formControlName="firstname" class="form-control form-control-sm half-width-input"
                     placeholder="Enter customer first name" />
                 </div>
                 <!-- Last Name -->
                 <div class="col-6">
                   <label class="form-label">Customer Last Name</label>
-                  <input type="text" formControlName="lastName" class="form-control form-control-sm half-width-input"
+                  <input type="text" formControlName="surname" class="form-control form-control-sm half-width-input"
                     placeholder="Enter customer last name" />
                 </div>
                 <!-- Email -->
@@ -35,7 +35,7 @@
                 <!-- Phone Number -->
                 <div class="col-6">
                   <label class="form-label">Customer Phone Number</label>
-                  <input type="tel" formControlName="phoneNumber" class="form-control form-control-sm half-width-input"
+                  <input type="tel" formControlName="phone" class="form-control form-control-sm half-width-input"
                     placeholder="Enter customer phone number" />
                 </div>
                 <!-- Pickup Time -->
@@ -140,9 +140,9 @@
           {{ bookingDetails.totalAmount | currency }}
         </p>
         <p>
-          <a [href]="bookingDetails.invoiceUrl" target="_blank">View Invoice</a>
-          |
-          <a [href]="bookingDetails.fullBookingUrl" target="_blank">View Full Details</a>
+          <a [href]="'/agency/billing/invoice/'+bookingDetails.invoices[0].id">View Invoice</a>
+          <!-- |
+          <a>View Full Details</a> -->
         </p>
       </div>
     </div>

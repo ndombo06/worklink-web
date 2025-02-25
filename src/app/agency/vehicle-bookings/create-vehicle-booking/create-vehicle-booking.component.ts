@@ -17,17 +17,19 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 export class CreateVehicleBookingComponent implements OnInit {
 
   addForm: FormGroup = this.fb.group({
-    firstName: [''],
-    lastName: [''],
+    firstname: [''],
+    surname: [''],
     email: [''],
-    phoneNumber: [''],
+    phone: [''],
     vehicleId: [''],
-    dropoffTime: [new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().slice(0, 16)],
-    pickupTime: [new Date().toISOString().slice(0, 16)],
+    dropoffTime: [this.formatDateToLocalISOString(new Date(new Date().setDate(new Date().getDate() + 1)))],
+    pickupTime: [this.formatDateToLocalISOString(new Date())],
+
     discount: [0],
     addons: this.fb.array([]),
     acceptTerms: [false]
   });
+
 
   selectedVehicle: Vehicle;
   bookingSubmitted: boolean = false;
@@ -50,6 +52,14 @@ export class CreateVehicleBookingComponent implements OnInit {
 
   }
 
+  formatDateToLocalISOString(date: Date): string {
+    const pad = (n: number) => n < 10 ? '0' + n : n;
+    return date.getFullYear() + '-' +
+      pad(date.getMonth() + 1) + '-' +
+      pad(date.getDate()) + 'T' +
+      pad(date.getHours()) + ':' +
+      pad(date.getMinutes());
+  }
   queryPickup = signal((new Date(this.addForm.get('pickupTime')?.value)).toISOString());
   queryDropOff = signal(new Date(this.addForm.get('dropoffTime')?.value).toISOString());
 
@@ -88,7 +98,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
     if (pickupTime && dropoffTime && dropoffTime <= pickupTime) {
       const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
-      this.addForm.patchValue({ dropoffTime: adjustedDropoffTime.toISOString().slice(0, 16) });
+      this.addForm.patchValue({ dropoffTime: this.formatDateToLocalISOString(adjustedDropoffTime)});
       this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
       this.vehicles.reload();
     }
