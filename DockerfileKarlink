@@ -14,7 +14,7 @@ RUN npm install
 COPY . .
 
 # Build Angular application in PROD mode
-RUN ng build --configuration karlink
+RUN npm build --configuration karlink
 
 # Stage 2: Serve the application using Nginx
 FROM nginx:alpine
