@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  API_url: 'http://qa-api.myworklink.uk',
+  API_url: 'https://qa-api.myworklink.uk',
   baseUrl: 'https://mykarlink.com',
   coreService: '/worklink-api',
   isCarRental: true,
