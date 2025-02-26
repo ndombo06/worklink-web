@@ -522,10 +522,9 @@ export class VehicleComponent implements OnInit {
 
   getLocations() {
     this.shiftsService
-      .getPaginatedShiftLocations(this.page - 1, 1000)
+      .getPaginatedAgencyVehicleLocations(this.page - 1, 1000)
       .subscribe((data) => {
-        this.locations = data.content;
-        console.log(this.locations);
+        this.locations = data;
       });
   }
 

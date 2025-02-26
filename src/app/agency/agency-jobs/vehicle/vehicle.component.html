@@ -6,10 +6,19 @@
         <h3 class="mb-0">Fleet Management</h3>
       </div>
 
+
+
+
+      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-4">
+    <div class="container-fluid">
       <div class="row mb-3">
-        <!-- <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Make" [(ngModel)]="searchTerm.make" (input)="applyFilter()" />
-        </div> -->
         <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="filterRegNo" (input)="filterVehicles()" />
         </div>
@@ -24,7 +33,6 @@
         <div class="col-md-2" >
           <input type="text" class="form-control" placeholder="city" [(ngModel)]="filterCity" (input)="filterVehicles()" />
         </div>
-
         <div class="col-md-2">
           <input type="text" class="form-control" placeholder="Model" [(ngModel)]="filterModel" (input)="filterVehicles()" />
         </div>
@@ -50,17 +58,6 @@
           </button>
         </span>
       </div>
-
-
-      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Content -->
-  <section class="content mt-4">
-    <div class="container-fluid">
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
