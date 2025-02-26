@@ -20,22 +20,31 @@
     <div class="container-fluid">
       <div class="row mb-3">
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="filterRegNo" (input)="filterVehicles()" />
+          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
         </div>
-        <div class="col-md-2" >
-          <select class="form-control"  [(ngModel)]="filterStatus" (change)="filterVehicles()">
+        <div class="col-md-2">
+          <select class="form-control" [(ngModel)]="searchTerm.status" (change)="applyFilter()">
             <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
             <option value="EDITED">Edited</option>
           </select>
         </div>
-        <div class="col-md-2" >
-          <input type="text" class="form-control" placeholder="city" [(ngModel)]="filterCity" (input)="filterVehicles()" />
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
         </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="filterModel" (input)="filterVehicles()" />
+          <input type="text" class="form-control" placeholder="Location"
+                 [ngModel]="searchTerm.location.city"
+                 (ngModelChange)="searchTerm.location.city = $event; applyFilter()" />
         </div>
+
+        <div class="col-md-2" *ngIf="userType == 'admin'">
+          <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
+        </div>
+
+
+
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
             Add Vehicle
@@ -91,19 +100,6 @@
                 ><span class="mr-3 text-primary-custom pointer">
                   <i class="fa fa-eye" title="edit"></i> </span
               ></a>
-
-              <!-- Warning Icon if item is Expiring Soon -->
-               <a routerLink="/{{userType}}/jobs/vehicle/view/{{d.id}}">
-                <span
-                *ngIf="d.inventory?.length && isInventoryExpiringSoon(d.inventory)"
-                class="text-warning ml-2 pointer"
-                title="Inventory expiring soon"
-              >
-                <i class="fa fa-exclamation-triangle fa-lg"></i>
-              </span>
-               </a>
-
-
 
               <i class="fas fa-calendar-alt"></i>
 
