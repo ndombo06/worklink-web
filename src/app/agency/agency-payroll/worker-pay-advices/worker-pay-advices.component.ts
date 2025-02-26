@@ -45,7 +45,7 @@ export class WorkerPayAdvicesComponent implements OnInit {
     private fileService : FileService,
   )
   {
-    this.agencyId = localStorage.getItem('agentId');
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
 
   }
 
