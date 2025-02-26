@@ -38,6 +38,7 @@ import { MatChipsModule } from '@angular/material/chips';
   imports: [
     NgSelectModule,
     FormsModule,
+    CommonModule,
     MatChipsModule,
     CommonModule,
     WorkersRoutingModule,

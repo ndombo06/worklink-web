@@ -497,24 +497,6 @@
     </li>
 
 
-    <li class="nav-item"  >
-      <a class="nav-link {{uiJobs ? '' : 'collapsed'}}" href="#" [ngClass]="{'active' : job1.isActive || job2.isActive }" data-toggle="collapse" data-target="#collapseJobs"
-          aria-expanded="true" aria-controls="collapseJobs">
-          <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="rates">
-          <span class="text-white">Bookings Manager</span>
-      </a>
-      <div id="collapseJobs" class="collapse" [ngClass]="{'show' : uiJobs}" aria-labelledby="heading3" data-parent="#accordionSidebar">
-          <div class="collapse-inner rounded">
-              <a class="collapse-item text-white"   routerLink="/agency/bookings/agency-list" routerLinkActive="active" #rate1="routerLinkActive">Jobs</a>
-              <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-vehicles" routerLinkActive="active" #rate2="routerLinkActive">Fleet Management</a>
-              <a class="collapse-item text-white" *ngIf="'VIEW_TRANSPORT'| permission"  routerLink="/agency/jobs/agency-logs-list" routerLinkActive="active" #rate3="routerLinkActive">General Logs</a>
-              <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
-          </div>
-      </div>
-      <input type="hidden" #job1>
-      <input type="hidden" #job2>
-      <!-- <input type="hidden" #rate3> -->
-  </li>
 
 
     <!-- Nav Item - Rates & codes -->
