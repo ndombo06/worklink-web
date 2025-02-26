@@ -149,6 +149,8 @@ export class AssignmentRatesComponent implements OnInit {
           }
         });
       }
+
+      console.log(this.addForm.value);
     }
   }
 

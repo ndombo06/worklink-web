@@ -40,6 +40,8 @@ export class VehicleComponent implements OnInit {
     provider: ''
   };
 
+  isRental = environment.isCarRental;
+
   selectedInventory: any = null; // Store selected inventory item for modal
 
 

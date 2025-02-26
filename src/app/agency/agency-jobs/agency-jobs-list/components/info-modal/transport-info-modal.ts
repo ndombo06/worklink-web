@@ -52,6 +52,7 @@ viewFullDetails: boolean = false;
    ) {
     this.userType = authService.getUserType();
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
+    this.initForm();
    }
 
   ngOnInit(): void {
@@ -70,7 +71,7 @@ viewFullDetails: boolean = false;
       breakTime: ['', Validators.required],
     });
 
-    this.initForm();
+
     this.addForm.disable();
 
   }
@@ -400,14 +401,6 @@ commitJob() {
 
 
 
-  // newClient( ){
-  //   if(this.clientform.valid)
-  //     this.clientService.createClient(this.clientform.value).subscribe(
-  //       resp => { this.toast.success('Client Added Successfully');}
-  //     );
-  //   else
-  //     this.toast.warning('Missing Required Info.');
-  // }
 
 
 
