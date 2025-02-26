@@ -58,9 +58,12 @@
                   <mat-progress-bar mode="query" />
                   } @if (vehicles.error()) {
                   <div class="text-danger">An error occured while fetching your vehicles</div>
-                  } @if ( vehicles.hasValue()) {
+                  } @if ( vehicles.hasValue() && vehicles.value().length>0) {
                   <app-vehicle-selector (vehicleSelected)="onVehicleSelect($event)" formControlName="vehicleId"
                     [vehicles]="vehicles.value()" placeholder="Search reg number, make or model"></app-vehicle-selector>
+                  }@if(vehicles.value().length === 0) {
+                    <div class="text-info">No vehicles available on these dates in your fleet</div>
+
                   }
                 </div>
 
