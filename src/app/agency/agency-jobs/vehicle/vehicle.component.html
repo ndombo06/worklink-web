@@ -71,7 +71,7 @@
         <thead>
           <tr class="text-left">
             <th *ngIf="userType == 'admin'" >Provider</th>
-            <th>Fuel Type</th>
+            <th *ngIf="isRental" >Fuel Type</th>
             <th>Model</th>
             <th>Reg No</th>
             <th>Location</th>
@@ -84,7 +84,7 @@
             <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
-            <td>{{ d.fuelType }}</td>
+            <td *ngIf="isRental" >{{ d.fuelType }}</td>
             <td>{{ d.model }}</td>
             <td>{{ d.regno }}</td>
             <td>{{ d.location?.city }}</td>

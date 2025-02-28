@@ -8,11 +8,12 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
     selector: 'app-agencies-list',
-    templateUrl: './agencies-list.component.html',
+    templateUrl: environment.isCarRental ?  './agencies-list.component.html': 'worklink-agency-list.html',
     styleUrls: ['./agencies-list.component.css'],
     standalone: false
 })
@@ -64,7 +65,7 @@ export class AgenciesListComponent implements OnInit {
     this.getServices();
   }
 
-  
+
 
   formInit(){
     this.addForm = this.fb.group({
