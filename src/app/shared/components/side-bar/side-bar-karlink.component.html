@@ -1019,13 +1019,13 @@
           #rate1="routerLinkActive"
           >Vehicle Bookings</a
         >
-        <a
+        <!-- <a
           class="collapse-item text-white"
           routerLink="/agency/jobs/agency-vehicles"
           routerLinkActive="active"
           #rate2="routerLinkActive"
           >Fleet Management</a
-        >
+        > -->
         <!-- <a
                 class="collapse-item text-white"
                 routerLink="/agency/jobs/agency-logs-list"
@@ -1036,10 +1036,21 @@
         <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
       </div>
     </div>
+    
     <input type="hidden" #job1 />
     <input type="hidden" #job2 />
     <!-- <input type="hidden" #rate3> -->
   </li>
+
+  
+    <a
+          class="collapse-item text-white"
+          routerLink="/agency/jobs/agency-vehicles"
+          routerLinkActive="active"
+          #rate2="routerLinkActive"
+          >Fleet Management</a
+        >
+
 
   <!-- Nav Item - Rates & codes -->
   <li
