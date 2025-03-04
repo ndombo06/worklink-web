@@ -999,7 +999,7 @@
     <!-- <input type="hidden" #rate3> -->
   </li>
 
-  <li class="nav-item">
+  <!-- <li class="nav-item">
     <a
       class="nav-link {{ uiJobs ? '' : 'collapsed' }}"
       href="#"
@@ -1019,13 +1019,27 @@
       aria-labelledby="heading3"
       data-parent="#accordionSidebar"
     >
-      <div class="collapse-inner rounded">
+      <div class="collapse-inner rounded"> -->
         <a
           class="collapse-item text-white"
           routerLink="/agency/bookings/agency-list"
           routerLinkActive="active"
           #rate1="routerLinkActive"
-          >Vehicle Bookings</a
+          >
+          <a
+
+          class="collapse-item text-white"
+          style="margin-left: 14px; margin-right:20px;"
+          routerLink="/agency/jobs/agency-vehicles"
+          routerLinkActive="active"
+          #rate2="routerLinkActive"
+          >
+          <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="rates" />
+          <span class="text-white">Vehicle Bookings</span>
+          <span style="line-height: 3;">&nbsp;</span>
+          </a
+        >
+          </a
         >
         <!-- <a
           class="collapse-item text-white"
@@ -1048,15 +1062,20 @@
     <input type="hidden" #job1 />
     <input type="hidden" #job2 />
     <!-- <input type="hidden" #rate3> -->
-  </li>
+  <!-- </li> -->
 
 
     <a
           class="collapse-item text-white"
+          style="margin-left: 14px;"
           routerLink="/agency/jobs/agency-vehicles"
           routerLinkActive="active"
           #rate2="routerLinkActive"
-          >Fleet Management</a
+          >
+          <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="rates" />
+          <span class="text-white">Fleet Management</span>
+          <span style="line-height: 3;">&nbsp;</span>
+          </a
         >
 
 
@@ -1127,8 +1146,8 @@
   </li>
 
   <!-- Nav Item - Clients -->
-  <li class="nav-item" *ngIf="'VIEW_CLIENT' | permission">
-    <a
+  <!-- <li class="nav-item" *ngIf="'VIEW_CLIENT' | permission"> -->
+    <!-- <a
       class="nav-link {{ uiClients ? '' : 'collapsed' }}"
       [ngClass]="{ active: client1.isActive }"
       href="#"
@@ -1143,27 +1162,36 @@
         alt="clients"
       />
       <span class="text-white">Hirers</span>
-    </a>
-    <div
+    </a> -->
+    <!-- <div
       id="collapseFive"
       class="collapse"
       [ngClass]="{ show: uiClients }"
       aria-labelledby="heading5"
       data-parent="#accordionSidebar"
-    >
+    > -->
       <div class="collapse-inner rounded">
         <a
           class="collapse-item text-white"
+          style="margin-left: 14px; margin-right: 100px;"
           *ngIf="'VIEW_CLIENT' | permission"
           routerLink="/agency/clients"
           routerLinkActive="active"
           #client1="routerLinkActive"
-          >List Hirers</a
+          >
+          <img
+          class="nav-icon"
+          src="/assets/images/svg/clients.svg"
+          alt="clients"
+          />
+          <span class="text-white">Hirers</span>
+          <span style="line-height: 3;">&nbsp;</span>
+          </a
         >
       </div>
-    </div>
+    <!-- </div> -->
     <input type="hidden" #client1 />
-  </li>
+  <!-- </li> -->
 
   <!-- Nav Item - Flexi-Workers -->
   <li class="nav-item" *ngIf="'VIEW_WORKER' | permission">
