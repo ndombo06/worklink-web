@@ -84,7 +84,6 @@ export class CreateVehicleBookingComponent implements OnInit {
         this.selectedVehicle = selected;
         this.addForm.patchValue({ vehicleId: selected.id });
         // If vehicle addons are available as a Set, convert them to an Array.
-        console.log(selected);
         if (selected.vehicleAddons) {
             this.availableAddons = Array.from(selected.vehicleAddons).map(addon => ({ ...addon, formattedPrice: this.formatter.format(addon.price) }));
 

@@ -160,6 +160,11 @@
                 <div class="col-12 mb-2">
                   <h5>Total Amount: {{ getAfterDiscountAmount() }}</h5>
                 </div>
+                <div class="col-6 mt-2">
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    Submit
+                  </button>
+                </div>
               </div>
             </div>
             <div *ngIf="selectedVehicle" class="col-md-5 row">
@@ -172,7 +177,35 @@
                 <p>
                   <strong>License Plate:</strong> {{ selectedVehicle.regno }}
                 </p>
-                <!-- <p><strong>Capacity:</strong> {{ selectedVehicle.capacity }}</p> -->
+                <div>
+                  <p class="mb-1">
+                    <strong>Vehicle Rates:</strong>
+                  </p>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th class="col">Day</th>
+                        <th class="col">Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (rate of selectedVehicle.vehicleRates; track rate.id)
+                      {
+                      <tr>
+                        @switch (rate.weekDay) { @case ("MTF") {
+                        <td class="col">Monday - Friday</td>
+                        } @case ("SUN") {
+                        <td class="col">Sunday</td>
+                        } @case ("SAT") {
+                        <td class="col">Saturday</td>
+                        } }
+                        <td class="col">{{ formatter.format(rate.rate) }}</td>
+                      </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
                 <p><strong>Images:</strong></p>
                 <img
                   src="{{ selectedVehicle.mainPhoto }}"
@@ -195,9 +228,6 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="mt-2">
-          <button type="submit" class="btn btn-primary btn-sm">Submit</button>
         </div>
       </div>
     </form>
