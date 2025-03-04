@@ -3,14 +3,21 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Observable, forkJoin, throwError} from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
+import { AuthService } from './auth.service';
 @Injectable({
   providedIn: 'root',
 })
 export class VehicleBookingService {
 
+  userType: string;
   base_url: string = environment.API_url + environment.coreService+ '/api/v1';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient,
+    private authService: AuthService,
+
+  ) {
+    this.userType = this.authService.getUserType();
+  }
 
   // Fetch parameters from localStorage
   private getParamsFromStorage(): { agencyId: string; page: string; size: string; status: string; searchCriteria: string } {
@@ -81,7 +88,9 @@ export class VehicleBookingService {
     );
   }
   getAgencyLogsByStatus(statuses,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
-    return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
+    if(this.userType == 'agency')
+      return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
+    else return this.http.get(`${this.base_url}/vehicle-booking/${page}/${size}?statuses=${statuses}`);
 }
 
   getVehicleBookingsByStatus(status: string): Observable<any> {

@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AgencyJobsListComponent } from './agency-jobs-list.component';
+import { VehicleBookingsListComponent } from './agency-jobs-list.component';
 
 describe('AgencyJobsListComponent', () => {
-  let component: AgencyJobsListComponent;
-  let fixture: ComponentFixture<AgencyJobsListComponent>;
+  let component: VehicleBookingsListComponent;
+  let fixture: ComponentFixture<VehicleBookingsListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AgencyJobsListComponent ]
+      declarations: [ VehicleBookingsListComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AgencyJobsListComponent);
+    fixture = TestBed.createComponent(VehicleBookingsListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

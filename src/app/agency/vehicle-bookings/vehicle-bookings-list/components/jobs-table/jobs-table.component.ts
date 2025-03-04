@@ -92,8 +92,9 @@ export class JobsTableComponent implements OnChanges {
 
 
   debitNote(ref: String){
-    // debugger;
-    this.router.navigate(['/agency/billing/invoice/'+ ref]);
+     this.userType=='agency' ?
+    this.router.navigate(['/agency/billing/invoice/'+ ref]) :
+    this.router.navigate(['/admin/billing/invoicing/'+ ref]);
   }
 
 
@@ -101,7 +102,7 @@ export class JobsTableComponent implements OnChanges {
     this.bookingService
       .getAgencyLogsByStatus(
         this.selectedTab,
-        this.storageService.decrypt(localStorage.getItem('agentId')),
+        this.storageService.decrypt(localStorage.getItem('agentId'))??'',
         this.page-1,
         this.pageSize,
         null,
@@ -198,7 +199,6 @@ export class JobsTableComponent implements OnChanges {
 
   // View Details: Open modal
   viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
-    // this.selectedJob = booking;
     this.selectedVehicle = vehicles;
     this.modalService.open(modalContent, {
       ariaLabelledBy: 'modal-basic-title',
