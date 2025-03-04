@@ -113,7 +113,7 @@
                     [vehicles]="vehicles.value()"
                     placeholder="Search reg number, make or model"
                   ></app-vehicle-selector>
-                  }@if(vehicles.value().length === 0) {
+                  }@if(vehicles.value()?.length === 0) {
                   <div class="text-info">
                     No vehicles available on these dates in your fleet
                   </div>
