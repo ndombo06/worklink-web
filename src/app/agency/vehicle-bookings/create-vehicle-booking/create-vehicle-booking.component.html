@@ -122,7 +122,7 @@
                 </div>
 
                 <div *ngIf="this.availableAddons.length" class="col-12 mt-4">
-                  <h4 class="form-label">Vehicle Addons</h4>
+                  <h5 class="form-label">Vehicle Addons</h5>
                   <div formArrayName="addons">
                     <div
                       *ngFor="let addon of availableAddons; let i = index"
@@ -135,7 +135,10 @@
                         id="addon{{ i }}"
                       />
                       <label class="form-check-label" for="addon{{ i }}">
-                        {{ availableAddons[i].name }}
+                        {{ availableAddons[i].name }} ({{
+                          availableAddons[i].formattedPrice
+                        }}
+                        per day)
                       </label>
                     </div>
                   </div>
