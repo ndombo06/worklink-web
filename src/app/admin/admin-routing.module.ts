@@ -9,6 +9,8 @@ import { NewTrainingComponent } from '../agency/agency-trainings/new-training/ne
 import { ApproveTrainingComponent } from '../agency/agency-trainings/approve-training/approve-training.component';
 import { VehicleComponent } from '../agency/agency-jobs/vehicle/vehicle.component';
 import { ViewVehicleComponent } from '../agency/agency-jobs/vehicle/view-vehicle/view-vehicle.component';
+import { AgencyJobsListComponent } from '../agency/agency-jobs/agency-jobs-list/agency-jobs-list.component';
+import { VehicleBookingsListComponent } from '../agency/vehicle-bookings/vehicle-bookings-list/agency-jobs-list.component';
 
 const routes: Routes = [
   {
@@ -20,6 +22,7 @@ const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: AdminHomeComponent },
         { path: 'vehicles', component: VehicleComponent },
+        { path: 'vehicle-bookings', component: VehicleBookingsListComponent },
 
         { path: 'jobs/vehicle/view/:id', component: ViewVehicleComponent },
 

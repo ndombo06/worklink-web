@@ -2,6 +2,7 @@ import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,10 +11,13 @@ export class StatisticsService {
 
   //base_url: string = environment.API_url + ':8300/api/v1';
   base_url: string = environment.API_url + environment.coreService+ '/api/v1';
-
+  userType: string;
   constructor(
+        private authService: AuthService,
+
     private http: HttpClient
-  ) { }
+  ) {    this.userType = this.authService.getUserType();
+  }
 
   adminDashboardStatistics(): Observable<any> {
     return this.http.get(`${this.base_url}/admin-stats`);
@@ -48,7 +52,9 @@ export class StatisticsService {
   }
 
   getAgencyTransportShiftsDashboard(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/transport/agency/dashboard/${ref}`);
+    if(this.userType=='AGENCY'){
+      return this.http.get(`${this.base_url}/transport/agency/dashboard/${ref}`);
+    }
   }
 
   getAgencyTransportLogsShiftsDashboard(ref): Observable<any> {

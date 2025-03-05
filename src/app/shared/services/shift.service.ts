@@ -192,7 +192,7 @@ export class ShiftService {
   }
 
   getPaginatedAgencyVehicleLocations(page, size): Observable<any> {
-      return this.http.get(`${this.base_url}/locations?agencyId=${this.storageService.decrypt(localStorage.getItem('agentId'))}`);
+      return this.http.get(`${this.base_url}/locations?agencyId=${this.storageService.decrypt(localStorage.getItem('agentId'))??''}&page=${page}&size=${size}`);
   }
 
   createShiftLocation(data): Observable<any> {

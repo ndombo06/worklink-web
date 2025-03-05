@@ -1,7 +1,11 @@
 <div>
   <div class="modal-body">
-    <form *ngIf="!bookingSubmitted" (keydown.enter)="$event.preventDefault()" [formGroup]="addForm"
-      (ngSubmit)="createBooking(addForm)">
+    <form
+      *ngIf="!bookingSubmitted"
+      (keydown.enter)="$event.preventDefault()"
+      [formGroup]="addForm"
+      (ngSubmit)="createBooking(addForm)"
+    >
       <div class="bg-modal card-body">
         <div>
           <div class="row">
@@ -9,87 +13,157 @@
             <div [class]="selectedVehicle ? 'col-md-7 ' : 'col-md-12 '">
               <div class="row">
                 <div class="col-12">
-                  <h2 class="mb-2">Complete your booking</h2>
+                  <h3 class="mb-1">Create a booking</h3>
                   <p class="mb-4">
                     Fill in your details below to proceed with the booking
                   </p>
                 </div>
                 <!-- First Name -->
-                <div class="col-6">
-                  <label class="form-label">Customer First Name</label>
-                  <input type="text" formControlName="firstname" class="form-control form-control-sm half-width-input"
-                    placeholder="Enter customer first name" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Customer First Name</label>
+                  <input
+                    type="text"
+                    formControlName="firstname"
+                    class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer first name"
+                  />
                 </div>
                 <!-- Last Name -->
-                <div class="col-6">
-                  <label class="form-label">Customer Last Name</label>
-                  <input type="text" formControlName="surname" class="form-control form-control-sm half-width-input"
-                    placeholder="Enter customer last name" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Customer Last Name</label>
+                  <input
+                    type="text"
+                    formControlName="surname"
+                    class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer last name"
+                  />
                 </div>
                 <!-- Email -->
-                <div class="col-6">
-                  <label class="form-label">Customer Email</label>
-                  <input type="email" formControlName="email" class="form-control form-control-sm half-width-input"
-                    placeholder="Enter customer email" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Customer Email</label>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer email"
+                  />
                 </div>
                 <!-- Phone Number -->
-                <div class="col-6">
-                  <label class="form-label">Customer Phone Number</label>
-                  <input type="tel" formControlName="phone" class="form-control form-control-sm half-width-input"
-                    placeholder="Enter customer phone number" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Customer Phone Number</label>
+                  <input
+                    type="tel"
+                    formControlName="phone"
+                    class="form-control form-control-sm half-width-input"
+                    placeholder="Enter customer phone number"
+                  />
                 </div>
                 <!-- Pickup Time -->
-                <div class="col-6">
-                  <label class="form-label">Pickup Time</label>
-                  <input type="datetime-local" formControlName="pickupTime" class="form-control form-control-sm"
-                    placeholder="Select pickup time" (change)="validateInput()" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Pickup Time</label>
+                  <input
+                    type="datetime-local"
+                    formControlName="pickupTime"
+                    class="form-control form-control-sm"
+                    placeholder="Select pickup time"
+                    (change)="validateInput()"
+                  />
                 </div>
                 <!-- Drop-off Time -->
-                <div class="col-6">
-                  <label class="form-label">Drop-off Time</label>
-                  <input type="datetime-local" formControlName="dropoffTime" class="form-control form-control-sm"
-                    placeholder="Select drop-off time" (change)="validateInput()" />
+                <div class="col-6 mb-3">
+                  <label class="form-label mb-1">Drop-off Time</label>
+                  <input
+                    type="datetime-local"
+                    formControlName="dropoffTime"
+                    class="form-control form-control-sm"
+                    placeholder="Select drop-off time"
+                    (change)="validateInput()"
+                  />
                 </div>
                 <!-- Vehicle Selection -->
-                <div class="col-6 mt-1 text-danger" *ngIf="!(addForm.get('pickupTime').value && addForm.get('dropoffTime').value)">Select drop off and pickup dates to get available cars</div>
-                <div class="col-6" *ngIf="addForm.get('pickupTime').value && addForm.get('dropoffTime').value">
-                  <label class="form-label">Select Vehicle</label>
+                <div
+                  class="col-6 mt-1 text-danger"
+                  *ngIf="
+                    !(
+                      addForm.get('pickupTime').value &&
+                      addForm.get('dropoffTime').value
+                    )
+                  "
+                >
+                  Select drop off and pickup dates to get available cars
+                </div>
+                <div
+                  class="col-6 mb-3"
+                  *ngIf="
+                    addForm.get('pickupTime').value &&
+                    addForm.get('dropoffTime').value
+                  "
+                >
+                  <label class="form-label mb-1">Select Vehicle</label>
                   @if (vehicles.isLoading()) {
                   <mat-progress-bar mode="query" />
                   } @if (vehicles.error()) {
-                  <div class="text-danger">An error occured while fetching your vehicles</div>
+                  <div class="text-danger">
+                    An error occured while fetching your vehicles
+                  </div>
                   } @if ( vehicles.hasValue() && vehicles.value().length>0) {
-                  <app-vehicle-selector (vehicleSelected)="onVehicleSelect($event)" formControlName="vehicleId"
-                    [vehicles]="vehicles.value()" placeholder="Search reg number, make or model"></app-vehicle-selector>
+                  <app-vehicle-selector
+                    (vehicleSelected)="onVehicleSelect($event)"
+                    formControlName="vehicleId"
+                    [vehicles]="vehicles.value()"
+                    placeholder="Search reg number, make or model"
+                  ></app-vehicle-selector>
                   }@if(vehicles.value().length === 0) {
-                    <div class="text-info">No vehicles available on these dates in your fleet</div>
+                  <div class="text-info">
+                    No vehicles available on these dates in your fleet
+                  </div>
 
                   }
                 </div>
 
                 <div *ngIf="this.availableAddons.length" class="col-12 mt-4">
-                  <h4 class="form-label">Vehicle Addons</h4>
+                  <h5 class="form-label">Vehicle Addons</h5>
                   <div formArrayName="addons">
-                    <div *ngFor="let addon of availableAddons; let i = index" class="form-check">
-                      <input type="checkbox" [formControlName]="i" class="form-check-input" id="addon{{ i }}" />
+                    <div
+                      *ngFor="let addon of availableAddons; let i = index"
+                      class="form-check"
+                    >
+                      <input
+                        type="checkbox"
+                        [formControlName]="i"
+                        class="form-check-input"
+                        id="addon{{ i }}"
+                      />
                       <label class="form-check-label" for="addon{{ i }}">
-                        {{ availableAddons[i].name }}
+                        {{ availableAddons[i].name }} ({{
+                          availableAddons[i].formattedPrice
+                        }}
+                        per day)
                       </label>
                     </div>
                   </div>
                 </div>
 
-                <div class="col-12 mt-4">
-                  <h4 class="form-label">SubTotal Amount: {{ getTotalAmount() }}</h4>
+                <div class="col-12 mt-4 mb-2">
+                  <h5>SubTotal Amount: {{ getTotalAmount() }}</h5>
                 </div>
-                <div class="col-12">
-                  <h4 class="form-label">
-                    Discount:
-                    <span><input type="number" formControlName="discount" class="form-control" /></span>
-                  </h4>
+                <div class="col-12 p-0 mb-2">
+                  <div class="col-6">
+                    <h5 class="mb-1">Discount:</h5>
+                    <input
+                      type="number"
+                      formControlName="discount"
+                      class="form-control"
+                    />
+                  </div>
                 </div>
-                <div class="col-12">
-                  <h4 class="form-label">Total Amount: {{ getAfterDiscountAmount() }}</h4>
+                <div class="col-12 mb-2">
+                  <h5>Total Amount: {{ getAfterDiscountAmount() }}</h5>
+                </div>
+                <div class="col-6 mt-2">
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    Submit
+                  </button>
                 </div>
               </div>
             </div>
@@ -103,21 +177,57 @@
                 <p>
                   <strong>License Plate:</strong> {{ selectedVehicle.regno }}
                 </p>
-                <!-- <p><strong>Capacity:</strong> {{ selectedVehicle.capacity }}</p> -->
+                <div>
+                  <p class="mb-1">
+                    <strong>Vehicle Rates:</strong>
+                  </p>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th class="col">Day</th>
+                        <th class="col">Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (rate of selectedVehicle.vehicleRates; track rate.id)
+                      {
+                      <tr>
+                        @switch (rate.weekDay) { @case ("MTF") {
+                        <td class="col">Monday - Friday</td>
+                        } @case ("SUN") {
+                        <td class="col">Sunday</td>
+                        } @case ("SAT") {
+                        <td class="col">Saturday</td>
+                        } }
+                        <td class="col">{{ formatter.format(rate.rate) }}</td>
+                      </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
                 <p><strong>Images:</strong></p>
-                <img src="{{ selectedVehicle.mainPhoto }}" alt="Main image of the vehicle" class="img-fluid mb-3" />
+                <img
+                  src="{{ selectedVehicle.mainPhoto }}"
+                  alt="Main image of the vehicle"
+                  class="img-fluid mb-3"
+                />
                 <p><strong>Other Images:</strong></p>
                 <div class="row">
-                  <div class="col-4" *ngFor="let image of selectedVehicle.photos">
-                    <img [src]="image.url" alt="Vehicle image" class="img-fluid mb-2" />
+                  <div
+                    class="col-4"
+                    *ngFor="let image of selectedVehicle.photos"
+                  >
+                    <img
+                      [src]="image.url"
+                      alt="Vehicle image"
+                      class="img-fluid mb-2"
+                    />
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="mt-2">
-          <button type="submit" class="btn btn-primary btn-sm">Submit</button>
         </div>
       </div>
     </form>
@@ -126,7 +236,12 @@
       <!-- Booking Confirmation Modal -->
       <div class="modal-header">
         <h5 class="modal-title">Booking Confirmed</h5>
-        <button type="button" class="btn-close" aria-label="Close" (click)="closeBookingModal()"></button>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeBookingModal()"
+        ></button>
       </div>
       <div class="modal-body">
         <p><strong>Booking ID:</strong> {{ bookingDetails.id }}</p>
@@ -143,7 +258,9 @@
           {{ bookingDetails.totalAmount | currency }}
         </p>
         <p>
-          <a [href]="'/agency/billing/invoice/'+bookingDetails.invoices[0].id">View Invoice</a>
+          <a [href]="'/agency/billing/invoice/' + bookingDetails.invoices[0].id"
+            >View Invoice</a
+          >
           <!-- |
           <a>View Full Details</a> -->
         </p>

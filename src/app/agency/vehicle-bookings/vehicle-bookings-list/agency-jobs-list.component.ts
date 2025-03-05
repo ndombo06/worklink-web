@@ -17,7 +17,7 @@ import { HttpClient } from '@angular/common/http';
     styleUrls: ['./agency-jobs-list.component.css'],
     standalone: false
 })
-export class AgencyJobsListComponent implements OnInit {
+export class VehicleBookingsListComponent implements OnInit {
 
   // statusCounts: { [key: string]: number } = {
   //   BOOKED: 0,
@@ -67,8 +67,6 @@ export class AgencyJobsListComponent implements OnInit {
 
   ngOnInit(): void {
     this.getStats();
-
-
   }
 
 
@@ -181,7 +179,7 @@ export class AgencyJobsListComponent implements OnInit {
   }
 
   openModal(modal: any) {
-    this.modalService.open(modal, { centered: true, size: 'md' }); 
+    this.modalService.open(modal, { centered: true, size: 'md' });
   }
 
   clearFilters(){

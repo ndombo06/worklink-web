@@ -17,7 +17,7 @@
           [(ngModel)]="searchTerm"
           placeholder="Search by ID, vehicle name, model, or reg number...">
       </div>
-      <div class="col-3 text-left">
+      <div *ngIf="userType=='agency'" class="col-3 text-left">
         <button class="btn btn-primary" (click)="openModal(addModal)">Add Booking</button>
       </div>
     </div>

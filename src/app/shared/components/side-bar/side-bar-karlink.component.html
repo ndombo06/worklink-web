@@ -41,6 +41,14 @@
     <input type="hidden" #agency1 />
   </li>
 
+  <li class="nav-item">
+    <a class="nav-link" routerLink="/admin/vehicle-bookings" routerLinkActive="active">
+      <img class="nav-icon" src="/assets/images/svg/reports.svg" alt="reports">
+      <span class="text-white">Bookings Manager</span>
+    </a>
+    <input type="hidden" #agency1 />
+  </li>
+
   <!-- Nav Item - Clients -->
   <li class="nav-item">
     <a
@@ -1018,8 +1026,8 @@
           routerLinkActive="active"
           #rate1="routerLinkActive"
           >
-          <a    
-    
+          <a
+
           class="collapse-item text-white"
           style="margin-left: 14px; margin-right:20px;"
           routerLink="/agency/jobs/agency-vehicles"
@@ -1049,17 +1057,14 @@
                 >General Logs</a
             > -->
         <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
-      <!-- </div>
-    </div> -->
-    
-    <!-- <input type="hidden" #job1 />
-    <input type="hidden" #job2 /> -->
+
+    <input type="hidden" #job1 />
+    <input type="hidden" #job2 />
     <!-- <input type="hidden" #rate3> -->
   <!-- </li> -->
 
-  
-    <a    
-    
+
+    <a
           class="collapse-item text-white"
           style="margin-left: 14px;"
           routerLink="/agency/jobs/agency-vehicles"
