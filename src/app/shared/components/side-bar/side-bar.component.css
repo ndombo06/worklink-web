@@ -11,3 +11,9 @@
 .collapse-inner {
   background: var(--primarycustom);
 }
+
+.svg-white {
+  filter: brightness(0) invert(1);
+}
+
+
