@@ -55,8 +55,6 @@ export class CreateVehicleBookingComponent implements OnInit {
     }
     ngOnInit(): void {
         this.addForm.valueChanges.subscribe(values => {
-            console.log('+++++ Form values changed:', values);
-
             // Update signals when form changes
             if (this.selectedVehicle) {
                 this.total.set(this.getTotalAmount());
@@ -217,8 +215,6 @@ export class CreateVehicleBookingComponent implements OnInit {
                 daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay) + 1;
             }
         }
-
-        console.log("++++ Days Booked: ", daysBooked);
 
         // Calculate rate for each day
         for (let i = 0; i < daysBooked; i++) {
