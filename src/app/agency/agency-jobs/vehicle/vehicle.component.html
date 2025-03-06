@@ -6,8 +6,23 @@
         <h3 class="mb-0">Fleet Management</h3>
       </div>
 
-
-
+      <ng-template #modalContent>
+        <div class="modal-header">
+          <h4 class="modal-title" id="modal-basic-title">Vehicle Details</h4>
+        </div>
+        <div class="modal-body">
+          <!-- Add your modal content here -->
+        </div>
+      </ng-template>
+      
+      <span
+        class="m-1 text-primary-custom pointer"
+        (click)="viewDetails(vehicle, modalContent)"
+      >
+        <i class="fas fa-calendar-alt"></i> View Details
+      </span>
+      
+    
 
       <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
 
@@ -101,7 +116,10 @@
                   <i class="fa fa-eye" title="edit"></i> </span
               ></a>
 
-              <i class="fas fa-calendar-alt"></i>
+              <span class="m-1 text-primary-custom pointer"(click)="viewDetails(vehicle, modalContent)">
+                <i class="fas fa-calendar-alt"></i>
+              </span>
+              
 
 
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">

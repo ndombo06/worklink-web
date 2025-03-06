@@ -59,6 +59,8 @@ export class VehicleComponent implements OnInit {
   locations: any;
   selectedDirectorate: any;
   submitted = false;
+  vehicle: any;
+  selectedVehicle: any;
 
   locationFilter: number = null;
 
@@ -110,6 +112,15 @@ export class VehicleComponent implements OnInit {
     this.userType = authService.getUserType();
     this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     this.getLocations();
+  }
+
+  viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
+    this.selectedVehicle = vehicles;
+    this.modalService.open(modalContent, {
+      ariaLabelledBy: 'modal-basic-title',
+      backdrop: true,
+      centered: true,
+    });
   }
 
   ngOnInit(): void {
