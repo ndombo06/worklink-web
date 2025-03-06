@@ -108,6 +108,7 @@ export class VehicleComponent implements OnInit {
     private authService: AuthService
   ) {
     this.userType = authService.getUserType();
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     this.getLocations();
   }
 
@@ -119,10 +120,6 @@ export class VehicleComponent implements OnInit {
     this.editForm = this.fb.group({
       id: 0,
     });
-
-    this.agencyId = this.storageService.decrypt(
-      localStorage.getItem('agentId')
-    );
   }
 
   ngOnDestroy() {

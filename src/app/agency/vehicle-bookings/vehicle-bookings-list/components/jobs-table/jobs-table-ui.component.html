@@ -7,7 +7,8 @@
           <th>Start Date</th>
           <!-- <th>Date Booked</th> -->
           <th>Model</th>
-          <th>Reg Number</th>
+          <th  >Reg Number</th>
+          <th *ngIf="userType=='admin'">Provider</th>
           <th> Days Hired</th>
           <th>Amount ({{currency}}) </th>
           <th> Actions</th>
@@ -19,6 +20,7 @@
         <td>{{ log?.start ? (log?.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
         <td>{{ log?.vehicle.name + ' ' + log?.vehicle.model }}</td>
         <td>{{ log?.vehicle.regno }}</td>
+        <td *ngIf="userType=='admin'">{{ log?.vehicle.agency.name }}</td>
         <td>{{log?.daysHired}}</td>
         <td>{{(log?.invoices[0]?.totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
         <td  >
