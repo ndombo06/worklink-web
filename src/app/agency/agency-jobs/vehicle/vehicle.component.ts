@@ -61,6 +61,10 @@ export class VehicleComponent implements OnInit {
   submitted = false;
   vehicle: any;
   selectedVehicle: any;
+  currentYear: number;
+  currentMonth: number; 
+  weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  calendarDays: any[] = [];
 
   locationFilter: number = null;
 
@@ -125,13 +129,80 @@ export class VehicleComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicles();
-
-    this.addAddOn(); // Add initial input field
-
+    this.addAddOn();
+  
+    
     this.editForm = this.fb.group({
-      id: 0,
+      id: [0],
+      currentYear: [2025],       
+      currentMonth: [4],         
+      weekdays: [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']], 
+      calendarDays: [[]]         
     });
   }
+  get currentMonthName(): string {
+    return new Date(this.currentYear, this.currentMonth).toLocaleString('default', { month: 'long' });
+  }
+
+  toggleDateStatus(date: any): void {
+    if (date.status === 'empty') {
+      return;
+    }
+    if (date.status === 'Available') {
+      date.status = 'Booked';
+    } else if (date.status === 'Booked') {
+      date.status = 'Unavailable';
+    } else if (date.status === 'Unavailable') {
+      date.status = 'Available';
+    }
+  }
+  
+  saveChanges(modal: any): void {
+    // Add your saving logic here if needed
+    console.log('Calendar changes saved.');
+    modal.close();
+  }
+
+  generateCalendar(): void {
+    this.calendarDays = [];
+    const firstDayIndex: number = new Date(this.currentYear, this.currentMonth, 1).getDay();
+    const daysInMonth: number = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
+  
+    // Fill preceding empty cells for alignment
+    for (let i = 0; i < firstDayIndex; i++) {
+      this.calendarDays.push({ day: '', status: 'empty' });
+    }
+  
+    // Fill in the days of the month with a default "Available" status
+    for (let day = 1; day <= daysInMonth; day++) {
+      this.calendarDays.push({ day, status: 'Available' });
+    }
+  
+    // Fill trailing cells to complete the grid
+    while (this.calendarDays.length % 7 !== 0) {
+      this.calendarDays.push({ day: '', status: 'empty' });
+    }
+  }
+  
+  prevMonth(): void {
+    if (this.currentMonth === 0) {
+      this.currentMonth = 11;
+      this.currentYear--;
+    } else {
+      this.currentMonth--;
+    }
+    this.generateCalendar();
+  }
+  nextMonth(): void {
+    if (this.currentMonth === 11) {
+      this.currentMonth = 0;
+      this.currentYear++;
+    } else {
+      this.currentMonth++;
+    }
+    this.generateCalendar();
+  }
+  
 
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();

@@ -97,3 +97,64 @@ button.example-custom-date-class {
   text-decoration: underline;
 }
 
+.calendar-container {
+  text-align: center;
+  padding: 1rem;
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.month-year {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  padding: 0.5rem 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  cursor: pointer;
+  min-height: 50px; /* Ensures an adequate clickable area */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-day.available {
+  background-color: #fff;
+}
+
+.calendar-day.booked {
+  background-color: #0d6efd; /* Dark blue */
+  color: #fff;
+}
+
+.calendar-day.unavailable {
+  background-color: orange;
+  color: #fff;
+}
+
+.calendar-day:hover {
+  opacity: 0.8;
+}
