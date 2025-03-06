@@ -53,7 +53,7 @@
         <span *ngIf="isCarRental && !('VIEW_AGENCY' | permission)" class="pl-2">
           <button
             class="btn btn-success"
-            (click)="formInitRental(addVehicleModal)"
+            (click)="formInitRental(addRentalVehicleModal)"
           >
             Add Rental Vehicle
           </button>
@@ -258,7 +258,7 @@
   </div>
 </ng-template>
 
-<ng-template class="modal fade" #addVehicleModal let-modal>
+<ng-template class="modal fade" #addRentalVehicleModal let-modal>
   <div class="">
     <div class="modal-header bg-main text-white">
       <h5 class="modal-title text-center mx-4 w-100">Add Vehicle</h5>

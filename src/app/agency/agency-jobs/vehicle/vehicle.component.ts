@@ -19,8 +19,6 @@ import { environment } from 'src/environments/environment';
 
 declare var $: any;
 
-declare var $: any;
-
 @Component({
   selector: 'app-vehicle',
   templateUrl: './vehicle.component.html',
@@ -189,21 +187,9 @@ export class VehicleComponent implements OnInit {
 
   formInitRental(modal) {
     this.addForm = this.fb.group({
-      agency: this.fb.group({
-        id: [
-          this.storageService.decrypt(localStorage.getItem('agentId')),
-          Validators.required,
-        ],
-      }),
-
+      agency: this.fb.group({id: [this.storageService.decrypt(localStorage.getItem('agentId')),Validators.required,],}),
       vehicleAddons: this.fb.array([]),
-      description: [
-        '', // Initial value
-        [
-          Validators.required, // Field is required
-          Validators.maxLength(160), // Maximum 160 characters
-        ],
-      ],
+      description: ['',[Validators.maxLength(160),],],
       name: ['', Validators.required],
       notes: [''],
       status: ['AVAILABLE'],
@@ -309,20 +295,6 @@ export class VehicleComponent implements OnInit {
     return <UntypedFormArray>this.addForm.get('vehicleRates');
   }
 
-  // handlePageChange(event) {
-  //   if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
-  //     return (this.page = 0);
-
-  //   if (event == 'next') {
-  //     this.page += 1;
-  //   } else if (event == 'prev' && this.page != 1) {
-  //     this.page -= 1;
-  //   }
-
-  //   this.getVehicles();
-  //   this.paginateVehicles(); // 🔹 Now calls pagination instead of fetching again
-
-  // }
 
   handlePageChange(event) {
     if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <=0)
@@ -414,29 +386,7 @@ export class VehicleComponent implements OnInit {
 
 
 
-  // applyFilter(): void {
-  //   if (
-  //     !this.searchTerm.make &&
-  //     !this.searchTerm.regno &&
-  //     !this.searchTerm.status &&
-  //     !this.searchTerm.model &&
-  //     !this.searchTerm.color &&
-  //     !this.searchTerm.provider
-  //   ) {
-  //     this.filteredVehicles = [...this.vehicles]; // Reset if no filter input
-  //     return;
-  //   }
 
-  //   this.filteredVehicles = this.vehicles.filter(vehicle =>
-  //     (this.searchTerm.make ? vehicle.name.toLowerCase().includes(this.searchTerm.make.toLowerCase()) : true) &&
-  //     (this.searchTerm.regno ? vehicle.regno.toLowerCase().includes(this.searchTerm.regno.toLowerCase()) : true) &&
-  //     (this.searchTerm.status ? vehicle.status.toLowerCase().includes(this.searchTerm.status.toLowerCase()) : true) &&
-  //     (this.searchTerm.model ? vehicle.model.toLowerCase().includes(this.searchTerm.model.toLowerCase()) : true) &&
-  //     (this.searchTerm.color ? vehicle.color.toLowerCase().includes(this.searchTerm.color.toLowerCase()) : true) &&
-  //     (this.searchTerm.provider ? vehicle.agency.name.toLowerCase().includes(this.searchTerm.provider.toLowerCase()) : true)
-  //   );
-
-  // }
 
   applyFilter(): void {
     const { make, regno, status, model, location, provider } = this.searchTerm;
@@ -504,8 +454,16 @@ export class VehicleComponent implements OnInit {
     form.patchValue({
       location: { id: form.value.locationId },
     });
-
-    // return console.log("🚀 Form Data Before Submission:", JSON.stringify(form.value, null, 2));
+    const invalidFields = [];
+    if (!form.valid) {
+      const controls = form.controls;
+      for (const name in controls) {
+      if (controls[name].invalid) {
+        invalidFields.push(name);
+      }
+      }
+      console.log("🚀 Invalid Fields:", invalidFields);
+    }
 
     if (form.valid) {
       this.assetService.createAsset(form.value).subscribe((resp) => {
@@ -514,7 +472,7 @@ export class VehicleComponent implements OnInit {
         this.toast.success('Vehicle Added Successfully');
       });
     } else {
-      this.toast.warning('Please add the required information');
+      this.toast.warning('Please add '+invalidFields);
     }
   }
 
