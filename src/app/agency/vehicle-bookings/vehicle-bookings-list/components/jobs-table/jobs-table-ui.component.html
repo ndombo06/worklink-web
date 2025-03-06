@@ -95,7 +95,7 @@
 </ng-template>
 
 <ng-template #invoicesModal let-modal>
-  <div class="">
+  <div style="width: 600px">
     <div class="modal-header bg-main text-white">
       <h5 class="modal-title text-center w-100">Booking Invoices</h5>
       <span
@@ -109,17 +109,32 @@
       </span>
     </div>
     <div class="modal-body">
-      <div class="bg-modal card-body">
-        <div class="text-center">
-          <div *ngFor="let i of selectedVehicle?.invoices ?? []">
-            <i
-              class="text-primary-custom pointer fa fa-eye"
-              title="View Items"
-              (click)="debitNote(i.id); modal.dismiss()"
-            ></i>
-            Invoice: {{ i.id }}
-          </div>
-        </div>
+      <div class="table-responsive">
+        <table class="table styled-table">
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let invoice of selectedVehicle?.invoices">
+              <td>{{ invoice.id }}</td>
+              <td>{{ invoice.invoiceDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ invoice.totalAmount | currency }}</td>
+              <td>
+                <button
+                  class="btn btn-link"
+                  (click)="debitNote(invoice.id); modal.dismiss()"
+                >
+                  <i class="fa fa-eye" title="View Invoice Details"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
