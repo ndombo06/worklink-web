@@ -16,15 +16,13 @@
           <h1 class="upload-icon">
             <i class="bi bi-upload"></i>
           </h1>
-          <input type="file" (change)="onFileChange($event)" />
+          <input type="file" (change)="onFileChange($event)" multiple />
           <img [src]="imgResult" *ngIf="imgResult" style="width: 150px;" />
           <button (click)="compressAndUploadFile()">Upload Image</button>
-
-          <!-- <input type="file" id="files" name="files[]" multiple
-                 (change)="onFileSelected($event)" accept="image/png, image/webp, image/svg, image/jpg, image/jpeg"> -->
         </div>
       </div>
     </div>
+    
   </section>
 
   <div class="col-12 mt-2 text-right">
