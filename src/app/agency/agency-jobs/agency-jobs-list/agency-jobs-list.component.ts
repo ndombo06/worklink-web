@@ -47,7 +47,10 @@ export class AgencyJobsListComponent implements OnInit {
     private storageService: StorageService,
     private modalService: NgbModal
 
-  ) {this.userType = authService.getUserType(); }
+  ) {this.userType = authService.getUserType();
+    this.link = environment.baseUrl+'/guest/transport/request/'+this.storageService.decrypt(localStorage.getItem('agentId'))+'#guest-land';
+
+  }
 
   ngOnInit(): void {
     this.getClients();

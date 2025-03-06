@@ -113,7 +113,7 @@
                     [vehicles]="vehicles.value()"
                     placeholder="Search reg number, make or model"
                   ></app-vehicle-selector>
-                  }@if(vehicles.value().length === 0) {
+                  }@if(vehicles.value()?.length === 0) {
                   <div class="text-info">
                     No vehicles available on these dates in your fleet
                   </div>
@@ -133,6 +133,7 @@
                         [formControlName]="i"
                         class="form-check-input"
                         id="addon{{ i }}"
+                        (change)="onAddonSelectionChanged()"
                       />
                       <label class="form-check-label" for="addon{{ i }}">
                         {{ availableAddons[i].name }} ({{
@@ -145,7 +146,7 @@
                 </div>
 
                 <div class="col-12 mt-4 mb-2">
-                  <h5>SubTotal Amount: {{ getTotalAmount() }}</h5>
+                  <h5>SubTotal Amount: {{ total() | currency }}</h5>
                 </div>
                 <div class="col-12 p-0 mb-2">
                   <div class="col-6">
@@ -154,11 +155,12 @@
                       type="number"
                       formControlName="discount"
                       class="form-control"
+                      (input)="onDiscountChanged()"
                     />
                   </div>
                 </div>
                 <div class="col-12 mb-2">
-                  <h5>Total Amount: {{ getAfterDiscountAmount() }}</h5>
+                  <h5>Total Amount: {{ subTotal() | currency }}</h5>
                 </div>
                 <div class="col-6 mt-2">
                   <button type="submit" class="btn btn-primary btn-sm">

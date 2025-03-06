@@ -176,6 +176,9 @@ export class TransportService {
     formData.append('docName', form.value.docName);
     formData.append('vehicleId', form.value.vehicleId);
     formData.append('expiryDate', form.value.expiryDate);
+    formData.append('expiryDate', form.value.lastDate);
+    formData.append('expiryDate', form.value.lastMileage);
+    formData.append('expiryDate', form.value.expiryMileage);
 
     return this.http.post(`${this.base_url}/vehicle/addons/document`, formData);
   }

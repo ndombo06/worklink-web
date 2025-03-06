@@ -6,7 +6,7 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -17,6 +17,7 @@ import { DocumentService } from '../../../../../shared/services/document.service
 import { HttpResponse } from '@angular/common/http';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { V } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-vehicle-documents-tab',
@@ -90,7 +91,10 @@ export class VehicleTab2Component implements OnChanges {
       documentId: [''],
       expiryDate: [''],
       files: [],
-      docName: [''],
+      docName: ['', Validators.required],
+      lastDate: [''],
+      lastMileage: [''],
+      expiryMileage: [''],
       vehicleId: [this.job.id],
     });
   }
@@ -149,17 +153,6 @@ export class VehicleTab2Component implements OnChanges {
           this.modalService.dismissAll();
           this.tabindexO.emit(this.tabindex);
         },
-        // err => {
-        //   if (err.status === 0) {
-        //     this.toast.error('Network Connection Failure');
-        //   } else if (err.error?.message) {
-        //     this.toast.error(err.error.message);
-        //   } else if (err.status === 500) {
-        //     this.toast.error('Internal Server Error');
-        //   } else {
-        //     this.toast.error(`Error: ${err.message}`);
-        //   }
-        // }
       );
     }
   }
@@ -215,6 +208,14 @@ export class VehicleTab2Component implements OnChanges {
   }
 
   onSubmit() {
+
+    if(this.documentFile == null)
+      return this.toast.error('Please select a file to upload');
+
+    if(this.vehicleDocumentForm.invalid)
+      return this.toast.error('Please fill all the required fields');
+
+
     this.transporService
       .saveDocument(this.documentFile, this.vehicleDocumentForm)
       .subscribe((event) => {

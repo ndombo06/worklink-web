@@ -1,8 +1,6 @@
-import { query } from '@angular/animations';
 import { Component, OnInit, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { log } from 'console';
-import { Toast, ToastrService } from 'ngx-toastr';
+import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
 import { Vehicle, WeekDay } from 'src/app/shared/models/VehicleResponse';
 import { AssetService } from 'src/app/shared/services/asset.service';
@@ -37,6 +35,8 @@ export class CreateVehicleBookingComponent implements OnInit {
     availableAddons: any[] = [];
     createdBooking: VehicleBookingResponse;
     agencyId: any;
+    total = signal(0)
+    subTotal = signal(0)
 
     formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -53,9 +53,16 @@ export class CreateVehicleBookingComponent implements OnInit {
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     }
-
     ngOnInit(): void {
+        this.addForm.valueChanges.subscribe(values => {
+            console.log('+++++ Form values changed:', values);
 
+            // Update signals when form changes
+            if (this.selectedVehicle) {
+                this.total.set(this.getTotalAmount());
+                this.subTotal.set(this.getAfterDiscountAmount());
+            }
+        });
     }
 
     formatDateToLocalISOString(date: Date): string {
@@ -77,7 +84,13 @@ export class CreateVehicleBookingComponent implements OnInit {
         }
     });
 
+    onAddonSelectionChanged(): void {
+        this.addForm.markAsDirty();
+    }
 
+    onDiscountChanged(): void {
+        this.addForm.markAsDirty();
+    }
 
     onVehicleSelect(selected: Vehicle): void {
         // debugger;
@@ -153,9 +166,7 @@ export class CreateVehicleBookingComponent implements OnInit {
         this.bookingSubmitted = false;
     }
 
-
     getTotalAmount(): number {
-
         const pickupTime = this.addForm.get('pickupTime') ? (new Date(this.addForm.get('pickupTime')?.value)) : null;
         const dropoffTime = this.addForm.get('dropoffTime') ? (new Date(this.addForm.get('dropoffTime')?.value)) : null;
         const vehicle = this.selectedVehicle;
@@ -163,7 +174,6 @@ export class CreateVehicleBookingComponent implements OnInit {
             .map((ctrl, i) => (ctrl.value ? Number(this.availableAddons[i].id) : null))
             .filter((id): id is number => id !== null);
 
-        // console.log(pickupTime, dropoffTime, vehicle, vehicleAddonsIds);
         if (!pickupTime || !dropoffTime || !vehicle) {
             return 0;
         }
@@ -177,17 +187,41 @@ export class CreateVehicleBookingComponent implements OnInit {
         return totalAmount - discount;
     }
 
-
-
     calculateTotalAmount(startDate: Date, endDate: Date, vehicle: Vehicle, addonSelection: number[]): number {
-        const oneDay = 24 * 60 * 60 * 1000;
-        const oneHour = 24 * 60 * 60 * 1000;
+        const oneDay = 24 * 60 * 60 * 1000; // milliseconds in a day
+        const oneHour = 60 * 60 * 1000; // milliseconds in an hour
         let totalAmount: number = 0;
 
-        // Calculate the number of days booked --- Minus 1 hour to give the hirer time to return the vehicle
-        const daysBooked: number = Math.round((Math.abs((endDate.getTime() - startDate.getTime()) - oneHour) / oneDay));
+        // Calculate days based on calendar days with 1 hour grace period
+        let daysBooked = 0;
 
-        for (let i = 0; i <= daysBooked; i++) {
+        // First, get the dates without time component to check if same calendar day
+        const startDay = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+        const endDay = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+
+        // Check if it's same day return
+        if (startDay.getTime() === endDay.getTime()) {
+            daysBooked = 1; // Same day return is one day
+        } else {
+            // For different days, we need to check the grace period
+            // Get the reference return time (8:00 AM on the return day)
+            const graceReturnTime = new Date(endDay);
+            graceReturnTime.setHours(8, 0, 0, 0);
+
+            // If returned within grace period (before 9:00 AM), don't count the last day
+            if (endDate.getTime() <= (graceReturnTime.getTime() + oneHour)) {
+                // Calculate full days between start and end, not including return day
+                daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay);
+            } else {
+                // If returned after grace period, count the full days including return day
+                daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay) + 1;
+            }
+        }
+
+        console.log("++++ Days Booked: ", daysBooked);
+
+        // Calculate rate for each day
+        for (let i = 0; i < daysBooked; i++) {
             const currentDate = new Date(startDate.getTime() + i * oneDay);
             const dayOfWeek = currentDate.getDay();
 
@@ -199,7 +233,6 @@ export class CreateVehicleBookingComponent implements OnInit {
             const weekdayRate = arrrr.find(rate => rate.weekDay.toString() == "MTF").rate;
             const sunRate = arrrr.find(rate => rate.weekDay.toString() == "SUN").rate;
             const satRate = arrrr.find(rate => rate.weekDay.toString() == "SAT").rate;
-
 
             if (dayOfWeek === 0) {
                 rate = sunRate;
@@ -222,6 +255,4 @@ export class CreateVehicleBookingComponent implements OnInit {
 
         return totalAmount;
     }
-
-
 }
