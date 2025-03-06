@@ -1,44 +1,57 @@
-
-
 <table class="table table-striped mb-0 styled-table text-center">
   <thead class="">
-      <tr class="text-center">
-          <th>Id</th>
-          <th>Start Date</th>
-          <!-- <th>Date Booked</th> -->
-          <th>Model</th>
-          <th>Reg Number</th>
-          <th> Days Hired</th>
-          <th>Amount ({{currency}}) </th>
-          <th> Actions</th>
-      </tr>
+    <tr class="text-center">
+      <th>Id</th>
+      <th>Start Date</th>
+      <!-- <th>Date Booked</th> -->
+      <th>Model</th>
+      <th>Reg Number</th>
+      <th>Days Hired</th>
+      <th>Amount ({{ currency }})</th>
+      <th>Actions</th>
+    </tr>
   </thead>
   <tbody>
-      <tr  *ngFor="let log of vehicles">
-        <td>{{ log?.id }}</td>
-        <td>{{ log?.start ? (log?.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
-        <td>{{ log?.vehicle.name + ' ' + log?.vehicle.model }}</td>
-        <td>{{ log?.vehicle.regno }}</td>
-        <td>{{log?.daysHired}}</td>
-        <td>{{(log?.invoices[0]?.totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
-        <td  >
-              <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'BOOKED'&& userType=='agency'" (click)="viewDetails(log, vehicleHandOver)">
-                  <i class="fa fa-eye" title="view"></i>
-              </span>
+    <tr *ngFor="let log of vehicles">
+      <td>{{ log?.id }}</td>
+      <td>{{ log?.start ? (log?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
+      <td>{{ log?.vehicle.name + " " + log?.vehicle.model }}</td>
+      <td>{{ log?.vehicle.regno }}</td>
+      <td>{{ log?.daysHired }}</td>
+      <td>{{ log?.invoices[0]?.totalAmount | currency }}</td>
+      <td>
+        <span
+          class="m-1 text-primary-custom pointer"
+          *ngIf="log?.status === 'BOOKED' && userType == 'agency'"
+          (click)="viewDetails(log, vehicleHandOver)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
 
-              <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'WAITINGAUTH'&& userType=='agency'" (click)="viewDetails(log, vehicleReturn)">
-                <i class="fa fa-eye" title="view"></i>
-            </span>
+        <span
+          class="m-1 text-primary-custom pointer"
+          *ngIf="log?.status === 'WAITINGAUTH' && userType == 'agency'"
+          (click)="viewDetails(log, vehicleReturn)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
 
-            <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'COMPLETE'&& userType=='agency'" (click)="viewDetails(log, vehicleComplete)">
-              <i class="fa fa-eye" title="view"></i>
-          </span>
+        <span
+          class="m-1 text-primary-custom pointer"
+          *ngIf="log?.status === 'COMPLETE' && userType == 'agency'"
+          (click)="viewDetails(log, vehicleComplete)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
 
-          <span class="m-1 text-primary-custom pointer"  (click)="viewDetails(log, invoicesModal)">
-              <i class="fa fa-file" title="view"></i>
-          </span>
-          </td>
-      </tr>
+        <span
+          class="m-1 text-primary-custom pointer"
+          (click)="viewDetails(log, invoicesModal)"
+        >
+          <i class="fa fa-file" title="view"></i>
+        </span>
+      </td>
+    </tr>
   </tbody>
 </table>
 
@@ -46,15 +59,24 @@
   <div class="container-fluid">
     <div class="row m-0">
       <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-        Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+        Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of
+        {{ totalItems }}
       </div>
       <div class="col-12 col-sm-6 col-md-4 text-right">
-        <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+        <button
+          class="btn text-white"
+          (click)="handlePageChange('prev')"
+          [disabled]="first"
+        >
           <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
         </button>
       </div>
       <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
-        <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+        <button
+          class="btn text-white"
+          (click)="handlePageChange('next')"
+          [disabled]="last"
+        >
           Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
         </button>
       </div>
@@ -67,52 +89,54 @@
 <!-- Job Info Modal -->
 <ng-template #vehicleHandOver>
   <div class="card">
-    <handover-modal
-      [log]="selectedVehicle"
-      (updated)="refreshPage($event)">
+    <handover-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
     </handover-modal>
   </div>
 </ng-template>
 
 <ng-template #invoicesModal let-modal>
-
   <div class="">
     <div class="modal-header bg-main text-white">
-        <h5 class="modal-title text-center w-100">Booking Invoices</h5>
-        <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
-          <span aria-hidden="true">&times;</span>
-        </span>
+      <h5 class="modal-title text-center w-100">Booking Invoices</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
     </div>
     <div class="modal-body">
-        <div class="bg-modal card-body">
-            <div class="text-center">
-                <div *ngFor="let i of selectedVehicle?.invoices??[]">
-                  <i  class="text-primary-custom pointer fa fa-eye" title="View Items" (click)="debitNote(i.id); modal.dismiss()"></i> Invoice: {{i.id}}
-                </div>
-            </div>
+      <div class="bg-modal card-body">
+        <div class="text-center">
+          <div *ngFor="let i of selectedVehicle?.invoices ?? []">
+            <i
+              class="text-primary-custom pointer fa fa-eye"
+              title="View Items"
+              (click)="debitNote(i.id); modal.dismiss()"
+            ></i>
+            Invoice: {{ i.id }}
+          </div>
         </div>
+      </div>
     </div>
-</div>
+  </div>
 </ng-template>
 
 <ng-template #vehicleReturn>
   <div class="card">
-    <return-modal
-      [log]="selectedVehicle"
-      (updated)="refreshPage($event)">
+    <return-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
     </return-modal>
   </div>
 </ng-template>
 
-
-
 <!-- Edit Job Modal -->
 <ng-template #vehicleComplete>
   <div class="card">
-    <complete-modal
-    [log]="selectedVehicle"
-    (updated)="refreshPage($event)">
-  </complete-modal>
+    <complete-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
+    </complete-modal>
   </div>
 </ng-template>
 
@@ -120,7 +144,8 @@
   <div class="card">
     <transport-info-modal
       [log]="selectedVehicle"
-      (updated)="refreshPage($event)">
+      (updated)="refreshPage($event)"
+    >
     </transport-info-modal>
   </div>
 </ng-template>
@@ -130,7 +155,8 @@
   <div class="card">
     <app-delete-transport-modal
       [selectedJob]="selectedJob"
-      (updated)="refreshPage($event)">
+      (updated)="refreshPage($event)"
+    >
     </app-delete-transport-modal>
   </div>
 </ng-template>
