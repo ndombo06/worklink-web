@@ -677,7 +677,7 @@
         <label>Location</label>
         <select [(ngModel)]="locationId" class="form-control">
           <option disabled>Select Location</option>
-          <option *ngFor="let l of locations" value="{{ l.id }}">
+          <option *ngFor="let l of agencyLocations" value="{{ l.id }}">
             {{ l.city ?? l.name }}, {{ l.country }}
           </option>
         </select>

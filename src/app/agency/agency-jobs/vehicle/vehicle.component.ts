@@ -95,6 +95,7 @@ export class VehicleComponent implements OnInit {
 
   selectedDoor: string = '';
   selectedSeat: string = '';
+  agencyLocations: any;
 
   constructor(
     private shiftsService: ShiftService,
@@ -441,7 +442,13 @@ export class VehicleComponent implements OnInit {
     this.shiftsService
       .getPaginatedAgencyVehicleLocations(this.page - 1, 1000)
       .subscribe((data) => {
-        this.locations = data;
+        this.agencyLocations = data;
+      });
+
+      this.shiftsService
+      .getPaginatedShiftLocations(this.page - 1, 1000)
+      .subscribe((data) => {
+        this.locations = data.content;
       });
   }
 
