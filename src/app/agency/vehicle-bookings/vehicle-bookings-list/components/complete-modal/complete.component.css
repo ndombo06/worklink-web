@@ -25,3 +25,20 @@
     border-radius: 0.25rem;
   }
 }
+
+.inventory-items-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.inventory-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  label {
+    padding-top: 1px;
+  }
+}

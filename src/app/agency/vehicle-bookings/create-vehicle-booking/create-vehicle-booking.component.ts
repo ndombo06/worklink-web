@@ -54,15 +54,14 @@ export class CreateVehicleBookingComponent implements OnChanges {
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     }
-    ngOnChanges(): void {
-        // this.addForm.valueChanges.subscribe(values => {
-        //     if (this.selectedVehicle) {
-        //         this.total.set(this.getTotalAmount());
-        //         this.subTotal.set(this.getAfterDiscountAmount());
-        //     }
-        // });
-
-        console.log(this.addForm.value);
+    ngOnInit(): void {
+        this.addForm.valueChanges.subscribe(values => {
+            // Update signals when form changes
+            if (this.selectedVehicle) {
+                this.total.set(this.getTotalAmount());
+                this.subTotal.set(this.getAfterDiscountAmount());
+            }
+        });
     }
 
     formatDateToLocalISOString(date: Date): string {
@@ -229,8 +228,6 @@ export class CreateVehicleBookingComponent implements OnChanges {
                 daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay) + 1;
             }
         }
-
-        console.log("++++ Days Booked: ", daysBooked);
 
         // Calculate rate for each day
         for (let i = 0; i < daysBooked; i++) {
