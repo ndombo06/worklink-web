@@ -110,6 +110,15 @@
                   <i class="fa fa-eye" title="edit"></i>
                 </span>
               </a> -->
+              <!-- <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
+                 -->
+                <span class="warning-indicator" *ngIf="getExpiryStatus(d.expiryDate) as status">
+                  <i class="fa fa-exclamation-triangle" 
+                     [ngClass]="{'warning': status === 'warning', 'expired': status === 'expired'}"
+                     [attr.title]="status === 'expired' ? 'Item expired' : 'Item expiring soon'">
+                  </i>
+                </span>
+              <!-- </a> -->
 
               <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
                 ><span class="mr-3 text-primary-custom pointer">

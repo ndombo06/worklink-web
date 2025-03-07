@@ -55,6 +55,7 @@ export class VehicleComponent implements OnInit {
 
   vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
 
+  
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
@@ -65,6 +66,7 @@ export class VehicleComponent implements OnInit {
   currentMonth: number; 
   weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   calendarDays: any[] = [];
+  
 
   locationFilter: number = null;
 
@@ -140,6 +142,19 @@ export class VehicleComponent implements OnInit {
       calendarDays: [[]]         
     });
   }
+  getExpiryStatus(expiryDate: Date): string {
+    const currentDate = new Date();
+    const expiry = new Date(expiryDate);
+  
+    if (expiry < currentDate) {
+      return 'expired';
+    } else if ((expiry.getTime() - currentDate.getTime()) / (1000 * 60 * 60 * 24) <= 7) {
+      return 'warning'; 
+    }
+  
+    return '';
+  }
+  
   get currentMonthName(): string {
     return new Date(this.currentYear, this.currentMonth).toLocaleString('default', { month: 'long' });
   }
