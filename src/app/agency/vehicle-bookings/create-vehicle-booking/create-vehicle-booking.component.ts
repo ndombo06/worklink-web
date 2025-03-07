@@ -1,4 +1,4 @@
-import { Component, OnInit, resource, signal } from '@angular/core';
+import { Component, Input, OnInit, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
@@ -14,8 +14,9 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 })
 export class CreateVehicleBookingComponent implements OnInit {
 
-    addForm: FormGroup = this.fb.group({
+    @Input('addForm') addForm: FormGroup = this.fb.group({
         firstname: [''],
+        id: [''],
         surname: [''],
         email: [''],
         phone: [''],
@@ -55,14 +56,13 @@ export class CreateVehicleBookingComponent implements OnInit {
     }
     ngOnInit(): void {
         this.addForm.valueChanges.subscribe(values => {
-            console.log('+++++ Form values changed:', values);
-
-            // Update signals when form changes
             if (this.selectedVehicle) {
                 this.total.set(this.getTotalAmount());
                 this.subTotal.set(this.getAfterDiscountAmount());
             }
         });
+
+        console.log(this.addForm.value);
     }
 
     formatDateToLocalISOString(date: Date): string {
@@ -73,6 +73,7 @@ export class CreateVehicleBookingComponent implements OnInit {
             pad(date.getHours()) + ':' +
             pad(date.getMinutes());
     }
+
     queryPickup = signal((new Date(this.addForm.get('pickupTime')?.value)).toISOString());
     queryDropOff = signal(new Date(this.addForm.get('dropoffTime')?.value).toISOString());
 
@@ -127,7 +128,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
 
     createBooking(form: FormGroup): void {
-        if (form.valid) {
+        if (form.valid || form.value.id != null) {
             const formValue = form.value;
 
             // Convert datetime-local fields to ISO format
@@ -143,14 +144,15 @@ export class CreateVehicleBookingComponent implements OnInit {
                 ...formValue,
                 start: pickupTimeISO,
                 end: dropoffTimeISO,
-                vehicleAddonsIds: addonSelection
+                vehicleAddonsIds: addonSelection,
+                vehicle: null,
             };
 
             this.bookingDetails = bookingData;
 
             console.log(bookingData);
 
-            this.bookingService.createBooking(bookingData).subscribe(
+            if (form.value.id == null) this.bookingService.createBooking(bookingData).subscribe(
                 data => {
                     this.createdBooking = data;
                     this.bookingDetails = data;
@@ -158,7 +160,17 @@ export class CreateVehicleBookingComponent implements OnInit {
                     this.toast.success('Booking created successfully');
                 }
             );
+            else this.bookingService.updateBooking(bookingData).subscribe(
+                data => {
+                    this.createdBooking = data;
+                    this.bookingDetails = data;
+                    this.bookingSubmitted = true;
+                    this.toast.success('Booking updated successfully');
+                }
+            );
 
+        } else {
+            this.toast.error('Please fill in all required fields');
         }
     }
 

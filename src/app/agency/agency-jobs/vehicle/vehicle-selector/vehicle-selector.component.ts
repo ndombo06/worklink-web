@@ -52,9 +52,9 @@ import { Vehicle } from 'src/app/shared/models/VehicleResponse';
           <a
             class="dropdown-item"
             *ngFor="let location of filteredVehicles"
-            (click)="selectLocation(location)"
+            (click)="selectVehicle(location)"
           >
-            {{ formatLocation(location) }}
+            {{ formatVehicle(location) }}
           </a>
         </div>
       </div>
@@ -93,8 +93,7 @@ import { Vehicle } from 'src/app/shared/models/VehicleResponse';
 })
 export class VehicleSelectorComponent implements ControlValueAccessor {
   @Input() vehicles: Vehicle[] = [];
-  @Input() id: string =
-    'location-combobox-' + Math.random().toString(36).substring(2);
+  @Input() id: string = 'location-combobox-' + Math.random().toString(36).substring(2);
   @Input() searchPlaceholder: string = 'Search locations...';
   @Input() placeholder: string = '';
 
@@ -123,7 +122,7 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
     }
   }
 
-  formatLocation(location: Vehicle): string {
+  formatVehicle(location: Vehicle): string {
     return `${location.name}, ${location.model},  ${location.regno}`;
   }
 
@@ -136,14 +135,14 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
     );
   }
 
-  selectLocation(location: Vehicle) {
-    this.selectedLocationId = location.id;
-    this.selectedLocationDisplay = this.formatLocation(location);
+  selectVehicle(vehicle: Vehicle) {
+    this.selectedLocationId = vehicle.id;
+    this.selectedLocationDisplay = this.formatVehicle(vehicle);
     this.searchText = '';
     this.isSearching = false;
     // Emit value to parent
-    this.vehicleSelected.emit(location);
-    this.onChange(location.id);
+    this.vehicleSelected.emit(vehicle);
+    this.onChange(vehicle.id);
     this.onTouched();
   }
 
@@ -163,12 +162,12 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
     }
   }
 
-  writeValue(locationId: number | null): void {
-    this.selectedLocationId = locationId;
-    if (locationId) {
-      const location = this.vehicles.find((loc) => loc.id === locationId);
+  writeValue(vehicleId: number | null): void {
+    this.selectedLocationId = vehicleId;
+    if (vehicleId) {
+      const location = this.vehicles.find((loc) => loc.id === vehicleId);
       if (location) {
-        this.selectedLocationDisplay = this.formatLocation(location);
+        this.selectedLocationDisplay = this.formatVehicle(location);
       }
     } else {
       this.selectedLocationDisplay = '';

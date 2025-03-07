@@ -11,8 +11,8 @@
   </div>
   <div id="handover-form">
     <form
-      *ngIf="vehicleForm"
-      [formGroup]="vehicleForm"
+      *ngIf="vehicleBookingForm"
+      [formGroup]="vehicleBookingForm"
       (ngSubmit)="handleSubmit()"
     >
       <div id="formContent" class="container mt-4">
@@ -181,7 +181,7 @@
                     max="10"
                     step="1"
                     id="fractionSlider"
-                    [value]="vehicleForm.get('fuelOut')?.value"
+                    [value]="vehicleBookingForm.get('fuelOut')?.value"
                     class="fuel-slider"
                     (input)="updateSliderValueOut($event)"
                   />
@@ -229,16 +229,16 @@
                 />
                 <div
                   *ngIf="
-                    vehicleForm.get('mileageOut')?.invalid && hasSubmitted()
+                    vehicleBookingForm.get('mileageOut')?.invalid && hasSubmitted()
                   "
                   class="text-danger mt-1 fs-small"
                 >
                   <div
-                    *ngIf="vehicleForm.get('mileageOut')?.hasError('required')"
+                    *ngIf="vehicleBookingForm.get('mileageOut')?.hasError('required')"
                   >
                     Mileage out is required
                   </div>
-                  <div *ngIf="vehicleForm.get('mileageOut')?.hasError('min')">
+                  <div *ngIf="vehicleBookingForm.get('mileageOut')?.hasError('min')">
                     Mileage out must be greater than the current vehicle mileage
                     ({{ log.vehicle?.mileage }}KM)
                   </div>
@@ -463,13 +463,13 @@
                       <div
                         class="text-danger mt-0 fs-small"
                         *ngIf="
-                          vehicleForm.get('signatureOut')?.invalid &&
+                          vehicleBookingForm.get('signatureOut')?.invalid &&
                           hasSubmitted()
                         "
                       >
                         <div
                           *ngIf="
-                            vehicleForm
+                            vehicleBookingForm
                               .get('signatureOut')
                               ?.hasError('required')
                           "
@@ -529,11 +529,13 @@
           <div class="text-center mb-2">
             <button
               type="submit"
-              class="btn btn-primary btn-lg px-5 py-2"
-              (click)="captureScreenshot()"
-              [disabled]="!vehicleForm.get('acknowledgeTerms')?.value"
+              class="btn btn-primary btn-lg px-5 mx-1 py-2"
+              [disabled]="!vehicleBookingForm.get('acknowledgeTerms')?.value"
             >
               Dispatch
+            </button>
+            <button type="button" class="btn btn-primary btn-lg mx-1 px-5 py-2" (click)="openModal(editModal)" >
+              Edit Booking
             </button>
           </div>
         </div>
@@ -1112,6 +1114,10 @@
       </div>
     </div>
   </div>
+</ng-template>
+
+<ng-template #editModal let-modal>
+  <app-create-vehicle-booking [addForm]="vehicleBookingForm"></app-create-vehicle-booking>
 </ng-template>
 
 <ng-template #noData>

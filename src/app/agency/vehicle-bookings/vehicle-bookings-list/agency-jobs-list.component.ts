@@ -66,7 +66,7 @@ export class VehicleBookingsListComponent implements OnInit {
   ) {this.userType = authService.getUserType(); }
 
   ngOnInit(): void {
-    this.getStats();
+    // this.getStats();
   }
 
 
