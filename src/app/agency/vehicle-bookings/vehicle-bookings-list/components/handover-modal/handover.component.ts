@@ -122,9 +122,6 @@ export class HandOverComponent implements OnInit {
     console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
     this.initForm();
 
-
-
-
     this.vehicleBookingForm.patchValue({
       signatureOutName: this.log.client.name,
       mileageOut: this.log.vehicle.mileage,
@@ -140,7 +137,7 @@ export class HandOverComponent implements OnInit {
 
         this.populateVehicleInventories();
 
-    this.vehicleInventories = this.log.vehicle.vehicleInventories?.map(
+    this.vehicleInventories = this.log.vehicle.inventory?.map(
       (inventory) => ({
         ...inventory,
         selected: this.isChecked(inventory.name), // Logic to determine checked status
@@ -189,7 +186,7 @@ export class HandOverComponent implements OnInit {
 
     ngAfterViewInit(): void {
         // Trigger change detection to ensure @ViewChild references are updated
-        this.cdr.detectChanges();
+        this.ngOnInit();
 
         if (this.imageContainer) {
             console.log(
@@ -265,7 +262,7 @@ export class HandOverComponent implements OnInit {
         if (index >= 0 && index < this.comments.length) {
             this.comments.splice(index, 1); // Remove from comments array
             this.damageInfoOut.removeAt(index); // Remove from FormArray
-            this.cdr.detectChanges(); // Force UI update
+            this.ngOnInit();
             this.toast.success('Damage entry removed successfully.');
         } else {
             this.toast.error('Unable to remove damage entry.');
@@ -286,8 +283,8 @@ export class HandOverComponent implements OnInit {
             );
         });
 
-        this.cdr.detectChanges(); // Ensure UI updates
-    }
+        this.ngOnInit();
+      }
 
     handleImageClick(event: MouseEvent): void {
         if (!this.imageContainer) {

@@ -73,9 +73,7 @@ export class VehicleBookingService {
             );
         });
 
-  updateBooking(data: any): Observable<any> {
-    return this.http.put(`${this.base_url}/vehicle-booking`, data);
-  }
+
 
 
 
@@ -121,6 +119,9 @@ export class VehicleBookingService {
         return this.http.post(`${this.base_url}/vehicle-booking/agency`, data);
     }
 
+    updateBooking(data: any): Observable<any> {
+      return this.http.put(`${this.base_url}/vehicle-booking`, data);
+    }
 
 
     uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {

@@ -12,7 +12,7 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
     templateUrl: './create-vehicle-booking.component.html',
     standalone: false
 })
-export class CreateVehicleBookingComponent implements OnChanges {
+export class CreateVehicleBookingComponent implements OnInit {
 
     @Input('addForm') addForm: FormGroup = this.fb.group({
         firstname: [''],
@@ -54,6 +54,7 @@ export class CreateVehicleBookingComponent implements OnChanges {
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     }
+
     ngOnInit(): void {
         this.addForm.valueChanges.subscribe(values => {
             // Update signals when form changes

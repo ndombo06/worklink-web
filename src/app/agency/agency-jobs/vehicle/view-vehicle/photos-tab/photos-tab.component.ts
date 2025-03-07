@@ -111,7 +111,7 @@ export class PhotosTabComponent implements OnChanges {
           .pipe(take(1))
           .subscribe(compressedImage => {
             this.pics.push(compressedImage);
-            this.cdr.detectChanges();
+            this.ngOnChanges();
           });
       }
     }
