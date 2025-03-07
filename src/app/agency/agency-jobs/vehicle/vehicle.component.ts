@@ -158,51 +158,52 @@ export class VehicleComponent implements OnInit {
   }
   
   saveChanges(modal: any): void {
-    // Add your saving logic here if needed
-    console.log('Calendar changes saved.');
-    modal.close();
+  // Add your saving logic here if needed
+  console.log('Calendar changes saved.');
+  modal.close();
+}
+generateCalendar(): void {
+  this.calendarDays = [];
+  const firstDayIndex = new Date(this.currentYear, this.currentMonth, 1).getDay();
+  const daysInMonth = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
+
+  // Fill in leading empty cells
+  for (let i = 0; i < firstDayIndex; i++) {
+    this.calendarDays.push({ day: '', status: 'empty' });
   }
 
-  generateCalendar(): void {
-    this.calendarDays = [];
-    const firstDayIndex: number = new Date(this.currentYear, this.currentMonth, 1).getDay();
-    const daysInMonth: number = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
-  
-    // Fill preceding empty cells for alignment
-    for (let i = 0; i < firstDayIndex; i++) {
-      this.calendarDays.push({ day: '', status: 'empty' });
-    }
-  
-    // Fill in the days of the month with a default "Available" status
-    for (let day = 1; day <= daysInMonth; day++) {
-      this.calendarDays.push({ day, status: 'Available' });
-    }
-  
-    // Fill trailing cells to complete the grid
-    while (this.calendarDays.length % 7 !== 0) {
-      this.calendarDays.push({ day: '', status: 'empty' });
-    }
+  // Populate the days of the current month with a default status ("Available")
+  for (let day = 1; day <= daysInMonth; day++) {
+    this.calendarDays.push({ day: day, status: 'Available' });
   }
-  
-  prevMonth(): void {
-    if (this.currentMonth === 0) {
-      this.currentMonth = 11;
-      this.currentYear--;
-    } else {
-      this.currentMonth--;
-    }
-    this.generateCalendar();
+
+  // Append trailing empty cells so that the calendar grid is complete
+  while (this.calendarDays.length % 7 !== 0) {
+    this.calendarDays.push({ day: '', status: 'empty' });
   }
-  nextMonth(): void {
-    if (this.currentMonth === 11) {
-      this.currentMonth = 0;
-      this.currentYear++;
-    } else {
-      this.currentMonth++;
-    }
-    this.generateCalendar();
+}
+
+prevMonth(): void {
+  if (this.currentMonth === 0) {
+    this.currentMonth = 11;
+    this.currentYear--;
+  } else {
+    this.currentMonth--;
   }
-  
+  this.generateCalendar(); // Ensure generateCalendar() is defined in your component
+}
+
+nextMonth(): void {
+  if (this.currentMonth === 11) {
+    this.currentMonth = 0;
+    this.currentYear++;
+  } else {
+    this.currentMonth++;
+  }
+  this.generateCalendar();
+}
+
+
 
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();

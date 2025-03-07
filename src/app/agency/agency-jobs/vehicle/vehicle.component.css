@@ -97,64 +97,61 @@ button.example-custom-date-class {
   text-decoration: underline;
 }
 
-.calendar-container {
-  text-align: center;
-  padding: 1rem;
-}
-
-.calendar-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.month-year {
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-}
-
-.weekday {
-  padding: 0.5rem 0;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.5rem;
+.popup-box {
+  width: 1000px; /* Increased width for better visibility */
+  height: 1000px; /* Increased height for a larger view */
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: auto; /* Ensures scrollbar if content overflows */
 }
 
 .calendar-day {
   border: 1px solid #ddd;
-  padding: 0.75rem;
+  padding: 1.5rem; /* Increased padding for larger boxes */
+  min-height: 80px; /* Larger height */
+  min-width: 80px; /* Larger width */
   cursor: pointer;
-  min-height: 50px; /* Ensures an adequate clickable area */
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 16px; /* Font size matching the image */
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
 .calendar-day.available {
-  background-color: #fff;
+  background-color: white;
+  color: black;
 }
 
 .calendar-day.booked {
-  background-color: #0d6efd; /* Dark blue */
-  color: #fff;
+  background-color: #dda919; /* Matches the design for "Booked" */
+  color: white;
 }
 
 .calendar-day.unavailable {
-  background-color: orange;
-  color: #fff;
+  background-color: rgb(49, 120, 252); /* Matches the design for "Unavailable" */
+  color: white;
 }
 
 .calendar-day:hover {
   opacity: 0.8;
+  transform: scale(1.05); /* Subtle hover effect */
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* Seven columns for the week */
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* Ensure proper grid layout */
+  gap: 5px; /* Slight space between grid items */
 }
