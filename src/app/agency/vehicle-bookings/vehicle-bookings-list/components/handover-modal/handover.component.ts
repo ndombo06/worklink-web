@@ -1,24 +1,24 @@
 import {
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  signal,
-  TemplateRef,
-  ViewChild,
+    ChangeDetectorRef,
+    Component,
+    ElementRef,
+    EventEmitter,
+    Input,
+    OnInit,
+    Output,
+    signal,
+    TemplateRef,
+    ViewChild,
 } from '@angular/core';
 import {
-  NgForm,
-  ControlValueAccessor,
-  NG_VALUE_ACCESSOR,
-  FormGroup,
-  UntypedFormBuilder,
-  FormBuilder,
-  Validators,
-  FormArray,
+    NgForm,
+    ControlValueAccessor,
+    NG_VALUE_ACCESSOR,
+    FormGroup,
+    UntypedFormBuilder,
+    FormBuilder,
+    Validators,
+    FormArray,
 } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -35,682 +35,678 @@ import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 
 @Component({
-  selector: 'handover-modal',
-  templateUrl: './handover.component.html',
-  styleUrls: ['./handover.component.css'],
-  standalone: false,
+    selector: 'handover-modal',
+    templateUrl: './handover.component.html',
+    styleUrls: ['./handover.component.css'],
+    standalone: false,
 })
 export class HandOverComponent implements OnInit {
-  @Input('teamLeaderView') teamLeaderView = false;
-  @Input() dataFromParent!: string;
-  @Input() log: any = {}; // Initialize with a default value
-  @Output() updated = new EventEmitter<boolean>();
-  @Input() inventory: any[];
-  @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
-  @ViewChild('signatureCanvas')
-  signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
+    @Input('teamLeaderView') teamLeaderView = false;
+    @Input() dataFromParent!: string;
+    @Input() log: any = {}; // Initialize with a default value
+    @Output() updated = new EventEmitter<boolean>();
+    @Input() inventory: any[];
+    @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
+    @ViewChild('signatureCanvas')
+    signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+    @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
-  hasSubmitted = signal(false);
-  isGeneratingPDF = signal(false);
-  agencyId: any;
-  vehicleForm: FormGroup;
-  signatureOutName: string = '';
-  isEditing: boolean = true; // Initially in editing mode
+    hasSubmitted = signal(false);
+    isGeneratingPDF = signal(false);
+    agencyId: any;
+    vehicleForm: FormGroup;
+    signatureOutName: string = '';
+    isEditing: boolean = true; // Initially in editing mode
 
-  comments: Comment[] = []; // Holds the list of comments
-  newCommentPosition: { x: number; y: number } | null = null;
-  newCommentText: string = '';
-  selectedComment: Comment | null = null;
+    comments: Comment[] = []; // Holds the list of comments
+    newCommentPosition: { x: number; y: number } | null = null;
+    newCommentText: string = '';
+    selectedComment: Comment | null = null;
 
-  savedSignature: string | null = null; // To store the signature as a data URL
-  private canvasContext: CanvasRenderingContext2D | null = null;
-  private drawing = false;
+    savedSignature: string | null = null; // To store the signature as a data URL
+    private canvasContext: CanvasRenderingContext2D | null = null;
+    private drawing = false;
 
-  vehicleInventories: any[] = []; // Placeholder for fetched inventories
-  today: Date = new Date(); // Add today property
-  acknowledgeTerms: boolean = false;
+    vehicleInventories: any[] = []; // Placeholder for fetched inventories
+    today: Date = new Date(); // Add today property
+    acknowledgeTerms: boolean = false;
 
-  constructor(
-    private storageService: StorageService,
-    private transportService: TransportService,
-    private vehicleService: VehicleService,
-    private toast: ToastrService,
-    private fb: FormBuilder,
-    private modalService: NgbModal,
-    private workerService: WorkerService,
-    private bookingService: VehicleBookingService,
-    private commentService: CommentService,
-    private cdr: ChangeDetectorRef,
-    private pdfService: PDFService
-  ) {
-    this.agencyId = this.storageService.decrypt(
-      localStorage.getItem('agentId')
-    );
-    this.vehicleForm = this.fb.group({
-      fuelOut: [0, [Validators.required, Validators.min(0)]],
-      id: [null, Validators.required],
-      mileageOut: [null, [Validators.required, Validators.min(0)]],
-      signatureOut: ['', Validators.required],
-      signatureOutName: ['', Validators.required], // Hirer Name field
-      damageInfoOut: this.fb.array([]),
-      damageImage: ['', Validators.required],
-      checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
-      newCommentText: ['', Validators.required], // Add this
-      acknowledgeTerms: [false, Validators.requiredTrue],
-    });
+    constructor(
+        private storageService: StorageService,
+        private transportService: TransportService,
+        private vehicleService: VehicleService,
+        private toast: ToastrService,
+        private fb: FormBuilder,
+        private modalService: NgbModal,
+        private workerService: WorkerService,
+        private bookingService: VehicleBookingService,
+        private commentService: CommentService,
+        private cdr: ChangeDetectorRef,
+        private pdfService: PDFService
+    ) {
+        this.agencyId = this.storageService.decrypt(
+            localStorage.getItem('agentId')
+        );
+        this.vehicleForm = this.fb.group({
+            fuelOut: [0, [Validators.required, Validators.min(0)]],
+            id: [null, Validators.required],
+            mileageOut: [null, [Validators.required, Validators.min(0)]],
+            signatureOut: ['', Validators.required],
+            signatureOutName: ['', Validators.required], // Hirer Name field
+            damageInfoOut: this.fb.array([]),
+            damageImage: ['', Validators.required],
+            checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
+            newCommentText: ['', Validators.required], // Add this
+            acknowledgeTerms: [false, Validators.requiredTrue],
+        });
 
-    this.commentService.comments$.subscribe((comments) => {
-      this.comments = comments;
-      this.updateDamageInfoOut(); // Update the form whenever comments change
-    });
-  }
-
-  ngOnInit(): void {
-    this.initForm();
-
-    // Make the default value for signatureOutName the client's name and
-    // the default value for mileageOut the vehicle's mileage
-    this.vehicleForm.patchValue({
-      signatureOutName: this.log.client.name,
-      mileageOut: this.log.vehicle.mileage,
-    });
-
-    // Add validation to prevent the user from setting a mileageOut less than the current mileage
-    this.vehicleForm
-      .get('mileageOut')
-      ?.setValidators([
-        Validators.required,
-        Validators.min(this.log.vehicle.mileage ?? 0),
-      ]);
-
-    this.populateVehicleInventories();
-
-    this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
-      (inventory) => ({
-        ...inventory,
-        selected: this.isChecked(inventory.name), // Logic to determine checked status
-      })
-    );
-  }
-
-  ngAfterViewInit(): void {
-    // Trigger change detection to ensure @ViewChild references are updated
-    this.cdr.detectChanges();
-
-    if (this.imageContainer) {
-      console.log(
-        'imageContainer initialized:',
-        this.imageContainer.nativeElement
-      );
-    } else {
-      console.error('imageContainer is not available after change detection.');
-    }
-  }
-
-  populateVehicleInventories(): void {
-    if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
-      this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
-        (inventory: any) => ({
-          ...inventory,
-          selected: false, // Add a default selected property
-        })
-      );
-
-      console.log('Populated Vehicle Inventories:', this.vehicleInventories);
-    } else {
-      console.error('No vehicle inventories found in log data.');
-    }
-  }
-
-  toggleInventorySelection(index: number): void {
-    const inventory = this.vehicleInventories[index];
-    if (inventory) {
-      inventory.selected = !inventory.selected;
-
-      // Get all selected inventories
-      const selectedInventories = this.vehicleInventories
-        .filter((inv) => inv.selected)
-        .map((inv) => inv.name) // Map to inventory names
-        .join(', ');
-
-      // Update the form control value
-      this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
-
-      console.log(
-        'Updated Checkout Items:',
-        this.vehicleForm.get('checkoutItems')?.value
-      );
-    }
-  }
-
-  isChecked(itemName: string): boolean {
-    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
-    return preCheckedItems.includes(itemName);
-  }
-
-  initForm() {
-    this.vehicleForm = this.fb.group({
-      fuelOut: [0, [Validators.required, Validators.min(0)]],
-      id: this.log.id,
-      checkoutItems: [''], // Initialize with an empty string
-      mileageOut: [null, [Validators.required, Validators.min(1)]],
-      signatureOut: [null, Validators.required],
-      damageImage: [''],
-      signatureOutName: ['', Validators.required],
-      damageInfoOut: this.fb.array([]),
-      newCommentText: [''], // Add this
-      acknowledgeTerms: [false, Validators.requiredTrue],
-    });
-  }
-
-  updateSliderValueOut(event: Event) {
-    const value = parseInt((event.target as HTMLInputElement).value, 10);
-    this.vehicleForm.get('fuelOut')?.setValue(value);
-    console.log('Fuel Level Out Updated:', value);
-  }
-
-  get damageInfoOut(): FormArray {
-    return this.vehicleForm.get('damageInfoOut') as FormArray;
-  }
-
-  private setInitialFormData(): void {
-    const initialData = {
-      fuelOut: 8,
-      id: 12,
-      mileageOut: 433,
-      damageImage: '',
-      signatureOut: '',
-      signatureOutName: '',
-      damageInfoOut: [
-        {
-          area: '1',
-          charge: 0,
-          description: 'It is so big',
-        },
-      ],
-    };
-
-    this.vehicleForm.patchValue({
-      fuelOut: initialData.fuelOut,
-      id: this.log.id,
-      mileageOut: initialData.mileageOut,
-      signatureOut: initialData.signatureOut,
-      signatureOutName: initialData.signatureOutName,
-      damageImage: initialData.damageImage,
-    });
-
-    initialData.damageInfoOut.forEach((damage) =>
-      this.damageInfoOut.push(
-        this.fb.group({
-          area: [damage.area, Validators.required],
-          charge: [damage.charge, Validators.required],
-          description: [damage.description, Validators.required],
-        })
-      )
-    );
-  }
-
-  addDamage(): void {
-    this.damageInfoOut.push(
-      this.fb.group({
-        area: ['', Validators.required],
-        charge: [0, Validators.required],
-        description: ['', Validators.required],
-      })
-    );
-  }
-
-  removeDamage(index: number): void {
-    if (index >= 0 && index < this.comments.length) {
-      this.comments.splice(index, 1); // Remove from comments array
-      this.damageInfoOut.removeAt(index); // Remove from FormArray
-      this.cdr.detectChanges(); // Force UI update
-      this.toast.success('Damage entry removed successfully.');
-    } else {
-      this.toast.error('Unable to remove damage entry.');
-    }
-  }
-
-  // Map comments to form data
-  updateDamageInfoOut(): void {
-    this.damageInfoOut.clear(); // Clear existing FormArray
-
-    this.comments.forEach((comment) => {
-      this.damageInfoOut.push(
-        this.fb.group({
-          area: [comment.id, Validators.required], // Comment ID as area
-          charge: [0, Validators.required],
-          description: [comment.text, Validators.required], // Comment text as description
-        })
-      );
-    });
-
-    this.cdr.detectChanges(); // Ensure UI updates
-  }
-
-  handleImageClick(event: MouseEvent): void {
-    if (!this.imageContainer) {
-      console.error('imageContainer is not available.');
-      return;
+        this.commentService.comments$.subscribe((comments) => {
+            this.comments = comments;
+            this.updateDamageInfoOut(); // Update the form whenever comments change
+        });
     }
 
-    const containerElement = this.imageContainer.nativeElement;
+    ngOnInit(): void {
+        this.initForm();
 
-    const rect = containerElement.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+        // Make the default value for signatureOutName the client's name and
+        // the default value for mileageOut the vehicle's mileage
+        this.vehicleForm.patchValue({
+            signatureOutName: this.log.client.name,
+            mileageOut: this.log.vehicle.mileage,
+        });
 
-    this.newCommentPosition = { x, y };
+        // Add validation to prevent the user from setting a mileageOut less than the current mileage
+        this.vehicleForm
+            .get('mileageOut')
+            ?.setValidators([
+                Validators.required,
+                Validators.min(this.log.vehicle.mileage ?? 0),
+            ]);
 
-    console.log('Click Position Relative to Container:', { x, y });
-    event.stopPropagation();
-  }
+        this.populateVehicleInventories();
 
-  addComment(): void {
-    if (!this.newCommentPosition || !this.newCommentText.trim()) {
-      this.toast.error('Please provide a valid comment and position.');
-      return;
+        this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
+            (inventory) => ({
+                ...inventory,
+                selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
+        );
     }
 
-    // Create a new comment object
-    const newComment = {
-      id: this.comments.length + 1, // Generate a unique ID
-      x: this.newCommentPosition.x,
-      y: this.newCommentPosition.y,
-      text: this.newCommentText.trim(), // Assign the text input
-      timestamp: new Date(),
-    };
+    ngAfterViewInit(): void {
+        // Trigger change detection to ensure @ViewChild references are updated
+        this.cdr.detectChanges();
 
-    console.log('New Comment Text:', this.newCommentText); // Debugging line
+        if (this.imageContainer) {
+            console.log(
+                'imageContainer initialized:',
+                this.imageContainer.nativeElement
+            );
+        } else {
+            console.error('imageContainer is not available after change detection.');
+        }
+    }
 
-    // Add the comment to the comments array
-    this.comments.push(newComment);
+    populateVehicleInventories(): void {
+        this.vehicleInventories = this.log.vehicle.inventory
+            .filter(inventory => !inventory.price)
+            .map(
+                (inventory) => ({
+                    ...inventory,
+                    selected: false,
+                })
+            ) ?? []
+    }
 
-    // Add the comment to the damageInfoOut FormArray
-    const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
-    damageInfoOut.push(
-      this.fb.group({
-        area: [newComment.id, Validators.required], // Use comment ID for the area
-        charge: [0, Validators.required], // Placeholder for charge
-        description: [newComment.text, Validators.required], // Assign the description from newComment.text
-      })
-    );
+    toggleInventorySelection(index: number): void {
+        const inventory = this.vehicleInventories[index];
+        if (inventory) {
+            inventory.selected = !inventory.selected;
 
-    console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
+            // Get all selected inventories
+            const selectedInventories = this.vehicleInventories
+                .filter((inv) => inv.selected)
+                .map((inv) => inv.name) // Map to inventory names
+                .join(', ');
 
-    // Reset the input fields
-    this.newCommentText = '';
-    this.newCommentPosition = null;
+            // Update the form control value
+            this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
 
-    this.toast.success('Comment added successfully.');
-  }
+            console.log(
+                'Updated Checkout Items:',
+                this.vehicleForm.get('checkoutItems')?.value
+            );
+        }
+    }
 
-  cancelNewComment() {
-    this.newCommentPosition = null;
-    this.newCommentText = '';
-  }
+    isChecked(itemName: string): boolean {
+        const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+        return preCheckedItems.includes(itemName);
+    }
 
-  selectComment(comment: Comment, event: Event) {
-    event.stopPropagation();
-    this.selectedComment = comment;
-  }
+    initForm() {
+        this.vehicleForm = this.fb.group({
+            fuelOut: [0, [Validators.required, Validators.min(0)]],
+            id: this.log.id,
+            checkoutItems: [''], // Initialize with an empty string
+            mileageOut: [null, [Validators.required, Validators.min(1)]],
+            signatureOut: [null, Validators.required],
+            damageImage: [''],
+            signatureOutName: ['', Validators.required],
+            damageInfoOut: this.fb.array([]),
+            newCommentText: [''], // Add this
+            acknowledgeTerms: [false, Validators.requiredTrue],
+        });
+    }
 
-  deleteComment(index: number): void {
-    // Remove from comments list
-    this.comments.splice(index, 1);
+    updateSliderValueOut(event: Event) {
+        const value = parseInt((event.target as HTMLInputElement).value, 10);
+        this.vehicleForm.get('fuelOut')?.setValue(value);
+        console.log('Fuel Level Out Updated:', value);
+    }
 
-    // Remove from damageInfoOut FormArray
-    const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
-    damageInfoOut.removeAt(index);
+    get damageInfoOut(): FormArray {
+        return this.vehicleForm.get('damageInfoOut') as FormArray;
+    }
 
-    this.toast.success('Comment deleted successfully.');
-  }
+    private setInitialFormData(): void {
+        const initialData = {
+            fuelOut: 8,
+            id: 12,
+            mileageOut: 433,
+            damageImage: '',
+            signatureOut: '',
+            signatureOutName: '',
+            damageInfoOut: [
+                {
+                    area: '1',
+                    charge: 0,
+                    description: 'It is so big',
+                },
+            ],
+        };
 
-  // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-  //     const formData = new FormData();
-  //     formData.append('file', file);
+        this.vehicleForm.patchValue({
+            fuelOut: initialData.fuelOut,
+            id: this.log.id,
+            mileageOut: initialData.mileageOut,
+            signatureOut: initialData.signatureOut,
+            signatureOutName: initialData.signatureOutName,
+            damageImage: initialData.damageImage,
+        });
 
-  //     // Call API to upload the signature
-  //     this.bookingService.uploadSignature(formData).subscribe({
-  //       next: (response) => {
-  //         if (response && response.fileUrl) {
-  //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
-  //           console.log('Signature URL saved:', response.fileUrl);
-  //           this.toast.success('Signature saved and uploaded successfully!');
-  //         } else {
-  //           console.error('API response does not contain fileUrl:', response);
-  //           this.toast.error('Failed to retrieve the signature URL.');
-  //         }
-  //         modal.close();
-  //       },
-  //       error: (error) => {
-  //         console.error('Error uploading signature:', error);
-  //         this.toast.error('Failed to upload the signature.');
-  //       },
-  //     });
-  //   }, 'image/jpeg');
+        initialData.damageInfoOut.forEach((damage) =>
+            this.damageInfoOut.push(
+                this.fb.group({
+                    area: [damage.area, Validators.required],
+                    charge: [damage.charge, Validators.required],
+                    description: [damage.description, Validators.required],
+                })
+            )
+        );
+    }
 
-  dataURLToBlob(dataURL: string): Promise<Blob> {
-    return fetch(dataURL)
-      .then((res) => res.blob())
-      .catch((error) => {
-        console.error('Error converting data URL to Blob:', error);
-        throw error;
-      });
-  }
+    addDamage(): void {
+        this.damageInfoOut.push(
+            this.fb.group({
+                area: ['', Validators.required],
+                charge: [0, Validators.required],
+                description: ['', Validators.required],
+            })
+        );
+    }
 
-  captureScreenshot(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const container = this.imageContainer.nativeElement;
+    removeDamage(index: number): void {
+        if (index >= 0 && index < this.comments.length) {
+            this.comments.splice(index, 1); // Remove from comments array
+            this.damageInfoOut.removeAt(index); // Remove from FormArray
+            this.cdr.detectChanges(); // Force UI update
+            this.toast.success('Damage entry removed successfully.');
+        } else {
+            this.toast.error('Unable to remove damage entry.');
+        }
+    }
 
-      html2canvas(container)
-        .then((canvas) => {
-          const base64Image = canvas.toDataURL('image/jpeg'); // Convert to Base64 JPEG
+    // Map comments to form data
+    updateDamageInfoOut(): void {
+        this.damageInfoOut.clear(); // Clear existing FormArray
 
-          // Convert the Base64 image to a Blob
-          this.dataURLToBlob(base64Image).then((blob) => {
-            const file = new File([blob], 'annotated-image.jpg', {
-              type: 'image/jpeg',
+        this.comments.forEach((comment) => {
+            this.damageInfoOut.push(
+                this.fb.group({
+                    area: [comment.id, Validators.required], // Comment ID as area
+                    charge: [0, Validators.required],
+                    description: [comment.text, Validators.required], // Comment text as description
+                })
+            );
+        });
+
+        this.cdr.detectChanges(); // Ensure UI updates
+    }
+
+    handleImageClick(event: MouseEvent): void {
+        if (!this.imageContainer) {
+            console.error('imageContainer is not available.');
+            return;
+        }
+
+        const containerElement = this.imageContainer.nativeElement;
+
+        const rect = containerElement.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        this.newCommentPosition = { x, y };
+
+        console.log('Click Position Relative to Container:', { x, y });
+        event.stopPropagation();
+    }
+
+    addComment(): void {
+        if (!this.newCommentPosition || !this.newCommentText.trim()) {
+            this.toast.error('Please provide a valid comment and position.');
+            return;
+        }
+
+        // Create a new comment object
+        const newComment = {
+            id: this.comments.length + 1, // Generate a unique ID
+            x: this.newCommentPosition.x,
+            y: this.newCommentPosition.y,
+            text: this.newCommentText.trim(), // Assign the text input
+            timestamp: new Date(),
+        };
+
+        console.log('New Comment Text:', this.newCommentText); // Debugging line
+
+        // Add the comment to the comments array
+        this.comments.push(newComment);
+
+        // Add the comment to the damageInfoOut FormArray
+        const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
+        damageInfoOut.push(
+            this.fb.group({
+                area: [newComment.id, Validators.required], // Use comment ID for the area
+                charge: [0, Validators.required], // Placeholder for charge
+                description: [newComment.text, Validators.required], // Assign the description from newComment.text
+            })
+        );
+
+        console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
+
+        // Reset the input fields
+        this.newCommentText = '';
+        this.newCommentPosition = null;
+
+        this.toast.success('Comment added successfully.');
+    }
+
+    cancelNewComment() {
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+    }
+
+    selectComment(comment: Comment, event: Event) {
+        event.stopPropagation();
+        this.selectedComment = comment;
+    }
+
+    deleteComment(index: number): void {
+        // Remove from comments list
+        this.comments.splice(index, 1);
+
+        // Remove from damageInfoOut FormArray
+        const damageInfoOut = this.vehicleForm.get('damageInfoOut') as FormArray;
+        damageInfoOut.removeAt(index);
+
+        this.toast.success('Comment deleted successfully.');
+    }
+
+    // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+    //     const formData = new FormData();
+    //     formData.append('file', file);
+
+    //     // Call API to upload the signature
+    //     this.bookingService.uploadSignature(formData).subscribe({
+    //       next: (response) => {
+    //         if (response && response.fileUrl) {
+    //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+    //           console.log('Signature URL saved:', response.fileUrl);
+    //           this.toast.success('Signature saved and uploaded successfully!');
+    //         } else {
+    //           console.error('API response does not contain fileUrl:', response);
+    //           this.toast.error('Failed to retrieve the signature URL.');
+    //         }
+    //         modal.close();
+    //       },
+    //       error: (error) => {
+    //         console.error('Error uploading signature:', error);
+    //         this.toast.error('Failed to upload the signature.');
+    //       },
+    //     });
+    //   }, 'image/jpeg');
+
+    dataURLToBlob(dataURL: string): Promise<Blob> {
+        return fetch(dataURL)
+            .then((res) => res.blob())
+            .catch((error) => {
+                console.error('Error converting data URL to Blob:', error);
+                throw error;
             });
+    }
+
+    captureScreenshot(): Promise<void> {
+        return new Promise((resolve, reject) => {
+            const container = this.imageContainer.nativeElement;
+
+            html2canvas(container)
+                .then((canvas) => {
+                    const base64Image = canvas.toDataURL('image/jpeg'); // Convert to Base64 JPEG
+
+                    // Convert the Base64 image to a Blob
+                    this.dataURLToBlob(base64Image).then((blob) => {
+                        const file = new File([blob], 'annotated-image.jpg', {
+                            type: 'image/jpeg',
+                        });
+                        const formData = new FormData();
+                        formData.append('file', file);
+
+                        // Call API to upload the annotated image
+                        this.bookingService.uploadImage(formData).subscribe({
+                            next: (response) => {
+                                if (response && response.fileUrl) {
+                                    this.vehicleForm
+                                        .get('damageImage')
+                                        ?.setValue(response.fileUrl); // Save the file URL to the form
+                                    resolve(); // Resolve the promise
+                                } else {
+                                    reject('Failed to retrieve fileUrl');
+                                }
+                            },
+                            error: (error) => {
+                                reject(error); // Reject the promise
+                            },
+                        });
+                    });
+                })
+                .catch((error) => {
+                    reject(error); // Reject the promise
+                });
+        });
+    }
+
+    openSignatureModal(modal: any): void {
+        const modalRef = this.modalService.open(modal, {
+            size: 'lg',
+            centered: true,
+        });
+
+        modalRef.result.then(
+            (result) => {
+                console.log(`Modal closed with: ${result}`);
+            },
+            (reason) => {
+                console.log(`Modal dismissed with reason: ${reason}`);
+            }
+        );
+
+        // Delay to ensure modal content is rendered before initializing the canvas
+        setTimeout(() => {
+            if (this.signatureCanvasRef) {
+                this.initializeCanvas();
+            } else {
+                console.error('Canvas element not found.');
+            }
+
+            // Set focus to the modal dialog for accessibility
+            const modalDialog = document.querySelector('.modal-dialog');
+            if (modalDialog) {
+                (modalDialog as HTMLElement).focus();
+            }
+        }, 100); // Adjust the delay if needed
+    }
+
+    closeModal(): void {
+        this.modalService.dismissAll();
+    }
+
+    initializeCanvas(): void {
+        if (!this.signatureCanvasRef) {
+            console.error('Canvas element is not defined.');
+            return;
+        }
+
+        const canvas = this.signatureCanvasRef.nativeElement;
+        this.canvasContext = canvas.getContext('2d');
+
+        if (!this.canvasContext) {
+            console.error('Failed to get canvas context.');
+            return;
+        }
+
+        this.canvasContext.fillStyle = 'white';
+        this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Mouse events
+        canvas.addEventListener('mousedown', this.startDrawing.bind(this));
+        canvas.addEventListener('mousemove', this.draw.bind(this));
+        canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
+        canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+
+        // Touch events
+        canvas.addEventListener('touchstart', this.startDrawingTouch.bind(this), {
+            passive: false,
+        });
+        canvas.addEventListener('touchmove', this.drawTouch.bind(this), {
+            passive: false,
+        });
+        canvas.addEventListener('touchend', this.stopDrawing.bind(this));
+    }
+
+    // Handle touch start event
+    startDrawingTouch(event: TouchEvent): void {
+        if (!this.canvasContext) return;
+        event.preventDefault();
+        this.drawing = true;
+        const touch = event.touches[0];
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.beginPath();
+        this.canvasContext.moveTo(
+            touch.clientX - rect.left,
+            touch.clientY - rect.top
+        );
+    }
+
+    // Handle touch move event
+    drawTouch(event: TouchEvent): void {
+        if (!this.drawing || !this.canvasContext) return;
+        event.preventDefault();
+        const touch = event.touches[0];
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.lineTo(
+            touch.clientX - rect.left,
+            touch.clientY - rect.top
+        );
+        this.canvasContext.strokeStyle = 'black';
+        this.canvasContext.lineWidth = 2;
+        this.canvasContext.stroke();
+    }
+
+    startDrawing(event: MouseEvent): void {
+        if (!this.canvasContext) return;
+        this.drawing = true;
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.beginPath();
+        this.canvasContext.moveTo(
+            event.clientX - rect.left,
+            event.clientY - rect.top
+        );
+    }
+
+    draw(event: MouseEvent): void {
+        if (!this.drawing || !this.canvasContext) return;
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.lineTo(
+            event.clientX - rect.left,
+            event.clientY - rect.top
+        );
+        this.canvasContext.strokeStyle = 'black';
+        this.canvasContext.lineWidth = 2;
+        this.canvasContext.stroke();
+    }
+
+    stopDrawing(): void {
+        this.drawing = false;
+    }
+
+    clearSignature(): void {
+        if (!this.canvasContext) return;
+        this.canvasContext.clearRect(
+            0,
+            0,
+            this.signatureCanvasRef.nativeElement.width,
+            this.signatureCanvasRef.nativeElement.height
+        );
+    }
+
+    saveSignature(modal: any): void {
+        if (!this.signatureCanvasRef) {
+            this.toast.error('Signature canvas is not initialized.');
+            return;
+        }
+
+        const canvas = this.signatureCanvasRef.nativeElement;
+
+        // Convert canvas to Blob as JPG
+        canvas.toBlob((blob) => {
+            if (!blob) {
+                this.toast.error('Failed to generate signature image.');
+                return;
+            }
+
+            const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
             const formData = new FormData();
             formData.append('file', file);
 
-            // Call API to upload the annotated image
-            this.bookingService.uploadImage(formData).subscribe({
-              next: (response) => {
-                if (response && response.fileUrl) {
-                  this.vehicleForm
-                    .get('damageImage')
-                    ?.setValue(response.fileUrl); // Save the file URL to the form
-                  resolve(); // Resolve the promise
-                } else {
-                  reject('Failed to retrieve fileUrl');
-                }
-              },
-              error: (error) => {
-                reject(error); // Reject the promise
-              },
+            // Call API to upload the signature
+            this.bookingService.uploadSignature(formData).subscribe({
+                next: (response) => {
+                    if (response && response.fileUrl) {
+                        this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
+                        this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+                        console.log('Signature URL saved:', response.fileUrl);
+                        this.toast.success('Signature saved and uploaded successfully!');
+                    } else {
+                        console.error('API response does not contain fileUrl:', response);
+                        this.toast.error('Failed to retrieve the signature URL.');
+                    }
+                    modal.close();
+                },
+                error: (error) => {
+                    console.error('Error uploading signature:', error);
+                    this.toast.error('Failed to upload the signature.');
+                },
             });
-          });
-        })
-        .catch((error) => {
-          reject(error); // Reject the promise
-        });
-    });
-  }
-
-  openSignatureModal(modal: any): void {
-    const modalRef = this.modalService.open(modal, {
-      size: 'lg',
-      centered: true,
-    });
-
-    modalRef.result.then(
-      (result) => {
-        console.log(`Modal closed with: ${result}`);
-      },
-      (reason) => {
-        console.log(`Modal dismissed with reason: ${reason}`);
-      }
-    );
-
-    // Delay to ensure modal content is rendered before initializing the canvas
-    setTimeout(() => {
-      if (this.signatureCanvasRef) {
-        this.initializeCanvas();
-      } else {
-        console.error('Canvas element not found.');
-      }
-
-      // Set focus to the modal dialog for accessibility
-      const modalDialog = document.querySelector('.modal-dialog');
-      if (modalDialog) {
-        (modalDialog as HTMLElement).focus();
-      }
-    }, 100); // Adjust the delay if needed
-  }
-
-  closeModal(): void {
-    this.modalService.dismissAll();
-  }
-
-  initializeCanvas(): void {
-    if (!this.signatureCanvasRef) {
-      console.error('Canvas element is not defined.');
-      return;
+        }, 'image/jpeg');
     }
 
-    const canvas = this.signatureCanvasRef.nativeElement;
-    this.canvasContext = canvas.getContext('2d');
+    async handleSubmit(): Promise<void> {
+        this.hasSubmitted.set(true);
+        if (this.vehicleForm.invalid) {
+            // Show a toast
+            this.toast.error('Please fill out all required fields.');
+            return;
+        }
 
-    if (!this.canvasContext) {
-      console.error('Failed to get canvas context.');
-      return;
+        try {
+            const selectedInventories = this.vehicleInventories
+                .filter((item: any) => item.selected)
+                .map((item: any) => item.name)
+                .join(', '); // Convert to a comma-separated string
+
+            // Set the selected inventories in the form
+            this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
+
+            // Wait for the screenshot to be captured and uploaded
+            await this.captureScreenshot();
+
+            // Extract only the required fields for the payload
+            const {
+                fuelOut,
+                id,
+                mileageOut,
+                damageImage,
+                signatureOut,
+                damageInfoOut,
+                signatureOutName,
+            } = this.vehicleForm.value;
+
+            // Ensure the charge field is a string and set it to an empty string if undefined
+            const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
+                ...item,
+                charge: item.charge || 0, // Default charge to empty string
+            }));
+
+            // Create the payload object
+            const payload = {
+                fuelOut,
+                id,
+                damageImage, // This should now have the uploaded file URL
+                mileageOut,
+                signatureOut,
+                signatureOutName,
+                checkoutItems: this.vehicleForm.get('checkoutItems')?.value || '',
+                damageInfoOut: updatedDamageInfoOut,
+            };
+
+            // Submit the payload
+            this.bookingService.handoverVehicle(payload).subscribe({
+                next: (response) => {
+                    this.toast.success(
+                        'Vehicle handover details submitted successfully!'
+                    );
+                    this.modalService.dismissAll();
+                    this.resetForm();
+                },
+                error: () => {
+                    this.toast.error('An error occurred while submitting the form.');
+                },
+            });
+            this.resetForm(); // Call reset function here
+        } catch (error) {
+            this.toast.error(
+                'An error occurred during the image upload or form submission.'
+            );
+        }
     }
 
-    this.canvasContext.fillStyle = 'white';
-    this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+    resetForm(): void {
+        this.vehicleForm.reset(); // Reset the main form
+        this.damageInfoOut.clear(); // Clear the dynamic FormArray
+        this.savedSignature = null; // Clear the saved signature
+        this.comments = []; // Clear the comments list
+        this.newCommentText = '';
+        this.newCommentPosition = null;
 
-    // Mouse events
-    canvas.addEventListener('mousedown', this.startDrawing.bind(this));
-    canvas.addEventListener('mousemove', this.draw.bind(this));
-    canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
-    canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+        // ✅ Notify commentService to clear stored comments
+        this.commentService.updateComments([]);
 
-    // Touch events
-    canvas.addEventListener('touchstart', this.startDrawingTouch.bind(this), {
-      passive: false,
-    });
-    canvas.addEventListener('touchmove', this.drawTouch.bind(this), {
-      passive: false,
-    });
-    canvas.addEventListener('touchend', this.stopDrawing.bind(this));
-  }
-
-  // Handle touch start event
-  startDrawingTouch(event: TouchEvent): void {
-    if (!this.canvasContext) return;
-    event.preventDefault();
-    this.drawing = true;
-    const touch = event.touches[0];
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.beginPath();
-    this.canvasContext.moveTo(
-      touch.clientX - rect.left,
-      touch.clientY - rect.top
-    );
-  }
-
-  // Handle touch move event
-  drawTouch(event: TouchEvent): void {
-    if (!this.drawing || !this.canvasContext) return;
-    event.preventDefault();
-    const touch = event.touches[0];
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.lineTo(
-      touch.clientX - rect.left,
-      touch.clientY - rect.top
-    );
-    this.canvasContext.strokeStyle = 'black';
-    this.canvasContext.lineWidth = 2;
-    this.canvasContext.stroke();
-  }
-
-  startDrawing(event: MouseEvent): void {
-    if (!this.canvasContext) return;
-    this.drawing = true;
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.beginPath();
-    this.canvasContext.moveTo(
-      event.clientX - rect.left,
-      event.clientY - rect.top
-    );
-  }
-
-  draw(event: MouseEvent): void {
-    if (!this.drawing || !this.canvasContext) return;
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.lineTo(
-      event.clientX - rect.left,
-      event.clientY - rect.top
-    );
-    this.canvasContext.strokeStyle = 'black';
-    this.canvasContext.lineWidth = 2;
-    this.canvasContext.stroke();
-  }
-
-  stopDrawing(): void {
-    this.drawing = false;
-  }
-
-  clearSignature(): void {
-    if (!this.canvasContext) return;
-    this.canvasContext.clearRect(
-      0,
-      0,
-      this.signatureCanvasRef.nativeElement.width,
-      this.signatureCanvasRef.nativeElement.height
-    );
-  }
-
-  saveSignature(modal: any): void {
-    if (!this.signatureCanvasRef) {
-      this.toast.error('Signature canvas is not initialized.');
-      return;
+        // ✅ Force UI update
+        this.cdr.detectChanges();
     }
 
-    const canvas = this.signatureCanvasRef.nativeElement;
-
-    // Convert canvas to Blob as JPG
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        this.toast.error('Failed to generate signature image.');
-        return;
-      }
-
-      const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-      const formData = new FormData();
-      formData.append('file', file);
-
-      // Call API to upload the signature
-      this.bookingService.uploadSignature(formData).subscribe({
-        next: (response) => {
-          if (response && response.fileUrl) {
-            this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
-            this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
-            console.log('Signature URL saved:', response.fileUrl);
-            this.toast.success('Signature saved and uploaded successfully!');
-          } else {
-            console.error('API response does not contain fileUrl:', response);
-            this.toast.error('Failed to retrieve the signature URL.');
-          }
-          modal.close();
-        },
-        error: (error) => {
-          console.error('Error uploading signature:', error);
-          this.toast.error('Failed to upload the signature.');
-        },
-      });
-    }, 'image/jpeg');
-  }
-
-  async handleSubmit(): Promise<void> {
-    this.hasSubmitted.set(true);
-    if (this.vehicleForm.invalid) {
-      // Show a toast
-      this.toast.error('Please fill out all required fields.');
-      return;
+    async downloadPDF() {
+        this.isGeneratingPDF.set(true);
+        try {
+            await this.pdfService.generatePDF('handover-form', 'handover-form');
+            this.toast.success('PDF generated successfully. Check your downloads');
+        } catch (error) {
+            console.log('Error downloading the PDF');
+            console.log(error);
+            this.toast.error('Failed to generate PDF');
+        } finally {
+            this.isGeneratingPDF.set(false);
+        }
     }
-
-    try {
-      const selectedInventories = this.vehicleInventories
-        .filter((item: any) => item.selected)
-        .map((item: any) => item.name)
-        .join(', '); // Convert to a comma-separated string
-
-      // Set the selected inventories in the form
-      this.vehicleForm.get('checkoutItems')?.setValue(selectedInventories);
-
-      // Wait for the screenshot to be captured and uploaded
-      await this.captureScreenshot();
-
-      // Extract only the required fields for the payload
-      const {
-        fuelOut,
-        id,
-        mileageOut,
-        damageImage,
-        signatureOut,
-        damageInfoOut,
-        signatureOutName,
-      } = this.vehicleForm.value;
-
-      // Ensure the charge field is a string and set it to an empty string if undefined
-      const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
-        ...item,
-        charge: item.charge || 0, // Default charge to empty string
-      }));
-
-      // Create the payload object
-      const payload = {
-        fuelOut,
-        id,
-        damageImage, // This should now have the uploaded file URL
-        mileageOut,
-        signatureOut,
-        signatureOutName,
-        checkoutItems: this.vehicleForm.get('checkoutItems')?.value || '',
-        damageInfoOut: updatedDamageInfoOut,
-      };
-
-      // Submit the payload
-      this.bookingService.handoverVehicle(payload).subscribe({
-        next: (response) => {
-          this.toast.success(
-            'Vehicle handover details submitted successfully!'
-          );
-          this.modalService.dismissAll();
-          this.resetForm();
-        },
-        error: () => {
-          this.toast.error('An error occurred while submitting the form.');
-        },
-      });
-      this.resetForm(); // Call reset function here
-    } catch (error) {
-      this.toast.error(
-        'An error occurred during the image upload or form submission.'
-      );
-    }
-  }
-
-  resetForm(): void {
-    this.vehicleForm.reset(); // Reset the main form
-    this.damageInfoOut.clear(); // Clear the dynamic FormArray
-    this.savedSignature = null; // Clear the saved signature
-    this.comments = []; // Clear the comments list
-    this.newCommentText = '';
-    this.newCommentPosition = null;
-
-    // ✅ Notify commentService to clear stored comments
-    this.commentService.updateComments([]);
-
-    // ✅ Force UI update
-    this.cdr.detectChanges();
-  }
-
-  async downloadPDF() {
-    this.isGeneratingPDF.set(true);
-    try {
-      await this.pdfService.generatePDF('handover-form', 'handover-form');
-      this.toast.success('PDF generated successfully. Check your downloads');
-    } catch (error) {
-      console.log('Error downloading the PDF');
-      console.log(error);
-      this.toast.error('Failed to generate PDF');
-    } finally {
-      this.isGeneratingPDF.set(false);
-    }
-  }
 }
