@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, resource, signal } from '@angular/core';
+import { Component, Input, OnInit, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
@@ -128,7 +128,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
 
     createBooking(form: FormGroup): void {
-        if (form.valid || form.value.id !=null) {
+        if (form.valid || form.value.id != null) {
             const formValue = form.value;
 
             // Convert datetime-local fields to ISO format
@@ -152,7 +152,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
             console.log(bookingData);
 
-            if(form.value.id==null)this.bookingService.createBooking(bookingData).subscribe(
+            if (form.value.id == null) this.bookingService.createBooking(bookingData).subscribe(
                 data => {
                     this.createdBooking = data;
                     this.bookingDetails = data;
@@ -169,8 +169,8 @@ export class CreateVehicleBookingComponent implements OnInit {
                 }
             );
 
-        }else{
-          this.toast.error('Please fill in all required fields');
+        } else {
+            this.toast.error('Please fill in all required fields');
         }
     }
 
