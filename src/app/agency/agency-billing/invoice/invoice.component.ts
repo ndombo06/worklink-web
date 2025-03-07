@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -19,8 +19,6 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
     standalone: false
 })
 export class InvoiceComponent implements OnInit {
-
-
     debitNotes: any;
     debitNoteId: any;
     clients: any;
@@ -66,6 +64,7 @@ export class InvoiceComponent implements OnInit {
     groupedTrainings: any;
     isCarRental = environment.isCarRental;
     vehicleBooking: any;
+    vehicleBookingDisplayData = signal(null);
 
 
     constructor(
@@ -91,6 +90,76 @@ export class InvoiceComponent implements OnInit {
         this.getDebitNote()
     }
 
+
+    getPaidVia(paymentRef: string) {
+        if (paymentRef.includes("paynow")) {
+            return "Paynow"
+        }
+
+        if (paymentRef.includes("stripe")) {
+            return "Card"
+        }
+
+        return "-";
+    }
+    getVehicleBookingDisplayData(booking) {
+        const invoice = booking.invoices[0];
+        const vehicle = booking.vehicle
+        // 1. invoice items
+        const allItems = invoice.invoiceItemResult.filter(item => !item.description.includes("3% Booking fee"));
+
+        const vehicleBookingItems = allItems.filter(item => item.description.includes("Car rental for"))
+        const totalDaysHired = vehicleBookingItems.length
+        const vehicleAddOnItems = allItems
+            .filter(item => !item.description.includes("Car rental for"))
+            .map(item => {
+                return {
+                    description: item.description.trim(),
+                    units: `x${totalDaysHired} days`,
+                    rate: item.rate,
+                    total: item.total
+                }
+            })
+        const reservationFee = {
+            description: "Reservation Fee",
+            units: null,
+            rate: null,
+            total: invoice.invoiceItemResult.find(item => item.description.includes("3% Booking fee"))?.total
+        }
+
+        // 2. totals - subtotal, total, discount, days hired
+        const total = invoice.totalAmount
+        const subtotal = invoice.subTotalAmount
+        const discount = invoice.discount || 0
+        const totalAmountAfterDiscount = total - discount
+
+        // Vehicle booking items need to be reduced to just one item
+        const reducedVehicleBookingItem = {
+            description: `${vehicle.color} ${vehicle.name} ${vehicle.model}`,
+            units: `x${totalDaysHired} days`,
+            rate: vehicle.vehicleRates.find(item => item.weekDay === 'MTF').rate,
+            total: vehicleBookingItems.reduce((acc, item) => acc + item.total, 0)
+        }
+
+        const items = [reducedVehicleBookingItem, ...vehicleAddOnItems]
+        if (reservationFee.total) {
+            items.push(reservationFee)
+        }
+
+        return {
+            booking,
+            invoice,
+            vehicle,
+            items,
+            totals: {
+                total,
+                subtotal,
+                discount,
+                totalAmountAfterDiscount,
+                totalDaysHired
+            }
+        }
+    }
 
     getDebitNote() {
         this.agencyService.getClientInvoice(this.invoiceId).subscribe(
@@ -239,26 +308,11 @@ export class InvoiceComponent implements OnInit {
                 });
                 this.invoiceShifts2 = invoiceItemGroup;
                 this.invoiceShifts3 = trainingsCombined;
-
-                console.log(this.invoiceShifts2);
-
-
-
-
-
-
-
-
-
-
             }
         );
     }
 
-
-
     getWorker(workerId) {
-
         this.workerService.getWorkerById(workerId).subscribe(
             data => {
                 this.worker = data;
@@ -266,8 +320,6 @@ export class InvoiceComponent implements OnInit {
             }
         );
     }
-
-
 
     getAgency(agentId, payee) {
         this.agencyService.getAgencyById(agentId).subscribe(
@@ -287,6 +339,8 @@ export class InvoiceComponent implements OnInit {
         this.bookingService.getBookingById(bookingId).subscribe(
             data => {
                 this.vehicleBooking = data;
+                const displayData = this.getVehicleBookingDisplayData(data);
+                this.vehicleBookingDisplayData.set(displayData)
             }
         );
     }
@@ -301,14 +355,9 @@ export class InvoiceComponent implements OnInit {
         );
     }
 
-
-
     parseFloat(val) {
         return parseFloat(val);
     }
-
-
-
 
     openModal(modal, shifts) {
 
@@ -317,7 +366,6 @@ export class InvoiceComponent implements OnInit {
 
         this.modalService.open(modal, { centered: true });
     }
-
 
     openTrainingsModal(modal, shifts) {
 
@@ -328,14 +376,11 @@ export class InvoiceComponent implements OnInit {
         this.modalService.open(modal, { centered: true });
     }
 
-
     openModalOnly(modal) {
 
 
         this.modalService.open(modal, { centered: true });
     }
-
-
 
     publish() {
 
@@ -387,8 +432,6 @@ export class InvoiceComponent implements OnInit {
 
     }
 
-
-
     setPayerAndPayer() {
         let data = this.invoice;
         // console.log(data.invoiceType);
@@ -434,7 +477,6 @@ export class InvoiceComponent implements OnInit {
 
 
     }
-
 
     setDiscount() {
         if (this.discount != null) {
@@ -516,5 +558,4 @@ export class InvoiceComponent implements OnInit {
     openModal2(modal) {
         this.modalService.open(modal, { centered: true, size: 'lg' });
     }
-
 }
