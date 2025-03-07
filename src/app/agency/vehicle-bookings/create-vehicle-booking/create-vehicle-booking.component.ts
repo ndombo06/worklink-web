@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, resource, signal } from '@angular/core';
+import { Component, Input, OnInit, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
@@ -12,7 +12,7 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
     templateUrl: './create-vehicle-booking.component.html',
     standalone: false
 })
-export class CreateVehicleBookingComponent implements OnChanges {
+export class CreateVehicleBookingComponent implements OnInit {
 
     @Input('addForm') addForm: FormGroup = this.fb.group({
         firstname: [''],
@@ -54,13 +54,13 @@ export class CreateVehicleBookingComponent implements OnChanges {
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     }
-    ngOnChanges(): void {
-        // this.addForm.valueChanges.subscribe(values => {
-        //     if (this.selectedVehicle) {
-        //         this.total.set(this.getTotalAmount());
-        //         this.subTotal.set(this.getAfterDiscountAmount());
-        //     }
-        // });
+    ngOnInit(): void {
+        this.addForm.valueChanges.subscribe(values => {
+            if (this.selectedVehicle) {
+                this.total.set(this.getTotalAmount());
+                this.subTotal.set(this.getAfterDiscountAmount());
+            }
+        });
 
         console.log(this.addForm.value);
     }
@@ -128,7 +128,7 @@ export class CreateVehicleBookingComponent implements OnChanges {
 
 
     createBooking(form: FormGroup): void {
-        if (form.valid || form.value.id !=null) {
+        if (form.valid || form.value.id != null) {
             const formValue = form.value;
 
             // Convert datetime-local fields to ISO format
@@ -152,7 +152,7 @@ export class CreateVehicleBookingComponent implements OnChanges {
 
             console.log(bookingData);
 
-            if(form.value.id==null)this.bookingService.createBooking(bookingData).subscribe(
+            if (form.value.id == null) this.bookingService.createBooking(bookingData).subscribe(
                 data => {
                     this.createdBooking = data;
                     this.bookingDetails = data;
@@ -169,8 +169,8 @@ export class CreateVehicleBookingComponent implements OnChanges {
                 }
             );
 
-        }else{
-          this.toast.error('Please fill in all required fields');
+        } else {
+            this.toast.error('Please fill in all required fields');
         }
     }
 
