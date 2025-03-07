@@ -42,7 +42,6 @@ export class JobsTableComponent implements OnChanges {
   showin = 0;
   first: boolean;
   last: boolean;
-  // vehicles: [];
   selectedVehicle: any;
   userType: any;
   bookingDetails: any;
@@ -63,9 +62,6 @@ export class JobsTableComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // if (changes['transportStatus']) {
-    //   this.fetchBookings();
-    // }
     this.filterVehicles();
     console.log(this.transportStatus);
     this.vehicles = [];
@@ -157,45 +153,6 @@ export class JobsTableComponent implements OnChanges {
     ).length; // Round up to include partial days as full days
   }
 
-  //   // Fetch records filtered by transportStatus
-  //   fetchBookings(): void {
-  //     if (!this.transportStatus) return;
-
-  //     this.isLoading = true;
-  //     this.bookingService.getVehicleBookingsByStatus(this.transportStatus).subscribe(
-  //       (response) => {
-  //         this.bookings = response.content || [];
-  //         this.isLoading = false;
-  //         console.log(`Bookings for status ${this.transportStatus}:`, this.bookings);
-  //       },
-  //       (error) => {
-  //         console.error('Error fetching bookings:', error);
-  //         this.isLoading = false;
-  //       }
-  //     );
-  //   }
-
-  // calculateDays(start: string, end: string): number {
-  //   const startDate = new Date(start);
-  //   const endDate = new Date(end);
-  //   const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
-  //   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  // }
-
-  // viewDetails(ref: any, modal: any): void {
-  //   this.selectedJob = ref;
-  //   this.selectedBookings = ref;
-
-  //   // Filter or assign specific bookings for selectedJob
-  //   // this.selectedBookings = this.bookings.filter(
-  //   //   booking => booking.id === ref.id
-  //   // );
-
-  //   //console.log("Selected Job:", this.selectedJob);
-  //   console.log("Selected Bookings:", this.selectedBookings);
-
-  //   this.modalService.open(modal, { centered: true, size: 'lg' });
-  // }
 
   // View Details: Open modal
   viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
