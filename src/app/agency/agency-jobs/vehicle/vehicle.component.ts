@@ -55,10 +55,18 @@ export class VehicleComponent implements OnInit {
 
   vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
 
+  
   vehicles: any;
   locations: any;
   selectedDirectorate: any;
   submitted = false;
+  vehicle: any;
+  selectedVehicle: any;
+  currentYear: number;
+  currentMonth: number; 
+  weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  calendarDays: any[] = [];
+  
 
   locationFilter: number = null;
 
@@ -112,15 +120,95 @@ export class VehicleComponent implements OnInit {
     this.getLocations();
   }
 
-  ngOnInit(): void {
-    this.getVehicles();
-
-    this.addAddOn(); // Add initial input field
-
-    this.editForm = this.fb.group({
-      id: 0,
+  viewDetails(vehicles: any, modalContent: TemplateRef<any>): void {
+    this.selectedVehicle = vehicles;
+    this.modalService.open(modalContent, {
+      ariaLabelledBy: 'modal-basic-title',
+      backdrop: true,
+      centered: true,
     });
   }
+
+  ngOnInit(): void {
+    this.getVehicles();
+    this.addAddOn();
+  
+    
+    this.editForm = this.fb.group({
+      id: [0],
+      currentYear: [2025],       
+      currentMonth: [4],         
+      weekdays: [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']], 
+      calendarDays: [[]]         
+    });
+  }
+  getExpiryStatus(expiryDate: Date): string {
+    const currentDate = new Date();
+    const expiry = new Date(expiryDate);
+  
+    if (expiry < currentDate) {
+      return 'expired';
+    } else if ((expiry.getTime() - currentDate.getTime()) / (1000 * 60 * 60 * 24) <= 7) {
+      return 'warning'; 
+    }
+  
+    return '';
+  }
+  
+  get currentMonthName(): string {
+    return new Date(this.currentYear, this.currentMonth).toLocaleString('default', { month: 'long' });
+  }
+
+  toggleDateStatus(date: any): void {
+    if (date.status === 'empty') {
+      return;
+    }
+    if (date.status === 'Available') {
+      date.status = 'Booked';
+    } else if (date.status === 'Booked') {
+      date.status = 'Unavailable';
+    } else if (date.status === 'Unavailable') {
+      date.status = 'Available';
+    }
+  }
+  
+  saveChanges(modal: any): void {
+  // Add your saving logic here if needed
+  console.log('Calendar changes saved.');
+  modal.close();
+}
+generateCalendar() {
+  const daysInMonth = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
+  this.calendarDays = [];
+  for (let i = 1; i <= daysInMonth; i++) {
+    this.calendarDays.push({ day: i, status: 'Available' });
+  }
+  this.calendarDays[0].status = 'Booked';
+  this.calendarDays[1].status = 'Booked';
+  this.calendarDays[17].status = 'Unavailable';
+}
+
+prevMonth(): void {
+  if (this.currentMonth === 0) {
+    this.currentMonth = 11;
+    this.currentYear--;
+  } else {
+    this.currentMonth--;
+  }
+  this.generateCalendar(); 
+}
+
+nextMonth(): void {
+  if (this.currentMonth === 11) {
+    this.currentMonth = 0;
+    this.currentYear++;
+  } else {
+    this.currentMonth++;
+  }
+  this.generateCalendar();
+}
+
+
 
   ngOnDestroy() {
     this.maxDailyMileage$.unsubscribe();

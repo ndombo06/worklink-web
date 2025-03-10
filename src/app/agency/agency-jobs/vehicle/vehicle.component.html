@@ -6,8 +6,23 @@
         <h3 class="mb-0">Fleet Management</h3>
       </div>
 
-
-
+      <ng-template #modalContent>
+        <div class="modal-header">
+          <h4 class="modal-title" id="modal-basic-title">Vehicle Details</h4>
+        </div>
+        <div class="modal-body">
+          <!-- Add your modal content here -->
+        </div>
+      </ng-template>
+      
+      <span
+        class="m-1 text-primary-custom pointer"
+        (click)="viewDetails(vehicle, modalContent)"
+      >
+        <i class="fas fa-calendar-alt"></i> View Details
+      </span>
+      
+    
 
       <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
 
@@ -95,13 +110,73 @@
                   <i class="fa fa-eye" title="edit"></i>
                 </span>
               </a> -->
+              <!-- <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
+                 -->
+                <span class="warning-indicator" *ngIf="getExpiryStatus(d.expiryDate) as status">
+                  <i class="fa fa-exclamation-triangle" 
+                     [ngClass]="{'warning': status === 'warning', 'expired': status === 'expired'}"
+                     [attr.title]="status === 'expired' ? 'Item expired' : 'Item expiring soon'">
+                  </i>
+        
+                <app-warning-icon *ngIf="getExpiryStatus" [job]="getExpiryStatus"></app-warning-icon>
+              <!-- </a> -->
+
+                </span>
+              <!-- </a> -->
 
               <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
                 ><span class="mr-3 text-primary-custom pointer">
                   <i class="fa fa-eye" title="edit"></i> </span
               ></a>
 
-              <i class="fas fa-calendar-alt"></i>
+             <!-- The Calendar Icon (already provided) -->
+              <span class="m-1 text-primary-custom pointer" (click)="viewDetails(vehicle, calendarModal)">
+                <i class="fas fa-calendar-alt"></i>
+              </span>
+
+            <!-- Calendar Modal Template -->
+              <ng-template #calendarModal let-modal>
+            <div class="modal-header">
+              <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+             <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+              <div class="modal-body calendar-container">
+           
+                <!-- Calendar Navigation -->
+
+          <div class="calendar-nav">
+            <button class="btn btn-link" (click)="prevMonth()">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="btn btn-link" (click)="nextMonth()">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    
+                <!-- Weekday Labels -->
+
+        <div class="calendar-weekdays">
+           <div *ngFor="let day of weekdays" class="weekday">{{ day }}</div>
+        </div>
+                 <!-- Calendar Grid -->
+
+            <div class="calendar-grid">
+              <div *ngFor="let date of calendarDays" 
+                class="calendar-day"
+                [ngClass]="{'booked': date.status === 'Booked', 'unavailable': date.status === 'Unavailable', 'available': date.status === 'Available'}"
+                (click)="toggleDateStatus(date)">
+
+        
+              <ng-container *ngIf="date.day">{{ date.day }}</ng-container>
+
+          </div>
+        </div>
+      </div>
+              <div class="modal-footer">
+                <button class="btn btn-primary" (click)="saveChanges(modal)">Save Changes</button>
+              </div>
+  </ng-template>
 
 
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
