@@ -171,14 +171,15 @@ export class TransportService {
   saveDocument(file: File, form ): Observable<any> {
     const formData: FormData = new FormData();
     console.log(file);
-    formData.append('file', file, file.name);
+    if(file!=null) formData.append('file', file, file?.name);
+    else formData.append('file', null)
     if(form.value.inventoryId!=null)formData.append('inventoryId', form.value.inventoryId);
     formData.append('docName', form.value.docName);
     formData.append('vehicleId', form.value.vehicleId);
-    formData.append('expiryDate', form.value.expiryDate);
-    formData.append('expiryDate', form.value.lastDate);
-    formData.append('expiryDate', form.value.lastMileage);
-    formData.append('expiryDate', form.value.expiryMileage);
+    if(form.value.expiryDate!=null)formData.append('expiryDate', form.value.expiryDate);
+    if(form.value.lastDate!=null)formData.append('lastDate', form.value.lastDate);
+    if(form.value.lastMileage!=null)formData.append('lastMileage', form.value.lastMileage);
+    if(form.value.expiryMileage!=null)formData.append('expiryMileage', form.value.expiryMileage);
 
     return this.http.post(`${this.base_url}/vehicle/addons/document`, formData);
   }

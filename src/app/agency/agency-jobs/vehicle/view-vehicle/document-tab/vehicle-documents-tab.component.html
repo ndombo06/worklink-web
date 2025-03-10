@@ -88,22 +88,22 @@
                                       </div>
 
 
-                                      <div *ngIf="vehicleDocumentForm.value.docName=='Insurance'"  class="form-group">
+                                      <div *ngIf="vehicleDocumentForm.value.docName=='Service'"  class="form-group">
                                         <label>Last Service Date</label>
                                         <input type="date"class="form-control" formControlName="lastDate" required />
                                       </div>
 
-                                      <div *ngIf="vehicleDocumentForm.value.docName=='Insurance'" class="form-group">
+                                      <div *ngIf="vehicleDocumentForm.value.docName=='Service'" class="form-group">
                                         <label>Last Service Mileage</label>
                                         <input type="number"class="form-control" formControlName="lastMileage" required />
                                       </div>
 
                                       <div class="form-group">
-                                        <label>{{vehicleDocumentForm.value.docName=="Insurance" ? "Next Service Date" : "Expiry Date" }}</label>
+                                        <label>{{vehicleDocumentForm.value.docName=="Service" ? "Next Service Date" : "Expiry Date" }}</label>
                                         <input type="date"class="form-control" formControlName="expiryDate" required />
                                       </div>
 
-                                      <div *ngIf="vehicleDocumentForm.value.docName=='Insurance'" class="form-group">
+                                      <div *ngIf="vehicleDocumentForm.value.docName=='Service'" class="form-group">
                                         <label>Next Service Mileage</label>
                                         <input type="number"class="form-control" formControlName="expiryMileage" required />
                                       </div>

@@ -104,7 +104,10 @@
               <!-- Vehicle Details Section -->
               <div class="col-md-4">
                 <h5 class="text-core-blue mb-3 font-weight-bold">
-                  Vehicle Details
+                  <span class="pr-3">Vehicle Details</span>
+                  <button type="button" class="btn btn-primary btn-lg  " (click)="openModal(editModal)" >
+                    Edit Booking
+                  </button>
                 </h5>
                 <p class="mb-1">
                   <strong>Make & Model: </strong>
@@ -282,11 +285,7 @@
               [style.left.px]="newCommentPosition.x + 20"
               [style.top.px]="newCommentPosition.y"
             >
-              <!-- <textarea
-                  class="form-control"
-                  placeholder="Add your comment..."
-                  formControlName="newCommentText"
-                ></textarea> -->
+
 
               <textarea
                 formControlName="newCommentText"
@@ -534,9 +533,7 @@
             >
               Dispatch
             </button>
-            <button type="button" class="btn btn-primary btn-lg mx-1 px-5 py-2" (click)="openModal(editModal)" >
-              Edit Booking
-            </button>
+
           </div>
         </div>
       </div>

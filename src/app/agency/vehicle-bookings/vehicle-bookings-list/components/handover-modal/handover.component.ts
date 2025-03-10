@@ -148,14 +148,14 @@ export class HandOverComponent implements OnInit {
   initForm() {
     this.vehicleBookingForm = this.fb.group({
       fuelOut: [0, [Validators.required, Validators.min(0)]],
-      id: [this.log.id, Validators.required],
-      mileageOut: [null, [Validators.required, Validators.min(0)]],
+      id: [this.log.id],
+      mileageOut: ['', [Validators.required, Validators.min(0)]],
       signatureOut: ['', Validators.required],
       signatureOutName: ['', Validators.required], // Hirer Name field
       damageInfoOut: this.fb.array([]),
-      damageImage: ['', Validators.required],
+      damageImage: [''],
       checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
-      newCommentText: ['', Validators.required], // Add this
+      newCommentText: [''], // Add this
       acknowledgeTerms: [false, Validators.requiredTrue],
 
       firstname: [this.log.firstname],
@@ -621,8 +621,13 @@ export class HandOverComponent implements OnInit {
   async handleSubmit(): Promise<void> {
     this.hasSubmitted.set(true);
     if (this.vehicleBookingForm.invalid) {
-      // Show a toast
-      this.toast.error('Please fill out all required fields.');
+      const invalidFields = Object.keys(this.vehicleBookingForm.controls).filter(field => {
+        const control = this.vehicleBookingForm.get(field);
+        return control && control.invalid;
+      });
+
+      console.log('Invalid fields:', invalidFields);
+      this.toast.error('Please fill out all required fields.'+ invalidFields);
       return;
     }
 

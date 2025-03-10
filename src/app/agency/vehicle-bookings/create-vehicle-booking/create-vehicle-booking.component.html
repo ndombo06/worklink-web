@@ -13,7 +13,7 @@
             <div [class]="selectedVehicle ? 'col-md-7 ' : 'col-md-12 '">
               <div class="row">
                 <div class="col-12">
-                  <h3  class="mb-1">{{addForm.value.id!=null?'Create a':'Edit'}} booking</h3>
+                  <h3  class="mb-1">{{addForm.value.id==null?'Create a':'Edit'}} booking</h3>
                   <p class="mb-4">
                     Fill in your details below to proceed with the booking
                   </p>

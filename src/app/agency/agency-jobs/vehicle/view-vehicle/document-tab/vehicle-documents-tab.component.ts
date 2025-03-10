@@ -50,6 +50,7 @@ export class VehicleTab2Component implements OnChanges {
     'Registration book',
     'Radio Licence',
     'Insurance',
+    'Service',
     'Tax Certificate',
     'Other',
   ];
@@ -209,8 +210,8 @@ export class VehicleTab2Component implements OnChanges {
 
   onSubmit() {
 
-    if(this.documentFile == null)
-      return this.toast.error('Please select a file to upload');
+    // if(this.documentFile == null)
+    //   return this.toast.error('Please select a file to upload');
 
     if(this.vehicleDocumentForm.invalid)
       return this.toast.error('Please fill all the required fields');
