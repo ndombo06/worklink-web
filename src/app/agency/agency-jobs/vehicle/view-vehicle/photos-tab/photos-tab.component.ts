@@ -136,66 +136,8 @@ export class PhotosTabComponent implements OnChanges {
       const compressedFile = await imageCompression(file, options);
       return new File([compressedFile], file.name, { type: compressedFile.type });
     } catch (error) {
-      console.error('Error during image compression:', error);
-    }
-  }
-
-  onChange(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      if (this.job?.photos?.length + input.files.length > 9) {
-        this.toast.error('You can only upload a maximum of 9 images.');
-        return;
-      }
-
-      for (const image of Array.from(input.files)) {
-        this.compressImage.compress(image)
-          .pipe(take(1))
-          .subscribe(compressedImage => {
-            this.pics.push(compressedImage);
-            this.cdr.detectChanges();
-          });
-      }
-    }
-  }
-
-  onFileChange(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      this.selectedFile = input.files[0];
-    }
-  }
-
-  compressAndUploadFile() {
-    if (this.selectedFile) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        const image = e.target.result;
-        this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-          this.imgResult = compressedImage;
-          const blob = this.dataURItoBlob(compressedImage);
-          const file = this.blobToFile(blob, this.selectedFile.name);
-          this.pics.push(file);
-
-          const formData = new FormData();
-          formData.append('file', file);
-
-          this.transporService.uploadImage(formData).subscribe(data => {
-            const bankForm = this.fb.group({
-              url: [data.fileUrl],
-              vehicleId: [this.job.id]
-            });
-            this.transporService.uploadVehicleImage(bankForm.value).subscribe(() => {
-              this.toast.info("Successfully uploaded.");
-              this.modalService.dismissAll();
-              this.tabindexO.emit(this.tabindex);
-            });
-          });
-        });
-      };
-      reader.readAsDataURL(this.selectedFile);
-    } else {
-      this.toast.warning('No file selected.');
+      console.error('Compression failed:', error);
+      throw error;
     }
   }
 

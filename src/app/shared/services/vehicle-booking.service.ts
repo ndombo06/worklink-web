@@ -1,152 +1,151 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Observable, forkJoin, throwError } from 'rxjs';
+import { Observable, forkJoin, throwError} from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 @Injectable({
-    providedIn: 'root',
+  providedIn: 'root',
 })
 export class VehicleBookingService {
 
-    userType: string;
-    base_url: string = environment.API_url + environment.coreService + '/api/v1';
+  userType: string;
+  base_url: string = environment.API_url + environment.coreService+ '/api/v1';
 
-    constructor(private http: HttpClient,
-        private authService: AuthService,
+  constructor(private http: HttpClient,
+    private authService: AuthService,
 
-    ) {
-        this.userType = this.authService.getUserType();
-    }
+  ) {
+    this.userType = this.authService.getUserType();
+  }
 
-    // Fetch parameters from localStorage
-    private getParamsFromStorage(): { agencyId: string; page: string; size: string; status: string; searchCriteria: string } {
-        return {
-            agencyId: localStorage.getItem('agencyId') || '1',
-            page: localStorage.getItem('page') || '0',
-            size: localStorage.getItem('size') || '25',
-            searchCriteria: localStorage.getItem('searchCriteria') || '',
-            status: localStorage.getItem('status') || '',
-        };
-    }
+  // Fetch parameters from localStorage
+  private getParamsFromStorage(): { agencyId: string; page: string; size: string; status: string; searchCriteria: string } {
+    return {
+      agencyId: localStorage.getItem('agencyId') || '1',
+      page: localStorage.getItem('page') || '0',
+      size: localStorage.getItem('size') || '25',
+      searchCriteria: localStorage.getItem('searchCriteria') || '',
+      status: localStorage.getItem('status') || '',
+    };
+  }
 
-    // Fetch vehicle booking by ID
-    getBookingById(id: number): Observable<any> {
-        return this.http.get<any>(`${this.base_url}/vehicle-booking/${id}`);
+  //  // Fetch vehicle booking by ID
+  //  getVehicleBookingById(id: number): Observable<any> {
+  //   return this.http.get<any>(`${this.base_url}/vehicle-booking/${id}`);
 
-    }
+  // }
 
-    getVehicleBookingById(bookingId: number): Observable<any> {
-        return this.http.get<any>(`${this.base_url}/vehicle-booking/agency/1/0/20?bookingId=${bookingId}&statuses=BOOKED`);
-    }
+  getVehicleBookingById(bookingId: number): Observable<any> {
+    return this.http.get<any>(`${this.base_url}/vehicle-booking/agency/1/0/20?bookingId=${bookingId}&statuses=BOOKED`);
+  }
 
 
-    // Fetch vehicle bookings dynamically
-    getVehicleBookings(): Observable<any> {
-        const params = this.getParamsFromStorage();
-        let url = `${this.base_url}/${params.agencyId}/${params.page}/${params.size}`;
+  // Fetch vehicle bookings dynamically
+  getVehicleBookings(): Observable<any> {
+    const params = this.getParamsFromStorage();
+    let url = `${this.base_url}/${params.agencyId}/${params.page}/${params.size}`;
 
-        // Append query parameters dynamically
-        const queryParams: any = {};
-        if (params.searchCriteria) queryParams.searchCriteria = params.searchCriteria;
-        if (params.status) queryParams.status = params.status;
+    // Append query parameters dynamically
+    const queryParams: any = {};
+    if (params.searchCriteria) queryParams.searchCriteria = params.searchCriteria;
+    if (params.status) queryParams.status = params.status;
 
-        // HTTP GET Request with query params
-        return this.http.get<any>(url, { params: queryParams });
-    }
+    // HTTP GET Request with query params
+    return this.http.get<any>(url, { params: queryParams });
+  }
 
-    getVehicleStatusCounts(): Observable<{ [key: string]: number }> {
-        const agencyId = localStorage.getItem('agencyId') || '1';
-        const page = '1';
-        const size = '1'; // Set size small as we only need counts.
+  getVehicleStatusCounts(): Observable<{ [key: string]: number }> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1';
+    const size = '1'; // Set size small as we only need counts.
 
-        const statuses = ['BOOKED', 'RESERVED', 'AUTHORIZED', 'CANCELLED'];
+    const statuses = ['BOOKED', 'RESERVED', 'AUTHORIZED', 'CANCELLED'];
 
-        const requests = statuses.map((status) => {
-            const params = new HttpParams().set('status', status);
-            const url = `${this.base_url}/${agencyId}/${page}/${size}`;
-            return this.http.get<any>(url, { params }).pipe(
-                map((response) => ({
-                    status,
-                    count: response.totalElements || response.content.length || 0,
-                }))
-            );
+    const requests = statuses.map((status) => {
+      const params = new HttpParams().set('status', status);
+      const url = `${this.base_url}/${agencyId}/${page}/${size}`;
+      return this.http.get<any>(url, { params }).pipe(
+        map((response) => ({
+          status,
+          count: response.totalElements || response.content.length || 0,
+        }))
+      );
+    });
+
+
+
+
+    // Combine all requests
+    return forkJoin(requests).pipe(
+      map((results) => {
+        const counts: { [key: string]: number } = {};
+        results.forEach((res) => {
+          counts[res.status] = res.count;
         });
+        return counts;
+      })
+    );
+  }
+  getAgencyLogsByStatus(statuses,agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
+    if(this.userType == 'agency')
+      return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
+    else return this.http.get(`${this.base_url}/vehicle-booking/${page}/${size}?statuses=${statuses}`);
+}
+
+  getVehicleBookingsByStatus(status: string): Observable<any> {
+    const agencyId = localStorage.getItem('agencyId') || '1';
+    const page = '1'; // Default page
+    const size = '25'; // Default page size
+
+    const url = `${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}`;
+    const params = { status }; // Pass status as query parameter
+
+    return this.http.get<any>(url, { params });
+  }
+
+  returnVehicle(payload: any): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle-booking/returnVehicle`, payload);
+  }
+
+  handoverVehicle(data: any): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle-booking/handover`, data);
+  }
+
+
+  createBooking(data: any): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle-booking/agency`, data);
+  }
+
+  updateBooking(data: any): Observable<any> {
+    return this.http.put(`${this.base_url}/vehicle-booking`, data);
+  }
 
 
 
+  uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
 
 
+  uploadImage(formData: FormData): Observable<{ fileUrl: string }> {
+    const apiUrl = `${this.base_url}/files/upload`;
+    return this.http.post<{ fileUrl: string }>(apiUrl, formData);
+  }
 
-        // Combine all requests
-        return forkJoin(requests).pipe(
-            map((results) => {
-                const counts: { [key: string]: number } = {};
-                results.forEach((res) => {
-                    counts[res.status] = res.count;
-                });
-                return counts;
-            })
-        );
-    }
-    getAgencyLogsByStatus(statuses, agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
-        if (this.userType == 'agency')
-            return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
-        else return this.http.get(`${this.base_url}/vehicle-booking/${page}/${size}?statuses=${statuses}`);
-    }
+ // Upload damage images to the server
+ uploadDamagedImages(formData: FormData): Observable<{ fileUrl: string[] }> {
+  return this.http.post<{ fileUrl: string[] }>(`${this.base_url}/files/upload`, formData).pipe(
+    catchError(this.handleError)
+  );
+}
 
-    getVehicleBookingsByStatus(status: string): Observable<any> {
-        const agencyId = localStorage.getItem('agencyId') || '1';
-        const page = '1'; // Default page
-        const size = '25'; // Default page size
-
-        const url = `${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}`;
-        const params = { status }; // Pass status as query parameter
-
-        return this.http.get<any>(url, { params });
-    }
-
-    returnVehicle(payload: any): Observable<any> {
-        return this.http.put(`${this.base_url}/vehicle-booking/returnVehicle`, payload);
-    }
-
-    handoverVehicle(data: any): Observable<any> {
-        return this.http.put(`${this.base_url}/vehicle-booking/handover`, data);
-    }
-
-
-    createBooking(data: any): Observable<any> {
-        return this.http.post(`${this.base_url}/vehicle-booking/agency`, data);
-    }
-
-    updateBooking(data: any): Observable<any> {
-      return this.http.put(`${this.base_url}/vehicle-booking`, data);
-    }
-
-
-    uploadSignature(formData: FormData): Observable<{ fileUrl: string }> {
-        const apiUrl = `${this.base_url}/files/upload`;
-        return this.http.post<{ fileUrl: string }>(apiUrl, formData);
-    }
-
-
-    uploadImage(formData: FormData): Observable<{ fileUrl: string }> {
-        const apiUrl = `${this.base_url}/files/upload`;
-        return this.http.post<{ fileUrl: string }>(apiUrl, formData);
-    }
-
-    // Upload damage images to the server
-    uploadDamagedImages(formData: FormData): Observable<{ fileUrl: string[] }> {
-        return this.http.post<{ fileUrl: string[] }>(`${this.base_url}/files/upload`, formData).pipe(
-            catchError(this.handleError)
-        );
-    }
-
-    // Handle HTTP errors
-    private handleError(error: HttpErrorResponse) {
-        console.error('Upload Error:', error);
-        return throwError(() => new Error('Failed to upload damage images. Please try again.'));
-    }
+// Handle HTTP errors
+private handleError(error: HttpErrorResponse) {
+  console.error('Upload Error:', error);
+  return throwError(() => new Error('Failed to upload damage images. Please try again.'));
+}
 
 
 
