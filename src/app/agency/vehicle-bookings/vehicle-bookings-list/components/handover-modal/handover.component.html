@@ -125,9 +125,15 @@
                   <span class="fw-bold">{{ log.vehicle?.mileage }}KM</span>
                 </p>
               </div>
+              <div class="d-flex justify-content-center w-100">
+                <button type="button" class="btn btn-primary btn-lg mx-1 px-5 py-2" (click)="openModal(editModal)">
+                  Edit Booking
+                </button>
+              </div>
+              
             </div>
           </div>
-
+          
           <!-- Check Out Items Card -->
           <div class="card bg-light p-3 mb-3">
             <!-- Side Heading -->
@@ -534,9 +540,9 @@
             >
               Dispatch
             </button>
-            <button type="button" class="btn btn-primary btn-lg mx-1 px-5 py-2" (click)="openModal(editModal)" >
+            <!-- <button type="button" class="btn btn-primary btn-lg mx-1 px-5 py-2" (click)="openModal(editModal)" >
               Edit Booking
-            </button>
+            </button> -->
           </div>
         </div>
       </div>

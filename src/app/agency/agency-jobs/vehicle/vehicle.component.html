@@ -117,6 +117,10 @@
                      [ngClass]="{'warning': status === 'warning', 'expired': status === 'expired'}"
                      [attr.title]="status === 'expired' ? 'Item expired' : 'Item expiring soon'">
                   </i>
+        
+                <app-warning-icon *ngIf="getExpiryStatus" [job]="getExpiryStatus"></app-warning-icon>
+              <!-- </a> -->
+
                 </span>
               <!-- </a> -->
 
