@@ -177,25 +177,15 @@ export class VehicleComponent implements OnInit {
   console.log('Calendar changes saved.');
   modal.close();
 }
-generateCalendar(): void {
-  this.calendarDays = [];
-  const firstDayIndex = new Date(this.currentYear, this.currentMonth, 1).getDay();
+generateCalendar() {
   const daysInMonth = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
-
-  // Fill in leading empty cells
-  for (let i = 0; i < firstDayIndex; i++) {
-    this.calendarDays.push({ day: '', status: 'empty' });
+  this.calendarDays = [];
+  for (let i = 1; i <= daysInMonth; i++) {
+    this.calendarDays.push({ day: i, status: 'Available' });
   }
-
-  // Populate the days of the current month with a default status ("Available")
-  for (let day = 1; day <= daysInMonth; day++) {
-    this.calendarDays.push({ day: day, status: 'Available' });
-  }
-
-  // Append trailing empty cells so that the calendar grid is complete
-  while (this.calendarDays.length % 7 !== 0) {
-    this.calendarDays.push({ day: '', status: 'empty' });
-  }
+  this.calendarDays[0].status = 'Booked';
+  this.calendarDays[1].status = 'Booked';
+  this.calendarDays[17].status = 'Unavailable';
 }
 
 prevMonth(): void {
@@ -205,7 +195,7 @@ prevMonth(): void {
   } else {
     this.currentMonth--;
   }
-  this.generateCalendar(); // Ensure generateCalendar() is defined in your component
+  this.generateCalendar(); 
 }
 
 nextMonth(): void {

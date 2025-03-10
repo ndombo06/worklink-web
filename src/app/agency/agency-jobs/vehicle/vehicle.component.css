@@ -105,19 +105,19 @@ button.example-custom-date-class {
   border: 1px solid #ccc;
   border-radius: 5px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  overflow: auto; /* Ensures scrollbar if content overflows */
+  overflow: auto; 
 }
 
 .calendar-day {
   border: 1px solid #ddd;
-  padding: 1.5rem; /* Increased padding for larger boxes */
-  min-height: 80px; /* Larger height */
-  min-width: 80px; /* Larger width */
+  padding: 1.5rem; 
+  min-height: 80px; 
+  min-width: 80px; 
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 16px; /* Font size matching the image */
+  font-size: 16px; 
   transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
@@ -127,23 +127,23 @@ button.example-custom-date-class {
 }
 
 .calendar-day.booked {
-  background-color: #dda919; /* Matches the design for "Booked" */
+  background-color: #dda919; 
   color: white;
 }
 
 .calendar-day.unavailable {
-  background-color: rgb(49, 120, 252); /* Matches the design for "Unavailable" */
+  background-color: rgb(49, 120, 252); 
   color: white;
 }
 
 .calendar-day:hover {
   opacity: 0.8;
-  transform: scale(1.05); /* Subtle hover effect */
+  transform: scale(1.05); 
 }
 
 .calendar-weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 1fr); /* Seven columns for the week */
+  grid-template-columns: repeat(7, 1fr);
   font-weight: bold;
   font-size: 14px;
   text-align: center;
@@ -152,6 +152,12 @@ button.example-custom-date-class {
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr); /* Ensure proper grid layout */
-  gap: 5px; /* Slight space between grid items */
+  grid-template-columns: repeat(7, 1fr); 
+  gap: 5px; 
 }
+
+.month-year {
+  visibility: hidden;
+}
+
+
