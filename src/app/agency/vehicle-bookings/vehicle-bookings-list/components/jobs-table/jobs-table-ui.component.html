@@ -20,10 +20,7 @@
       <td *ngIf="userType == 'admin'">{{ log?.vehicle.agency.name }}</td>
       <td>{{ log?.daysHired }}</td>
       <td>
-        {{
-          log?.invoices[0]?.totalAmount - log?.invoices[0]?.discount
-            | number : "1.2-2"
-        }}
+        {{ log?.invoices[0]?.totalAmount | number : "1.2-2" }}
       </td>
       <td>
         <span
@@ -130,7 +127,7 @@
             <tr>
               <td>{{ invoice.id }}</td>
               <td>{{ invoice.invoiceDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ invoice.totalAmount - invoice.discount | currency }}</td>
+              <td>{{ invoice.totalAmount | currency }}</td>
               <td>
                 <button
                   class="btn btn-link"

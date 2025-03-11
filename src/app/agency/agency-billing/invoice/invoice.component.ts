@@ -134,8 +134,7 @@ export class InvoiceComponent implements OnInit {
         const total = invoice.totalAmount
         const subtotal = invoice.subTotalAmount
         const discount = invoice.discount || 0
-        const totalAmountAfterDiscount = total - discount
-        const amountDue = totalAmountAfterDiscount - invoice.payments.reduce((acc, payment) => acc + payment.total, 0)
+        const amountDue = total - invoice.payments.reduce((acc, payment) => acc + payment.total, 0)
 
         // Vehicle booking items need to be reduced to just one item
         const reducedVehicleBookingItem = {
@@ -159,7 +158,6 @@ export class InvoiceComponent implements OnInit {
                 total,
                 subtotal,
                 discount,
-                totalAmountAfterDiscount,
                 totalDaysHired,
                 amountDue
             }
