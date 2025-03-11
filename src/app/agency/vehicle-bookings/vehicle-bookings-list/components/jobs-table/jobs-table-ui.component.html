@@ -19,7 +19,12 @@
       <td>{{ log?.vehicle.regno }}</td>
       <td *ngIf="userType == 'admin'">{{ log?.vehicle.agency.name }}</td>
       <td>{{ log?.daysHired }}</td>
-      <td>{{ log?.invoices[0]?.totalAmount | number : "1.2-2" }}</td>
+      <td>
+        {{
+          log?.invoices[0]?.totalAmount - log?.invoices[0]?.discount
+            | number : "1.2-2"
+        }}
+      </td>
       <td>
         <span
           class="m-1 text-primary-custom pointer"
@@ -121,10 +126,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let invoice of selectedVehicle?.invoices">
+            @for (invoice of selectedVehicle?.invoices; track invoice.id) {
+            <tr>
               <td>{{ invoice.id }}</td>
               <td>{{ invoice.invoiceDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ invoice.totalAmount | currency }}</td>
+              <td>{{ invoice.totalAmount - invoice.discount | currency }}</td>
               <td>
                 <button
                   class="btn btn-link"
@@ -134,6 +140,11 @@
                 </button>
               </td>
             </tr>
+            } @empty {
+            <tr>
+              <td colspan="4">No Invoices</td>
+            </tr>
+            }
           </tbody>
         </table>
       </div>

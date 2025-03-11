@@ -103,11 +103,13 @@ export class InvoiceComponent implements OnInit {
         return "-";
     }
     getVehicleBookingDisplayData(booking) {
+
         const invoice = booking.invoices[0];
         const vehicle = booking.vehicle
+        const createdByProvider = !invoice.invoiceItemResult.find(item => item.description.includes("3% Booking fee"))
+
         // 1. invoice items
         const allItems = invoice.invoiceItemResult.filter(item => !item.description.includes("3% Booking fee"));
-
         const vehicleBookingItems = allItems.filter(item => item.description.includes("Car rental for"))
         const totalDaysHired = vehicleBookingItems.length
         const vehicleAddOnItems = allItems
@@ -120,6 +122,7 @@ export class InvoiceComponent implements OnInit {
                     total: item.total
                 }
             })
+
         const reservationFee = {
             description: "Reservation Fee",
             units: null,
@@ -132,6 +135,7 @@ export class InvoiceComponent implements OnInit {
         const subtotal = invoice.subTotalAmount
         const discount = invoice.discount || 0
         const totalAmountAfterDiscount = total - discount
+        const amountDue = totalAmountAfterDiscount - invoice.payments.reduce((acc, payment) => acc + payment.total, 0)
 
         // Vehicle booking items need to be reduced to just one item
         const reducedVehicleBookingItem = {
@@ -156,7 +160,8 @@ export class InvoiceComponent implements OnInit {
                 subtotal,
                 discount,
                 totalAmountAfterDiscount,
-                totalDaysHired
+                totalDaysHired,
+                amountDue
             }
         }
     }
@@ -513,20 +518,20 @@ export class InvoiceComponent implements OnInit {
         this.saveDiscount = !this.saveDiscount;
     }
 
-    addRefNumber(){
-      // console.log(this.type, this.paymentRef, this.amount, this.invoiceId);
-      if(true){
-        var formData: any = new FormData();
-        formData.append('paymentRefNo', this.paymentRefNo??'');
-        this.agencyService.addRefNumber(this.invoiceId,this.paymentRef, this.type, this.amount).subscribe(
-          resp => {
-            this.refEdit = null;
-            this.paymentRef = '';
-            this.amount = '';
-            this.toast.success('Payment Ref Number Updated Successfully');
-            this.loading2 = !this.loading2;
-            this.modalService.dismissAll();
-            this.ngOnInit();
+    addRefNumber() {
+        // console.log(this.type, this.paymentRef, this.amount, this.invoiceId);
+        if (true) {
+            var formData: any = new FormData();
+            formData.append('paymentRefNo', this.paymentRefNo ?? '');
+            this.agencyService.addRefNumber(this.invoiceId, this.paymentRef, this.type, this.amount).subscribe(
+                resp => {
+                    this.refEdit = null;
+                    this.paymentRef = '';
+                    this.amount = '';
+                    this.toast.success('Payment Ref Number Updated Successfully');
+                    this.loading2 = !this.loading2;
+                    this.modalService.dismissAll();
+                    this.ngOnInit();
 
                     // this.invoiceId,this.paymentRef, this.type, this.amount =
                 },
