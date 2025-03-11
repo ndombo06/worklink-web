@@ -18,11 +18,11 @@
           </h1>
           <input type="file" (change)="onFileChange($event)" multiple />
           <img [src]="imgResult" *ngIf="imgResult" style="width: 150px;" />
-          <button (click)="compressAndUploadFiles()">Upload Images</button>
-
+          <button (click)="compressAndUploadFile()">Upload Image</button>
         </div>
       </div>
     </div>
+    
   </section>
 
   <div class="col-12 mt-2 text-right">
@@ -31,12 +31,12 @@
 </form>
 
 <ng-template #viewImageModal let-modal>
-  <div>
+  <div class="">
     <div class="modal-body">
       <div class="bg-modal card-body">
         <div class="bg-primary-accent">
           <div class="p-1">
-            <div>
+            <div class="">
               <form>
                 <div class="text-center">
                   <img class="img-fluid" style="max-height: 70vh;" [src]="selectedImage.url">

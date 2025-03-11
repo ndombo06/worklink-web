@@ -262,7 +262,7 @@
         </p>
         <p>
           <strong>Total Amount:</strong>
-          {{ bookingDetails.totalAmount | currency }}
+          {{ bookingDetails.invoices[0].totalAmount | currency }}
         </p>
         <p>
           <a [href]="'/agency/billing/invoice/' + bookingDetails.invoices[0].id"

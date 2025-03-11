@@ -1,24 +1,24 @@
 import {
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  signal,
-  TemplateRef,
-  ViewChild,
+    ChangeDetectorRef,
+    Component,
+    ElementRef,
+    EventEmitter,
+    Input,
+    OnInit,
+    Output,
+    signal,
+    TemplateRef,
+    ViewChild,
 } from '@angular/core';
 import {
-  NgForm,
-  ControlValueAccessor,
-  NG_VALUE_ACCESSOR,
-  FormGroup,
-  UntypedFormBuilder,
-  FormBuilder,
-  Validators,
-  FormArray,
+    NgForm,
+    ControlValueAccessor,
+    NG_VALUE_ACCESSOR,
+    FormGroup,
+    UntypedFormBuilder,
+    FormBuilder,
+    Validators,
+    FormArray,
 } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import jsPDF from 'jspdf';
@@ -35,21 +35,21 @@ import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 
 @Component({
-  selector: 'handover-modal',
-  templateUrl: './handover.component.html',
-  styleUrls: ['./handover.component.css'],
-  standalone: false,
+    selector: 'handover-modal',
+    templateUrl: './handover.component.html',
+    styleUrls: ['./handover.component.css'],
+    standalone: false,
 })
 export class HandOverComponent implements OnInit {
-  @Input('teamLeaderView') teamLeaderView = false;
-  @Input() dataFromParent!: string;
-  @Input() log: any = {}; // Initialize with a default value
-  @Output() updated = new EventEmitter<boolean>();
-  @Input() inventory: any[];
-  @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
-  @ViewChild('signatureCanvas')
-  signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
+    @Input('teamLeaderView') teamLeaderView = false;
+    @Input() dataFromParent!: string;
+    @Input() log: any = {}; // Initialize with a default value
+    @Output() updated = new EventEmitter<boolean>();
+    @Input() inventory: any[];
+    @Output() handoverData = new EventEmitter<any>(); // Emits data to the parent
+    @ViewChild('signatureCanvas')
+    signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+    @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
   hasSubmitted = signal(false);
   isGeneratingPDF = signal(false);
@@ -58,18 +58,18 @@ export class HandOverComponent implements OnInit {
   signatureOutName: string = '';
   isEditing: boolean = true; // Initially in editing mode
 
-  comments: Comment[] = []; // Holds the list of comments
-  newCommentPosition: { x: number; y: number } | null = null;
-  newCommentText: string = '';
-  selectedComment: Comment | null = null;
+    comments: Comment[] = []; // Holds the list of comments
+    newCommentPosition: { x: number; y: number } | null = null;
+    newCommentText: string = '';
+    selectedComment: Comment | null = null;
 
-  savedSignature: string | null = null; // To store the signature as a data URL
-  private canvasContext: CanvasRenderingContext2D | null = null;
-  private drawing = false;
+    savedSignature: string | null = null; // To store the signature as a data URL
+    private canvasContext: CanvasRenderingContext2D | null = null;
+    private drawing = false;
 
-  vehicleInventories: any[] = []; // Placeholder for fetched inventories
-  today: Date = new Date(); // Add today property
-  acknowledgeTerms: boolean = false;
+    vehicleInventories: any[] = []; // Placeholder for fetched inventories
+    today: Date = new Date(); // Add today property
+    acknowledgeTerms: boolean = false;
 
   constructor(
     private storageService: StorageService,
@@ -112,18 +112,15 @@ export class HandOverComponent implements OnInit {
 
     });
 
-    this.commentService.comments$.subscribe((comments) => {
-      this.comments = comments;
-      this.updateDamageInfoOut(); // Update the form whenever comments change
-    });
-  }
+        this.commentService.comments$.subscribe((comments) => {
+            this.comments = comments;
+            this.updateDamageInfoOut(); // Update the form whenever comments change
+        });
+    }
 
   ngOnInit(): void {
     console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
     this.initForm();
-
-
-
 
     this.vehicleBookingForm.patchValue({
       signatureOutName: this.log.client.name,
@@ -138,9 +135,9 @@ export class HandOverComponent implements OnInit {
         Validators.min(this.log.vehicle.mileage ?? 0),
       ]);
 
-    this.populateVehicleInventories();
+        this.populateVehicleInventories();
 
-    this.vehicleInventories = this.log.vehicle.vehicleInventories?.map(
+    this.vehicleInventories = this.log.vehicle.inventory?.map(
       (inventory) => ({
         ...inventory,
         selected: this.isChecked(inventory.name), // Logic to determine checked status
@@ -187,45 +184,41 @@ export class HandOverComponent implements OnInit {
 }
 
 
-  ngAfterViewInit(): void {
-    // Trigger change detection to ensure @ViewChild references are updated
-    this.cdr.detectChanges();
+    ngAfterViewInit(): void {
+        // Trigger change detection to ensure @ViewChild references are updated
+        this.ngOnInit();
 
-    if (this.imageContainer) {
-      console.log(
-        'imageContainer initialized:',
-        this.imageContainer.nativeElement
-      );
-    } else {
-      console.error('imageContainer is not available after change detection.');
+        if (this.imageContainer) {
+            console.log(
+                'imageContainer initialized:',
+                this.imageContainer.nativeElement
+            );
+        } else {
+            console.error('imageContainer is not available after change detection.');
+        }
     }
-  }
 
-  populateVehicleInventories(): void {
-    if (this.log && this.log.vehicle && this.log.vehicle.vehicleInventories) {
-      this.vehicleInventories = this.log.vehicle.vehicleInventories.map(
-        (inventory: any) => ({
-          ...inventory,
-          selected: false, // Add a default selected property
-        })
-      );
-
-      console.log('Populated Vehicle Inventories:', this.vehicleInventories);
-    } else {
-      console.log('No vehicle inventories found in log data.');
+    populateVehicleInventories(): void {
+        this.vehicleInventories = this.log.vehicle.inventory
+            .filter(inventory => !inventory.price)
+            .map(
+                (inventory) => ({
+                    ...inventory,
+                    selected: false,
+                })
+            ) ?? []
     }
-  }
 
-  toggleInventorySelection(index: number): void {
-    const inventory = this.vehicleInventories[index];
-    if (inventory) {
-      inventory.selected = !inventory.selected;
+    toggleInventorySelection(index: number): void {
+        const inventory = this.vehicleInventories[index];
+        if (inventory) {
+            inventory.selected = !inventory.selected;
 
-      // Get all selected inventories
-      const selectedInventories = this.vehicleInventories
-        .filter((inv) => inv.selected)
-        .map((inv) => inv.name) // Map to inventory names
-        .join(', ');
+            // Get all selected inventories
+            const selectedInventories = this.vehicleInventories
+                .filter((inv) => inv.selected)
+                .map((inv) => inv.name) // Map to inventory names
+                .join(', ');
 
       // Update the form control value
       this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
@@ -237,10 +230,10 @@ export class HandOverComponent implements OnInit {
     }
   }
 
-  isChecked(itemName: string): boolean {
-    const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
-    return preCheckedItems.includes(itemName);
-  }
+    isChecked(itemName: string): boolean {
+        const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
+        return preCheckedItems.includes(itemName);
+    }
 
 
   updateSliderValueOut(event: Event) {
@@ -255,81 +248,81 @@ export class HandOverComponent implements OnInit {
 
 
 
-  addDamage(): void {
-    this.damageInfoOut.push(
-      this.fb.group({
-        area: ['', Validators.required],
-        charge: [0, Validators.required],
-        description: ['', Validators.required],
-      })
-    );
-  }
-
-  removeDamage(index: number): void {
-    if (index >= 0 && index < this.comments.length) {
-      this.comments.splice(index, 1); // Remove from comments array
-      this.damageInfoOut.removeAt(index); // Remove from FormArray
-      this.cdr.detectChanges(); // Force UI update
-      this.toast.success('Damage entry removed successfully.');
-    } else {
-      this.toast.error('Unable to remove damage entry.');
-    }
-  }
-
-  // Map comments to form data
-  updateDamageInfoOut(): void {
-    this.damageInfoOut.clear(); // Clear existing FormArray
-
-    this.comments.forEach((comment) => {
-      this.damageInfoOut.push(
-        this.fb.group({
-          area: [comment.id, Validators.required], // Comment ID as area
-          charge: [0, Validators.required],
-          description: [comment.text, Validators.required], // Comment text as description
-        })
-      );
-    });
-
-    // this.cdr.detectChanges(); // Ensure UI updates
-  }
-
-  handleImageClick(event: MouseEvent): void {
-    if (!this.imageContainer) {
-      console.error('imageContainer is not available.');
-      return;
+    addDamage(): void {
+        this.damageInfoOut.push(
+            this.fb.group({
+                area: ['', Validators.required],
+                charge: [0, Validators.required],
+                description: ['', Validators.required],
+            })
+        );
     }
 
-    const containerElement = this.imageContainer.nativeElement;
-
-    const rect = containerElement.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    this.newCommentPosition = { x, y };
-
-    console.log('Click Position Relative to Container:', { x, y });
-    event.stopPropagation();
-  }
-
-  addComment(): void {
-    if (!this.newCommentPosition || !this.newCommentText.trim()) {
-      this.toast.error('Please provide a valid comment and position.');
-      return;
+    removeDamage(index: number): void {
+        if (index >= 0 && index < this.comments.length) {
+            this.comments.splice(index, 1); // Remove from comments array
+            this.damageInfoOut.removeAt(index); // Remove from FormArray
+            this.ngOnInit();
+            this.toast.success('Damage entry removed successfully.');
+        } else {
+            this.toast.error('Unable to remove damage entry.');
+        }
     }
 
-    // Create a new comment object
-    const newComment = {
-      id: this.comments.length + 1, // Generate a unique ID
-      x: this.newCommentPosition.x,
-      y: this.newCommentPosition.y,
-      text: this.newCommentText.trim(), // Assign the text input
-      timestamp: new Date(),
-    };
+    // Map comments to form data
+    updateDamageInfoOut(): void {
+        this.damageInfoOut.clear(); // Clear existing FormArray
 
-    console.log('New Comment Text:', this.newCommentText); // Debugging line
+        this.comments.forEach((comment) => {
+            this.damageInfoOut.push(
+                this.fb.group({
+                    area: [comment.id, Validators.required], // Comment ID as area
+                    charge: [0, Validators.required],
+                    description: [comment.text, Validators.required], // Comment text as description
+                })
+            );
+        });
 
-    // Add the comment to the comments array
-    this.comments.push(newComment);
+        this.ngOnInit();
+      }
+
+    handleImageClick(event: MouseEvent): void {
+        if (!this.imageContainer) {
+            console.error('imageContainer is not available.');
+            return;
+        }
+
+        const containerElement = this.imageContainer.nativeElement;
+
+        const rect = containerElement.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        this.newCommentPosition = { x, y };
+
+        console.log('Click Position Relative to Container:', { x, y });
+        event.stopPropagation();
+    }
+
+    addComment(): void {
+        if (!this.newCommentPosition || !this.newCommentText.trim()) {
+            this.toast.error('Please provide a valid comment and position.');
+            return;
+        }
+
+        // Create a new comment object
+        const newComment = {
+            id: this.comments.length + 1, // Generate a unique ID
+            x: this.newCommentPosition.x,
+            y: this.newCommentPosition.y,
+            text: this.newCommentText.trim(), // Assign the text input
+            timestamp: new Date(),
+        };
+
+        console.log('New Comment Text:', this.newCommentText); // Debugging line
+
+        // Add the comment to the comments array
+        this.comments.push(newComment);
 
     // Add the comment to the damageInfoOut FormArray
     const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
@@ -341,84 +334,84 @@ export class HandOverComponent implements OnInit {
       })
     );
 
-    console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
+        console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
 
-    // Reset the input fields
-    this.newCommentText = '';
-    this.newCommentPosition = null;
+        // Reset the input fields
+        this.newCommentText = '';
+        this.newCommentPosition = null;
 
-    this.toast.success('Comment added successfully.');
-  }
+        this.toast.success('Comment added successfully.');
+    }
 
-  cancelNewComment() {
-    this.newCommentPosition = null;
-    this.newCommentText = '';
-  }
+    cancelNewComment() {
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+    }
 
-  selectComment(comment: Comment, event: Event) {
-    event.stopPropagation();
-    this.selectedComment = comment;
-  }
+    selectComment(comment: Comment, event: Event) {
+        event.stopPropagation();
+        this.selectedComment = comment;
+    }
 
-  deleteComment(index: number): void {
-    // Remove from comments list
-    this.comments.splice(index, 1);
+    deleteComment(index: number): void {
+        // Remove from comments list
+        this.comments.splice(index, 1);
 
     // Remove from damageInfoOut FormArray
     const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
     damageInfoOut.removeAt(index);
 
-    this.toast.success('Comment deleted successfully.');
-  }
+        this.toast.success('Comment deleted successfully.');
+    }
 
-  // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-  //     const formData = new FormData();
-  //     formData.append('file', file);
+    // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+    //     const formData = new FormData();
+    //     formData.append('file', file);
 
-  //     // Call API to upload the signature
-  //     this.bookingService.uploadSignature(formData).subscribe({
-  //       next: (response) => {
-  //         if (response && response.fileUrl) {
-  //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
-  //           console.log('Signature URL saved:', response.fileUrl);
-  //           this.toast.success('Signature saved and uploaded successfully!');
-  //         } else {
-  //           console.error('API response does not contain fileUrl:', response);
-  //           this.toast.error('Failed to retrieve the signature URL.');
-  //         }
-  //         modal.close();
-  //       },
-  //       error: (error) => {
-  //         console.error('Error uploading signature:', error);
-  //         this.toast.error('Failed to upload the signature.');
-  //       },
-  //     });
-  //   }, 'image/jpeg');
+    //     // Call API to upload the signature
+    //     this.bookingService.uploadSignature(formData).subscribe({
+    //       next: (response) => {
+    //         if (response && response.fileUrl) {
+    //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
+    //           console.log('Signature URL saved:', response.fileUrl);
+    //           this.toast.success('Signature saved and uploaded successfully!');
+    //         } else {
+    //           console.error('API response does not contain fileUrl:', response);
+    //           this.toast.error('Failed to retrieve the signature URL.');
+    //         }
+    //         modal.close();
+    //       },
+    //       error: (error) => {
+    //         console.error('Error uploading signature:', error);
+    //         this.toast.error('Failed to upload the signature.');
+    //       },
+    //     });
+    //   }, 'image/jpeg');
 
-  dataURLToBlob(dataURL: string): Promise<Blob> {
-    return fetch(dataURL)
-      .then((res) => res.blob())
-      .catch((error) => {
-        console.error('Error converting data URL to Blob:', error);
-        throw error;
-      });
-  }
-
-  captureScreenshot(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const container = this.imageContainer.nativeElement;
-
-      html2canvas(container)
-        .then((canvas) => {
-          const base64Image = canvas.toDataURL('image/jpeg'); // Convert to Base64 JPEG
-
-          // Convert the Base64 image to a Blob
-          this.dataURLToBlob(base64Image).then((blob) => {
-            const file = new File([blob], 'annotated-image.jpg', {
-              type: 'image/jpeg',
+    dataURLToBlob(dataURL: string): Promise<Blob> {
+        return fetch(dataURL)
+            .then((res) => res.blob())
+            .catch((error) => {
+                console.error('Error converting data URL to Blob:', error);
+                throw error;
             });
-            const formData = new FormData();
-            formData.append('file', file);
+    }
+
+    captureScreenshot(): Promise<void> {
+        return new Promise((resolve, reject) => {
+            const container = this.imageContainer.nativeElement;
+
+            html2canvas(container)
+                .then((canvas) => {
+                    const base64Image = canvas.toDataURL('image/jpeg'); // Convert to Base64 JPEG
+
+                    // Convert the Base64 image to a Blob
+                    this.dataURLToBlob(base64Image).then((blob) => {
+                        const file = new File([blob], 'annotated-image.jpg', {
+                            type: 'image/jpeg',
+                        });
+                        const formData = new FormData();
+                        formData.append('file', file);
 
             // Call API to upload the annotated image
             this.bookingService.uploadImage(formData).subscribe({
@@ -444,28 +437,28 @@ export class HandOverComponent implements OnInit {
     });
   }
 
-  openSignatureModal(modal: any): void {
-    const modalRef = this.modalService.open(modal, {
-      size: 'lg',
-      centered: true,
-    });
+    openSignatureModal(modal: any): void {
+        const modalRef = this.modalService.open(modal, {
+            size: 'lg',
+            centered: true,
+        });
 
-    modalRef.result.then(
-      (result) => {
-        console.log(`Modal closed with: ${result}`);
-      },
-      (reason) => {
-        console.log(`Modal dismissed with reason: ${reason}`);
-      }
-    );
+        modalRef.result.then(
+            (result) => {
+                console.log(`Modal closed with: ${result}`);
+            },
+            (reason) => {
+                console.log(`Modal dismissed with reason: ${reason}`);
+            }
+        );
 
-    // Delay to ensure modal content is rendered before initializing the canvas
-    setTimeout(() => {
-      if (this.signatureCanvasRef) {
-        this.initializeCanvas();
-      } else {
-        console.error('Canvas element not found.');
-      }
+        // Delay to ensure modal content is rendered before initializing the canvas
+        setTimeout(() => {
+            if (this.signatureCanvasRef) {
+                this.initializeCanvas();
+            } else {
+                console.error('Canvas element not found.');
+            }
 
       // Set focus to the modal dialog for accessibility
       const modalDialog = document.querySelector('.modal-dialog');
@@ -481,127 +474,127 @@ export class HandOverComponent implements OnInit {
     this.modalService.open(modal, {size: 'lg',centered: true,});
   }
 
-  closeModal(): void {
-    this.modalService.dismissAll();
-  }
-
-  initializeCanvas(): void {
-    if (!this.signatureCanvasRef) {
-      console.error('Canvas element is not defined.');
-      return;
+    closeModal(): void {
+        this.modalService.dismissAll();
     }
 
-    const canvas = this.signatureCanvasRef.nativeElement;
-    this.canvasContext = canvas.getContext('2d');
+    initializeCanvas(): void {
+        if (!this.signatureCanvasRef) {
+            console.error('Canvas element is not defined.');
+            return;
+        }
 
-    if (!this.canvasContext) {
-      console.error('Failed to get canvas context.');
-      return;
+        const canvas = this.signatureCanvasRef.nativeElement;
+        this.canvasContext = canvas.getContext('2d');
+
+        if (!this.canvasContext) {
+            console.error('Failed to get canvas context.');
+            return;
+        }
+
+        this.canvasContext.fillStyle = 'white';
+        this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Mouse events
+        canvas.addEventListener('mousedown', this.startDrawing.bind(this));
+        canvas.addEventListener('mousemove', this.draw.bind(this));
+        canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
+        canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
+
+        // Touch events
+        canvas.addEventListener('touchstart', this.startDrawingTouch.bind(this), {
+            passive: false,
+        });
+        canvas.addEventListener('touchmove', this.drawTouch.bind(this), {
+            passive: false,
+        });
+        canvas.addEventListener('touchend', this.stopDrawing.bind(this));
     }
 
-    this.canvasContext.fillStyle = 'white';
-    this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Mouse events
-    canvas.addEventListener('mousedown', this.startDrawing.bind(this));
-    canvas.addEventListener('mousemove', this.draw.bind(this));
-    canvas.addEventListener('mouseup', this.stopDrawing.bind(this));
-    canvas.addEventListener('mouseleave', this.stopDrawing.bind(this));
-
-    // Touch events
-    canvas.addEventListener('touchstart', this.startDrawingTouch.bind(this), {
-      passive: false,
-    });
-    canvas.addEventListener('touchmove', this.drawTouch.bind(this), {
-      passive: false,
-    });
-    canvas.addEventListener('touchend', this.stopDrawing.bind(this));
-  }
-
-  // Handle touch start event
-  startDrawingTouch(event: TouchEvent): void {
-    if (!this.canvasContext) return;
-    event.preventDefault();
-    this.drawing = true;
-    const touch = event.touches[0];
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.beginPath();
-    this.canvasContext.moveTo(
-      touch.clientX - rect.left,
-      touch.clientY - rect.top
-    );
-  }
-
-  // Handle touch move event
-  drawTouch(event: TouchEvent): void {
-    if (!this.drawing || !this.canvasContext) return;
-    event.preventDefault();
-    const touch = event.touches[0];
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.lineTo(
-      touch.clientX - rect.left,
-      touch.clientY - rect.top
-    );
-    this.canvasContext.strokeStyle = 'black';
-    this.canvasContext.lineWidth = 2;
-    this.canvasContext.stroke();
-  }
-
-  startDrawing(event: MouseEvent): void {
-    if (!this.canvasContext) return;
-    this.drawing = true;
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.beginPath();
-    this.canvasContext.moveTo(
-      event.clientX - rect.left,
-      event.clientY - rect.top
-    );
-  }
-
-  draw(event: MouseEvent): void {
-    if (!this.drawing || !this.canvasContext) return;
-    const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
-    this.canvasContext.lineTo(
-      event.clientX - rect.left,
-      event.clientY - rect.top
-    );
-    this.canvasContext.strokeStyle = 'black';
-    this.canvasContext.lineWidth = 2;
-    this.canvasContext.stroke();
-  }
-
-  stopDrawing(): void {
-    this.drawing = false;
-  }
-
-  clearSignature(): void {
-    if (!this.canvasContext) return;
-    this.canvasContext.clearRect(
-      0,
-      0,
-      this.signatureCanvasRef.nativeElement.width,
-      this.signatureCanvasRef.nativeElement.height
-    );
-  }
-
-  saveSignature(modal: any): void {
-    if (!this.signatureCanvasRef) {
-      this.toast.error('Signature canvas is not initialized.');
-      return;
+    // Handle touch start event
+    startDrawingTouch(event: TouchEvent): void {
+        if (!this.canvasContext) return;
+        event.preventDefault();
+        this.drawing = true;
+        const touch = event.touches[0];
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.beginPath();
+        this.canvasContext.moveTo(
+            touch.clientX - rect.left,
+            touch.clientY - rect.top
+        );
     }
 
-    const canvas = this.signatureCanvasRef.nativeElement;
+    // Handle touch move event
+    drawTouch(event: TouchEvent): void {
+        if (!this.drawing || !this.canvasContext) return;
+        event.preventDefault();
+        const touch = event.touches[0];
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.lineTo(
+            touch.clientX - rect.left,
+            touch.clientY - rect.top
+        );
+        this.canvasContext.strokeStyle = 'black';
+        this.canvasContext.lineWidth = 2;
+        this.canvasContext.stroke();
+    }
 
-    // Convert canvas to Blob as JPG
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        this.toast.error('Failed to generate signature image.');
-        return;
-      }
+    startDrawing(event: MouseEvent): void {
+        if (!this.canvasContext) return;
+        this.drawing = true;
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.beginPath();
+        this.canvasContext.moveTo(
+            event.clientX - rect.left,
+            event.clientY - rect.top
+        );
+    }
 
-      const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-      const formData = new FormData();
-      formData.append('file', file);
+    draw(event: MouseEvent): void {
+        if (!this.drawing || !this.canvasContext) return;
+        const rect = this.signatureCanvasRef.nativeElement.getBoundingClientRect();
+        this.canvasContext.lineTo(
+            event.clientX - rect.left,
+            event.clientY - rect.top
+        );
+        this.canvasContext.strokeStyle = 'black';
+        this.canvasContext.lineWidth = 2;
+        this.canvasContext.stroke();
+    }
+
+    stopDrawing(): void {
+        this.drawing = false;
+    }
+
+    clearSignature(): void {
+        if (!this.canvasContext) return;
+        this.canvasContext.clearRect(
+            0,
+            0,
+            this.signatureCanvasRef.nativeElement.width,
+            this.signatureCanvasRef.nativeElement.height
+        );
+    }
+
+    saveSignature(modal: any): void {
+        if (!this.signatureCanvasRef) {
+            this.toast.error('Signature canvas is not initialized.');
+            return;
+        }
+
+        const canvas = this.signatureCanvasRef.nativeElement;
+
+        // Convert canvas to Blob as JPG
+        canvas.toBlob((blob) => {
+            if (!blob) {
+                this.toast.error('Failed to generate signature image.');
+                return;
+            }
+
+            const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
+            const formData = new FormData();
+            formData.append('file', file);
 
       // Call API to upload the signature
       this.bookingService.uploadSignature(formData).subscribe({
@@ -638,17 +631,17 @@ export class HandOverComponent implements OnInit {
       return;
     }
 
-    try {
-      const selectedInventories = this.vehicleInventories
-        .filter((item: any) => item.selected)
-        .map((item: any) => item.name)
-        .join(', '); // Convert to a comma-separated string
+        try {
+            const selectedInventories = this.vehicleInventories
+                .filter((item: any) => item.selected)
+                .map((item: any) => item.name)
+                .join(', '); // Convert to a comma-separated string
 
       // Set the selected inventories in the form
       this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
 
-      // Wait for the screenshot to be captured and uploaded
-      await this.captureScreenshot();
+            // Wait for the screenshot to be captured and uploaded
+            await this.captureScreenshot();
 
       // Extract only the required fields for the payload
       const {
@@ -661,11 +654,11 @@ export class HandOverComponent implements OnInit {
         signatureOutName,
       } = this.vehicleBookingForm.value;
 
-      // Ensure the charge field is a string and set it to an empty string if undefined
-      const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
-        ...item,
-        charge: item.charge || 0, // Default charge to empty string
-      }));
+            // Ensure the charge field is a string and set it to an empty string if undefined
+            const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
+                ...item,
+                charge: item.charge || 0, // Default charge to empty string
+            }));
 
       // Create the payload object
       const payload = {
@@ -679,26 +672,26 @@ export class HandOverComponent implements OnInit {
         damageInfoOut: updatedDamageInfoOut,
       };
 
-      // Submit the payload
-      this.bookingService.handoverVehicle(payload).subscribe({
-        next: (response) => {
-          this.toast.success(
-            'Vehicle handover details submitted successfully!'
-          );
-          this.modalService.dismissAll();
-          this.resetForm();
-        },
-        error: () => {
-          this.toast.error('An error occurred while submitting the form.');
-        },
-      });
-      this.resetForm(); // Call reset function here
-    } catch (error) {
-      this.toast.error(
-        'An error occurred during the image upload or form submission.'
-      );
+            // Submit the payload
+            this.bookingService.handoverVehicle(payload).subscribe({
+                next: (response) => {
+                    this.toast.success(
+                        'Vehicle handover details submitted successfully!'
+                    );
+                    this.modalService.dismissAll();
+                    this.resetForm();
+                },
+                error: () => {
+                    this.toast.error('An error occurred while submitting the form.');
+                },
+            });
+            this.resetForm(); // Call reset function here
+        } catch (error) {
+            this.toast.error(
+                'An error occurred during the image upload or form submission.'
+            );
+        }
     }
-  }
 
   resetForm(): void {
     this.vehicleBookingForm.reset(); // Reset the main form
@@ -708,24 +701,24 @@ export class HandOverComponent implements OnInit {
     this.newCommentText = '';
     this.newCommentPosition = null;
 
-    // ✅ Notify commentService to clear stored comments
-    this.commentService.updateComments([]);
+        // ✅ Notify commentService to clear stored comments
+        this.commentService.updateComments([]);
 
-    // ✅ Force UI update
-    this.cdr.detectChanges();
-  }
-
-  async downloadPDF() {
-    this.isGeneratingPDF.set(true);
-    try {
-      await this.pdfService.generatePDF('handover-form', 'handover-form');
-      this.toast.success('PDF generated successfully. Check your downloads');
-    } catch (error) {
-      console.log('Error downloading the PDF');
-      console.log(error);
-      this.toast.error('Failed to generate PDF');
-    } finally {
-      this.isGeneratingPDF.set(false);
+        // ✅ Force UI update
+        this.cdr.detectChanges();
     }
-  }
+
+    async downloadPDF() {
+        this.isGeneratingPDF.set(true);
+        try {
+            await this.pdfService.generatePDF('handover-form', 'handover-form');
+            this.toast.success('PDF generated successfully. Check your downloads');
+        } catch (error) {
+            console.log('Error downloading the PDF');
+            console.log(error);
+            this.toast.error('Failed to generate PDF');
+        } finally {
+            this.isGeneratingPDF.set(false);
+        }
+    }
 }
