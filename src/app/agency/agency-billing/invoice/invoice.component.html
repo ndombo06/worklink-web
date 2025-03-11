@@ -257,8 +257,8 @@
           </div>
 
         </div>
-        <div class="text-left hideMePrint" *ngIf="invoiceItems?.invoiceStatus!='PAID'&&!isCarRental">
-          <button *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="btn btn-success my-2 ml-auto "  (click)="openModal2(addNew)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <div class="text-left hideMePrint" *ngIf="invoiceItems?.invoiceStatus!='PAID'">
+          <button *ngIf="'UPDATE_CLIENT_BILLING' | permission"  class="btn btn-success my-2 ml-auto "  (click)="openModal2(addNew)" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Add Payment
           </button>
         </div>
@@ -295,14 +295,6 @@
                         <p>Amount</p>
                           <div class="input-group mb-4">
                             <input type="number" name="number" class="form-control" [(ngModel)]="amount" required>
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="input-group mb-4">
-                            Partly Paid
-                            <input type="radio" name="payStatus" value="partly" [(ngModel)]="type" style="width:50px" required>
-                            Fully paid
-                            <input type="radio" name="payStatus" value="full" [(ngModel)]="type" style="width:50px" required>
                           </div>
                         </div>
                       </div>

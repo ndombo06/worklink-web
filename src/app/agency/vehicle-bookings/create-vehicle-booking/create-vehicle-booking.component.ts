@@ -16,7 +16,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
     @Input('addForm') addForm: FormGroup = this.fb.group({
         firstname: [''],
-        id: [''],
+        id: [null],
         surname: [''],
         email: [''],
         phone: [''],

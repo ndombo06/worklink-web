@@ -461,9 +461,9 @@ export class InvoiceComponent implements OnInit {
 
     addRefNumber(){
       // console.log(this.type, this.paymentRef, this.amount, this.invoiceId);
-      if(this.paymentRef != ''){
+      if(true){
         var formData: any = new FormData();
-        formData.append('paymentRefNo', this.paymentRefNo);
+        formData.append('paymentRefNo', this.paymentRefNo??'');
         this.agencyService.addRefNumber(this.invoiceId,this.paymentRef, this.type, this.amount).subscribe(
           resp => {
             this.refEdit = null;
