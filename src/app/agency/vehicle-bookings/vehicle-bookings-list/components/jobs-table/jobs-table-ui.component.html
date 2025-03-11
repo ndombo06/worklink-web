@@ -1,29 +1,33 @@
 <table class="table table-striped mb-0 styled-table text-center">
   <thead class="">
-      <tr class="text-center">
-          <th>Id</th>
-          <th>Start Date</th>
-          <th>Model</th>
-          <th  >Reg Number</th>
-          <th *ngIf="userType=='admin'">Provider</th>
-          <th> Days Hired</th>
-          <th>Amount ({{currency}}) </th>
-          <th> Actions</th>
-      </tr>
+    <tr class="text-center">
+      <th>Id</th>
+      <th>Start Date</th>
+      <th>Model</th>
+      <th>Reg Number</th>
+      <th *ngIf="userType == 'admin'">Provider</th>
+      <th>Days Hired</th>
+      <th>Amount ({{ currency }})</th>
+      <th>Actions</th>
+    </tr>
   </thead>
   <tbody>
-      <tr  *ngFor="let log of vehicles">
-        <td>{{ log?.id }}</td>
-        <td>{{ log?.start ? (log?.start | date:'dd/MM/yyyy') : 'N/A' }}</td>
-        <td>{{ log?.vehicle.name + ' ' + log?.vehicle.model }}</td>
-        <td>{{ log?.vehicle.regno }}</td>
-        <td *ngIf="userType=='admin'">{{ log?.vehicle.agency.name }}</td>
-        <td>{{log?.daysHired}}</td>
-        <td>{{(log?.invoices[0]?.totalAmount*0.96/1.03) | number:'1.2-2'}}</td>
-        <td  >
-              <span class="m-1 text-primary-custom pointer" *ngIf="log?.status === 'BOOKED'&& userType=='agency'" (click)="viewDetails(log, vehicleHandOver)">
-                  <i class="fa fa-eye" title="view"></i>
-              </span>
+    <tr *ngFor="let log of vehicles">
+      <td>{{ log?.id }}</td>
+      <td>{{ log?.start ? (log?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
+      <td>{{ log?.vehicle.name + " " + log?.vehicle.model }}</td>
+      <td>{{ log?.vehicle.regno }}</td>
+      <td *ngIf="userType == 'admin'">{{ log?.vehicle.agency.name }}</td>
+      <td>{{ log?.daysHired }}</td>
+      <td>{{ log?.invoices[0]?.totalAmount | number : "1.2-2" }}</td>
+      <td>
+        <span
+          class="m-1 text-primary-custom pointer"
+          *ngIf="log?.status === 'BOOKED' && userType == 'agency'"
+          (click)="viewDetails(log, vehicleHandOver)"
+        >
+          <i class="fa fa-eye" title="view"></i>
+        </span>
 
         <span
           class="m-1 text-primary-custom pointer"
