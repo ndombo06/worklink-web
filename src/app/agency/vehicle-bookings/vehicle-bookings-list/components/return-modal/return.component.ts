@@ -97,7 +97,7 @@ export class ReturnComponent implements OnInit, OnChanges {
             this.isSliderDisabled = true;
         }
 
-        this.vehicleInventories = this.log.vehicle.vehicleInventories?.map(
+        this.vehicleInventories = this.log.vehicle.inventory.map(
             (inventory) => ({
                 ...inventory,
                 selected: this.isChecked(inventory.name),

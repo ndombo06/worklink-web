@@ -111,7 +111,7 @@
                     (vehicleSelected)="onVehicleSelect($event)"
                     formControlName="vehicleId"
                     [vehicles]="vehicles.value()"
-                    [placeholder]="addForm.value.vehicle.name? addForm.value.vehicle.name +', '+ addForm.value.vehicle.model : 'Search reg number, make or model'"
+                    [placeholder]="addForm.value.vehicle?.name? addForm.value.vehicle?.name +', '+ addForm.value.vehicle?.model : 'Search reg number, make or model'"
                   ></app-vehicle-selector>
                   }@if(vehicles.value()?.length === 0) {
                   <div class="text-info">
@@ -262,7 +262,7 @@
         </p>
         <p>
           <strong>Total Amount:</strong>
-          {{ bookingDetails.totalAmount | currency }}
+          {{ bookingDetails.invoices[0].totalAmount | currency }}
         </p>
         <p>
           <a [href]="'/agency/billing/invoice/' + bookingDetails.invoices[0].id"
