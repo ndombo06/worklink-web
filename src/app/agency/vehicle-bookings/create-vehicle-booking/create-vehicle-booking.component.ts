@@ -132,8 +132,8 @@ export class CreateVehicleBookingComponent implements OnInit {
             const formValue = form.value;
 
             // Convert datetime-local fields to ISO format
-            const pickupTimeISO = formValue.pickupTime ? new Date(formValue.pickupTime).toISOString() : null;
-            const dropoffTimeISO = formValue.dropoffTime ? new Date(formValue.dropoffTime).toISOString() : null;
+            const pickupTimeISO = formValue.pickupTime ? formValue.pickupTime : null;
+            const dropoffTimeISO = formValue.dropoffTime ? formValue.dropoffTime : null;
 
             // Map the addon checkboxes to a list of integer addon ids
             const addonSelection: number[] = (this.addForm.get('addons') as FormArray).controls
