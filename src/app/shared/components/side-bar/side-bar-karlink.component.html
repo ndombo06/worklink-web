@@ -999,83 +999,6 @@
     <!-- <input type="hidden" #rate3> -->
   </li>
 
-  <!-- <li class="nav-item">
-    <a
-      class="nav-link {{ uiJobs ? '' : 'collapsed' }}"
-      href="#"
-      [ngClass]="{ active: job1.isActive || job2.isActive }"
-      data-toggle="collapse"
-      data-target="#collapseJobs"
-      aria-expanded="true"
-      aria-controls="collapseJobs"
-    >
-      <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="rates" />
-      <span class="text-white">Bookings Manager</span>
-    </a>
-    <div
-      id="collapseJobs"
-      class="collapse"
-      [ngClass]="{ show: uiJobs }"
-      aria-labelledby="heading3"
-      data-parent="#accordionSidebar"
-    >
-      <div class="collapse-inner rounded"> -->
-        <a
-          class="collapse-item text-white"
-          routerLink="/agency/bookings/agency-list"
-          routerLinkActive="active"
-          #rate1="routerLinkActive"
-          >
-          <a
-
-          class="collapse-item text-white"
-          style="margin-left: 14px; margin-right:20px;"
-          routerLink="/agency/jobs/agency-vehicles"
-          routerLinkActive="active"
-          #rate2="routerLinkActive"
-          >
-          <img class="nav-icon svg-white" src="/assets/images/svg/vehicle_booking.svg" alt="rates" />
-          
-          <span class="text-white">Vehicle Bookings</span>
-          <span style="line-height: 3;">&nbsp;</span>
-          </a
-        >
-          </a
-        >
-        <!-- <a
-          class="collapse-item text-white"
-          routerLink="/agency/jobs/agency-vehicles"
-          routerLinkActive="active"
-          #rate2="routerLinkActive"
-          >Fleet Management</a
-        > -->
-        <!-- <a
-                class="collapse-item text-white"
-                routerLink="/agency/jobs/agency-logs-list"
-                routerLinkActive="active"
-                #rate3="routerLinkActive"
-                >General Logs</a
-            > -->
-        <!-- <a class="collapse-item text-white" *ngIf="'VIEW_'| permission" routerLink="/agency/rates/tax-codes-rates" routerLinkActive="active" #rate4="routerLinkActive">Tax Codes & Rates</a> -->
-
-    <input type="hidden" #job1 />
-    <input type="hidden" #job2 />
-    <!-- <input type="hidden" #rate3> -->
-  <!-- </li> -->
-
-
-    <a
-          class="collapse-item text-white"
-          style="margin-left: 14px;"
-          routerLink="/agency/jobs/agency-vehicles"
-          routerLinkActive="active"
-          #rate2="routerLinkActive"
-          >
-          <img class="nav-icon" src="/assets/images/svg/jobs.svg" alt="rates" />
-          <span class="text-white">Fleet Management</span>
-          <span style="line-height: 3;">&nbsp;</span>
-          </a
-        >
 
 
   <!-- Nav Item - Rates & codes -->
@@ -1144,53 +1067,57 @@
     <input type="hidden" #rate3 />
   </li>
 
-  <!-- Nav Item - Clients -->
-  <!-- <li class="nav-item" *ngIf="'VIEW_CLIENT' | permission"> -->
-    <!-- <a
-      class="nav-link {{ uiClients ? '' : 'collapsed' }}"
-      [ngClass]="{ active: client1.isActive }"
-      href="#"
+
+
+
+
+
+  <li class="nav-item">
+    <a
+      class="nav-link {{ uiBilling ? '' : 'collapsed' }}"
+      [ngClass]="{
+        active:
+          bill1.isActive || bill2.isActive || bill3.isActive || bill4.isActive
+      }"
+      routerLink="/agency/jobs/agency-vehicles"
       data-toggle="collapse"
-      data-target="#collapseFive"
+      data-target="#collapseSeven"
       aria-expanded="true"
-      aria-controls="collapseFive"
+      aria-controls="collapseSeven"
     >
-      <img
-        class="nav-icon"
-        src="/assets/images/svg/clients.svg"
-        alt="clients"
-      />
-      <span class="text-white">Hirers</span>
-    </a> -->
-    <!-- <div
-      id="collapseFive"
+
+    <img
+    class="nav-icon svg-white"
+    src="/assets/images/svg/vehicle_booking.svg"
+    alt="billing"
+  />
+
+
+      <span class="text-white">Fleet Management</span>
+    </a>
+    <div
+      id="collapseSeven"
       class="collapse"
-      [ngClass]="{ show: uiClients }"
-      aria-labelledby="heading5"
+      [ngClass]="{ show: uiBilling }"
+      aria-labelledby="heading7"
       data-parent="#accordionSidebar"
-    > -->
+    >
       <div class="collapse-inner rounded">
         <a
           class="collapse-item text-white"
-          style="margin-left: 14px; margin-right: 100px;"
-          *ngIf="'VIEW_CLIENT' | permission"
-          routerLink="/agency/clients"
+          *ngIf="'VIEW_WORKLINK_BILLING' | permission"
+          routerLink="/admin/billing/agency"
           routerLinkActive="active"
-          #client1="routerLinkActive"
-          >
-          <img
-          class="nav-icon"
-          src="/assets/images/svg/clients.svg"
-          alt="clients"
-          />
-          <span class="text-white">Hirers</span>
-          <span style="line-height: 3;">&nbsp;</span>
-          </a
+          #bill1="routerLinkActive"
+          >{{ appName }} Hirers</a
         >
+
       </div>
-    <!-- </div> -->
-    <input type="hidden" #client1 />
-  <!-- </li> -->
+      <input type="hidden" #bill1 />
+    </div>
+  </li>
+
+
 
   <!-- Nav Item - Flexi-Workers -->
   <li class="nav-item" *ngIf="'VIEW_WORKER' | permission">
@@ -1256,6 +1183,95 @@
     <input type="hidden" #workers2 />
     <input type="hidden" #workers3 />
     <input type="hidden" #workers4 />
+  </li>
+
+
+      <!-- Nav Item - Vehicle Bookings -->
+  <li class="nav-item">
+    <a
+      class="nav-link {{ uiBilling ? '' : 'collapsed' }}"
+      [ngClass]="{
+        active:
+          bill1.isActive || bill2.isActive || bill3.isActive || bill4.isActive
+      }"
+      routerLink="/agency/jobs/agency-vehicles"
+      data-toggle="collapse"
+      data-target="#collapseSeven"
+      aria-expanded="true"
+      aria-controls="collapseSeven"
+    >
+    <img
+    class="nav-icon"
+    src="/assets/images/svg/jobs.svg"
+    alt="billing"
+  />
+      <span class="text-white">Vehicle Bookings</span>
+    </a>
+    <div
+      id="collapseSeven"
+      class="collapse"
+      [ngClass]="{ show: uiBilling }"
+      aria-labelledby="heading7"
+      data-parent="#accordionSidebar"
+    >
+      <div class="collapse-inner rounded">
+        <a
+          class="collapse-item text-white"
+          *ngIf="'VIEW_WORKLINK_BILLING' | permission"
+          routerLink="/admin/billing/agency"
+          routerLinkActive="active"
+          #bill1="routerLinkActive"
+          >{{ appName }} Hirers</a
+        >
+
+      </div>
+      <input type="hidden" #bill1 />
+    </div>
+  </li>
+
+
+
+  <!-- Nav Item - Hirers -->
+  <li class="nav-item">
+    <a
+      class="nav-link {{ uiBilling ? '' : 'collapsed' }}"
+      [ngClass]="{
+        active:
+          bill1.isActive || bill2.isActive || bill3.isActive || bill4.isActive
+      }"
+      href="#"
+      data-toggle="collapse"
+      data-target="#collapseSeven"
+      aria-expanded="true"
+      aria-controls="collapseSeven"
+    >
+      <img
+        class="nav-icon"
+        src="/assets/images/svg/clients.svg"
+        alt="billing"
+      />
+      <span class="text-white">Hirers</span>
+    </a>
+    <div
+      id="collapseSeven"
+      class="collapse"
+      [ngClass]="{ show: uiBilling }"
+      aria-labelledby="heading7"
+      data-parent="#accordionSidebar"
+    >
+      <div class="collapse-inner rounded">
+        <a
+          class="collapse-item text-white"
+          *ngIf="'VIEW_WORKLINK_BILLING' | permission"
+          routerLink="/admin/billing/agency"
+          routerLinkActive="active"
+          #bill1="routerLinkActive"
+          >{{ appName }} Hirers</a
+        >
+
+      </div>
+      <input type="hidden" #bill1 />
+    </div>
   </li>
 
   <!-- Nav Item - Billing -->
