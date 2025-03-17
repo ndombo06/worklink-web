@@ -121,7 +121,20 @@ export class PhotosTabComponent implements OnChanges {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       this.selectedFile = input.files[0];
+
+
+      // const reader = new FileReader();
+      // reader.onload = (e: any) => {
+      //   const image = e.target.result;
+      //   this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
+      //     this.imgResult = compressedImage;
+      //     this.tabindexO.emit(this.tabindex);
+      //   });
+      // };
     }
+
+
+
   }
 
   compressAndUploadFile() {
