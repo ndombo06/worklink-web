@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, resource, signal } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
 import { Vehicle, WeekDay } from 'src/app/shared/models/VehicleResponse';
@@ -15,12 +15,12 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 export class CreateVehicleBookingComponent implements OnInit {
 
     @Input('addForm') addForm: FormGroup = this.fb.group({
-        firstname: [''],
+        firstname: ['', Validators.required],
         id: [null],
-        surname: [''],
-        email: [''],
-        phone: [''],
-        vehicleId: [''],
+        surname: ['', Validators.required],
+        email: ['', Validators.required],
+        phone: ['', Validators.required],
+        vehicleId: ['', Validators.required],
         dropoffTime: [this.formatDateToLocalISOString(new Date(new Date().setDate(new Date().getDate() + 1)))],
         pickupTime: [this.formatDateToLocalISOString(new Date())],
 
@@ -170,7 +170,7 @@ export class CreateVehicleBookingComponent implements OnInit {
             );
 
         } else {
-            this.toast.error('Please fill in all required fields');
+            this.toast.warning('Please fill in all required fields');
         }
     }
 
