@@ -94,7 +94,7 @@ import { Vehicle } from 'src/app/shared/models/VehicleResponse';
 export class VehicleSelectorComponent implements ControlValueAccessor {
   @Input() vehicles: Vehicle[] = [];
   @Input() id: string = 'location-combobox-' + Math.random().toString(36).substring(2);
-  @Input() searchPlaceholder: string = 'Search locations...';
+  @Input() searchPlaceholder: string = 'Search vehicle...';
   @Input() placeholder: string = '';
 
   @Output() vehicleSelected: EventEmitter<Vehicle> = new EventEmitter();
