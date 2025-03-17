@@ -356,9 +356,15 @@
 
               <div class="col-md-4">
                 <div class="form-group">
-                  <app-doors-selector
-                    formControlName="doors"
-                  ></app-doors-selector>
+                  <input
+                  type="number"
+                  maxlength="2"
+                  formControlName="doors"
+                  placeholder="Number of Seats"
+                  class="form-control"
+                  min="0"
+                  max="50"
+                  />
                   <div
                     class="error-message"
                     *ngIf="submitted && addForm.get('doors')?.errors?.['required']"
@@ -370,9 +376,15 @@
 
               <div class="col-md-4">
                 <div class="form-group">
-                  <app-seats-selector
+                    <input
+                    type="number"
+                    maxlength="2"
                     formControlName="seats"
-                  ></app-seats-selector>
+                    placeholder="Number of Seats"
+                    class="form-control"
+                    min="0"
+                    max="50"
+                    />
                   <div
                     class="error-message"
                     *ngIf="submitted && addForm.get('seats')?.errors?.['required']"
