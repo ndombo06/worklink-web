@@ -825,7 +825,7 @@ export class ReturnComponent implements OnInit, OnChanges {
 
             // const excessCharge = this.calculateMileageCharges();
 
-            // // ✅ Ensure excess charge is not zero before adding
+            // ✅ Ensure excess charge is not zero before adding
             // if (excessCharge > 0) {
             //     // Remove any previous excess charge entry before adding a new one
             //     this.extraCharges.controls = this.extraCharges.controls.filter(
@@ -877,19 +877,18 @@ export class ReturnComponent implements OnInit, OnChanges {
             };
 
             this.bookingService.returnVehicle(payload).subscribe({
-                next: () => {
+                next: (response) => {
                     this.toast.success('Vehicle return details submitted successfully!');
                     this.modalService.dismissAll();
                     this.resetForm();
+                    this.updated.emit(true); // Add this line to emit the update event
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
                 },
             });
         } catch (error) {
-            this.toast.error(
-                'An error occurred during the image upload or form submission.'
-            );
+            this.toast.error('An error occurred during the image upload or form submission.');
         }
     }
 
