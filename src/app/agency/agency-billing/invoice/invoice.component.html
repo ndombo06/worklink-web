@@ -223,7 +223,7 @@
       </div>
       <div
         class="text-left hideMePrint"
-        *ngIf="data.invoice.invoiceStatus != 'PAID' && isCarRental"
+        *ngIf="isCarRental && data.totals.amountDue > 0"
       >
         <button
           *ngIf="'UPDATE_WORKLINK_BILLING' | permission"
@@ -623,14 +623,19 @@
                   <div class="col-12">
                     <p>Payment Reference</p>
                     <div class="input-group mb-4">
-                      <input
-                        type="text"
-                        maxlength="255"
+                      <select
                         name="payDate"
                         class="form-control"
                         [(ngModel)]="paymentRef"
                         required
-                      />
+                      >
+                        <option value="" disabled selected>
+                          Select payment method
+                        </option>
+                        <option value="Mobile Money">Mobile Money</option>
+                        <option value="Card">Card</option>
+                        <option value="Cash">Cash</option>
+                      </select>
                     </div>
                   </div>
                   <div class="col-12">

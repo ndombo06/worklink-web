@@ -48,7 +48,7 @@ export class InvoiceComponent implements OnInit {
     client: any;
     saveDiscount: boolean = false;
     paymentRefNo: string;
-    paymentRef: any;
+    paymentRef: any = '';
     type: any;
     amount: any;
     invoiceShifts: any[];
@@ -92,15 +92,29 @@ export class InvoiceComponent implements OnInit {
 
 
     getPaidVia(paymentRef: string) {
-        if (paymentRef.includes("paynow")) {
-            return "Paynow"
+        if (!paymentRef) {
+            return "-";
         }
 
-        if (paymentRef.includes("stripe")) {
-            return "Card"
-        }
+        const trimmedRef = paymentRef.trim();
 
-        return "-";
+        // Check if it's a URL
+        try {
+            new URL(trimmedRef);
+
+            // It's a URL, check the provider
+            if (trimmedRef.includes("paynow")) {
+                return "Mobile Money";
+            }
+            if (trimmedRef.includes("stripe")) {
+                return "Card";
+            }
+
+            return trimmedRef; // Unknown URL type
+        } catch {
+            // Not a URL, return the string itself
+            return trimmedRef || "-";
+        }
     }
     getVehicleBookingDisplayData(booking) {
 
