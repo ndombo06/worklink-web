@@ -6,12 +6,7 @@
         <h3 class="mb-0">Fleet Management</h3>
       </div>
 
-
-
-
-      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right">
-
-      </div>
+      <div class="col-12 col-sm-6 col-md-4 pr-0 justify-right"></div>
     </div>
   </div>
 
@@ -20,10 +15,20 @@
     <div class="container-fluid">
       <div class="row mb-3">
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Reg No" [(ngModel)]="searchTerm.regno" (input)="applyFilter()" />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Reg No"
+            [(ngModel)]="searchTerm.regno"
+            (input)="applyFilter()"
+          />
         </div>
         <div class="col-md-2">
-          <select class="form-control" [(ngModel)]="searchTerm.status" (change)="applyFilter()">
+          <select
+            class="form-control"
+            [(ngModel)]="searchTerm.status"
+            (change)="applyFilter()"
+          >
             <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
@@ -31,19 +36,33 @@
           </select>
         </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="searchTerm.model" (input)="applyFilter()" />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Model"
+            [(ngModel)]="searchTerm.model"
+            (input)="applyFilter()"
+          />
         </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Location"
-                 [ngModel]="searchTerm.location.city"
-                 (ngModelChange)="searchTerm.location.city = $event; applyFilter()" />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Location"
+            [ngModel]="searchTerm.location.city"
+            (ngModelChange)="searchTerm.location.city = $event; applyFilter()"
+          />
         </div>
 
         <div class="col-md-2" *ngIf="userType == 'admin'">
-          <input type="text" class="form-control" placeholder="Provider" [(ngModel)]="searchTerm.provider" (input)="applyFilter()" />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Provider"
+            [(ngModel)]="searchTerm.provider"
+            (input)="applyFilter()"
+          />
         </div>
-
-
 
         <span *ngIf="!isCarRental" class="pl-2">
           <button class="btn btn-success" (click)="formInit(add)">
@@ -70,9 +89,10 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType == 'admin'" >Provider</th>
-            <th *ngIf="isRental" >Fuel Type</th>
+            <th *ngIf="userType == 'admin'">Provider</th>
+            <th>Make</th>
             <th>Model</th>
+            <th *ngIf="isRental">Fuel Type</th>
             <th>Reg No</th>
             <th>Location</th>
             <th>Status</th>
@@ -84,8 +104,9 @@
             <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
-            <td *ngIf="isRental" >{{ d.fuelType }}</td>
+            <td>{{ d.name }}</td>
             <td>{{ d.model }}</td>
+            <td *ngIf="isRental">{{ d.fuelType }}</td>
             <td>{{ d.regno }}</td>
             <td>{{ d.location?.city }}</td>
             <td>{{ d.status }}</td>
@@ -104,8 +125,6 @@
               <i class="fas fa-calendar-alt"></i>
 
               <app-warning-icon [job]="d"></app-warning-icon>
-
-
 
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
                         <i class="fa fa-trash-alt" title="delete"></i>
@@ -149,7 +168,7 @@
 
 <ng-template #inventoryWarningModal let-modal>
   <div class="modal-header bg-custom-danger text-white">
-    <h5 class="modal-title ">Item Expiry Warning</h5>
+    <h5 class="modal-title">Item Expiry Warning</h5>
     <!-- <button
       type="button"
       class="close text-white"
@@ -160,11 +179,19 @@
     </button> -->
   </div>
   <div class="modal-body">
-    <p><strong>Date Installed:</strong> {{ selectedInventory?.dateInstalled | date: 'yyyy-MM-dd' }}</p>
-    <p><strong>Next Check Date:</strong> {{ selectedInventory?.nextCheckDate | date: 'yyyy-MM-dd' }}</p>
+    <p>
+      <strong>Date Installed:</strong>
+      {{ selectedInventory?.dateInstalled | date : "yyyy-MM-dd" }}
+    </p>
+    <p>
+      <strong>Next Check Date:</strong>
+      {{ selectedInventory?.nextCheckDate | date : "yyyy-MM-dd" }}
+    </p>
     <p class="text-danger">This Item item is expiring soon!</p>
-    <div class="modal-footer bg-white ">
-      <button type="button" class="btn  btn-success" (click)="modal.dismiss()">Close</button>
+    <div class="modal-footer bg-white">
+      <button type="button" class="btn btn-success" (click)="modal.dismiss()">
+        Close
+      </button>
     </div>
   </div>
 </ng-template>
@@ -357,13 +384,13 @@
               <div class="col-md-4">
                 <div class="form-group">
                   <input
-                  type="number"
-                  maxlength="2"
-                  formControlName="doors"
-                  placeholder="Number of doors"
-                  class="form-control"
-                  min="0"
-                  max="50"
+                    type="number"
+                    maxlength="2"
+                    formControlName="doors"
+                    placeholder="Number of doors"
+                    class="form-control"
+                    min="0"
+                    max="50"
                   />
                   <div
                     class="error-message"
@@ -376,7 +403,7 @@
 
               <div class="col-md-4">
                 <div class="form-group">
-                    <input
+                  <input
                     type="number"
                     maxlength="2"
                     formControlName="seats"
@@ -384,7 +411,7 @@
                     class="form-control"
                     min="0"
                     max="50"
-                    />
+                  />
                   <div
                     class="error-message"
                     *ngIf="submitted && addForm.get('seats')?.errors?.['required']"
@@ -522,9 +549,6 @@
                 </div>
               </div>
 
-
-
-
               <div class="col-md-4">
                 <div class="form-group">
                   <input
@@ -619,7 +643,7 @@
           </div>
         </div>
 
-<!--
+        <!--
         <div class="bg-modal card-body">
           <div class="container-fluid">
             <div class="">
@@ -650,9 +674,6 @@
             </div>
           </div>
         </div> -->
-
-
-
 
         <div align="right" class="mt-3">
           <button
