@@ -87,7 +87,7 @@
                                       <div class="">
                                           <div class="form-group">
                                               <select id="itemSelect" [(ngModel)]="selectedItem" name="item" class="form-control" required>
-                                                  <option value="" disabled>Select inventory item</option>
+                                                  <option [value]="null" selected disabled>Select inventory item</option>
                                                   <option *ngFor="let item of items" [value]="item">{{ item }}</option>
                                               </select>
                                           </div>

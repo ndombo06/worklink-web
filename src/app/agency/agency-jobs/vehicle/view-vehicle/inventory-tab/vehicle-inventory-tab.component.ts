@@ -112,6 +112,11 @@ export class VehicleInventoryTabComponent implements OnChanges {
 
   submitInventories() {
 
+    if(this.selectedItem==null)  return this.toast.warning("Enter inventory item name");
+    if(this.nextCheckDate==null && !this.isAddon)  return this.toast.warning("Enter next check date");
+    if(this.dateInstalled==null && !this.isAddon)  return this.toast.warning("Enter date installed");
+    if(this.price==null && this.isAddon)  return this.toast.warning("Enter daily rate");
+
         let data = {
           'vehicle': {'id':  this.job.id},
           'vehicleId': this.job.id,
@@ -185,22 +190,12 @@ export class VehicleInventoryTabComponent implements OnChanges {
     if (id) {
       this.inventoryService.deleteInventoryItem(id).subscribe(
         resp => {
-          console.log(resp);
           this.toast.success('Inventory Item Deleted Successfully');
           this.updateInventoryList();
           this.modalService.dismissAll();
+          this.formO.emit(this.form);
+          this.tabindexO.emit(this.tabindex);
         },
-        // err => {
-        //   if (err.status == 0) {
-        //     this.toast.error('Network Connection Failure');
-        //   } else if (err.error?.message) {
-        //     this.toast.error(err.error.message);
-        //   } else if (err.status == 500) {
-        //     this.toast.error('Internal Server Error');
-        //   } else {
-        //     this.toast.error(`Error: ${err.message}`);
-        //   }
-        // }
       );
     }
   }
