@@ -8,7 +8,7 @@
     [value]="selectedMake"
     readonly
     (click)="toggleSearch()"
-    placeholder="Body Type"
+    placeholder="Vehicle Make"
   />
 
   <div
@@ -27,11 +27,7 @@
       />
     </div>
     <div class="dropdown-menu d-block w-100 position-relative border-0">
-      <a
-        class="dropdown-item"
-        *ngFor="let make of filteredMakes"
-        (click)="selectMake(make)"
-      >
+      <a class="dropdown-item" *ngFor="let make of filteredMakes" (click)="selectMake(make)">
         {{ make }}
       </a>
     </div>

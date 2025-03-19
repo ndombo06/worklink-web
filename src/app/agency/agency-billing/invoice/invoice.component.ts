@@ -48,7 +48,7 @@ export class InvoiceComponent implements OnInit {
     client: any;
     saveDiscount: boolean = false;
     paymentRefNo: string;
-    paymentRef: any;
+    paymentRef: any = '';
     type: any;
     amount: any;
     invoiceShifts: any[];
@@ -92,15 +92,29 @@ export class InvoiceComponent implements OnInit {
 
 
     getPaidVia(paymentRef: string) {
-        if (paymentRef.includes("paynow")) {
-            return "Paynow"
+        if (!paymentRef) {
+            return "-";
         }
 
-        if (paymentRef.includes("stripe")) {
-            return "Card"
-        }
+        const trimmedRef = paymentRef.trim();
 
-        return "-";
+        // Check if it's a URL
+        try {
+            new URL(trimmedRef);
+
+            // It's a URL, check the provider
+            if (trimmedRef.includes("paynow")) {
+                return "Mobile Money";
+            }
+            if (trimmedRef.includes("stripe")) {
+                return "Card";
+            }
+
+            return trimmedRef; // Unknown URL type
+        } catch {
+            // Not a URL, return the string itself
+            return trimmedRef || "-";
+        }
     }
     getVehicleBookingDisplayData(booking) {
 
@@ -134,8 +148,7 @@ export class InvoiceComponent implements OnInit {
         const total = invoice.totalAmount
         const subtotal = invoice.subTotalAmount
         const discount = invoice.discount || 0
-        const totalAmountAfterDiscount = total - discount
-        const amountDue = totalAmountAfterDiscount - invoice.payments.reduce((acc, payment) => acc + payment.total, 0)
+        const amountDue = total - invoice.payments.reduce((acc, payment) => acc + payment.total, 0)
 
         // Vehicle booking items need to be reduced to just one item
         const reducedVehicleBookingItem = {
@@ -159,7 +172,6 @@ export class InvoiceComponent implements OnInit {
                 total,
                 subtotal,
                 discount,
-                totalAmountAfterDiscount,
                 totalDaysHired,
                 amountDue
             }

@@ -51,12 +51,12 @@ export class HandOverComponent implements OnInit {
     signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
-  hasSubmitted = signal(false);
-  isGeneratingPDF = signal(false);
-  agencyId: any;
-  vehicleBookingForm: FormGroup;
-  signatureOutName: string = '';
-  isEditing: boolean = true; // Initially in editing mode
+    hasSubmitted = signal(false);
+    isGeneratingPDF = signal(false);
+    agencyId: any;
+    vehicleBookingForm: FormGroup;
+    signatureOutName: string = '';
+    isEditing: boolean = true; // Initially in editing mode
 
     comments: Comment[] = []; // Holds the list of comments
     newCommentPosition: { x: number; y: number } | null = null;
@@ -71,46 +71,46 @@ export class HandOverComponent implements OnInit {
     today: Date = new Date(); // Add today property
     acknowledgeTerms: boolean = false;
 
-  constructor(
-    private storageService: StorageService,
-    private toast: ToastrService,
-    private fb: FormBuilder,
-    private modalService: NgbModal,
-    private bookingService: VehicleBookingService,
-    private commentService: CommentService,
-    private cdr: ChangeDetectorRef,
-    private pdfService: PDFService
-  ) {
-    this.agencyId = this.storageService.decrypt(
-      localStorage.getItem('agentId')
-    );
+    constructor(
+        private storageService: StorageService,
+        private toast: ToastrService,
+        private fb: FormBuilder,
+        private modalService: NgbModal,
+        private bookingService: VehicleBookingService,
+        private commentService: CommentService,
+        private cdr: ChangeDetectorRef,
+        private pdfService: PDFService
+    ) {
+        this.agencyId = this.storageService.decrypt(
+            localStorage.getItem('agentId')
+        );
 
 
-    this.vehicleBookingForm = this.fb.group({
-      fuelOut: [0, [Validators.required, Validators.min(0)]],
-      id: ['', Validators.required],
-      mileageOut: [null, [Validators.required, Validators.min(0)]],
-      signatureOut: ['', Validators.required],
-      signatureOutName: ['', Validators.required], // Hirer Name field
-      damageInfoOut: this.fb.array([]),
-      damageImage: ['', Validators.required],
-      checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
-      newCommentText: ['', Validators.required], // Add this
-      acknowledgeTerms: [false, Validators.requiredTrue],
+        this.vehicleBookingForm = this.fb.group({
+            fuelOut: [0, [Validators.required, Validators.min(0)]],
+            id: ['', Validators.required],
+            mileageOut: [null, [Validators.required, Validators.min(0)]],
+            signatureOut: ['', Validators.required],
+            signatureOutName: ['', Validators.required], // Hirer Name field
+            damageInfoOut: this.fb.array([]),
+            damageImage: ['', Validators.required],
+            checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
+            newCommentText: ['', Validators.required], // Add this
+            acknowledgeTerms: [false, Validators.requiredTrue],
 
-      firstname: [''],
-      surname: [''],
-      email: [''],
-      phone: [''],
-      vehicleId: [''],
-      dropoffTime: [''],
-      pickupTime: [''],
+            firstname: [''],
+            surname: [''],
+            email: [''],
+            phone: [''],
+            vehicleId: [''],
+            dropoffTime: [''],
+            pickupTime: [''],
 
-      discount: [0],
-      addons: this.fb.array([]),
-      acceptTerms: [false]
+            discount: [0],
+            addons: this.fb.array([]),
+            acceptTerms: [false]
 
-    });
+        });
 
         this.commentService.comments$.subscribe((comments) => {
             this.comments = comments;
@@ -118,70 +118,70 @@ export class HandOverComponent implements OnInit {
         });
     }
 
-  ngOnInit(): void {
-    console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
-    this.initForm();
+    ngOnInit(): void {
+        console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
+        this.initForm();
 
-    this.vehicleBookingForm.patchValue({
-      signatureOutName: this.log.client.name,
-      mileageOut: this.log.vehicle.mileage,
-    });
+        this.vehicleBookingForm.patchValue({
+            signatureOutName: this.log.client.name,
+            mileageOut: this.log.vehicle.mileage,
+        });
 
-    // Add validation to prevent the user from setting a mileageOut less than the current mileage
-    this.vehicleBookingForm
-      .get('mileageOut')
-      ?.setValidators([
-        Validators.required,
-        Validators.min(this.log.vehicle.mileage ?? 0),
-      ]);
+        // Add validation to prevent the user from setting a mileageOut less than the current mileage
+        this.vehicleBookingForm
+            .get('mileageOut')
+            ?.setValidators([
+                Validators.required,
+                Validators.min(this.log.vehicle.mileage ?? 0),
+            ]);
 
         this.populateVehicleInventories();
 
-    this.vehicleInventories = this.log.vehicle.inventory?.map(
-      (inventory) => ({
-        ...inventory,
-        selected: this.isChecked(inventory.name), // Logic to determine checked status
-      })
-    );
-  }
+        this.vehicleInventories = this.log.vehicle.inventory?.map(
+            (inventory) => ({
+                ...inventory,
+                selected: this.isChecked(inventory.name), // Logic to determine checked status
+            })
+        );
+    }
 
-  initForm() {
-    this.vehicleBookingForm = this.fb.group({
-      fuelOut: [0, [Validators.required, Validators.min(0)]],
-      id: [this.log.id],
-      mileageOut: ['', [Validators.required, Validators.min(0)]],
-      signatureOut: ['', Validators.required],
-      signatureOutName: ['', Validators.required], // Hirer Name field
-      damageInfoOut: this.fb.array([]),
-      damageImage: [''],
-      checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
-      newCommentText: [''], // Add this
-      acknowledgeTerms: [false, Validators.requiredTrue],
+    initForm() {
+        this.vehicleBookingForm = this.fb.group({
+            fuelOut: [0, [Validators.required, Validators.min(0)]],
+            id: [this.log.id],
+            mileageOut: ['', [Validators.required, Validators.min(0)]],
+            signatureOut: ['', Validators.required],
+            signatureOutName: ['', Validators.required], // Hirer Name field
+            damageInfoOut: this.fb.array([]),
+            damageImage: [''],
+            checkoutItems: [''], // Use a simple FormControl to store a comma-separated list
+            newCommentText: [''], // Add this
+            acknowledgeTerms: [false, Validators.requiredTrue],
 
-      firstname: [this.log.firstname],
-      surname: [this.log.surname],
-      email: [this.log.email],
-      phone: [this.log.phone],
-      vehicleId: [this.log.vehicle.id],
-      vehicle: [this.log.vehicle],
-      dropoffTime: [this.formatDateToLocalISOString(new Date(this.log.end))],
-      pickupTime: [this.formatDateToLocalISOString(new Date(this.log.start))],
+            firstname: [this.log.firstname],
+            surname: [this.log.surname],
+            email: [this.log.email],
+            phone: [this.log.phone],
+            vehicleId: [this.log.vehicle.id],
+            vehicle: [this.log.vehicle],
+            dropoffTime: [this.formatDateToLocalISOString(new Date(this.log.end))],
+            pickupTime: [this.formatDateToLocalISOString(new Date(this.log.start))],
 
-      discount: [0],
-      addons: this.fb.array([]),
-      acceptTerms: [false]
-    });
-  }
+            discount: [0],
+            addons: this.fb.array([]),
+            acceptTerms: [false]
+        });
+    }
 
 
-  formatDateToLocalISOString(date: Date): string {
-    const pad = (n: number) => n < 10 ? '0' + n : n;
-    return date.getFullYear() + '-' +
-        pad(date.getMonth() + 1) + '-' +
-        pad(date.getDate()) + 'T' +
-        pad(date.getHours()) + ':' +
-        pad(date.getMinutes());
-}
+    formatDateToLocalISOString(date: Date): string {
+        const pad = (n: number) => n < 10 ? '0' + n : n;
+        return date.getFullYear() + '-' +
+            pad(date.getMonth() + 1) + '-' +
+            pad(date.getDate()) + 'T' +
+            pad(date.getHours()) + ':' +
+            pad(date.getMinutes());
+    }
 
 
     ngAfterViewInit(): void {
@@ -220,15 +220,15 @@ export class HandOverComponent implements OnInit {
                 .map((inv) => inv.name) // Map to inventory names
                 .join(', ');
 
-      // Update the form control value
-      this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
+            // Update the form control value
+            this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
 
-      console.log(
-        'Updated Checkout Items:',
-        this.vehicleBookingForm.get('checkoutItems')?.value
-      );
+            console.log(
+                'Updated Checkout Items:',
+                this.vehicleBookingForm.get('checkoutItems')?.value
+            );
+        }
     }
-  }
 
     isChecked(itemName: string): boolean {
         const preCheckedItems = ['Baby sitter']; // Replace with actual pre-checked item list
@@ -236,15 +236,15 @@ export class HandOverComponent implements OnInit {
     }
 
 
-  updateSliderValueOut(event: Event) {
-    const value = parseInt((event.target as HTMLInputElement).value, 10);
-    this.vehicleBookingForm.get('fuelOut')?.setValue(value);
-    console.log('Fuel Level Out Updated:', value);
-  }
+    updateSliderValueOut(event: Event) {
+        const value = parseInt((event.target as HTMLInputElement).value, 10);
+        this.vehicleBookingForm.get('fuelOut')?.setValue(value);
+        console.log('Fuel Level Out Updated:', value);
+    }
 
-  get damageInfoOut(): FormArray {
-    return this.vehicleBookingForm.get('damageInfoOut') as FormArray;
-  }
+    get damageInfoOut(): FormArray {
+        return this.vehicleBookingForm.get('damageInfoOut') as FormArray;
+    }
 
 
 
@@ -284,7 +284,7 @@ export class HandOverComponent implements OnInit {
         });
 
         this.ngOnInit();
-      }
+    }
 
     handleImageClick(event: MouseEvent): void {
         if (!this.imageContainer) {
@@ -324,15 +324,15 @@ export class HandOverComponent implements OnInit {
         // Add the comment to the comments array
         this.comments.push(newComment);
 
-    // Add the comment to the damageInfoOut FormArray
-    const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
-    damageInfoOut.push(
-      this.fb.group({
-        area: [newComment.id, Validators.required], // Use comment ID for the area
-        charge: [0, Validators.required], // Placeholder for charge
-        description: [newComment.text, Validators.required], // Assign the description from newComment.text
-      })
-    );
+        // Add the comment to the damageInfoOut FormArray
+        const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
+        damageInfoOut.push(
+            this.fb.group({
+                area: [newComment.id, Validators.required], // Use comment ID for the area
+                charge: [0, Validators.required], // Placeholder for charge
+                description: [newComment.text, Validators.required], // Assign the description from newComment.text
+            })
+        );
 
         console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
 
@@ -357,9 +357,9 @@ export class HandOverComponent implements OnInit {
         // Remove from comments list
         this.comments.splice(index, 1);
 
-    // Remove from damageInfoOut FormArray
-    const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
-    damageInfoOut.removeAt(index);
+        // Remove from damageInfoOut FormArray
+        const damageInfoOut = this.vehicleBookingForm.get('damageInfoOut') as FormArray;
+        damageInfoOut.removeAt(index);
 
         this.toast.success('Comment deleted successfully.');
     }
@@ -413,29 +413,29 @@ export class HandOverComponent implements OnInit {
                         const formData = new FormData();
                         formData.append('file', file);
 
-            // Call API to upload the annotated image
-            this.bookingService.uploadImage(formData).subscribe({
-              next: (response) => {
-                if (response && response.fileUrl) {
-                  this.vehicleBookingForm
-                    .get('damageImage')
-                    ?.setValue(response.fileUrl); // Save the file URL to the form
-                  resolve(); // Resolve the promise
-                } else {
-                  reject('Failed to retrieve fileUrl');
-                }
-              },
-              error: (error) => {
-                reject(error); // Reject the promise
-              },
-            });
-          });
-        })
-        .catch((error) => {
-          reject(error); // Reject the promise
+                        // Call API to upload the annotated image
+                        this.bookingService.uploadImage(formData).subscribe({
+                            next: (response) => {
+                                if (response && response.fileUrl) {
+                                    this.vehicleBookingForm
+                                        .get('damageImage')
+                                        ?.setValue(response.fileUrl); // Save the file URL to the form
+                                    resolve(); // Resolve the promise
+                                } else {
+                                    reject('Failed to retrieve fileUrl');
+                                }
+                            },
+                            error: (error) => {
+                                reject(error); // Reject the promise
+                            },
+                        });
+                    });
+                })
+                .catch((error) => {
+                    reject(error); // Reject the promise
+                });
         });
-    });
-  }
+    }
 
     openSignatureModal(modal: any): void {
         const modalRef = this.modalService.open(modal, {
@@ -460,19 +460,19 @@ export class HandOverComponent implements OnInit {
                 console.error('Canvas element not found.');
             }
 
-      // Set focus to the modal dialog for accessibility
-      const modalDialog = document.querySelector('.modal-dialog');
-      if (modalDialog) {
-        (modalDialog as HTMLElement).focus();
-      }
-    }, 100); // Adjust the delay if needed
-  }
+            // Set focus to the modal dialog for accessibility
+            const modalDialog = document.querySelector('.modal-dialog');
+            if (modalDialog) {
+                (modalDialog as HTMLElement).focus();
+            }
+        }, 100); // Adjust the delay if needed
+    }
 
-  openModal(modal: any): void {
+    openModal(modal: any): void {
 
-    this.modalService.dismissAll();
-    this.modalService.open(modal, {size: 'lg',centered: true,});
-  }
+        this.modalService.dismissAll();
+        this.modalService.open(modal, { size: 'lg', centered: true, });
+    }
 
     closeModal(): void {
         this.modalService.dismissAll();
@@ -596,40 +596,40 @@ export class HandOverComponent implements OnInit {
             const formData = new FormData();
             formData.append('file', file);
 
-      // Call API to upload the signature
-      this.bookingService.uploadSignature(formData).subscribe({
-        next: (response) => {
-          if (response && response.fileUrl) {
-            this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
-            this.vehicleBookingForm.get('signatureOut')?.setValue(response.fileUrl);
-            console.log('Signature URL saved:', response.fileUrl);
-            this.toast.success('Signature saved and uploaded successfully!');
-          } else {
-            console.error('API response does not contain fileUrl:', response);
-            this.toast.error('Failed to retrieve the signature URL.');
-          }
-          modal.close();
-        },
-        error: (error) => {
-          console.error('Error uploading signature:', error);
-          this.toast.error('Failed to upload the signature.');
-        },
-      });
-    }, 'image/jpeg');
-  }
-
-  async handleSubmit(): Promise<void> {
-    this.hasSubmitted.set(true);
-    if (this.vehicleBookingForm.invalid) {
-      const invalidFields = Object.keys(this.vehicleBookingForm.controls).filter(field => {
-        const control = this.vehicleBookingForm.get(field);
-        return control && control.invalid;
-      });
-
-      console.log('Invalid fields:', invalidFields);
-      this.toast.error('Please fill out all required fields.'+ invalidFields);
-      return;
+            // Call API to upload the signature
+            this.bookingService.uploadSignature(formData).subscribe({
+                next: (response) => {
+                    if (response && response.fileUrl) {
+                        this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
+                        this.vehicleBookingForm.get('signatureOut')?.setValue(response.fileUrl);
+                        console.log('Signature URL saved:', response.fileUrl);
+                        this.toast.success('Signature saved and uploaded successfully!');
+                    } else {
+                        console.error('API response does not contain fileUrl:', response);
+                        this.toast.error('Failed to retrieve the signature URL.');
+                    }
+                    modal.close();
+                },
+                error: (error) => {
+                    console.error('Error uploading signature:', error);
+                    this.toast.error('Failed to upload the signature.');
+                },
+            });
+        }, 'image/jpeg');
     }
+
+    async handleSubmit(): Promise<void> {
+        this.hasSubmitted.set(true);
+        if (this.vehicleBookingForm.invalid) {
+            const invalidFields = Object.keys(this.vehicleBookingForm.controls).filter(field => {
+                const control = this.vehicleBookingForm.get(field);
+                return control && control.invalid;
+            });
+
+            console.log('Invalid fields:', invalidFields);
+            this.toast.error('Please fill out all required fields.' + invalidFields);
+            return;
+        }
 
         try {
             const selectedInventories = this.vehicleInventories
@@ -637,22 +637,22 @@ export class HandOverComponent implements OnInit {
                 .map((item: any) => item.name)
                 .join(', '); // Convert to a comma-separated string
 
-      // Set the selected inventories in the form
-      this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
+            // Set the selected inventories in the form
+            this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
 
             // Wait for the screenshot to be captured and uploaded
             await this.captureScreenshot();
 
-      // Extract only the required fields for the payload
-      const {
-        fuelOut,
-        id,
-        mileageOut,
-        damageImage,
-        signatureOut,
-        damageInfoOut,
-        signatureOutName,
-      } = this.vehicleBookingForm.value;
+            // Extract only the required fields for the payload
+            const {
+                fuelOut,
+                id,
+                mileageOut,
+                damageImage,
+                signatureOut,
+                damageInfoOut,
+                signatureOutName,
+            } = this.vehicleBookingForm.value;
 
             // Ensure the charge field is a string and set it to an empty string if undefined
             const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
@@ -660,17 +660,17 @@ export class HandOverComponent implements OnInit {
                 charge: item.charge || 0, // Default charge to empty string
             }));
 
-      // Create the payload object
-      const payload = {
-        fuelOut,
-        id,
-        damageImage, // This should now have the uploaded file URL
-        mileageOut,
-        signatureOut,
-        signatureOutName,
-        checkoutItems: this.vehicleBookingForm.get('checkoutItems')?.value || '',
-        damageInfoOut: updatedDamageInfoOut,
-      };
+            // Create the payload object
+            const payload = {
+                fuelOut,
+                id,
+                damageImage, // This should now have the uploaded file URL
+                mileageOut,
+                signatureOut,
+                signatureOutName,
+                checkoutItems: this.vehicleBookingForm.get('checkoutItems')?.value || '',
+                damageInfoOut: updatedDamageInfoOut,
+            };
 
             // Submit the payload
             this.bookingService.handoverVehicle(payload).subscribe({
@@ -680,6 +680,7 @@ export class HandOverComponent implements OnInit {
                     );
                     this.modalService.dismissAll();
                     this.resetForm();
+                    this.updated.emit(true); // Add this line to emit the update event
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
@@ -693,13 +694,13 @@ export class HandOverComponent implements OnInit {
         }
     }
 
-  resetForm(): void {
-    this.vehicleBookingForm.reset(); // Reset the main form
-    this.damageInfoOut.clear(); // Clear the dynamic FormArray
-    this.savedSignature = null; // Clear the saved signature
-    this.comments = []; // Clear the comments list
-    this.newCommentText = '';
-    this.newCommentPosition = null;
+    resetForm(): void {
+        this.vehicleBookingForm.reset(); // Reset the main form
+        this.damageInfoOut.clear(); // Clear the dynamic FormArray
+        this.savedSignature = null; // Clear the saved signature
+        this.comments = []; // Clear the comments list
+        this.newCommentText = '';
+        this.newCommentPosition = null;
 
         // ✅ Notify commentService to clear stored comments
         this.commentService.updateComments([]);

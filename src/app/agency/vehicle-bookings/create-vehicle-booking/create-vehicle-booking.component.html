@@ -13,7 +13,9 @@
             <div [class]="selectedVehicle ? 'col-md-7 ' : 'col-md-12 '">
               <div class="row">
                 <div class="col-12">
-                  <h3  class="mb-1">{{addForm.value.id==null?'Create a':'Edit'}} booking</h3>
+                  <h3 class="mb-1">
+                    {{ addForm.value.id == null ? "Create a" : "Edit" }} booking
+                  </h3>
                   <p class="mb-4">
                     Fill in your details below to proceed with the booking
                   </p>
@@ -111,7 +113,13 @@
                     (vehicleSelected)="onVehicleSelect($event)"
                     formControlName="vehicleId"
                     [vehicles]="vehicles.value()"
-                    [placeholder]="addForm.value.vehicle?.name? addForm.value.vehicle?.name +', '+ addForm.value.vehicle?.model : 'Search reg number, make or model'"
+                    [placeholder]="
+                      addForm.value.vehicle?.name
+                        ? addForm.value.vehicle?.name +
+                          ', ' +
+                          addForm.value.vehicle?.model
+                        : 'Search reg number, make or model'
+                    "
                   ></app-vehicle-selector>
                   }@if(vehicles.value()?.length === 0) {
                   <div class="text-info">
@@ -164,8 +172,6 @@
                     <h5>Total Amount: {{ subTotal() | currency }}</h5>
                   </div>
                 </div>
-
-
 
                 <div class="col-6 mt-2">
                   <button type="submit" class="btn btn-primary btn-sm">
@@ -265,9 +271,11 @@
           {{ bookingDetails.invoices[0].totalAmount | currency }}
         </p>
         <p>
-          <a [href]="'/agency/billing/invoice/' + bookingDetails.invoices[0].id"
-            >View Invoice</a
+          <a
+            [href]="'/agency/billing/invoice/' + bookingDetails.invoices[0].id"
           >
+            <i class="fa fa-eye me-1"></i> View Invoice
+          </a>
           <!-- |
           <a>View Full Details</a> -->
         </p>
