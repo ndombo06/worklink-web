@@ -5,14 +5,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-warning-icon',
   standalone: false,
   template: `
-    <span
+    <!-- <span
       *ngIf="shouldDisplayWarning()"
       [ngClass]="getIconClasses()"
       [title]="getTooltipText()"
       (click)="openWarningModal()"
     >
       <i class="fa fa-exclamation-triangle fa-lg"></i>
-    </span>
+    </span> -->
 
     <!-- Warning Modal -->
     <ng-template #warningModal let-modal>
