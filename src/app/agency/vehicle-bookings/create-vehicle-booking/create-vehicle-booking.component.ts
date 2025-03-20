@@ -205,30 +205,8 @@ export class CreateVehicleBookingComponent implements OnInit {
         let totalAmount: number = 0;
 
         // Calculate days based on calendar days with 1 hour grace period
-        let daysBooked = 0;
+        let daysBooked = Math.ceil(((endDate.getTime()-oneHour) - startDate.getTime()) / oneDay);
 
-        // First, get the dates without time component to check if same calendar day
-        const startDay = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
-        const endDay = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
-
-        // Check if it's same day return
-        if (startDay.getTime() === endDay.getTime()) {
-            daysBooked = 1; // Same day return is one day
-        } else {
-            // For different days, we need to check the grace period
-            // Get the reference return time (8:00 AM on the return day)
-            const graceReturnTime = new Date(endDay);
-            graceReturnTime.setHours(8, 0, 0, 0);
-
-            // If returned within grace period (before 9:00 AM), don't count the last day
-            if (endDate.getTime() <= (graceReturnTime.getTime() + oneHour)) {
-                // Calculate full days between start and end, not including return day
-                daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay);
-            } else {
-                // If returned after grace period, count the full days including return day
-                daysBooked = Math.floor((endDay.getTime() - startDay.getTime()) / oneDay) + 1;
-            }
-        }
 
         // Calculate rate for each day
         for (let i = 0; i < daysBooked; i++) {

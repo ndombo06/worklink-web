@@ -108,7 +108,7 @@
                   <div class="text-danger">
                     An error occured while fetching your vehicles
                   </div>
-                  } @if ( vehicles.hasValue() && vehicles.value().length>0) {
+                  } @if ( (vehicles.hasValue() && (vehicles.value().length>0  || addForm.value.vehicle!=null)) ) {
                   <app-vehicle-selector
                     (vehicleSelected)="onVehicleSelect($event)"
                     formControlName="vehicleId"
@@ -121,7 +121,7 @@
                         : 'Search reg number, make or model'
                     "
                   ></app-vehicle-selector>
-                  }@if(vehicles.value()?.length === 0) {
+                  }@if(vehicles.value()?.length === 0 && addForm.value.vehicle==null ) {
                   <div class="text-info">
                     No vehicles available on these dates in your fleet
                   </div>
