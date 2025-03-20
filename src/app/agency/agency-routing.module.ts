@@ -16,6 +16,7 @@ import { ApplicantListComponent } from '../admin/workers/applicant-List/applican
 import { CertificateComponent } from '../worker/certificate/certificate.component';
 import { WorkerInfoComponent } from '../admin/workers/worker-details/components/workerinfo/worker-info.component';
 import { DriverInfoModalComponent } from './agency-jobs/agency-logs-list/components/info-modal/driver-info-modal';
+import { PromoCodeListComponent } from './promo-codes/promo-code-list.component';
 
 const routes: Routes = [
   {
@@ -39,6 +40,7 @@ const routes: Routes = [
       { path: 'occupational/:id', component: OccupationalComponent },
       { path: 'hmrc/:id', component: HmrcComponent },
       { path: 'bank/:id', component: BankComponent },
+      { path: 'promo-codes', component: PromoCodeListComponent },
 
       { path: 'shifts', loadChildren: () => import('./agency-shifts/agency-shifts.module').then(m => m.AgencyShiftsModule) },
       { path: 'jobs', loadChildren: () => import('./agency-jobs/jobs.module').then(m => m.AgencyJobsModule) },

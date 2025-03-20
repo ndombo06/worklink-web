@@ -10,10 +10,11 @@ import { ShiftsModule } from '../admin/shifts/shifts.module';
 import { WorkerComplianceComponent } from './worker-compliance/worker-compliance.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { AgencyJobsModule } from './agency-jobs/jobs.module';
+import { PromoCodeListComponent } from './promo-codes/promo-code-list.component';
 
 
 @NgModule({
-  declarations: [AgencyContainerComponent, AgencyHomeComponent, WorkerComplianceComponent],
+  declarations: [AgencyContainerComponent,PromoCodeListComponent, AgencyHomeComponent, WorkerComplianceComponent],
   imports: [
     CommonModule,
     AgencyRoutingModule,

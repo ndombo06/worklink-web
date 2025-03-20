@@ -1,0 +1,26 @@
+<!-- src/app/components/promo-code/promo-code.component.html -->
+<div>
+  <h2>Promo Codes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Discount</th>
+        <th>Expiry Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let promoCode of promoCodes">
+        <td>{{ promoCode.id }}</td>
+        <td>{{ promoCode.description }}</td>
+        <td>{{ promoCode.discount }}</td>
+        <td>{{ promoCode.expiryDate | date }}</td>
+        <td>
+          <!-- Add buttons for edit and delete actions -->
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -775,6 +775,24 @@
 
 
 
+  <!-- Nav Item - Promo Codes -->
+  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
+    <a
+      class="nav-link"
+      routerLink="/agency/promo-codes"
+      routerLinkActive="active"
+    >
+      <img
+        class="nav-icon"
+        src="/assets/images/svg/jobs.svg"
+        alt="promo-codes"
+      />
+      <span class="text-white">Promo Codes</span>
+    </a>
+  </li>
+
+
+
   <!-- Nav Item - Settings -->
   <li class="nav-item" *ngIf="'VIEW_SETTINGS' | permission">
     <a
