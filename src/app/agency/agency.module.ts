@@ -11,6 +11,9 @@ import { WorkerComplianceComponent } from './worker-compliance/worker-compliance
 import { MatDialogModule } from '@angular/material/dialog';
 import { AgencyJobsModule } from './agency-jobs/jobs.module';
 import { PromoCodeListComponent } from './promo-codes/promo-code-list.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SortIconComponent } from '../shared/components/icons/sort-icon.component';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 
 @NgModule({
@@ -19,7 +22,11 @@ import { PromoCodeListComponent } from './promo-codes/promo-code-list.component'
     CommonModule,
     AgencyRoutingModule,
     SharedModule,
+    FormsModule,
+    NgSelectModule,
+    ReactiveFormsModule,
     MatDialogModule,
+    SortIconComponent,
     AgencyJobsModule,
     PipesModule
   ]

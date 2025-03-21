@@ -40,8 +40,16 @@ export class MyInterceptor implements HttpInterceptor {
             this.refreshAccessToken();
           }
           if (error.status == 400) {
+
             this.toast.clear();
-            this.toast.error('Bad request');
+            if(error.error.violations !=null)
+            {
+              for(let violation of error.error.violations){
+                this.toast.warning(violation.message);
+              }
+            }else{
+              this.toast.error('Bad request');
+            }
           }
           if(error.status == 409){
             this.toast.clear();

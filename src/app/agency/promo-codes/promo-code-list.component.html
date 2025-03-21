@@ -1,26 +1,220 @@
-<!-- src/app/components/promo-code/promo-code.component.html -->
-<div>
-  <h2>Promo Codes</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Description</th>
-        <th>Discount</th>
-        <th>Expiry Date</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let promoCode of promoCodes">
-        <td>{{ promoCode.id }}</td>
-        <td>{{ promoCode.description }}</td>
-        <td>{{ promoCode.discount }}</td>
-        <td>{{ promoCode.expiryDate | date }}</td>
-        <td>
-          <!-- Add buttons for edit and delete actions -->
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<main class="mt-5">
+  <!-- Header Part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-3 text-left">
+        <h3>Promo Codes</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-3 text-left">
+        <input
+          type="text"
+          class="form-control text-center"
+          [(ngModel)]="searchQuery"
+          (change)="loadPromoCodes()"
+          placeholder="Search by code">
+      </div>
+      <div class="col-md-4 text-left">
+        <ng-select
+        [items]="statuses"
+          virtualScroll
+          placeholder="Select statuses"
+          multiple
+          (change)="loadPromoCodes()"
+          [(ngModel)]="selectedPromoCodes"
+          ></ng-select>
+      </div>
+      <div class="col-2 text-left">
+        <button class="btn btn-primary" (click)="openModal(addModal)">Add Promo Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <section class="content mt-2">
+    <!-- Status Tabs with Counts -->
+    <div class="container-fluid">
+
+      <div>
+        <table class="table table-striped mb-0 styled-table text-center">
+          <thead class="">
+            <tr class="text-center">
+              <th>Code</th>
+              <th (click)="sort('createdDate')" class="pointer" >
+                Created Date
+                <app-sort-icon [sortBy]="sortBy" column="createdDate" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
+              <th>Times Used</th>
+              <th (click)="sort('expiryDate')" class="pointer">
+                Expiry Date
+                <app-sort-icon [sortBy]="sortBy" column="expiryDate" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
+              <th (click)="sort('discount')" class="pointer">
+                Discount %
+                <app-sort-icon [sortBy]="sortBy" column="discount" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
+              <th (click)="sort('status')" class="pointer">
+                Status
+                <app-sort-icon [sortBy]="sortBy" column="status" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let code of promoCodes">
+              <td>{{ code?.code }}</td>
+              <td>{{ code?.createdDate | date : "dd/MM/yyyy HH:mm"}}</td>
+              <td>{{ code?.usageCount}}</td>
+              <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
+              <td>{{ code?.discount }}</td>
+              <td>{{ code?.status }}</td>
+              <td>
+
+                <span
+                  class="m-1 text-primary-custom pointer"
+                >
+                  <i class="fa fa-eye" title="view"></i>
+                </span>
+
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <section class="pagination-container" *ngIf="promoCodes">
+          <div class="container-fluid">
+            <div class="row m-0">
+              <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+                Showing {{ pageNumber * pageSize + 1 }} - {{ page.size }} of
+                {{ page.totalElements }}
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 text-right">
+                <button
+                  class="btn text-white"
+                  (click)="handlePageChange('prev')"
+                  [disabled]="pageNumber<=0"
+                >
+                  <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                </button>
+              </div>
+              <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+                <button
+                  class="btn text-white"
+                  (click)="handlePageChange('next')"
+                  [disabled]="pageNumber>=page.totalPages"
+                >
+                  Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Add Modal -->
+<ng-template #addModal let-modal>
+  <div class="modal-dialog modal-md"> <!-- Use modal-md for medium size or custom CSS -->
+    <div class="modal-content">
+      <div class="modal-header bg-main">
+        <p></p>
+        <h3 class="text-white text-right" (click)="modal.dismiss('Cross click')" aria-hidden="true">&times;</h3>
+      </div>
+      <div>
+        <div class="modal-body">
+          <form
+            *ngIf="!formSubmitted"
+            (keydown.enter)="$event.preventDefault()"
+            [formGroup]="codeForm"
+            (ngSubmit)="createCode(codeForm)"
+          >
+            <div class="bg-modal card-body">
+              <div>
+                <div >
+                  <!-- Heading and Description -->
+                  <div>
+                    <div class="row">
+                      <div class="col-12">
+                        <h3 class="mb-1">
+                          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promo Code
+                        </h3>
+                      </div>
+                      <!-- First Name -->
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Promo Code</label>
+                        <input
+                          type="text"
+                          formControlName="code"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter the code that customers will use"
+                        />
+                      </div>
+                      <!-- Last Name -->
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Description</label>
+                        <input
+                          type="text"
+                          formControlName="description"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter optional description"
+                        />
+                      </div>
+                      <!-- Email -->
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Expiry Date</label>
+                        <input
+                          type="datetime-local"
+                          formControlName="expiryDate"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter expiry date of the code"
+                        />
+                      </div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Discount Percentage</label>
+                        <input
+                          type="number"
+                          max="50"
+                          min="0"
+                          formControlName="discount"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter discount percent"
+                        />
+                      </div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Usage Limit</label>
+                        <input
+                          type="number"
+                          max="1000"
+                          min="1"
+                          formControlName="usageLimit"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter maximum number of orders on this promo"
+                        />
+                      </div>
+
+                      <div class="col-6 mt-2">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                          Submit
+                        </button>
+                        <button type="button" (click)="modal.dismiss" class="btn btn-danger btn-sm">
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

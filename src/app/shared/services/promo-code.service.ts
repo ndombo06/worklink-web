@@ -13,18 +13,18 @@ export class PromoCodeService {
   baseUrl: string = environment.API_url + environment.coreService+ '/api/v1/promo-code';
   constructor(private http: HttpClient) {}
 
-  getPromoCodes(agencyId?: number, status?: string, query?: string, page: number = 0, size: number = 25, sort: string = 'createdDate', direction: string = 'DESC'): Observable<Page<PromoCode>> {
+  getPromoCodes(agencyId?: number, status?: string[], query?: string, page: number = 0, size: number = 25, sort: string = 'createdDate', direction: Boolean = true): Observable<Page<PromoCode>> {
     let params = new HttpParams()
       .set('page', page.toString())
       .set('size', size.toString())
       .set('sort', sort)
-      .set('direction', direction);
+      .set('direction', direction?'ASC': 'DESC');
 
     if (agencyId) {
       params = params.set('agencyId', agencyId.toString());
     }
     if (status) {
-      params = params.set('status', status);
+      params = params.set('statuses', status.join(','));
     }
     if (query) {
       params = params.set('query', query);
@@ -37,7 +37,7 @@ export class PromoCodeService {
     return this.http.get<PromoCode>(`${this.baseUrl}/${id}`);
   }
 
-  createPromoCode(promoCode: PromoCode): Observable<PromoCode> {
+  createPromoCode(promoCode: any): Observable<PromoCode> {
     return this.http.post<PromoCode>(this.baseUrl, promoCode);
   }
 
