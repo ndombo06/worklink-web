@@ -36,3 +36,8 @@
     padding-top: 1px;
   }
 }
+
+.move-left {
+  text-align: center; 
+  margin-left: -95px; 
+}
