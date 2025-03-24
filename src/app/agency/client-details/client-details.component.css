@@ -25,3 +25,19 @@
   display: grid;
   gap: 1rem;
 }
+
+.modal-btn {
+  width: 140px;
+}
+
+.verify-btn {
+  background-color: #00205b;
+}
+
+.verify-hirer-modal {
+  width: 500px;
+
+  .actions {
+    gap: 1rem;
+  }
+}

@@ -1,8 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BookingsTabComponent } from "./bookings-tab/bookings-tab.component";
 import { DocumentsTabComponent } from "./documents-tab/documents-tab.component";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-client-details',
@@ -14,6 +15,7 @@ import { DocumentsTabComponent } from "./documents-tab/documents-tab.component";
 export class ClientDetailsComponent implements OnInit {
     clientId: string;
     selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
+    private modalService = inject(NgbModal);
 
     constructor(private route: ActivatedRoute) { }
 
@@ -25,5 +27,17 @@ export class ClientDetailsComponent implements OnInit {
 
     selectTab(selectedTab: "BOOKINGS" | "DOCUMENTS") {
         this.selectedTab.set(selectedTab);
+    }
+
+    openVerifyModal(modal: any): void {
+        this.modalService.open(modal, {
+            centered: true,
+            backdrop: 'static',
+            keyboard: false,
+        });
+    }
+
+    verifyHirer(): void {
+        console.log('Hirer verified');
     }
 }

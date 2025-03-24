@@ -53,7 +53,12 @@
 
         <!-- Verify Hirer Action -->
         <div class="mt-1">
-          <button class="btn btn-primary">Verify hirer</button>
+          <button
+            class="btn btn-primary"
+            (click)="openVerifyModal(verifyHirerModal)"
+          >
+            Verify hirer
+          </button>
         </div>
       </div>
     </div>
@@ -98,3 +103,34 @@
     </div>
   </div>
 </main>
+
+<!-- Modals -->
+<ng-template #verifyHirerModal let-modal>
+  <div class="verify-hirer-modal modal-body text-center p-4 rounded">
+    <div class="mb-4">
+      <i
+        class="bi bi-shield-fill-exclamation text-warning"
+        style="font-size: 2rem"
+      ></i>
+    </div>
+
+    <h4 class="mb-4">Mark this hirer as verified?</h4>
+
+    <p class="text-muted mb-4">
+      By clicking "Verify" you acknowledge that the hirer has provided all
+      required legal documents for vehicle renting.
+    </p>
+
+    <div class="d-flex justify-content-center actions">
+      <button class="btn btn-light px-4 modal-btn" (click)="modal.dismiss()">
+        Cancel
+      </button>
+      <button
+        class="btn btn-primary px-4 modal-btn verify-btn"
+        (click)="verifyHirer(); modal.close()"
+      >
+        Verify
+      </button>
+    </div>
+  </div>
+</ng-template>
