@@ -34,6 +34,8 @@ export class ReturnComponent implements OnInit, OnChanges {
     signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
     @Input() checkoutItems: string = ''; // Input from backend
+    previewImages: string[] = []; 
+    popupImage: string | null = null;
 
     hasSubmitted = signal(false);
     isGeneratingPDF = signal(false);
@@ -119,7 +121,15 @@ export class ReturnComponent implements OnInit, OnChanges {
             }
         });
     }
-
+    
+    openPopup(image: string): void {
+        this.popupImage = image;
+      }
+      
+      closePopup(): void {
+        this.popupImage = null;
+      }
+      
     private updateExcessMileageCharge(): void {
         const excessCharge = this.calculateMileageCharges();
 
