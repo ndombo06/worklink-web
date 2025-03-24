@@ -90,7 +90,11 @@
               Documents
             </div>
           </div>
-          <button *ngIf="selectedTab() === 'DOCUMENTS'" class="btn btn-primary">
+          <button
+            *ngIf="selectedTab() === 'DOCUMENTS'"
+            class="btn btn-primary"
+            (click)="openAddDocumentModal(addDocumentModal)"
+          >
             Add Document
           </button>
         </div>
@@ -105,6 +109,8 @@
 </main>
 
 <!-- Modals -->
+
+<!-- Verify Hirer Modal -->
 <ng-template #verifyHirerModal let-modal>
   <div class="verify-hirer-modal modal-body text-center p-4 rounded">
     <div class="mb-4">
@@ -132,5 +138,92 @@
         Verify
       </button>
     </div>
+  </div>
+</ng-template>
+
+<!-- Add Document Modal -->
+<ng-template #addDocumentModal let-modal>
+  <div class="add-document-modal modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">Add new document</h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="documentForm" (ngSubmit)="onSubmitDocument()">
+      <div class="form-group">
+        <label>Document Type</label>
+        <select formControlName="docType" class="form-control" required>
+          <option value="" disabled>Select document type</option>
+          <option value="PROOF_OF_RESIDENCE">Proof of Residence</option>
+          <option value="LICENCE">Licence</option>
+          <option value="PASSPORT_ID">Passport/ID</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Expiry Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="expiryDate"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label>Select Document (PDF or Image)</label>
+        <div
+          class="custom-file-upload"
+          (dragover)="onDragOver($event)"
+          (drop)="onDrop($event)"
+        >
+          <input
+            type="file"
+            class="file-input"
+            formControlName="documentFile"
+            accept="application/pdf,image/*"
+            (change)="onFileChange($event)"
+            required
+            #fileInput
+          />
+          <div class="file-upload-box" (click)="fileInput.click()">
+            <ng-container *ngIf="!selectedFile; else fileSelected">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose a file or drag it here</span>
+              <small class="text-muted">Supported formats: PDF, Images</small>
+            </ng-container>
+            <ng-template #fileSelected>
+              <i class="fas fa-file-alt"></i>
+              <span class="selected-file">{{ selectedFile.name }}</span>
+              <small class="text-primary">Click to change file</small>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="d-flex justify-content-center mt-4 gap-3 add-document-modal-actions"
+      >
+        <button
+          type="button"
+          class="btn btn-light px-4 modal-btn"
+          (click)="closeModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary px-4 modal-btn"
+          [disabled]="!documentForm.valid || !selectedFile"
+        >
+          Upload
+        </button>
+      </div>
+    </form>
   </div>
 </ng-template>
