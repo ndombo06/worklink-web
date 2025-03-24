@@ -1,0 +1,27 @@
+.container-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.client-details {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.client-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.client-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.tabs-container {
+  display: grid;
+  gap: 1rem;
+}
