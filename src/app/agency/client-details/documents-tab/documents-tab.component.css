@@ -1,0 +1,19 @@
+.document-preview {
+  max-height: 500px;
+  overflow: auto;
+  text-align: center;
+}
+
+.document-preview img {
+  max-width: 100%;
+  height: auto;
+}
+
+.upload-info {
+  text-align: center;
+  color: #666;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}

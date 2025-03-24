@@ -15,36 +15,66 @@
         <td>{{ document.createdOn }}</td>
         <td>{{ document.expiresOn }}</td>
         <td>
-          <span class="text-primary-custom pointer">
-            <i class="fa fa-eye" title="View booking details"></i>
+          <span
+            class="text-primary-custom pointer"
+            (click)="viewDocument(document, documentModal)"
+          >
+            <i class="fa fa-eye" title="View document"></i>
           </span>
         </td>
       </tr>
       } @empty {
       <tr>
-        <td colspan="6">This hirer has no bookings</td>
+        <td colspan="4">This hirer has no documents</td>
       </tr>
       }
     </tbody>
   </table>
 
-  <section class="pagination-container" *ngIf="documents">
-    <div class="container-fluid">
-      <div class="row m-0">
-        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-          Showing 1 - 20 of 40
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 text-right">
-          <button class="btn text-white">
-            <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
-          </button>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
-          <button class="btn text-white">
-            Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
-          </button>
-        </div>
+  <!-- Document View Modal -->
+  <ng-template #documentModal let-modal>
+    <div class="view-document-modal modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">
+        {{ selectedDocument?.description }}
+      </h5>
+      <span
+        type="button"
+        class="close text-white shadow-none"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+
+    <div class="modal-body">
+      <!-- Document Preview -->
+      <div class="document-preview mb-3">
+        <img
+          [src]="selectedDocument?.url"
+          class="img-fluid"
+          alt="Document preview"
+        />
+      </div>
+
+      <!-- Upload Info -->
+      <div class="upload-info mb-3">
+        <p class="mb-1">Uploaded {{ selectedDocument?.createdOn }}</p>
+        <p class="mb-0">Expires {{ selectedDocument?.expiresOn }}</p>
+      </div>
+
+      <!-- Re-upload Button -->
+      <div class="text-center">
+        <input
+          type="file"
+          #fileInput
+          (change)="onFileSelected($event)"
+          style="display: none"
+          accept="image/*,.pdf"
+        />
+        <button class="btn btn-primary" (click)="fileInput.click()">
+          Re-Upload
+        </button>
       </div>
     </div>
-  </section>
+  </ng-template>
 </div>
