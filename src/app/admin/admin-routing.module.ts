@@ -22,11 +22,10 @@ const routes: Routes = [
 
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: AdminHomeComponent },
-        { path: 'vehicles', component: VehicleComponent },
-        { path: 'promo-codes', component: PromoCodeListComponent },
-        { path: 'vehicle-bookings', component: VehicleBookingsListComponent },
-
-        { path: 'jobs/vehicle/view/:id', component: ViewVehicleComponent },
+      { path: 'vehicles', component: VehicleComponent },
+      { path: 'promo-codes', component: PromoCodeListComponent },
+      { path: 'vehicle-bookings', component: VehicleBookingsListComponent },
+      { path: 'jobs/vehicle/view/:id', component: ViewVehicleComponent },
 
 
       { path: 'shifts', loadChildren: () => import('./shifts/shifts.module').then(m => m.ShiftsModule) },

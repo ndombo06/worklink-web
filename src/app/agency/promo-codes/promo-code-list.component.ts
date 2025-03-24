@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,6 +13,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
   standalone: false
 })
 export class PromoCodeListComponent implements OnInit {
+
 
   promoCodes: PromoCode[] = null;
   statuses: string[] = ["ACTIVE", "INACTIVE"];
@@ -52,6 +53,7 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   loadPromoCodes(): void {
+    this.page = null;
     this.promoCodeService.getPromoCodes(this.agencyId, this.selectedPromoCodes, this.searchQuery, this.pageNumber, this.pageSize, this.sortBy, this.directionAsc)
       .subscribe((page: Page<PromoCode>) => {
         this.page = page;
@@ -66,12 +68,20 @@ export class PromoCodeListComponent implements OnInit {
     let data = form.value;
     data.expiryDate = expiryDate.toISOString();
 
+    form.value.id ==null ?
     this.promoCodeService.createPromoCode(data)
     .subscribe((PromoCode) => {
       this.toast.success("Promo code created");
       this.modalService.dismissAll();
       this.loadPromoCodes();
-    });
+    }):
+    this.promoCodeService.updatePromoCode(data)
+    .subscribe((PromoCode) => {
+      this.toast.success("Promo code created");
+      this.modalService.dismissAll();
+      this.loadPromoCodes();
+    })
+    ;
   }
 
   sort(sortBy: string){
@@ -84,7 +94,7 @@ export class PromoCodeListComponent implements OnInit {
   handlePageChange(event) {
     if(event == 'next'){
       this.pageNumber += 1;
-    }else if(event == 'prev' && this.pageNumber != 1){
+    }else if(event == 'prev'){
       this.pageNumber -= 1;
     }
     this.loadPromoCodes();
@@ -92,6 +102,11 @@ export class PromoCodeListComponent implements OnInit {
 
   openModal(modal){
     this.modalService.open(modal, {centered: true, size: 'lg'});
+  }
+
+  editCdoe(modal,code) {
+    this.codeForm.patchValue(code);
+    this.openModal(modal);
   }
 
 }
