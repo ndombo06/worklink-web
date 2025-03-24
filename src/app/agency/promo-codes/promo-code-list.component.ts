@@ -15,6 +15,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 export class PromoCodeListComponent implements OnInit {
 
 
+
   promoCodes: PromoCode[] = null;
   statuses: string[] = ["ACTIVE", "INACTIVE"];
   selectedPromoCodes: string[] = null;
@@ -38,6 +39,7 @@ export class PromoCodeListComponent implements OnInit {
     this.codeForm = this.fb.group({
           id : [''],
           description : [''],
+          status : [''],
           discount : ['', Validators.required],
           expiryDate : ['', Validators.required],
           code : ['', Validators.required],
@@ -60,6 +62,27 @@ export class PromoCodeListComponent implements OnInit {
         this.promoCodes = page.content;
       });
   }
+
+
+  cancelPromo() {
+    this.promoCodeService.deletePromoCode(this.codeForm.value.id)
+    .subscribe((PromoCode) => {
+      this.toast.success("Promotion cancelled");
+      this.modalService.dismissAll();
+      this.loadPromoCodes();
+    });
+  }
+
+
+    activatePromo() {
+      this.promoCodeService.activatePromoCode(this.codeForm.value.id)
+      .subscribe((PromoCode) => {
+        this.toast.success("Promotion activated");
+        this.modalService.dismissAll();
+        this.loadPromoCodes();
+      });
+    }
+
 
   createCode(form: FormGroup<any>) {
     if(form.invalid) this.toast.warning("Enter required fields");
@@ -85,9 +108,14 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   sort(sortBy: string){
+    this.pageNumber = 0;
     if(this.sortBy === sortBy) this.directionAsc = !this.directionAsc ;
     this.sortBy = sortBy;
     this.loadPromoCodes();
+  }
+
+  resetPageNumber(){
+    this.pageNumber = 0;
   }
 
 

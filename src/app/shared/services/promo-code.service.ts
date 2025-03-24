@@ -48,4 +48,8 @@ export class PromoCodeService {
   deletePromoCode(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  activatePromoCode(id: number): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/activate/${id}`, {});
+  }
 }

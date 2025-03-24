@@ -1,8 +1,8 @@
 <main class="mt-5">
   <!-- Header Part -->
   <div class="container-fluid">
-    <div class="row">
-      <div class="col-3 text-left">
+    <div class="">
+      <div class="text-left">
         <h3>Promo Codes</h3>
       </div>
     </div>
@@ -15,7 +15,7 @@
           type="text"
           class="form-control text-center"
           [(ngModel)]="searchQuery"
-          (change)="loadPromoCodes()"
+          (change)="resetPageNumber(); loadPromoCodes()"
           placeholder="Search by code">
       </div>
       <div class="col-md-4 text-left">
@@ -24,11 +24,11 @@
           virtualScroll
           placeholder="Select statuses"
           multiple
-          (change)="loadPromoCodes()"
+          (change)="resetPageNumber(); loadPromoCodes()"
           [(ngModel)]="selectedPromoCodes"
           ></ng-select>
       </div>
-      <div class="col-2 text-left">
+      <div class="col-4 text-left">
         <button class="btn btn-primary" (click)="openModal(addModal)">Add Promo Code</button>
       </div>
     </div>
@@ -40,10 +40,13 @@
     <div class="container-fluid">
 
       <div>
-        <table class="table table-striped mb-0 styled-table text-center">
+        <table class="table table-striped mb-0 styled-table ">
           <thead class="">
-            <tr class="text-center">
-              <th>Code</th>
+            <tr>
+              <th (click)="sort('code')">
+                Code
+                <app-sort-icon [sortBy]="sortBy" column="code" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
               <th (click)="sort('createdDate')" class="pointer" >
                 Created Date
                 <app-sort-icon [sortBy]="sortBy" column="createdDate" [directionAsc]="directionAsc"></app-sort-icon>
@@ -68,9 +71,9 @@
             <tr *ngFor="let code of promoCodes">
               <td>{{ code?.code }}</td>
               <td>{{ code?.createdDate | date : "dd/MM/yyyy HH:mm"}}</td>
-              <td>{{ code?.usageCount}}</td>
+              <td class="text-right">{{ code?.usageCount}}</td>
               <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
-              <td>{{ code?.discount }}</td>
+              <td class="text-right">{{ code?.discount }}</td>
               <td>{{ code?.status }}</td>
               <td>
 
@@ -89,11 +92,17 @@
         <section class="pagination-container" *ngIf="page">
           <div class="container-fluid">
             <div class="row m-0">
-              <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-                Showing {{ page.number * page.size + 1 }} - {{ page.number * page.size + page.numberOfElements }} of
+              <div class="col-sm-6 d-flex col-md-6 text-left ">
+                <span class="acontent-center pr-2">
+                  Showing {{ page.number * page.size + 1 }} - {{ page.number * page.size + page.numberOfElements }} of
                 {{ page.totalElements }}
+                </span>
+
+                <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); loadPromoCodes()">
+                  <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
+                </select>
               </div>
-              <div class="col-12 col-sm-6 col-md-4 text-right">
+              <div class="col-sm-6 col-md-6 text-right">
                 <button
                   class="btn text-white"
                   (click)="handlePageChange('prev')"
@@ -101,8 +110,6 @@
                 >
                   <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
                 </button>
-              </div>
-              <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
                 <button
                   class="btn text-white"
                   (click)="handlePageChange('next')"
@@ -200,7 +207,20 @@
                       </div>
 
                       <div class="col-6 mt-2">
-                        <button type="submit" class="btn btn-primary btn-sm">
+
+                        @if(codeForm.value.status == 'INACTIVE') {
+                          <button type="button" (click)="activatePromo()" class="btn btn-primary mr-1 btn-sm">
+                            Activate Promotion
+                          </button>
+                        }
+
+                        @if(codeForm.value.status == 'ACTIVE') {
+                          <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">
+                            End Promotion
+                          </button>
+                        }
+
+                        <button type="submit" class="btn btn-primary mr-1 btn-sm">
                           Submit
                         </button>
                         <button type="button" (click)="modal.dismiss" class="btn btn-danger btn-sm">
