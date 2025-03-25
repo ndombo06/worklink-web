@@ -37,4 +37,12 @@ export class BookingDetailsComponent implements OnInit {
             keyboard: false
         });
     }
+
+    openVehicleRatingModal(modal: any) {
+        this.modalService.open(modal, {
+            centered: true,
+            backdrop: 'static',
+            keyboard: false
+        });
+    }
 }

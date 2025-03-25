@@ -162,3 +162,41 @@
 .rating-value i:hover {
   color: #0056b3;
 }
+
+.rating-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rating-category {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating-category p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .rating-category {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .rating-category p {
+    margin-bottom: 0.5rem;
+  }
+}

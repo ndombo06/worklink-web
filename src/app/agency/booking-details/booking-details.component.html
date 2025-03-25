@@ -45,7 +45,10 @@
           <div class="stat-label">Vehicle Rating</div>
           <div class="rating-value">
             <span class="stat-value">{{ vehicleRating }}</span>
-            <i class="fas fa-eye text-primary-custom"></i>
+            <i
+              class="fas fa-eye text-primary-custom cursor-pointer"
+              (click)="openVehicleRatingModal(vehicleRatingModal)"
+            ></i>
           </div>
         </div>
       </div>
@@ -65,6 +68,7 @@
   </div>
 </main>
 
+<!-- Modals -->
 <ng-template #hirerRatingModal let-modal>
   <div class="modal-header bg-main text-white">
     <h5 class="modal-title text-center w-100">
@@ -154,6 +158,83 @@
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
         <i class="fas fa-star-half-alt"></i>
+      </div>
+    </div>
+
+    <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
+
+<ng-template #vehicleRatingModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">Service rating</h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body text-center p-4">
+    <div class="rating-categories mb-4">
+      <div class="rating-category">
+        <p class="mb-2">Vehicle cleanliness</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Vehicle condition</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Vehicle comfort</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Pick-up and drop-off process</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Staff professionalism and helpfulness</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-box mb-4">
+      <p class="comment-text">
+        Great service overall, just the drop off process sucks and deposit too
+        high
+      </p>
+    </div>
+
+    <div class="overall-rating mb-4">
+      <span class="h2">4.0</span>
+      <div class="stars">
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="far fa-star text-warning"></i>
       </div>
     </div>
 
