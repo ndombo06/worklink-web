@@ -56,14 +56,17 @@
 
     <!-- Documents -->
     <div class="documents-list">
-      <a href="#" class="document-link">
+      <button
+        class="document-link"
+        (click)="openConditionReportModal(conditionReportModal)"
+      >
         <i class="fas fa-file-alt"></i>
         <span>Vehicle Condition Report form</span>
-      </a>
-      <a href="#" class="document-link">
+      </button>
+      <button class="document-link" (click)="openInvoiceModal(invoiceModal)">
         <i class="fas fa-file-invoice"></i>
-        <span>Rental Receipt View</span>
-      </a>
+        <span>Vehicle Booking Invoice</span>
+      </button>
     </div>
   </div>
 </main>
@@ -239,5 +242,141 @@
     </div>
 
     <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
+
+<!-- Condition Report Modal -->
+<ng-template #conditionReportModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">
+      Vehicle Condition Report - Booking {{ bookingId }}
+    </h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body p-4">
+    <p>Vehicle condition report details will go here...</p>
+    <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
+
+<!-- Invoice Modal -->
+<ng-template #invoiceModal let-modal>
+  <div class="modal-header bg-main text-white invoice-width">
+    <h5 class="modal-title text-center w-100">
+      Invoice - Booking {{ bookingId }}
+    </h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body p-4 invoice-width">
+    <div class="invoice-content">
+      <div class="bill-to">
+        <strong>Bill to:</strong>
+        <p>Nyasha Chiroro</p>
+        <p>0785015651</p>
+        <p>nyashachiroro28gmail.com</p>
+      </div>
+
+      <table class="invoice-table items-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Days Hired</th>
+            <th>Total Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Grey Ford Everest</td>
+            <td>x5</td>
+            <td class="text-right">$150.00</td>
+          </tr>
+          <tr>
+            <td>Chauffeur (Add-On)</td>
+            <td>x5</td>
+            <td class="text-right">$150.00</td>
+          </tr>
+          <tr>
+            <td>Cooler Box (Add-On)</td>
+            <td>x5</td>
+            <td class="text-right">$5.00</td>
+          </tr>
+          <tr>
+            <td>Reservation Fee</td>
+            <td>-</td>
+            <td class="text-right">$9.15</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Subtotal</td>
+            <td class="text-right">$314.15</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Discount</td>
+            <td class="text-right">$20.00</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Total Charge</td>
+            <td class="text-right">$294.15</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Amount Due</td>
+            <td class="text-right negative">-$127.20</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div>
+        <div class="section-title">Transactions</div>
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Date Processed</th>
+              <th>Paid Via</th>
+              <th class="text-right">Total Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>07 Mar 2025, At 08:37AM</td>
+              <td>Card</td>
+              <td>$21.35</td>
+            </tr>
+            <tr>
+              <td>07 Mar 2025, At 08:58AM</td>
+              <td>-</td>
+              <td>$200.00</td>
+            </tr>
+            <tr>
+              <td>07 Mar 2025, At 08:58AM</td>
+              <td>-</td>
+              <td>$200.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary px-4" (click)="modal.close()">
+          Close
+        </button>
+      </div>
+    </div>
   </div>
 </ng-template>

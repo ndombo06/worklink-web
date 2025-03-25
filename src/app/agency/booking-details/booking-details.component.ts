@@ -45,4 +45,20 @@ export class BookingDetailsComponent implements OnInit {
             keyboard: false
         });
     }
+
+    openConditionReportModal(modal: any) {
+        this.modalService.open(modal, {
+            centered: true,
+            backdrop: 'static',
+            keyboard: false
+        });
+    }
+
+    openInvoiceModal(modal: any) {
+        this.modalService.open(modal, {
+            centered: true,
+            backdrop: 'static',
+            keyboard: false
+        });
+    }
 }
