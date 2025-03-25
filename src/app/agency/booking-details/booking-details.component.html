@@ -9,8 +9,55 @@
       <span>Rental Details</span>
     </div>
 
+    <!-- Rental Card -->
     <div>
       <app-rental-card />
+    </div>
+
+    <!-- Rental Stats -->
+    <div class="rental-stats">
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Rental fee</div>
+          <div class="stat-value">${{ rentalFee }}</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Deposit paid</div>
+          <div class="stat-value">${{ depositAmount }}</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Hirer Rating</div>
+          <div class="rating-value">
+            <span class="stat-value">{{ hirerRating }}</span>
+            <i class="fas fa-eye text-primary-custom"></i>
+          </div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Vehicle Rating</div>
+          <div class="rating-value">
+            <span class="stat-value">{{ vehicleRating }}</span>
+            <i class="fas fa-eye text-primary-custom"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="documents-list">
+      <a href="#" class="document-link">
+        <i class="fas fa-file-alt"></i>
+        <span>Vehicle Condition Report form</span>
+      </a>
+      <a href="#" class="document-link">
+        <i class="fas fa-file-invoice"></i>
+        <span>Rental Receipt View</span>
+      </a>
     </div>
   </div>
 </main>

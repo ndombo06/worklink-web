@@ -13,6 +13,12 @@ export class BookingDetailsComponent implements OnInit {
     clientId: string;
     bookingId: string;
 
+    // New properties
+    rentalFee: number = 80;
+    depositAmount: number = 200;
+    hirerRating: number = 4.5;
+    vehicleRating: number = 4.0;
+
     constructor(
         private route: ActivatedRoute,
     ) { }
