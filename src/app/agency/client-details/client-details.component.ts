@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BookingsTabComponent } from "./bookings-tab/bookings-tab.component";
 import { DocumentsTabComponent } from "./documents-tab/documents-tab.component";
@@ -11,7 +11,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
     templateUrl: './client-details.component.html',
     styleUrls: ['./client-details.component.css'],
     standalone: true,
-    imports: [CommonModule, BookingsTabComponent, DocumentsTabComponent, ReactiveFormsModule]
+    imports: [CommonModule, BookingsTabComponent, DocumentsTabComponent, ReactiveFormsModule, RouterModule]
 })
 export class ClientDetailsComponent implements OnInit {
     clientId: string;

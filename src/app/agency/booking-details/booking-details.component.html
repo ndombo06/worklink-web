@@ -1,0 +1,16 @@
+<main class="container-fluid mt-5 px-4">
+  <div class="container-grid">
+    <!-- Back Navigation Button -->
+    <div
+      class="navigate-back d-flex align-items-center text-primary-custom fs-large"
+      [routerLink]="['/agency/clients', clientId]"
+    >
+      <i class="fas fa-chevron-left mr-2"></i>
+      <span>Rental Details</span>
+    </div>
+
+    <div>
+      <app-rental-card />
+    </div>
+  </div>
+</main>

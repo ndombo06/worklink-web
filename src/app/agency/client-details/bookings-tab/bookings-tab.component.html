@@ -21,9 +21,17 @@
         <td>{{ booking.daysHired }}</td>
         <td>${{ booking.amount.toFixed(2) }}</td>
         <td>
-          <span class="text-primary-custom pointer">
+          <a
+            [routerLink]="[
+              '/agency/clients',
+              clientId(),
+              'bookings',
+              booking.id
+            ]"
+            class="text-primary-custom pointer"
+          >
             <i class="fa fa-eye" title="View booking details"></i>
-          </span>
+          </a>
         </td>
       </tr>
       } @empty {

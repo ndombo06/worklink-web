@@ -1,0 +1,10 @@
+.navigate-back {
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.container-grid {
+  display: grid;
+  gap: 2rem;
+}

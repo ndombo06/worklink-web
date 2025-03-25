@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 interface Booking {
     id: number;
@@ -11,13 +12,14 @@ interface Booking {
 }
 
 @Component({
-
     selector: 'app-bookings-tab',
     templateUrl: './bookings-tab.component.html',
     standalone: true,
-    imports: [CommonModule]
+    imports: [CommonModule, RouterModule]
 })
 export class BookingsTabComponent {
+    clientId = input<string>()
+
     bookings: Booking[] = [
         {
             id: 1,

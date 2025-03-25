@@ -17,6 +17,7 @@ import { CertificateComponent } from '../worker/certificate/certificate.componen
 import { WorkerInfoComponent } from '../admin/workers/worker-details/components/workerinfo/worker-info.component';
 import { DriverInfoModalComponent } from './agency-jobs/agency-logs-list/components/info-modal/driver-info-modal';
 import { ClientDetailsComponent } from './client-details/client-details.component';
+import { BookingDetailsComponent } from './booking-details/booking-details.component';
 
 const routes: Routes = [
     {
@@ -34,8 +35,7 @@ const routes: Routes = [
             { path: 'workers/info/:id', component: WorkerDetailsComponent },
             { path: 'workers-print/info/:id', component: WorkerInfoComponent },
             { path: 'driver-info/:id', component: DriverInfoModalComponent },
-
-
+            { path: 'clients/:clientId/bookings/:bookingId', component: BookingDetailsComponent },
 
             { path: 'application/:id', component: ApplicationComponent },
             { path: 'occupational/:id', component: OccupationalComponent },
