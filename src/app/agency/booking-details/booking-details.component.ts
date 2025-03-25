@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { RentalCardComponent } from "./rental-card/rental-card.component";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-view-booking',
@@ -21,10 +22,19 @@ export class BookingDetailsComponent implements OnInit {
 
     constructor(
         private route: ActivatedRoute,
+        private modalService: NgbModal
     ) { }
 
     ngOnInit() {
         this.clientId = this.route.snapshot.paramMap.get('clientId');
         this.bookingId = this.route.snapshot.paramMap.get('bookingId');
+    }
+
+    openHirerRatingModal(modal: any) {
+        this.modalService.open(modal, {
+            centered: true,
+            backdrop: 'static',
+            keyboard: false
+        });
     }
 }
