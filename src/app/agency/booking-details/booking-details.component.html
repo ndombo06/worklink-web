@@ -259,9 +259,8 @@
       <span aria-hidden="true">&times;</span>
     </span>
   </div>
-  <div class="modal-body p-4">
-    <p>Vehicle condition report details will go here...</p>
-    <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  <div class="modal-body">
+    <complete-modal [log]="bookingDetails" />
   </div>
 </ng-template>
 
