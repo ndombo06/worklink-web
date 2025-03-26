@@ -23,8 +23,13 @@
               <td>{{d.createdDate  | date: 'dd/MM/yy'}}</td>
               <td>{{d.expiryDate  | date: 'dd/MM/yy'}}</td>
               <td >
-                <span class="mr-3 text-primary-custom pointer" (click)="openDoc(d.url)"  >
-                    <i class="fa fa-eye" title="edit"></i>
+                <span class="mr-3 pointer"
+                  [ngClass]="{'text-secondary': !d.url, 'text-primary-custom': d.url}"
+                  [ngStyle]="{'cursor': d.url ? 'pointer' : 'not-allowed'}"
+                  (click)="d.url ? openDoc(d.url) : null"
+>
+                  <i class="fa fa-eye" title="edit"></i>
+                    
                 </span>
                 <span class="text-danger pointer" (click)="deleteDocument(d.id)">
                   <i class="fa fa-trash-alt" title="Delete"></i>
@@ -85,6 +90,7 @@
                                             <option value="" selected disabled>Select document type</option>
                                             <option *ngFor="let item of items" [value]="item">{{ item }}</option>
                                         </select>
+                                        
                                       </div>
 
 
