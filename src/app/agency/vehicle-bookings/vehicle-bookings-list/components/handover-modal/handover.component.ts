@@ -722,4 +722,54 @@ export class HandOverComponent implements OnInit {
             this.isGeneratingPDF.set(false);
         }
     }
+
+    viewHirerDetails(): void {
+        const modalRef = this.modalService.open(this.hirerDetailsModal, {
+            centered: true,
+            size: 'lg',
+            windowClass: 'hirer-details-modal',
+            backdropClass: 'modal-backdrop-custom',
+            animation: true
+        });
+    }
+
+    // Add ViewChild decorator to get reference to the modal template
+    @ViewChild('hirerDetailsModal') hirerDetailsModal: any;
+
+    selectedLicenseFile: File | null = null;
+    selectedResidenceFile: File | null = null;
+
+    @ViewChild('licenseInput') licenseInput!: ElementRef;
+    @ViewChild('residenceInput') residenceInput!: ElementRef;
+
+    onDragOver(event: DragEvent): void {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    onDrop(event: DragEvent, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const files = event.dataTransfer?.files;
+        if (files && files.length > 0) {
+            this.handleFile(files[0], documentType);
+        }
+    }
+
+    onFileChange(event: any, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
+        const file = event.target.files[0];
+        if (file) {
+            this.handleFile(file, documentType);
+        }
+    }
+
+    private handleFile(file: File, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
+        if (documentType === 'LICENCE') {
+            this.selectedLicenseFile = file;
+        } else {
+            this.selectedResidenceFile = file;
+        }
+        // Here you can add additional logic for file upload
+    }
 }

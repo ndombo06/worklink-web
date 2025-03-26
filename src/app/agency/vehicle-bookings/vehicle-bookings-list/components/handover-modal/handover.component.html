@@ -61,86 +61,106 @@
           <div class="card bg-light p-3 mb-3">
             <!-- Details Row -->
             <div class="row">
-              <!-- Booking Details Section -->
+              <!-- Booking Details Column -->
               <div class="col-md-4">
-                <h5 class="text-core-blue mb-3 font-weight-bold">
-                  Booking Details
-                </h5>
-                <p class="mb-1">
-                  <strong>Booking ID: </strong>
-                  <span class="fw-bold">{{ log.id }}</span>
-                </p>
-                <p class="mb-1">
-                  <strong>Booking Start Date: </strong>
-                  <span class="fw-bold">{{
+                <h5 class="text-core-blue mb-3">Booking Details</h5>
+                <div class="mb-2">
+                  <i class="fas fa-hashtag text-muted"></i>
+                  <span class="ms-2">{{ log.id }}</span>
+                </div>
+                <div class="mb-2">
+                  <i class="fas fa-calendar-alt text-muted"></i>
+                  <span class="ms-2">{{
                     log.start | date : "d MMMM y hh:mm a"
                   }}</span>
-                </p>
-                <p class="mb-1">
-                  <strong>Booking End Date: </strong>
-                  <span class="fw-bold">{{
+                </div>
+                <div class="mb-2">
+                  <i class="fas fa-calendar-check text-muted"></i>
+                  <span class="ms-2">{{
                     log.end | date : "d MMMM y hh:mm a"
                   }}</span>
-                </p>
-              </div>
-
-              <!-- Hirer Details Section -->
-              <div class="col-md-4">
-                <h5 class="text-core-blue mb-3 font-weight-bold">
-                  Hirer Details
-                </h5>
-                <p class="mb-1">
-                  <strong>Name: </strong>
-                  <span class="fw-bold"
-                    >{{ log.firstname }} {{ log.surname }}</span
+                </div>
+                <div class="mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    (click)="openModal(editModal)"
                   >
-                </p>
-                <p class="mb-1">
-                  <strong>Email: </strong>
-                  <span class="fw-bold">{{ log.email }}</span>
-                </p>
-                <p class="mb-1">
-                  <strong>Contact Number: </strong>
-                  <span class="fw-bold">{{ log.phone }}</span>
-                </p>
+                    Edit Booking
+                  </button>
+                </div>
               </div>
 
-              <!-- Vehicle Details Section -->
-              <div class="col-md-4">
-                <h5 class="text-core-blue mb-3 font-weight-bold">
-                  Vehicle Details
-                </h5>
-                <p class="mb-1">
-                  <strong>Make & Model: </strong>
-                  <span class="fw-bold"
+              <!-- Vehicle Details Column -->
+              <div class="col-md-3">
+                <h5 class="text-core-blue mb-3">Vehicle Details</h5>
+                <div class="mb-2">
+                  <i class="fas fa-car text-muted"></i>
+                  <span class="ms-2"
                     >{{ log.vehicle?.name }} {{ log.vehicle?.model }}</span
                   >
-                </p>
-                <p class="mb-1">
-                  <strong>Body Type: </strong>
-                  <span class="fw-bold">{{ log.vehicle?.type }}</span>
-                </p>
-                <p class="mb-1">
-                  <strong>Reg Number: </strong>
-                  <span class="fw-bold">{{ log.vehicle?.regno }}</span>
-                </p>
-                <p class="mb-1">
-                  <strong>Current Mileage: </strong>
-                  <span class="fw-bold">{{ log.vehicle?.mileage }}KM</span>
-                </p>
+                </div>
+                <div class="mb-2">
+                  <i class="fas fa-hashtag text-muted"></i>
+                  <span class="ms-2">{{ log.vehicle?.regno }}</span>
+                </div>
+                <div class="mb-2">
+                  <i class="fas fa-tachometer-alt text-muted"></i>
+                  <span class="ms-2">{{ log.vehicle?.mileage }}KM</span>
+                </div>
               </div>
-            </div>
 
-            <!-- Edit Button Row -->
-            <div class="row mt-3">
-              <div class="col-12 text-center">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg"
-                  (click)="openModal(editModal)"
-                >
-                  Edit Booking
-                </button>
+              <!-- Hirer Details Column -->
+              <div class="col-md-5">
+                <h5 class="text-core-blue mb-3">Hirer Details</h5>
+
+                <!-- Primary Contact Information -->
+                <div class="mb-3">
+                  <h5 class="mb-2">{{ log.firstname }} {{ log.surname }}</h5>
+                  <div class="mb-2">
+                    <i class="fas fa-envelope text-muted"></i>
+                    <span class="ms-2">{{ log.email }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <i class="fas fa-phone text-muted"></i>
+                    <span class="ms-2">{{ log.phone }}</span>
+                  </div>
+                </div>
+
+                <!-- Additional Details Grid -->
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <div class="mb-2">
+                      <i class="fas fa-star text-warning"></i>
+                      <span class="ms-2">Not rated</span>
+                    </div>
+                    <div class="mb-2">
+                      <i class="fas fa-check-circle text-muted"></i>
+                      <span class="ms-2">Unverified Hirer</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="mb-2">
+                      <i class="fas fa-map-marker-alt text-muted"></i>
+                      <span class="ms-2">Address not added</span>
+                    </div>
+                    <div class="mb-2">
+                      <i class="fas fa-id-card text-muted"></i>
+                      <span class="ms-2">License not uploaded</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Button -->
+                <div>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    (click)="viewHirerDetails()"
+                  >
+                    More Info
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -164,9 +184,7 @@
                   [checked]="inventory.selected"
                   (change)="toggleInventorySelection(i)"
                 />
-                <label class="m-0">
-                  {{ inventory.name }}
-                </label>
+                <label class="m-0">{{ inventory.name }}</label>
               </div>
             </div>
           </div>
@@ -1139,4 +1157,181 @@
 
 <ng-template #noData>
   <p>No Vehicle data available.</p>
+</ng-template>
+
+<ng-template #hirerDetailsModal let-modal>
+  <div class="modal-header bg-main text-white hirer-details-modal-width">
+    <h5 class="modal-title text-center w-100">Hirer Details</h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body p-4 hirer-details-modal-width">
+    <!-- Hirer Info Section -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="hirer-details-container">
+          <!-- Column 1: Avatar -->
+          <div class="avatar-column">
+            <img
+              src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
+              alt="Profile photo"
+              class="rounded-circle"
+            />
+          </div>
+
+          <!-- Column 2: Details -->
+          <div class="details-column">
+            <!-- Contact Information Container -->
+            <div class="contact-info-container">
+              <h5 class="mb-2">Mr Denny Mutamba</h5>
+              <div class="contact-info-grid">
+                <div class="info-item">
+                  <i class="fas fa-phone"></i>
+                  <span>+263783665385</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-envelope"></i>
+                  <span>dennymgmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Details Container -->
+            <div class="additional-info-container">
+              <div class="hirer-info-grid">
+                <div class="info-item">
+                  <i class="fas fa-star text-warning"></i>
+                  <span class="mt-1">Not rated</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-check-circle text-muted"></i>
+                  <span class="mt-1">Unverified Hirer</span>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span class="mt-1"
+                    >7 San Fernando, Cnr Fifth & Fife Ave, Harare,
+                    Zimbabwe</span
+                  >
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-bookmark"></i>
+                  <span class="mt-1">0 Bookings</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Actions -->
+          <div class="actions-column">
+            <button class="btn btn-primary mb-2">Verify Hirer</button>
+            <button class="btn btn-outline-primary">Edit Address</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents Section -->
+    <div class="card">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Documents</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <!-- Driver's License -->
+          <div class="col-md-6">
+            <h6 class="mb-3">Driver's License</h6>
+            <div class="document-upload-container">
+              <div
+                class="upload-area"
+                (click)="licenseInput.click()"
+                (dragover)="onDragOver($event)"
+                (drop)="onDrop($event, 'LICENCE')"
+              >
+                <input
+                  #licenseInput
+                  type="file"
+                  class="d-none"
+                  accept="application/pdf,image/*"
+                  (change)="onFileChange($event, 'LICENCE')"
+                />
+                <ng-container
+                  *ngIf="!selectedLicenseFile; else licenseSelected"
+                >
+                  <div class="upload-icon">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                  <div class="upload-text">
+                    <div>Click to upload document</div>
+                    <small class="text-muted"
+                      >Supported formats: PDF, JPG, PNG</small
+                    >
+                  </div>
+                </ng-container>
+                <ng-template #licenseSelected>
+                  <div class="upload-icon">
+                    <i class="fas fa-file-alt"></i>
+                  </div>
+                  <div class="upload-text">
+                    <div class="selected-file">
+                      {{ selectedLicenseFile.name }}
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proof of Residence -->
+          <div class="col-md-6">
+            <h6 class="mb-3">Proof of residence</h6>
+            <div class="document-upload-container">
+              <div
+                class="upload-area"
+                (click)="residenceInput.click()"
+                (dragover)="onDragOver($event)"
+                (drop)="onDrop($event, 'PROOF_OF_RESIDENCE')"
+              >
+                <input
+                  #residenceInput
+                  type="file"
+                  class="d-none"
+                  accept="application/pdf,image/*"
+                  (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
+                />
+                <ng-container
+                  *ngIf="!selectedResidenceFile; else residenceSelected"
+                >
+                  <div class="upload-icon">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                  <div class="upload-text">
+                    <div>Click to upload document</div>
+                    <small class="text-muted"
+                      >Supported formats: PDF, JPG, PNG</small
+                    >
+                  </div>
+                </ng-container>
+                <ng-template #residenceSelected>
+                  <div class="upload-icon">
+                    <i class="fas fa-file-alt"></i>
+                  </div>
+                  <div class="upload-text">
+                    <div class="selected-file">
+                      {{ selectedResidenceFile.name }}
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </ng-template>
