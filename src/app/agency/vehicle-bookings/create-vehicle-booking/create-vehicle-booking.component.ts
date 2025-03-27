@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, resource, signal } from '@angular/core';
+import { Component, input, Input, OnInit, output, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
@@ -13,7 +13,6 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
     standalone: false
 })
 export class CreateVehicleBookingComponent implements OnInit {
-
     @Input('addForm') addForm: FormGroup = this.fb.group({
         firstname: ['', Validators.required],
         id: [null],
@@ -30,6 +29,7 @@ export class CreateVehicleBookingComponent implements OnInit {
     });
 
 
+    refreshBookings = input<Function>();
     selectedVehicle: Vehicle;
     bookingSubmitted: boolean = false;
     bookingDetails: any = {};
@@ -257,22 +257,30 @@ export class CreateVehicleBookingComponent implements OnInit {
 
             this.bookingDetails = bookingData;
 
-            console.log(bookingData);
-
+            // Create a booking
             if (form.value.id == null) this.bookingService.createBooking(bookingData).subscribe(
                 data => {
                     this.createdBooking = data;
                     this.bookingDetails = data;
                     this.bookingSubmitted = true;
                     this.toast.success('Booking created successfully');
+
+                    // Done creating a booking
+                    const refresh = this.refreshBookings()
+                    refresh()
                 }
             );
+            // Update a booking
             else this.bookingService.updateBooking(bookingData).subscribe(
                 data => {
                     this.createdBooking = data;
                     this.bookingDetails = data;
                     this.bookingSubmitted = true;
                     this.toast.success('Booking updated successfully');
+
+                    // Done editing a booking
+                    const refresh = this.refreshBookings()
+                    refresh()
                 }
             );
 

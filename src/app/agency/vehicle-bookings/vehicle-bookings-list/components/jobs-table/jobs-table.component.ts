@@ -6,6 +6,8 @@ import {
     EventEmitter,
     SimpleChanges,
     TemplateRef,
+    input,
+    effect,
 } from '@angular/core';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -21,6 +23,9 @@ import { Router } from '@angular/router';
     standalone: false,
 })
 export class JobsTableComponent implements OnChanges {
+    refreshBookings = this.refreshPage.bind(this)
+    updatedBookings = input(false)
+
     @Input() agencyFilter: string = '';
     @Input() searchCriteria: string = '';
     @Input() clientFilter: string = '';
@@ -31,25 +36,26 @@ export class JobsTableComponent implements OnChanges {
     @Input() selectedTab: string = ''; // Receives selectedTab from Parent
     @Input() searchTerm: string = ''; // Receives search term from Parent
 
+
     @Output() updated = new EventEmitter<boolean>();
 
-  selectedBookings: any[] = [];
-  selectedJob: any;
-  isLoading: boolean = false; // Loading state
-  page = 1;
-  pageSize = 25;
-  totalItems = 0;
-  showin = 0;
-  first: boolean;
-  last: boolean;
-  selectedVehicle: any;
-  userType: any;
-  bookingDetails: any;
-  errorMessage: null;
-  bookingId: any;
-  vehicles: any[] = []; // Vehicles displayed in the table
-  allVehicles: any[] = []; // All vehicles fetched
-  currency = environment.currency;
+    selectedBookings: any[] = [];
+    selectedJob: any;
+    isLoading: boolean = false; // Loading state
+    page = 1;
+    pageSize = 25;
+    totalItems = 0;
+    showin = 0;
+    first: boolean;
+    last: boolean;
+    selectedVehicle: any;
+    userType: any;
+    bookingDetails: any;
+    errorMessage: null;
+    bookingId: any;
+    vehicles: any[] = []; // Vehicles displayed in the table
+    allVehicles: any[] = []; // All vehicles fetched
+    currency = environment.currency;
 
     constructor(
         private router: Router,
@@ -59,17 +65,19 @@ export class JobsTableComponent implements OnChanges {
         private storageService: StorageService
     ) {
         this.userType = authService.getUserType();
+
+        effect(() => {
+            if (this.updatedBookings()) {
+                this.updated.emit(true);
+                this.getVehicleBookingStatus();
+            }
+        });
     }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    this.filterVehicles();
-    console.log(this.transportStatus);
-    this.vehicles = [];
-    this.getVehicleBookingStatus();
-
-        if (changes['log']) {
-            console.log('Updated Bookings:', this.log);
-        }
+    ngOnChanges(changes: SimpleChanges): void {
+        this.filterVehicles();
+        this.vehicles = [];
+        this.getVehicleBookingStatus();
     }
 
 
@@ -168,7 +176,6 @@ export class JobsTableComponent implements OnChanges {
         this.bookingService.getVehicleBookingById(id).subscribe(
             (response) => {
                 this.bookingDetails = response;
-                console.log('Booking Details:', this.bookingDetails);
                 this.errorMessage = null;
             },
             (error) => {
@@ -182,10 +189,4 @@ export class JobsTableComponent implements OnChanges {
         this.updated.emit(true);
         this.getVehicleBookingStatus();
     }
-
-    // // Refresh table data
-    // refresh(): void {
-    //   this.fetchBookings();
-    //   this.updated.emit(true);
-    // }
 }

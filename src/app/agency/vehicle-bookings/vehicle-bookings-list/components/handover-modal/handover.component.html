@@ -72,11 +72,15 @@
                 </p>
                 <p class="mb-1">
                   <strong>Booking Start Date: </strong>
-                  <span class="fw-bold">{{ log.start |  date:"d MMMM y hh:mm a" }}</span>
+                  <span class="fw-bold">{{
+                    log.start | date : "d MMMM y hh:mm a"
+                  }}</span>
                 </p>
                 <p class="mb-1">
                   <strong>Booking End Date: </strong>
-                  <span class="fw-bold">{{ log.end |  date:"d MMMM y hh:mm a" }}</span>
+                  <span class="fw-bold">{{
+                    log.end | date : "d MMMM y hh:mm a"
+                  }}</span>
                 </p>
               </div>
 
@@ -101,19 +105,20 @@
                 </p>
 
                 <div class="text-center mt-4 move-left">
-                  <button type="button" class="btn btn-primary btn-lg" (click)="openModal(editModal)">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-lg"
+                    (click)="openModal(editModal)"
+                  >
                     Edit Booking
                   </button>
                 </div>
-  
               </div>
 
-            
               <!-- Vehicle Details Section -->
               <div class="col-md-4">
                 <h5 class="text-core-blue mb-3 font-weight-bold">
                   <span class="pr-3">Vehicle Details</span>
-                  
                 </h5>
                 <p class="mb-1">
                   <strong>Make & Model: </strong>
@@ -134,7 +139,6 @@
                   <span class="fw-bold">{{ log.vehicle?.mileage }}KM</span>
                 </p>
               </div>
-
             </div>
           </div>
 
@@ -213,7 +217,7 @@
 
               <div class="col-2 fuel-type text-end">
                 <span>Fuel Type: </span>
-                <strong class="fuel-value">{{log.vehicle.fuelType}}</strong>
+                <strong class="fuel-value">{{ log.vehicle.fuelType }}</strong>
               </div>
             </div>
           </div>
@@ -239,16 +243,23 @@
                 />
                 <div
                   *ngIf="
-                    vehicleBookingForm.get('mileageOut')?.invalid && hasSubmitted()
+                    vehicleBookingForm.get('mileageOut')?.invalid &&
+                    hasSubmitted()
                   "
                   class="text-danger mt-1 fs-small"
                 >
                   <div
-                    *ngIf="vehicleBookingForm.get('mileageOut')?.hasError('required')"
+                    *ngIf="
+                      vehicleBookingForm.get('mileageOut')?.hasError('required')
+                    "
                   >
                     Mileage out is required
                   </div>
-                  <div *ngIf="vehicleBookingForm.get('mileageOut')?.hasError('min')">
+                  <div
+                    *ngIf="
+                      vehicleBookingForm.get('mileageOut')?.hasError('min')
+                    "
+                  >
                     Mileage out must be greater than the current vehicle mileage
                     ({{ log.vehicle?.mileage }}KM)
                   </div>
@@ -292,8 +303,6 @@
               [style.left.px]="newCommentPosition.x + 20"
               [style.top.px]="newCommentPosition.y"
             >
-
-
               <textarea
                 formControlName="newCommentText"
                 class="form-control"
@@ -540,7 +549,6 @@
             >
               Dispatch
             </button>
-
           </div>
         </div>
       </div>
@@ -1121,7 +1129,10 @@
 </ng-template>
 
 <ng-template #editModal let-modal>
-  <app-create-vehicle-booking [addForm]="vehicleBookingForm"></app-create-vehicle-booking>
+  <app-create-vehicle-booking
+    [addForm]="vehicleBookingForm"
+    [refreshBookings]="refreshBookings()"
+  ></app-create-vehicle-booking>
 </ng-template>
 
 <ng-template #noData>

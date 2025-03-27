@@ -3,6 +3,7 @@ import {
     Component,
     ElementRef,
     EventEmitter,
+    input,
     Input,
     OnInit,
     Output,
@@ -51,6 +52,7 @@ export class HandOverComponent implements OnInit {
     signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
 
+    refreshBookings = input<Function>()
     hasSubmitted = signal(false);
     isGeneratingPDF = signal(false);
     agencyId: any;
@@ -119,7 +121,6 @@ export class HandOverComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
         this.initForm();
 
         this.vehicleBookingForm.patchValue({
@@ -222,11 +223,6 @@ export class HandOverComponent implements OnInit {
 
             // Update the form control value
             this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
-
-            console.log(
-                'Updated Checkout Items:',
-                this.vehicleBookingForm.get('checkoutItems')?.value
-            );
         }
     }
 
@@ -239,7 +235,6 @@ export class HandOverComponent implements OnInit {
     updateSliderValueOut(event: Event) {
         const value = parseInt((event.target as HTMLInputElement).value, 10);
         this.vehicleBookingForm.get('fuelOut')?.setValue(value);
-        console.log('Fuel Level Out Updated:', value);
     }
 
     get damageInfoOut(): FormArray {
@@ -300,7 +295,6 @@ export class HandOverComponent implements OnInit {
 
         this.newCommentPosition = { x, y };
 
-        console.log('Click Position Relative to Container:', { x, y });
         event.stopPropagation();
     }
 
@@ -318,9 +312,6 @@ export class HandOverComponent implements OnInit {
             text: this.newCommentText.trim(), // Assign the text input
             timestamp: new Date(),
         };
-
-        console.log('New Comment Text:', this.newCommentText); // Debugging line
-
         // Add the comment to the comments array
         this.comments.push(newComment);
 
@@ -333,9 +324,6 @@ export class HandOverComponent implements OnInit {
                 description: [newComment.text, Validators.required], // Assign the description from newComment.text
             })
         );
-
-        console.log('Updated damageInfoOut:', damageInfoOut.value); // Debugging line
-
         // Reset the input fields
         this.newCommentText = '';
         this.newCommentPosition = null;
@@ -363,30 +351,6 @@ export class HandOverComponent implements OnInit {
 
         this.toast.success('Comment deleted successfully.');
     }
-
-    // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-    //     const formData = new FormData();
-    //     formData.append('file', file);
-
-    //     // Call API to upload the signature
-    //     this.bookingService.uploadSignature(formData).subscribe({
-    //       next: (response) => {
-    //         if (response && response.fileUrl) {
-    //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
-    //           console.log('Signature URL saved:', response.fileUrl);
-    //           this.toast.success('Signature saved and uploaded successfully!');
-    //         } else {
-    //           console.error('API response does not contain fileUrl:', response);
-    //           this.toast.error('Failed to retrieve the signature URL.');
-    //         }
-    //         modal.close();
-    //       },
-    //       error: (error) => {
-    //         console.error('Error uploading signature:', error);
-    //         this.toast.error('Failed to upload the signature.');
-    //       },
-    //     });
-    //   }, 'image/jpeg');
 
     dataURLToBlob(dataURL: string): Promise<Blob> {
         return fetch(dataURL)
@@ -602,10 +566,8 @@ export class HandOverComponent implements OnInit {
                     if (response && response.fileUrl) {
                         this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
                         this.vehicleBookingForm.get('signatureOut')?.setValue(response.fileUrl);
-                        console.log('Signature URL saved:', response.fileUrl);
                         this.toast.success('Signature saved and uploaded successfully!');
                     } else {
-                        console.error('API response does not contain fileUrl:', response);
                         this.toast.error('Failed to retrieve the signature URL.');
                     }
                     modal.close();
@@ -626,7 +588,6 @@ export class HandOverComponent implements OnInit {
                 return control && control.invalid;
             });
 
-            console.log('Invalid fields:', invalidFields);
             this.toast.error('Please fill out all required fields.' + invalidFields);
             return;
         }
@@ -715,8 +676,6 @@ export class HandOverComponent implements OnInit {
             await this.pdfService.generatePDF('handover-form', 'handover-form');
             this.toast.success('PDF generated successfully. Check your downloads');
         } catch (error) {
-            console.log('Error downloading the PDF');
-            console.log(error);
             this.toast.error('Failed to generate PDF');
         } finally {
             this.isGeneratingPDF.set(false);
