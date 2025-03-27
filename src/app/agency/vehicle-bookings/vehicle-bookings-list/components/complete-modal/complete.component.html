@@ -69,11 +69,15 @@
                   </p>
                   <p class="mb-1">
                     <strong>Booking Start Date: </strong>
-                    <span class="fw-bold">{{ log.start | date:"d MMMM y hh:mm a" }}</span>
+                    <span class="fw-bold">{{
+                      log.start | date : "d MMMM y hh:mm a"
+                    }}</span>
                   </p>
                   <p class="mb-1">
                     <strong>Booking End Date: </strong>
-                    <span class="fw-bold">{{ log.end | date:"d MMMM y hh:mm a" }}</span>
+                    <span class="fw-bold">{{
+                      log.end | date : "d MMMM y hh:mm a"
+                    }}</span>
                   </p>
                 </div>
 
@@ -426,6 +430,7 @@
               <br />
               <br />
               <br />
+
               <div class="damage-images-container">
                 <h5 class="text-core-blue font-weight-bold mb-0 text-center">
                   Vehicle damage photos
@@ -436,7 +441,7 @@
                     <img [src]="photo.url" alt="Damage Preview" />
                   </div>
                   } @empty {
-                  <div class="text-center">
+                  <div class="text-center no-damage-photos">
                     Vehicle does not have damage photos
                   </div>
                   }
