@@ -67,10 +67,11 @@
                     type="datetime-local"
                     formControlName="pickupTime"
                     class="form-control form-control-sm"
-                    placeholder="Select pickup time"
-                    (change)="validateInput()"
+                    [min]="getCurrentDateTimeLocal()"
+                    (change)="validatePickupTime()"
                   />
                 </div>
+
                 <!-- Drop-off Time -->
                 <div class="col-6 mb-3">
                   <label class="form-label mb-1">Drop-off Time</label>
@@ -78,10 +79,11 @@
                     type="datetime-local"
                     formControlName="dropoffTime"
                     class="form-control form-control-sm"
-                    placeholder="Select drop-off time"
-                    (change)="validateInput()"
+                    [min]="getMinDropoffTime()"
+                    (change)="validateDropoffTime()"
                   />
                 </div>
+
                 <!-- Vehicle Selection -->
                 <div
                   class="col-6 mt-1 text-danger"
@@ -108,7 +110,8 @@
                   <div class="text-danger">
                     An error occured while fetching your vehicles
                   </div>
-                  } @if ( (vehicles.hasValue() && (vehicles.value().length>0  || addForm.value.vehicle!=null)) ) {
+                  } @if ( (vehicles.hasValue() && (vehicles.value().length>0 ||
+                  addForm.value.vehicle!=null)) ) {
                   <app-vehicle-selector
                     (vehicleSelected)="onVehicleSelect($event)"
                     formControlName="vehicleId"
@@ -121,7 +124,8 @@
                         : 'Search reg number, make or model'
                     "
                   ></app-vehicle-selector>
-                  }@if(vehicles.value()?.length === 0 && addForm.value.vehicle==null ) {
+                  }@if(vehicles.value()?.length === 0 &&
+                  addForm.value.vehicle==null ) {
                   <div class="text-info">
                     No vehicles available on these dates in your fleet
                   </div>

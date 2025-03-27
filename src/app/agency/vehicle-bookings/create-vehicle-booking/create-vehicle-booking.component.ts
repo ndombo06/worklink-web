@@ -53,6 +53,16 @@ export class CreateVehicleBookingComponent implements OnInit {
         private toast: ToastrService
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+
+        // Initialize form with current date for pickup and current date + 1 day for dropoff
+        const currentDate = new Date();
+        const nextDayDate = new Date(currentDate);
+        nextDayDate.setDate(nextDayDate.getDate() + 1);
+
+        this.addForm.patchValue({
+            pickupTime: this.formatDateToLocalISOString(currentDate),
+            dropoffTime: this.formatDateToLocalISOString(nextDayDate)
+        });
     }
 
     ngOnInit(): void {
@@ -61,6 +71,21 @@ export class CreateVehicleBookingComponent implements OnInit {
             if (this.selectedVehicle) {
                 this.total.set(this.getTotalAmount());
                 this.subTotal.set(this.getAfterDiscountAmount());
+            }
+        });
+
+        // Set up listener for pickup time changes
+        this.addForm.get('pickupTime')?.valueChanges.subscribe(value => {
+            if (value) {
+                const pickupTime = new Date(value);
+                const dropoffTime = new Date(this.addForm.get('dropoffTime')?.value);
+
+                // If dropoff time is less than pickup time, adjust it
+                if (dropoffTime && dropoffTime <= pickupTime) {
+                    const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
+                    this.addForm.patchValue({ dropoffTime: this.formatDateToLocalISOString(adjustedDropoffTime) });
+                    this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
+                }
             }
         });
     }
@@ -112,16 +137,98 @@ export class CreateVehicleBookingComponent implements OnInit {
     }
 
 
-    validateInput() {
+    getCurrentDateTimeLocal(): string {
+        const now = new Date();
+        now.setSeconds(0, 0); // Reset seconds and milliseconds
+        return this.formatDateToLocalISOString(now);
+    }
+
+    getMinDropoffTime(): string {
+        const pickupTime = this.addForm.get('pickupTime')?.value;
+        if (!pickupTime) return this.getCurrentDateTimeLocal();
+
+        // Return next day of pickup time
+        const minDropoff = new Date(pickupTime);
+        minDropoff.setDate(minDropoff.getDate() + 1);
+        return this.formatDateToLocalISOString(minDropoff);
+    }
+
+    validatePickupTime(): void {
+        const pickupTime = new Date(this.addForm.get('pickupTime')?.value);
+        const dropoffTime = new Date(this.addForm.get('dropoffTime')?.value);
+        const currentTime = new Date();
+
+        // Ensure pickup time is not in the past
+        if (pickupTime < currentTime) {
+            this.addForm.patchValue({
+                pickupTime: this.getCurrentDateTimeLocal()
+            });
+            this.toast.warning('Pickup time cannot be in the past');
+            return;
+        }
+
+        // Check if pickup and dropoff are on the same day or if dropoff is before pickup
+        if (this.isSameDay(pickupTime, dropoffTime) || pickupTime >= dropoffTime) {
+            const newDropoffTime = new Date(pickupTime);
+            newDropoffTime.setDate(newDropoffTime.getDate() + 1); // Set to next day
+            this.addForm.patchValue({
+                dropoffTime: this.formatDateToLocalISOString(newDropoffTime)
+            });
+            this.toast.info('Drop-off time automatically adjusted to next day');
+        }
+
+        this.validateInput();
+    }
+
+    validateDropoffTime(): void {
         const pickupTime = new Date(this.addForm.get('pickupTime')?.value);
         const dropoffTime = new Date(this.addForm.get('dropoffTime')?.value);
 
+        // Check if pickup and dropoff are on the same day or if dropoff is before pickup
+        if (this.isSameDay(pickupTime, dropoffTime) || dropoffTime <= pickupTime) {
+            const newDropoffTime = new Date(pickupTime);
+            newDropoffTime.setDate(newDropoffTime.getDate() + 1); // Set to next day
+            this.addForm.patchValue({
+                dropoffTime: this.formatDateToLocalISOString(newDropoffTime)
+            });
+            this.toast.warning('Drop-off must be at least one day after pickup');
+        }
+
+        this.validateInput();
+    }
+
+    validateInput() {
+        const pickupTime = new Date(this.addForm.get('pickupTime')?.value);
+        const dropoffTime = new Date(this.addForm.get('dropoffTime')?.value);
+        const currentTime = new Date();
+
+        // Check if pickup time is before current time
+        if (pickupTime && pickupTime < currentTime) {
+            this.addForm.patchValue({ pickupTime: this.getCurrentDateTimeLocal() });
+            this.toast.warning('Pickup time cannot be in the past. Adjusted to current time.');
+            pickupTime.setTime(currentTime.getTime());
+        }
+
+        // Check if dropoff time is before or equal to pickup time
         if (pickupTime && dropoffTime && dropoffTime <= pickupTime) {
             const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
             this.addForm.patchValue({ dropoffTime: this.formatDateToLocalISOString(adjustedDropoffTime) });
             this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
+        }
+
+        // Reload available vehicles with the new dates
+        if (pickupTime && dropoffTime) {
+            this.queryPickup.set(pickupTime.toISOString());
+            this.queryDropOff.set(dropoffTime.toISOString());
             this.vehicles.reload();
         }
+    }
+
+    // Helper method to check if two dates are on the same day
+    private isSameDay(date1: Date, date2: Date): boolean {
+        return date1.getFullYear() === date2.getFullYear() &&
+            date1.getMonth() === date2.getMonth() &&
+            date1.getDate() === date2.getDate();
     }
 
 
@@ -205,7 +312,7 @@ export class CreateVehicleBookingComponent implements OnInit {
         let totalAmount: number = 0;
 
         // Calculate days based on calendar days with 1 hour grace period
-        let daysBooked = Math.ceil(((endDate.getTime()-oneHour) - startDate.getTime()) / oneDay);
+        let daysBooked = Math.ceil(((endDate.getTime() - oneHour) - startDate.getTime()) / oneDay);
 
 
         // Calculate rate for each day
