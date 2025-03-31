@@ -308,12 +308,12 @@
                   <div class="col-md-4 mt-1">
                     <table style="width:100%" align="left">
                        <tr>
-                        <th>Promo Codes</th>
+                        <th>Promotion</th>
                         <th>View</th>
                         <th>Edit</th>
                     </tr>
                     <tr>
-                      <td>Promo Codes</td>
+                      <td>Promotion</td>
                       <td><input (click)="updatePermissions($event )"   [checked]="checkRole(96)"  type="checkbox" value="96" > </td>
                       <td><input (click)="updatePermissions($event, 96)"   [checked]="checkRole(95)"  type="checkbox" value="95" > </td>
                     </tr>
@@ -813,12 +813,12 @@
         <div class="col-md-4">
           <table style="width:100%" align="left">
               <tr>
-              <th>Promo Codes</th>
+              <th>Promotion</th>
               <th>View</th>
               <th>Edit</th>
           </tr>
           <tr>
-            <td>Promo Codes</td>
+            <td>Promotion</td>
             <td class="text-center">
               <i *ngIf="checkRole(96)" class="fa fa-check text-primary-custom" title="Allowed"></i>
               <i *ngIf="!checkRole(96)" class="fa fa-ban text-danger-custom" title="Allowed"></i></td>

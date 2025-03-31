@@ -6327,7 +6327,7 @@ a.close.disabled {
   position: relative;
   flex: 1 1 auto;
   padding: 1rem;
-  overflow: auto;
+  /* overflow: auto; */
 }
 
 .modal-footer {

@@ -1,11 +1,17 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, resource, signal, TemplateRef } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { FuelTypesUtil } from 'src/app/shared/models/FulelTypes.enum';
+import { Operator } from 'src/app/shared/models/operator.enum';
 import { Page } from 'src/app/shared/models/page.model';
 import { PromoCode } from 'src/app/shared/models/promo-code.model';
+import { VehicleTypesUtil } from 'src/app/shared/models/VehicleTypes.enum';
 import { PromoCodeService } from 'src/app/shared/services/promo-code.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { vehicleMakes } from '../agency-jobs/vehicle/vehicle-make-selector/vehicle-makes';
+import { Vehicle } from 'src/app/shared/models/VehicleResponse';
+import { AssetService } from 'src/app/shared/services/asset.service';
 
 @Component({
   selector: 'app-promo-code-list',
@@ -28,30 +34,97 @@ export class PromoCodeListComponent implements OnInit {
   agencyId: any;
   codeForm: FormGroup;
   formSubmitted: false;
+  selectedPromotion: any;
+
+  operators = [
+    { value: Operator.EQUALITY.toString(), name: 'Equals', icon: 'fas fa-equals' },
+    { value: Operator.NON_EQUALITY.toString(), name: 'Not Equals', icon: 'fas fa-not-equal' },
+    // { value: Operator.CONTAINS, name: 'Contains', icon: 'fas fa-search' },
+    // { value: Operator.NOT_CONTAINS, name: 'Does Not Contain', icon: 'fas fa-times' },
+    { value: Operator.IN.toString(), name: 'In', icon: 'fas fa-check' },
+    { value: Operator.NOT_IN.toString(), name: 'Not In', icon: 'fas fa-times' }
+  ];
+
+ 
+  filters = [
+    {active: false, name: "Make", operators: this.operators, formControlName: "names", operatorFormControlName: "nameOperator", values: vehicleMakes, type:"selector"},
+    {active: false, name: "Model", operators: this.operators, formControlName: "models", operatorFormControlName: "modelOperator", values: "", type:"text"},
+    {active: false, name: "Fuel Type", operators: this.operators, formControlName: "fuelTypes", operatorFormControlName: "fuelTypeOperator", values: FuelTypesUtil.getValues(), type:"selector"},
+    {active: false, name: "Vehicle Type", operators: this.operators, formControlName: "types", operatorFormControlName: "typeOperator", values: VehicleTypesUtil.getValues(), type:"selector"},
+  ];
+
+  vehicleFilterForm: FormGroup;
+  selectedVehiclesPage: Page<PromoCode>;
 
   constructor(private promoCodeService: PromoCodeService,
     private modalService: NgbModal,
     private storageService: StorageService,
     private fb: FormBuilder,
-    private toast: ToastrService
+    private toast: ToastrService,
+    private assetService: AssetService
   ) {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
+
+   this.initVehicleFilters();
+    
+    console.log(this.vehicleFilterForm.value, this.agencyId)
+
     this.codeForm = this.fb.group({
-          id : [''],
-          description : [''],
-          status : [''],
+          id : new FormControl(),
+          title : [''], 
+          description : [''], 
+          daysHired : [''], 
           discount : ['', Validators.required],
           expiryDate : ['', Validators.required],
-          code : ['', Validators.required],
+          startDate : ['', Validators.required],
+          code : [],
           usageLimit : ['', Validators.required],
           agency : this.fb.group({
             id: [this.agencyId],
-          })
+          }),
+          vehicleFilter: this.vehicleFilterForm
         })
   }
 
+
+      queryPickup = signal((new Date(1970,0,1)).toISOString());
+      queryDropOff = signal((new Date(1970,0,2)).toISOString());
+  
+      vehicles = resource<Vehicle[], { queryPickup: string, queryDropOff: string }>({
+          request: () => ({ queryPickup: this.queryPickup(), queryDropOff: this.queryDropOff() }),
+          loader: async ({ request, abortSignal }) => {
+              const data = await this.assetService.getAgencyAvailableVehicles(this.agencyId, request.queryPickup, request.queryDropOff, "", 0, 500).toPromise();
+              return data.content;
+          }
+      });
+
+      
+
   ngOnInit(): void {
+    console.log(this.vehicleFilterForm.value, this.agencyId)
     this.loadPromoCodes();
+
+    this.vehicleFilterForm.valueChanges.subscribe(()=>{
+      this.getFilteredVehcles();
+    })
+
+  }
+
+  initVehicleFilters(){
+    this.vehicleFilterForm = this.fb.group({
+      selectedFilters: [],
+      agencyId: [this.agencyId],
+      names: new FormControl(),
+      nameOperator: new FormControl(Operator.EQUALITY.toString()),
+      models: new FormControl(),
+      modelOperator: new FormControl(Operator.EQUALITY.toString()),
+      colors: new FormControl(),
+      colorOperator: new FormControl(Operator.EQUALITY.toString()),
+      fuelTypes: new FormControl(),
+      fuelTypeOperator: new FormControl(Operator.EQUALITY.toString()),
+      types: new FormControl(),
+      typeOperator: new FormControl(Operator.EQUALITY.toString())
+    });
   }
 
   loadPromoCodes(): void {
@@ -63,6 +136,17 @@ export class PromoCodeListComponent implements OnInit {
       });
   }
 
+
+  getFilteredVehcles(): void {
+    this.assetService.getFilteredVehicles(this.vehicleFilterForm.value, 0,15)
+      .subscribe((page: Page<PromoCode>) => {
+        this.selectedVehiclesPage = page;
+      });
+  }
+
+  printFilters(){
+    console.log(this.filters, this.vehicleFilterForm.value.selectedFilters);
+  }
 
   cancelPromo() {
     this.promoCodeService.deletePromoCode(this.codeForm.value.id)
@@ -94,13 +178,13 @@ export class PromoCodeListComponent implements OnInit {
     form.value.id ==null ?
     this.promoCodeService.createPromoCode(data)
     .subscribe((PromoCode) => {
-      this.toast.success("Promo code created");
+      this.toast.success("Promotion created");
       this.modalService.dismissAll();
       this.loadPromoCodes();
     }):
     this.promoCodeService.updatePromoCode(data)
     .subscribe((PromoCode) => {
-      this.toast.success("Promo code created");
+      this.toast.success("Promotion created");
       this.modalService.dismissAll();
       this.loadPromoCodes();
     })
@@ -129,12 +213,18 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   openModal(modal){
+    this.selectedPromotion = null; 
+    this.selectedVehiclesPage = null; 
+    this.initVehicleFilters();
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
   editCdoe(modal,code) {
-    this.codeForm.patchValue(code);
-    this.openModal(modal);
+    this.selectedPromotion = null;
+    this.initVehicleFilters();
+    this.selectedPromotion = code;
+    this.codeForm.patchValue(code); 
+    this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
 }

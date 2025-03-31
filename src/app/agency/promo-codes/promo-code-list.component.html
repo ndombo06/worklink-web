@@ -3,7 +3,7 @@
   <div class="container-fluid">
     <div class="">
       <div class="text-left">
-        <h3>Promo Codes</h3>
+        <h3>Promotions</h3>
       </div>
     </div>
   </div>
@@ -29,7 +29,7 @@
           ></ng-select>
       </div>
       <div class="col-4 text-left">
-        <button class="btn btn-primary" (click)="openModal(addModal)">Add Promo Code</button>
+        <button class="btn btn-primary" (click)="openModal(addModal)">Add Promotion</button>
       </div>
     </div>
   </div>
@@ -43,6 +43,10 @@
         <table class="table table-striped mb-0 styled-table ">
           <thead class="">
             <tr>
+              <th (click)="sort('id')">
+                Id
+                <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
+              </th>
               <th (click)="sort('code')">
                 Code
                 <app-sort-icon [sortBy]="sortBy" column="code" [directionAsc]="directionAsc"></app-sort-icon>
@@ -69,6 +73,7 @@
           </thead>
           <tbody>
             <tr *ngFor="let code of promoCodes">
+              <td>{{ code?.id }}</td>
               <td>{{ code?.code }}</td>
               <td>{{ code?.createdDate | date : "dd/MM/yyyy HH:mm"}}</td>
               <td class="text-right">{{ code?.usageCount}}</td>
@@ -150,30 +155,36 @@
                     <div class="row">
                       <div class="col-12">
                         <h3 class="mb-1">
-                          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promo Code
+                          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promotion
                         </h3>
-                      </div>
-                      <!-- First Name -->
+                      </div> 
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Promo Code</label>
+                        <label class="form-label mb-1">Title</label>
                         <input
                           type="text"
-                          formControlName="code"
+                          formControlName="title"
                           class="form-control form-control-sm half-width-input"
-                          placeholder="Enter the code that customers will use"
+                          placeholder="Enter optional title"
                         />
                       </div>
-                      <!-- Last Name -->
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Description</label>
-                        <input
+                        <textarea
                           type="text"
                           formControlName="description"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter optional description"
+                        ></textarea>
+                      </div> 
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Promo Start Date</label>
+                        <input
+                          type="datetime-local"
+                          formControlName="startDate"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter expiry date of the code"
                         />
                       </div>
-                      <!-- Email -->
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Expiry Date</label>
                         <input
@@ -205,28 +216,146 @@
                           placeholder="Enter maximum number of orders on this promo"
                         />
                       </div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Booked days to award promo </label>
+                        <input
+                          type="number"
+                          max="1000"
+                          min="0"
+                          formControlName="daysHired"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter maximum number of orders on this promo"
+                        />
+                      </div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Promo Code (Leave Blank if not required)</label>
+                        <input
+                          type="text"
+                          formControlName="code"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter the code that customers will use"
+                        />
+                      </div>
+
+                      <div class="col-12"><hr></div>
+ 
+                      <!-- Vehicle Selector -->
+                      <div class="col-6">
+
+                        <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
+
+                          <div *ngFor="let f of vehicleFilterForm.value.selectedFilters" class="d-flex text-left ">
+                            
+                            <span>
+                              <p style="width:110px" class="btn btn-default text-left"><b>{{f.name}}</b></p>
+                            </span>
+
+                            <span class="mr-1">
+                              <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm">
+                                <option *ngFor="let operator of operators" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
+                              </select> 
+                            </span>
+
+                            <span>
+                              <input (change)="getFilteredVehcles()" *ngIf="f.type=='text'" [formControlName]="f.formControlName" type="text" class="form-control form-control-sm" >
+                              <ng-select
+                              (change)="getFilteredVehcles()"
+                              *ngIf="f.type=='selector'" [formControlName]="f.formControlName"
+                              [items]="f.values"
+                              [virtualScroll]="true"
+                              placeholder="Choose {{f.name}}"
+                              [multiple]="true"
+                              ></ng-select>
+                            </span>
+
+
+                            <!-- @if (vehicles.isLoading()) {
+                            <mat-progress-bar mode="query" />
+                            } @if (vehicles.error()) {
+                            <div class="text-danger">
+                              An error occured while fetching your vehicles
+                            </div>
+                            } @if ( (vehicles.hasValue() && (vehicles.value().length>0  || addForm.value.vehicle!=null)) ) {
+                            <app-vehicle-selector
+                              (vehicleSelected)="onVehicleSelect($event)"
+                              formControlName="vehicleId"
+                              [vehicles]="vehicles.value()"
+                              [placeholder]="
+                                addForm.value.vehicle?.name
+                                  ? addForm.value.vehicle?.name +
+                                    ', ' +
+                                    addForm.value.vehicle?.model
+                                  : 'Search reg number, make or model'
+                              "
+                            ></app-vehicle-selector>
+                            }@if(vehicles.value()?.length === 0 && addForm.value.vehicle==null ) {
+                            <div class="text-info">
+                              No vehicles available on these dates in your fleet
+                            </div>
+
+                            } -->
+
+                    
+ 
+
+                        </div>
+
+                          <div class="text-left mt-2">
+                            <ng-select (change)="getFilteredVehcles()"
+                            [items]="filters"
+                            [virtualScroll]="true"
+                            bindLabel="name" 
+                            formControlName="selectedFilters"
+                            placeholder="Choose vehicles with filters"
+                            [multiple]="true"
+                            (change)="printFilters()"
+                            ></ng-select>
+                          </div>
+
+
+
+
+
+                   
+                        </form>
+                      </div>
+                      <div class="col-6">
+                        <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this discount</h4>
+                        <div>
+                          <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.make+" "+ v.regno}}</p>
+                        </div>
+                      </div>
+
+                      <!-- Vehicle Selector Ends -->
 
                       <div class="col-6 mt-2">
 
-                        @if(codeForm.value.status == 'INACTIVE') {
+                        @if(selectedPromotion?.status == 'INACTIVE') {
                           <button type="button" (click)="activatePromo()" class="btn btn-primary mr-1 btn-sm">
                             Activate Promotion
                           </button>
                         }
 
-                        @if(codeForm.value.status == 'ACTIVE') {
+                        @if(selectedPromotion?.status == 'ACTIVE') {
                           <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">
                             End Promotion
                           </button>
                         }
 
-                        <button type="submit" class="btn btn-primary mr-1 btn-sm">
-                          Submit
-                        </button>
-                        <button type="button" (click)="modal.dismiss" class="btn btn-danger btn-sm">
-                          Cancel
-                        </button>
+
+
                       </div>
+
+     
+
+                      <div class="col-12"><hr></div>
+                      <button type="submit" class="btn btn-primary mr-1 btn-sm">
+                        Submit
+                      </button>
+                      <button type="button" (click)="modal.dismiss" class="btn btn-danger btn-sm">
+                        Cancel
+                      </button>
+                      <div class="mb-4"></div>
                     </div>
                   </div>
                 </div>

@@ -10,6 +10,7 @@ import { StorageService } from './storage.service';
 })
 export class AssetService {
 
+
   base_url: string = environment.API_url + environment.coreService+ '/api/v1';
   userType: string;
 
@@ -33,6 +34,10 @@ export class AssetService {
     else   if(this.userType == "admin")
       return this.http.get(`${this.base_url}/vehicle/admin/${page}/${size}`);
 
+  }
+
+  getFilteredVehicles(data, page, size): Observable<any> {
+      return this.http.post(`${this.base_url}/vehicle/search/filtered/${page}/${size}`, data);
   }
 
   getAgencyAvailableVehicles(agencyId, start,end ,searchCriteria: string, page, size): Observable<any> {
