@@ -163,7 +163,7 @@ isCarRental = environment.isCarRental;
   }
 
   searchClient(){
-    console.log(this.searchCriteria);
+    if((this.searchCriteria == null || this.searchCriteria == '')) return this.toast.warning('Please enter a search criteria.');
     if(this.userType=='agency'){
       this.clientService.searchAgencyClients(this.agencyId, this.searchCriteria,0, 100).subscribe(
         data => {
