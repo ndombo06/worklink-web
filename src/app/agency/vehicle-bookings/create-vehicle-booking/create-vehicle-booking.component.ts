@@ -214,21 +214,10 @@ export class CreateVehicleBookingComponent implements OnInit {
             const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
             this.addForm.patchValue({ dropoffTime: this.formatDateToLocalISOString(adjustedDropoffTime) });
             this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
-        }
-
-        // Reload available vehicles with the new dates
-        if (pickupTime && dropoffTime) {
-            this.queryPickup.set(pickupTime.toISOString());
-            this.queryDropOff.set(dropoffTime.toISOString());
             this.vehicles.reload();
         }
-    }
 
-    // Helper method to check if two dates are on the same day
-    private isSameDay(date1: Date, date2: Date): boolean {
-        return date1.getFullYear() === date2.getFullYear() &&
-            date1.getMonth() === date2.getMonth() &&
-            date1.getDate() === date2.getDate();
+        this.vehicles.reload();
     }
 
 
