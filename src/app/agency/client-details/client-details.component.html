@@ -9,108 +9,116 @@
       <span>Hirers</span>
     </div>
 
-    <!-- Hirer Info -->
+    @if(loading()) {
+    <div>Loading hirer...</div>
+    } @if(error()) {
+    <div>Error loading hirer</div>
+    } @else if (client()) {
     <div>
-      <div class="client-details">
-        <!-- Hirer Image -->
-        <img
-          src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
-          alt="Profile photo"
-          class="client-image"
-        />
+      <!-- Hirer Info -->
+      <div>
+        <div class="client-details">
+          <!-- Hirer Image -->
+          <img
+            src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
+            alt="Profile photo"
+            class="client-image"
+          />
 
-        <!-- Hirer Info -->
-        <div class="ms-4">
-          <h3 class="mb-2">{{ client.name }}</h3>
-          <div class="client-info-grid">
-            <div class="d-flex align-items-center">
+          <!-- Hirer Info -->
+          <div class="ms-4">
+            <h3 class="mb-2">{{ client().name }}</h3>
+            <div class="client-info-grid">
               <div class="d-flex align-items-center">
-                @for (star of [1,2,3,4,5]; track $index) { @if (client.rating >=
-                star) {
-                <i class="fas fa-star text-primary-custom"></i>
-                } @else if (client.rating >= star - 0.5) {
-                <i class="fas fa-star-half-alt text-primary-custom"></i>
-                } @else {
-                <i class="far fa-star text-primary-custom"></i>
-                } }
+                <div class="d-flex align-items-center">
+                  @for (star of [1,2,3,4,5]; track $index) { @if
+                  (client().rating >= star) {
+                  <i class="fas fa-star text-primary-custom"></i>
+                  } @else if (client().rating >= star - 0.5) {
+                  <i class="fas fa-star-half-alt text-primary-custom"></i>
+                  } @else {
+                  <i class="far fa-star text-primary-custom"></i>
+                  } }
+                </div>
+                <span class="ml-1 mt-1">{{ client().rating.toFixed(2) }}</span>
               </div>
-              <span class="ml-1 mt-1">{{ client.rating.toFixed(2) }}</span>
-            </div>
 
-            <div class="d-flex align-items-center">
-              <i
-                class="fas fa-check-circle me-2"
+              <div class="d-flex align-items-center">
+                <i
+                  class="fas fa-check-circle me-2"
+                  [ngClass]="{
+                    'text-primary-custom': client().verified,
+                    'text-secondary': !client().verified
+                  }"
+                ></i>
+                <span class="ml-1">{{
+                  client().verified ? "Verified Hirer" : "Unverified Hirer"
+                }}</span>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <i class="fas fa-bookmark text-primary-custom me-2"></i>
+                <span class="ml-1">{{ client().totalBooking }} Bookings</span>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
+                <span class="ml-1">{{
+                  client().address ?? "Address not provided"
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div>
+          <div class="d-flex align-items-center">
+            <div class="row text-center mx-0 my-1 flex-grow-1">
+              <div
+                class="col-4 pointer col-md-2"
+                (click)="selectTab('BOOKINGS')"
                 [ngClass]="{
-                  'text-primary-custom': client.verified,
-                  'text-secondary': !client.verified
+                  'bg-custom-danger': selectedTab() == 'BOOKINGS',
+                  'bg-custom-unselected': selectedTab() != 'BOOKINGS'
                 }"
-              ></i>
-              <span class="ml-1">{{
-                client.verified ? "Verified Hirer" : "Unverified Hirer"
-              }}</span>
+                style="border-top-left-radius: 5px"
+              >
+                Bookings
+              </div>
+              <div
+                class="col-4 col-md-2 pointer"
+                (click)="selectTab('DOCUMENTS')"
+                [ngClass]="{
+                  'bg-custom-danger': selectedTab() == 'DOCUMENTS',
+                  'bg-custom-unselected': selectedTab() != 'DOCUMENTS'
+                }"
+              >
+                Documents
+              </div>
             </div>
-
-            <div class="d-flex align-items-center">
-              <i class="fas fa-bookmark text-primary-custom me-2"></i>
-              <span class="ml-1">{{ client.totalBooking }} Bookings</span>
-            </div>
-
-            <div class="d-flex align-items-center">
-              <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
-              <span class="ml-1">{{
-                client.address ?? "Address not provided"
-              }}</span>
-            </div>
+            <button
+              *ngIf="selectedTab() === 'DOCUMENTS'"
+              class="btn btn-primary"
+              (click)="openAddDocumentModal(addDocumentModal)"
+            >
+              Add Document
+            </button>
           </div>
+        </div>
+
+        <div>
+          <app-bookings-tab
+            *ngIf="selectedTab() == 'BOOKINGS'"
+            [clientId]="clientId()"
+          />
+          <app-documents-tab *ngIf="selectedTab() == 'DOCUMENTS'" />
         </div>
       </div>
     </div>
-
-    <!-- Tabs -->
-    <div class="tabs-container">
-      <div>
-        <div class="d-flex align-items-center">
-          <div class="row text-center mx-0 my-1 flex-grow-1">
-            <div
-              class="col-4 pointer col-md-2"
-              (click)="selectTab('BOOKINGS')"
-              [ngClass]="{
-                'bg-custom-danger': selectedTab() == 'BOOKINGS',
-                'bg-custom-unselected': selectedTab() != 'BOOKINGS'
-              }"
-              style="border-top-left-radius: 5px"
-            >
-              Bookings
-            </div>
-            <div
-              class="col-4 col-md-2 pointer"
-              (click)="selectTab('DOCUMENTS')"
-              [ngClass]="{
-                'bg-custom-danger': selectedTab() == 'DOCUMENTS',
-                'bg-custom-unselected': selectedTab() != 'DOCUMENTS'
-              }"
-            >
-              Documents
-            </div>
-          </div>
-          <button
-            *ngIf="selectedTab() === 'DOCUMENTS'"
-            class="btn btn-primary"
-            (click)="openAddDocumentModal(addDocumentModal)"
-          >
-            Add Document
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <app-bookings-tab
-          *ngIf="selectedTab() == 'BOOKINGS'"
-          [clientId]="clientId"
-        />
-        <app-documents-tab *ngIf="selectedTab() == 'DOCUMENTS'" />
-      </div>
-    </div>
+    }
   </div>
 </main>
 

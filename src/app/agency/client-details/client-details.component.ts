@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, resource, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BookingsTabComponent } from "./bookings-tab/bookings-tab.component";
@@ -6,6 +7,7 @@ import { DocumentsTabComponent } from "./documents-tab/documents-tab.component";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClientService } from 'src/app/shared/services/client.service';
+import { lastValueFrom, map } from 'rxjs';
 
 @Component({
     selector: 'app-client-details',
@@ -16,35 +18,36 @@ import { ClientService } from 'src/app/shared/services/client.service';
 })
 export class ClientDetailsComponent implements OnInit {
     clientService = inject(ClientService)
-
-    clientId: string;
-    client: any;
-    selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
+    private route = inject(ActivatedRoute);
     private modalService = inject(NgbModal);
     private fb = inject(FormBuilder);
 
+    clientId = toSignal(this.route.params.pipe(map(params => params['id'])), { requireSync: true });
+    selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
+
+    clientResource = resource({
+        request: () => ({ clientId: this.clientId() }),
+        loader: async ({ request: { clientId } }) => lastValueFrom(this.clientService.getClientById(clientId))
+    })
+
+    loading = this.clientResource.isLoading;
+    client = this.clientResource.value;
+    error = this.clientResource.error;
 
     documentForm: FormGroup;
     selectedFile: File | null = null;
 
-    constructor(private route: ActivatedRoute) { }
+    constructor() {
+        effect(() => {
+            if (this.error()) {
+                console.error("Error fetching client: \n", this.error())
+            }
+        })
+    }
 
     ngOnInit() {
-        this.route.params.subscribe(params => {
-            this.clientId = params['id'];
-        });
         this.initDocumentForm();
-        this.getClient()
     }
-
-    getClient() {
-        this.clientService.getClientById(this.clientId).subscribe(
-            data => {
-                this.client = data;
-            }
-        );
-    }
-
 
     initDocumentForm() {
         this.documentForm = this.fb.group({
