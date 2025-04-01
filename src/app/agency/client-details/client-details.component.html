@@ -21,44 +21,47 @@
 
         <!-- Hirer Info -->
         <div class="ms-4">
-          <h3 class="mb-2">Mr Denny Mutamba</h3>
+          <h3 class="mb-2">{{ client.name }}</h3>
           <div class="client-info-grid">
             <div class="d-flex align-items-center">
               <div class="d-flex align-items-center">
+                @for (star of [1,2,3,4,5]; track $index) { @if (client.rating >=
+                star) {
                 <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
+                } @else if (client.rating >= star - 0.5) {
                 <i class="fas fa-star-half-alt text-primary-custom"></i>
+                } @else {
+                <i class="far fa-star text-primary-custom"></i>
+                } }
               </div>
-              <span class="ml-1 mt-1">4.5</span>
+              <span class="ml-1 mt-1">{{ client.rating.toFixed(2) }}</span>
             </div>
 
             <div class="d-flex align-items-center">
-              <i class="fas fa-check-circle text-primary-custom me-2"></i>
-              <span class="ml-1">Verified Hirer</span>
-            </div>
-
-            <div class="d-flex align-items-center">
-              <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
-              <span class="ml-1">Harare, Zimbabwe</span>
+              <i
+                class="fas fa-check-circle me-2"
+                [ngClass]="{
+                  'text-primary-custom': client.verified,
+                  'text-secondary': !client.verified
+                }"
+              ></i>
+              <span class="ml-1">{{
+                client.verified ? "Verified Hirer" : "Unverified Hirer"
+              }}</span>
             </div>
 
             <div class="d-flex align-items-center">
               <i class="fas fa-bookmark text-primary-custom me-2"></i>
-              <span class="ml-1">15 Bookings</span>
+              <span class="ml-1">{{ client.totalBooking }} Bookings</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
+              <span class="ml-1">{{
+                client.address ?? "Address not provided"
+              }}</span>
             </div>
           </div>
-        </div>
-
-        <!-- Verify Hirer Action -->
-        <div class="mt-1">
-          <button
-            class="btn btn-primary"
-            (click)="openVerifyModal(verifyHirerModal)"
-          >
-            Verify hirer
-          </button>
         </div>
       </div>
     </div>
@@ -112,38 +115,6 @@
 </main>
 
 <!-- Modals -->
-
-<!-- Verify Hirer Modal -->
-<ng-template #verifyHirerModal let-modal>
-  <div class="verify-hirer-modal modal-body text-center p-4 rounded">
-    <div class="mb-4">
-      <i
-        class="bi bi-shield-fill-exclamation text-warning"
-        style="font-size: 2rem"
-      ></i>
-    </div>
-
-    <h4 class="mb-4">Mark this hirer as verified?</h4>
-
-    <p class="text-muted mb-4">
-      By clicking "Verify" you acknowledge that the hirer has provided all
-      required legal documents for vehicle renting.
-    </p>
-
-    <div class="d-flex justify-content-center actions">
-      <button class="btn btn-light px-4 modal-btn" (click)="modal.dismiss()">
-        Cancel
-      </button>
-      <button
-        class="btn btn-primary px-4 modal-btn verify-btn"
-        (click)="verifyHirer(); modal.close()"
-      >
-        Verify
-      </button>
-    </div>
-  </div>
-</ng-template>
-
 <!-- Add Document Modal -->
 <ng-template #addDocumentModal let-modal>
   <div class="add-document-modal modal-header bg-main text-white">

@@ -5,6 +5,7 @@ import { BookingsTabComponent } from "./bookings-tab/bookings-tab.component";
 import { DocumentsTabComponent } from "./documents-tab/documents-tab.component";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ClientService } from 'src/app/shared/services/client.service';
 
 @Component({
     selector: 'app-client-details',
@@ -14,10 +15,14 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
     imports: [CommonModule, BookingsTabComponent, DocumentsTabComponent, ReactiveFormsModule, RouterModule]
 })
 export class ClientDetailsComponent implements OnInit {
+    clientService = inject(ClientService)
+
     clientId: string;
+    client: any;
     selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
     private modalService = inject(NgbModal);
     private fb = inject(FormBuilder);
+
 
     documentForm: FormGroup;
     selectedFile: File | null = null;
@@ -29,7 +34,17 @@ export class ClientDetailsComponent implements OnInit {
             this.clientId = params['id'];
         });
         this.initDocumentForm();
+        this.getClient()
     }
+
+    getClient() {
+        this.clientService.getClientById(this.clientId).subscribe(
+            data => {
+                this.client = data;
+            }
+        );
+    }
+
 
     initDocumentForm() {
         this.documentForm = this.fb.group({
@@ -41,18 +56,6 @@ export class ClientDetailsComponent implements OnInit {
 
     selectTab(selectedTab: "BOOKINGS" | "DOCUMENTS") {
         this.selectedTab.set(selectedTab);
-    }
-
-    openVerifyModal(modal: any): void {
-        this.modalService.open(modal, {
-            centered: true,
-            backdrop: 'static',
-            keyboard: false,
-        });
-    }
-
-    verifyHirer(): void {
-        console.log('Hirer verified');
     }
 
     openAddDocumentModal(modal: any): void {

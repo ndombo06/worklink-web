@@ -1,4 +1,3 @@
-@let isVerified = false;
 <main class="mt-5">
   <div class="container-fluid">
     <div class="mb-4">
@@ -70,14 +69,14 @@
         <tbody>
           <tr *ngFor="let c of clients">
             <td class="text-primary-custom">{{ c.name }}</td>
-            <td class="text-primary-custom">5.0</td>
+            <td class="text-primary-custom">{{ c.rating.toFixed(2) }}</td>
             <td>{{ c.totalBooking }}</td>
             <td>
               <i
                 class="bi bi-patch-check-fill fa-lg mr-2"
                 [ngClass]="{
-                  'text-primary': isVerified,
-                  'text-secondary': !isVerified
+                  'text-primary': c.verified,
+                  'text-secondary': !c.verified
                 }"
               ></i>
               <span>{{ c.isVerified ? "Verified" : "Unverified" }}</span>
