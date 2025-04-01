@@ -3,7 +3,7 @@ export const environment = {
     // API_url: 'https://qa-api.myworklink.uk',
     API_url: 'http://localhost:8765',
     baseUrl: 'https://mykarlink.com',
-    coreService: '',
+    coreService: '/karlink-service',
     isCarRental: true,
     currency: '$',
     appName: 'Karlink',
