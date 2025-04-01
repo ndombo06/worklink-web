@@ -120,8 +120,10 @@ export class CreateVehicleBookingComponent implements OnInit {
             const adjustedDropoffTime = new Date(pickupTime.getTime() + 24 * 60 * 60 * 1000);
             this.addForm.patchValue({ dropoffTime: this.formatDateToLocalISOString(adjustedDropoffTime) });
             this.toast.info('Dropoff time adjusted to 24 hours after pickup time.');
-            this.vehicles.reload();
+
         }
+
+        this.vehicles.reload();
     }
 
 

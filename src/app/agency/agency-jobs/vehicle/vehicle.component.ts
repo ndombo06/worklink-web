@@ -129,7 +129,7 @@ export class VehicleComponent implements OnInit {
 
 
     get vehicleAddons(): FormArray {
-        return this.addForm?.get('vehicleAddons') as FormArray;
+        return this.addForm.get('vehicleAddons') as FormArray;
     }
 
     // Method to create a new add-on form group
