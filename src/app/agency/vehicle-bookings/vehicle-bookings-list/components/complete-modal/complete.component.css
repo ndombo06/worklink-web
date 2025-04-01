@@ -14,7 +14,7 @@
 
 .damage-images {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
   width: 100%;
 
@@ -41,4 +41,8 @@
   label {
     padding-top: 1px;
   }
+}
+
+.no-damage-photos {
+  grid-column: 1 / -1;
 }

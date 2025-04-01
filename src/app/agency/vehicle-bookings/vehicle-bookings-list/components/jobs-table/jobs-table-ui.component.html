@@ -92,7 +92,7 @@
 <!-- Job Info Modal -->
 <ng-template #vehicleHandOver>
   <div class="card">
-    <handover-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
+    <handover-modal [log]="selectedVehicle" (updated)="refreshPage($event)" [refreshBookings]="refreshBookings">
     </handover-modal>
   </div>
 </ng-template>

@@ -15,10 +15,13 @@
           type="text"
           class="form-control text-center"
           [(ngModel)]="searchTerm"
-          placeholder="Search by ID, vehicle name, model, or reg number...">
+          placeholder="Search by ID, vehicle name, model, or reg number..."
+        />
       </div>
-      <div *ngIf="userType=='agency'" class="col-3 text-left">
-        <button class="btn btn-primary" (click)="openModal(addModal)">Add Booking</button>
+      <div *ngIf="userType == 'agency'" class="col-3 text-left">
+        <button class="btn btn-primary" (click)="openModal(addModal)">
+          Add Booking
+        </button>
       </div>
     </div>
   </div>
@@ -29,14 +32,37 @@
     <div class="container-fluid">
       <div class="">
         <div class="row text-center mx-0 my-1">
-          <div class="col-6 pointer col-sm-4 col-md-3" (click)="selectTab('BOOKED')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'BOOKED','bg-custom-unselected': selectedTab != 'BOOKED'}" style="border-top-left-radius: 5px;">Vehicle Hand Over
+          <div
+            class="col-6 pointer col-sm-4 col-md-3"
+            (click)="selectTab('BOOKED')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'BOOKED',
+              'bg-custom-unselected': selectedTab != 'BOOKED'
+            }"
+            style="border-top-left-radius: 5px"
+          >
+            Vehicle Hand Over
           </div>
-          <div class="col-6 col-sm-4 col-md-4 pointer text" (click)="selectTab('WAITINGAUTH')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'WAITINGAUTH','bg-custom-unselected': selectedTab != 'WAITINGAUTH'}">Vehicle Return
+          <div
+            class="col-6 col-sm-4 col-md-4 pointer text"
+            (click)="selectTab('WAITINGAUTH')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'WAITINGAUTH',
+              'bg-custom-unselected': selectedTab != 'WAITINGAUTH'
+            }"
+          >
+            Vehicle Return
           </div>
-          <div class="col-6 col-sm-4 col-md-3 pointer" (click)="selectTab('COMPLETE')"
-            [ngClass]="{'bg-custom-danger': selectedTab == 'COMPLETE','bg-custom-unselected': selectedTab != 'COMPLETE'}" style="border-top-right-radius: 5px;">Completed
+          <div
+            class="col-6 col-sm-4 col-md-3 pointer"
+            (click)="selectTab('COMPLETE')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'COMPLETE',
+              'bg-custom-unselected': selectedTab != 'COMPLETE'
+            }"
+            style="border-top-right-radius: 5px"
+          >
+            Completed
           </div>
         </div>
       </div>
@@ -46,7 +72,9 @@
           [searchTerm]="searchTerm"
           [selectedTab]="selectedTab"
           [transportStatus]="selectedTab"
-          (updated)="refreshPage($event)">
+          (updated)="refreshPage($event)"
+          [updatedBookings]="updateBookings()"
+        >
         </app-bookings-table>
       </div>
     </div>
@@ -55,14 +83,23 @@
 
 <!-- Add Modal -->
 <ng-template #addModal let-modal>
-  <div class="modal-dialog modal-md"> <!-- Use modal-md for medium size or custom CSS -->
+  <div class="modal-dialog modal-md">
+    <!-- Use modal-md for medium size or custom CSS -->
     <div class="modal-content">
       <div class="modal-header bg-main">
         <p></p>
-        <h3 class="text-white text-right" (click)="modal.dismiss('Cross click')" aria-hidden="true">&times;</h3>
+        <h3
+          class="text-white text-right"
+          (click)="modal.dismiss('Cross click')"
+          aria-hidden="true"
+        >
+          &times;
+        </h3>
       </div>
       <div class="modal-body">
-        <app-create-vehicle-booking (updated)="refreshPage($event)"></app-create-vehicle-booking>
+        <app-create-vehicle-booking
+          [refreshBookings]="executeRefreshBookings"
+        ></app-create-vehicle-booking>
       </div>
     </div>
   </div>
