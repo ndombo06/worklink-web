@@ -120,7 +120,7 @@ export class VehicleBookingService {
     }
 
     updateBooking(data: any): Observable<any> {
-      return this.http.put(`${this.base_url}/vehicle-booking`, data);
+        return this.http.put(`${this.base_url}/vehicle-booking`, data);
     }
 
 
@@ -149,5 +149,7 @@ export class VehicleBookingService {
     }
 
 
-
+    getClientBookings(clientId: string, page = 0, pageSize = 0) {
+        return this.http.get<any>(`${this.base_url}/vehicle-booking/client/${clientId}/${page}/${pageSize}`);
+    }
 }
