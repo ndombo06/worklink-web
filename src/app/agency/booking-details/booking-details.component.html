@@ -1,0 +1,381 @@
+<main class="container-fluid mt-5 px-4">
+  <div class="container-grid">
+    <!-- Back Navigation Button -->
+    <div
+      class="navigate-back d-flex align-items-center text-primary-custom fs-large"
+      [routerLink]="['/agency/clients', clientId]"
+    >
+      <i class="fas fa-chevron-left mr-2"></i>
+      <span>Rental Details</span>
+    </div>
+
+    <!-- Rental Card -->
+    <div>
+      <app-rental-card />
+    </div>
+
+    <!-- Rental Stats -->
+    <div class="rental-stats">
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Rental fee</div>
+          <div class="stat-value">${{ rentalFee }}</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Deposit paid</div>
+          <div class="stat-value">${{ depositAmount }}</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Hirer Rating</div>
+          <div class="rating-value">
+            <span class="stat-value">{{ hirerRating }}</span>
+            <i
+              class="fas fa-eye text-primary-custom cursor-pointer"
+              (click)="openHirerRatingModal(hirerRatingModal)"
+            ></i>
+          </div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-label">Vehicle Rating</div>
+          <div class="rating-value">
+            <span class="stat-value">{{ vehicleRating }}</span>
+            <i
+              class="fas fa-eye text-primary-custom cursor-pointer"
+              (click)="openVehicleRatingModal(vehicleRatingModal)"
+            ></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="documents-list">
+      <button
+        class="document-link"
+        (click)="openConditionReportModal(conditionReportModal)"
+      >
+        <i class="fas fa-file-alt"></i>
+        <span>Vehicle Condition Report form</span>
+      </button>
+      <button class="document-link" (click)="openInvoiceModal(invoiceModal)">
+        <i class="fas fa-file-invoice"></i>
+        <span>Vehicle Booking Invoice</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Modals -->
+<ng-template #hirerRatingModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">
+      Booking {{ bookingId }} Hirer Rating
+    </h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body text-center p-4">
+    <div class="rating-questions mb-4">
+      <div
+        class="question-item mb-3 d-flex justify-content-between align-items-center"
+      >
+        <p class="mb-0">Was the vehicle returned on time?</p>
+        <div class="d-flex gap-3">
+          <div class="rating-answer" [class.selected-yes]="true">
+            <i class="fas fa-thumbs-up"></i> Yes
+          </div>
+          <div class="rating-answer" [class.selected-no]="false">
+            <i class="fas fa-thumbs-down"></i> No
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="question-item mb-3 d-flex justify-content-between align-items-center"
+      >
+        <p class="mb-0">Was the vehicle returned in good condition?</p>
+        <div class="d-flex gap-3">
+          <div class="rating-answer" [class.selected-yes]="true">
+            <i class="fas fa-thumbs-up"></i> Yes
+          </div>
+          <div class="rating-answer" [class.selected-no]="false">
+            <i class="fas fa-thumbs-down"></i> No
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="question-item mb-3 d-flex justify-content-between align-items-center"
+      >
+        <p class="mb-0">
+          Did the customer follow all rental agreement terms and conditions?
+        </p>
+        <div class="d-flex gap-3">
+          <div class="rating-answer" [class.selected-yes]="true">
+            <i class="fas fa-thumbs-up"></i> Yes
+          </div>
+          <div class="rating-answer" [class.selected-no]="false">
+            <i class="fas fa-thumbs-down"></i> No
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="question-item mb-3 d-flex justify-content-between align-items-center"
+      >
+        <p class="mb-0">Would you rent your vehicle to this driver again?</p>
+        <div class="d-flex gap-3">
+          <div class="rating-answer" [class.selected-yes]="false">
+            <i class="fas fa-thumbs-up"></i> Yes
+          </div>
+          <div class="rating-answer" [class.selected-no]="true">
+            <i class="fas fa-thumbs-down"></i> No
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-box mb-4">
+      <p class="comment-text">
+        Hirer was very professional, great communicator. However vehicle was not
+        returned on time.
+      </p>
+    </div>
+
+    <div class="overall-rating mb-4">
+      <span class="h2">4.5</span>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+      </div>
+    </div>
+
+    <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
+
+<ng-template #vehicleRatingModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">Service rating</h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body text-center p-4">
+    <div class="rating-categories mb-4">
+      <div class="rating-category">
+        <p class="mb-2">Vehicle cleanliness</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Vehicle condition</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Vehicle comfort</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Pick-up and drop-off process</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+      <div class="rating-category">
+        <p class="mb-2">Staff professionalism and helpfulness</p>
+        <div class="stars">
+          @for (item of [1,2,3,4,5]; track $index) {
+          <i class="fas fa-star text-warning"></i>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-box mb-4">
+      <p class="comment-text">
+        Great service overall, just the drop off process sucks and deposit too
+        high
+      </p>
+    </div>
+
+    <div class="overall-rating mb-4">
+      <span class="h2">4.0</span>
+      <div class="stars">
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="fas fa-star text-warning"></i>
+        <i class="far fa-star text-warning"></i>
+      </div>
+    </div>
+
+    <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
+
+<!-- Condition Report Modal -->
+<ng-template #conditionReportModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">
+      Vehicle Condition Report - Booking {{ bookingId }}
+    </h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body">
+    <complete-modal [log]="bookingDetails" />
+  </div>
+</ng-template>
+
+<!-- Invoice Modal -->
+<ng-template #invoiceModal let-modal>
+  <div class="modal-header bg-main text-white invoice-width">
+    <h5 class="modal-title text-center w-100">
+      Invoice - Booking {{ bookingId }}
+    </h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+  <div class="modal-body p-4 invoice-width">
+    <div class="invoice-content">
+      <div class="bill-to">
+        <strong>Bill to:</strong>
+        <p>Nyasha Chiroro</p>
+        <p>0785015651</p>
+        <p>nyashachiroro28gmail.com</p>
+      </div>
+
+      <table class="invoice-table items-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Days Hired</th>
+            <th>Total Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Grey Ford Everest</td>
+            <td>x5</td>
+            <td class="text-right">$150.00</td>
+          </tr>
+          <tr>
+            <td>Chauffeur (Add-On)</td>
+            <td>x5</td>
+            <td class="text-right">$150.00</td>
+          </tr>
+          <tr>
+            <td>Cooler Box (Add-On)</td>
+            <td>x5</td>
+            <td class="text-right">$5.00</td>
+          </tr>
+          <tr>
+            <td>Reservation Fee</td>
+            <td>-</td>
+            <td class="text-right">$9.15</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Subtotal</td>
+            <td class="text-right">$314.15</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Discount</td>
+            <td class="text-right">$20.00</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Total Charge</td>
+            <td class="text-right">$294.15</td>
+          </tr>
+          <tr class="summary-row">
+            <td></td>
+            <td class="text-right">Amount Due</td>
+            <td class="text-right negative">-$127.20</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div>
+        <div class="section-title">Transactions</div>
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Date Processed</th>
+              <th>Paid Via</th>
+              <th class="text-right">Total Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>07 Mar 2025, At 08:37AM</td>
+              <td>Card</td>
+              <td>$21.35</td>
+            </tr>
+            <tr>
+              <td>07 Mar 2025, At 08:58AM</td>
+              <td>-</td>
+              <td>$200.00</td>
+            </tr>
+            <tr>
+              <td>07 Mar 2025, At 08:58AM</td>
+              <td>-</td>
+              <td>$200.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary px-4" (click)="modal.close()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

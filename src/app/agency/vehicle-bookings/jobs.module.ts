@@ -6,10 +6,10 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule, DatePipe } from '@angular/common';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
- import { FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
 import { NgSelectModule } from '@ng-select/ng-select';
-import {  CreateVehicleBookingComponent } from './create-vehicle-booking/create-vehicle-booking.component';
+import { CreateVehicleBookingComponent } from './create-vehicle-booking/create-vehicle-booking.component';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { VehicleBookingsListComponent } from './vehicle-bookings-list/agency-jobs-list.component';
@@ -25,31 +25,32 @@ import { VehicleHandOverComponent } from './vehicle-bookings-list/components/veh
 import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
 import { AgencyJobsModule } from '../agency-jobs/jobs.module';
 @NgModule({
-  declarations: [VehicleBookingsListComponent, TransportInfoModalComponent,DeleteTransportModalComponent,
-     JobsTableComponent,       JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent,HandOverComponent, ReturnComponent, CompleteComponent],
-  imports: [
-    CommonModule,
-    JobsRoutingModule,
-    ReactiveFormsModule,
-    NgxPaginationModule,
-    ReactiveFormsModule ,
-    AgencyJobsModule,
-    FormsModule,
-    PipesModule,
-    NgSelectModule,
-    MatProgressBarModule,
-    NgbModule,
-    MatSliderModule,      // For Angular Material slider
+    declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
+        JobsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
+    imports: [
+        CommonModule,
+        JobsRoutingModule,
+        ReactiveFormsModule,
+        NgxPaginationModule,
+        ReactiveFormsModule,
+        AgencyJobsModule,
+        FormsModule,
+        PipesModule,
+        NgSelectModule,
+        MatProgressBarModule,
+        NgbModule,
+        MatSliderModule,      // For Angular Material slider
 
-  ],
-  exports: [
-    TransportInfoModalComponent,
-    VehicleCompletedComponent,
-    VehicleHandOverComponent,
-    VehicleReturnComponent,
-    DeleteTransportModalComponent,
-    JobsTableComponent,
-  ],
-  providers: [DatePipe]
+    ],
+    exports: [
+        TransportInfoModalComponent,
+        VehicleCompletedComponent,
+        VehicleHandOverComponent,
+        VehicleReturnComponent,
+        DeleteTransportModalComponent,
+        JobsTableComponent,
+        CompleteComponent
+    ],
+    providers: [DatePipe]
 })
 export class AgencyBookingsModule { }

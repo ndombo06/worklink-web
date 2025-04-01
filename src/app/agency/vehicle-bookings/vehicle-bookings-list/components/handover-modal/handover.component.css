@@ -37,7 +37,154 @@
   }
 }
 
-.move-left {
-  text-align: center; 
-  margin-left: -95px; 
+.custom-file-upload {
+  position: relative;
+  width: 100%;
+
+  .file-input {
+    display: none;
+  }
+
+  .file-upload-box {
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+
+    &:hover {
+      border-color: #007bff;
+    }
+
+    i {
+      font-size: 2rem;
+      color: #6c757d;
+      margin-bottom: 10px;
+    }
+
+    span {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .selected-file {
+      color: #007bff;
+      word-break: break-all;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+.hirer-details-modal-width {
+  min-width: 600px;
+}
+
+.hirer-details-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2rem;
+  align-items: start;
+}
+
+.avatar-column img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.details-column {
+  min-width: 0;
+}
+
+.contact-info-container {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.contact-info-grid,
+.hirer-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.info-item i {
+  width: 20px;
+  text-align: center;
+  color: #6c757d;
+}
+
+.info-item span {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.document-upload-container {
+  width: 100%;
+}
+
+.upload-area {
+  border: 2px dashed #dee2e6;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.upload-area:hover {
+  border-color: #007bff;
+  background-color: #f1f8ff;
+}
+
+.upload-icon {
+  font-size: 2rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.upload-icon i {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e9ecef;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.upload-text {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.selected-file {
+  color: #007bff;
+  word-break: break-all;
+  margin-top: 0.5rem;
+}
+
+.bg-main {
+  background-color: #0d6efd;
+}
+
+.actions-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.actions-column .btn {
+  width: 120px;
+  white-space: nowrap;
 }

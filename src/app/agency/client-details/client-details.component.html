@@ -1,0 +1,232 @@
+<main class="container-fluid mt-5 px-4">
+  <div class="container-grid">
+    <!-- Back Navigation Button -->
+    <div
+      class="navigate-back d-flex align-items-center cursor-pointer text-primary-custom fs-large"
+      [routerLink]="['/agency/clients']"
+    >
+      <i class="fas fa-chevron-left mr-2"></i>
+      <span>Hirers</span>
+    </div>
+
+    <!-- Hirer Info -->
+    <div>
+      <div class="client-details">
+        <!-- Hirer Image -->
+        <img
+          src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
+          alt="Profile photo"
+          class="client-image"
+        />
+
+        <!-- Hirer Info -->
+        <div class="ms-4">
+          <h3 class="mb-2">Mr Denny Mutamba</h3>
+          <div class="client-info-grid">
+            <div class="d-flex align-items-center">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-star text-primary-custom"></i>
+                <i class="fas fa-star text-primary-custom"></i>
+                <i class="fas fa-star text-primary-custom"></i>
+                <i class="fas fa-star text-primary-custom"></i>
+                <i class="fas fa-star-half-alt text-primary-custom"></i>
+              </div>
+              <span class="ml-1 mt-1">4.5</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fas fa-check-circle text-primary-custom me-2"></i>
+              <span class="ml-1">Verified Hirer</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
+              <span class="ml-1">Harare, Zimbabwe</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fas fa-bookmark text-primary-custom me-2"></i>
+              <span class="ml-1">15 Bookings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verify Hirer Action -->
+        <div class="mt-1">
+          <button
+            class="btn btn-primary"
+            (click)="openVerifyModal(verifyHirerModal)"
+          >
+            Verify hirer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <div>
+        <div class="d-flex align-items-center">
+          <div class="row text-center mx-0 my-1 flex-grow-1">
+            <div
+              class="col-4 pointer col-md-2"
+              (click)="selectTab('BOOKINGS')"
+              [ngClass]="{
+                'bg-custom-danger': selectedTab() == 'BOOKINGS',
+                'bg-custom-unselected': selectedTab() != 'BOOKINGS'
+              }"
+              style="border-top-left-radius: 5px"
+            >
+              Bookings
+            </div>
+            <div
+              class="col-4 col-md-2 pointer"
+              (click)="selectTab('DOCUMENTS')"
+              [ngClass]="{
+                'bg-custom-danger': selectedTab() == 'DOCUMENTS',
+                'bg-custom-unselected': selectedTab() != 'DOCUMENTS'
+              }"
+            >
+              Documents
+            </div>
+          </div>
+          <button
+            *ngIf="selectedTab() === 'DOCUMENTS'"
+            class="btn btn-primary"
+            (click)="openAddDocumentModal(addDocumentModal)"
+          >
+            Add Document
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <app-bookings-tab
+          *ngIf="selectedTab() == 'BOOKINGS'"
+          [clientId]="clientId"
+        />
+        <app-documents-tab *ngIf="selectedTab() == 'DOCUMENTS'" />
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Modals -->
+
+<!-- Verify Hirer Modal -->
+<ng-template #verifyHirerModal let-modal>
+  <div class="verify-hirer-modal modal-body text-center p-4 rounded">
+    <div class="mb-4">
+      <i
+        class="bi bi-shield-fill-exclamation text-warning"
+        style="font-size: 2rem"
+      ></i>
+    </div>
+
+    <h4 class="mb-4">Mark this hirer as verified?</h4>
+
+    <p class="text-muted mb-4">
+      By clicking "Verify" you acknowledge that the hirer has provided all
+      required legal documents for vehicle renting.
+    </p>
+
+    <div class="d-flex justify-content-center actions">
+      <button class="btn btn-light px-4 modal-btn" (click)="modal.dismiss()">
+        Cancel
+      </button>
+      <button
+        class="btn btn-primary px-4 modal-btn verify-btn"
+        (click)="verifyHirer(); modal.close()"
+      >
+        Verify
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Add Document Modal -->
+<ng-template #addDocumentModal let-modal>
+  <div class="add-document-modal modal-header bg-main text-white">
+    <h5 class="modal-title text-center w-100">Add new document</h5>
+    <span
+      type="button"
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="documentForm" (ngSubmit)="onSubmitDocument()">
+      <div class="form-group">
+        <label>Document Type</label>
+        <select formControlName="docType" class="form-control" required>
+          <option value="" disabled>Select document type</option>
+          <option value="PROOF_OF_RESIDENCE">Proof of Residence</option>
+          <option value="LICENCE">Licence</option>
+          <option value="PASSPORT_ID">Passport/ID</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Expiry Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="expiryDate"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label>Select Document (PDF or Image)</label>
+        <div
+          class="custom-file-upload"
+          (dragover)="onDragOver($event)"
+          (drop)="onDrop($event)"
+        >
+          <input
+            type="file"
+            class="file-input"
+            formControlName="documentFile"
+            accept="application/pdf,image/*"
+            (change)="onFileChange($event)"
+            required
+            #fileInput
+          />
+          <div class="file-upload-box" (click)="fileInput.click()">
+            <ng-container *ngIf="!selectedFile; else fileSelected">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose a file or drag it here</span>
+              <small class="text-muted">Supported formats: PDF, Images</small>
+            </ng-container>
+            <ng-template #fileSelected>
+              <i class="fas fa-file-alt"></i>
+              <span class="selected-file">{{ selectedFile.name }}</span>
+              <small class="text-primary">Click to change file</small>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="d-flex justify-content-center mt-4 gap-3 add-document-modal-actions"
+      >
+        <button
+          type="button"
+          class="btn btn-light px-4 modal-btn"
+          (click)="closeModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary px-4 modal-btn"
+          [disabled]="!documentForm.valid || !selectedFile"
+        >
+          Upload
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>

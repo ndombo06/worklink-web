@@ -16,54 +16,56 @@ import { ApplicantListComponent } from '../admin/workers/applicant-List/applican
 import { CertificateComponent } from '../worker/certificate/certificate.component';
 import { WorkerInfoComponent } from '../admin/workers/worker-details/components/workerinfo/worker-info.component';
 import { DriverInfoModalComponent } from './agency-jobs/agency-logs-list/components/info-modal/driver-info-modal';
+import { ClientDetailsComponent } from './client-details/client-details.component';
+import { BookingDetailsComponent } from './booking-details/booking-details.component';
 import { PromoCodeListComponent } from './promo-codes/promo-code-list.component';
 
 const routes: Routes = [
-  {
-    path: 'agency',
-    component: AgencyContainerComponent,
-    canActivate: [AuthGuard],
-    children: [
+    {
+        path: 'agency',
+        component: AgencyContainerComponent,
+        canActivate: [AuthGuard],
+        children: [
 
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: AgencyHomeComponent },
-      { path: 'clients', component: ClientsListComponent },
-      { path: 'workers', component: WorkersListComponent },
-      { path: 'applicants', component: ApplicantListComponent },
-      { path: 'workers/info/:id', component: WorkerDetailsComponent },
-      { path: 'workers-print/info/:id', component: WorkerInfoComponent },
-      { path: 'driver-info/:id', component: DriverInfoModalComponent},
+            { path: '', redirectTo: 'home', pathMatch: 'full' },
+            { path: 'home', component: AgencyHomeComponent },
+            { path: 'clients', component: ClientsListComponent },
+            { path: 'clients/:id', component: ClientDetailsComponent },
+            { path: 'workers', component: WorkersListComponent },
+            { path: 'applicants', component: ApplicantListComponent },
+            { path: 'workers/info/:id', component: WorkerDetailsComponent },
+            { path: 'workers-print/info/:id', component: WorkerInfoComponent },
+            { path: 'driver-info/:id', component: DriverInfoModalComponent },
+            { path: 'clients/:clientId/bookings/:bookingId', component: BookingDetailsComponent },
 
-
-
-      { path: 'application/:id', component: ApplicationComponent },
-      { path: 'occupational/:id', component: OccupationalComponent },
-      { path: 'hmrc/:id', component: HmrcComponent },
-      { path: 'bank/:id', component: BankComponent },
+            { path: 'application/:id', component: ApplicationComponent },
+            { path: 'occupational/:id', component: OccupationalComponent },
+            { path: 'hmrc/:id', component: HmrcComponent },
+            { path: 'bank/:id', component: BankComponent },
       { path: 'promo-codes', component: PromoCodeListComponent },
 
-      { path: 'shifts', loadChildren: () => import('./agency-shifts/agency-shifts.module').then(m => m.AgencyShiftsModule) },
-      { path: 'jobs', loadChildren: () => import('./agency-jobs/jobs.module').then(m => m.AgencyJobsModule) },
-      { path: 'bookings', loadChildren: () => import('./vehicle-bookings/jobs.module').then(m => m.AgencyBookingsModule) },
+            { path: 'shifts', loadChildren: () => import('./agency-shifts/agency-shifts.module').then(m => m.AgencyShiftsModule) },
+            { path: 'jobs', loadChildren: () => import('./agency-jobs/jobs.module').then(m => m.AgencyJobsModule) },
+            { path: 'bookings', loadChildren: () => import('./vehicle-bookings/jobs.module').then(m => m.AgencyBookingsModule) },
 
-      { path: 'trainings', loadChildren: () => import('./agency-trainings/agency-trainings.module').then(m => m.AgencyTrainingsModule) },
-      { path: 'staff', loadChildren: () => import('./agency-staff/agency-staff.module').then(m => m.AgencyStaffModule) },
-      { path: 'billing', loadChildren: () => import('./agency-billing/agency-billing.module').then(m => m.AgencyBillingModule) },
-      { path: 'rates', loadChildren: () => import('./agency-rates-codes/agency-rates-codes.module').then(m => m.AgencyRatesCodesModule) },
-      { path: 'payslips', loadChildren: () => import('./agency-payroll/agency-payroll.module').then(m => m.AgencyPayrollModule) },
-      { path: 'communications', loadChildren: () => import('../admin/communications/communications.module').then(m => m.CommunicationsModule) },
-      { path: 'settings', loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule) },
+            { path: 'trainings', loadChildren: () => import('./agency-trainings/agency-trainings.module').then(m => m.AgencyTrainingsModule) },
+            { path: 'staff', loadChildren: () => import('./agency-staff/agency-staff.module').then(m => m.AgencyStaffModule) },
+            { path: 'billing', loadChildren: () => import('./agency-billing/agency-billing.module').then(m => m.AgencyBillingModule) },
+            { path: 'rates', loadChildren: () => import('./agency-rates-codes/agency-rates-codes.module').then(m => m.AgencyRatesCodesModule) },
+            { path: 'payslips', loadChildren: () => import('./agency-payroll/agency-payroll.module').then(m => m.AgencyPayrollModule) },
+            { path: 'communications', loadChildren: () => import('../admin/communications/communications.module').then(m => m.CommunicationsModule) },
+            { path: 'settings', loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule) },
 
-      { path: 'reporting', loadChildren: () => import('./agency-reporting/agency-reporting.module').then(m => m.AgencyReportingModule) },
-      { path: 'certificate/:id', component: CertificateComponent },
-      // not found
-      { path: '**', component: NotFoundComponent, pathMatch: 'full' },
-    ]
-  }
+            { path: 'reporting', loadChildren: () => import('./agency-reporting/agency-reporting.module').then(m => m.AgencyReportingModule) },
+            { path: 'certificate/:id', component: CertificateComponent },
+            // not found
+            { path: '**', component: NotFoundComponent, pathMatch: 'full' },
+        ]
+    }
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule]
 })
 export class AgencyRoutingModule { }

@@ -3,12 +3,13 @@
 @import "@ng-select/ng-select/themes/default.theme.css";
 
 @font-face {
-    font-family: "roboto_regular";
-    src: url("./assets/fonts/roboto/Roboto-Regular.ttf");
+  font-family: "roboto_regular";
+  src: url("./assets/fonts/roboto/Roboto-Regular.ttf");
 }
 
-html, body {
-    font-family: roboto_regular !important;
+html,
+body {
+  font-family: roboto_regular !important;
 }
 
 :root {
@@ -19,8 +20,7 @@ html, body {
   --dangeraccentcustom: #b5121272;
 }
 
-
-table tr:hover{
+table tr:hover {
   background-color: #04469c24 !important;
 }
 
@@ -40,13 +40,14 @@ button {
   -webkit-user-select: none;
   user-select: none;
   border: 1px solid transparent;
-  padding: .375rem .75rem;
+  padding: 0.375rem 0.75rem;
   font-size: 1rem;
   line-height: 1.5;
-  padding: .1rem .7rem !important;
+  padding: 0.1rem 0.7rem !important;
   font-size: 14px !important;
-  border-radius: .25rem !important;
-  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  border-radius: 0.25rem !important;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .booked-class {
@@ -67,15 +68,15 @@ button {
   overflow: scroll;
 }
 
-.logo-sm{
-    max-width: 100%;
-    max-height: 122px;
+.logo-sm {
+  max-width: 100%;
+  max-height: 122px;
 }
-.logo-md{
+.logo-md {
   max-width: 100%;
   max-height: 222px;
 }
-.guest-back{
+.guest-back {
   background-image: url("./assets/images/guest_back.jpg");
   background-size: cover;
   background-repeat: no-repeat;
@@ -91,7 +92,7 @@ button {
   border-radius: 0 0 0.5rem 0.5rem;
 }
 
-a{
+a {
   cursor: pointer;
 }
 
@@ -134,37 +135,34 @@ a{
   }
   } */
 
-
-  .text-primary-custom {
-    color: var(--primarycustom) !important ;
-  }
-
-  .text-danger-custom {
-    color: var(--dangercustom)!important;
+.text-primary-custom {
+  color: var(--primarycustom) !important ;
 }
 
+.text-danger-custom {
+  color: var(--dangercustom) !important;
+}
 
 .bg-danger-custom {
-  background-color: var(--dangercustom)!important;
+  background-color: var(--dangercustom) !important;
 }
 
-.text-bold{
+.text-bold {
   font-weight: bold;
 }
 
-
 @media print {
   div.hideMePrint {
-    display:none !important;
+    display: none !important;
   }
   div.showMePrint {
-    display:flex !important;
+    display: flex !important;
   }
 }
 
-
-
-.mat-slider.mat-accent .mat-slider-track-fill, .mat-slider.mat-accent .mat-slider-thumb, .mat-slider.mat-accent .mat-slider-thumb-label {
+.mat-slider.mat-accent .mat-slider-track-fill,
+.mat-slider.mat-accent .mat-slider-thumb,
+.mat-slider.mat-accent .mat-slider-thumb-label {
   background-color: #194499 !important;
 }
 
@@ -172,25 +170,38 @@ mat-slider {
   width: 300px;
 }
 
-
-.rounded-tab{
+.rounded-tab {
   border-radius: 14px !important;
 }
 
-
-.text-primary-custom{
-  color: var(--primarycustom) !important
+.text-primary-custom {
+  color: var(--primarycustom) !important;
 }
 
-.bg-primary-accent{
+.bg-primary-accent {
   background-color: #e6f0ff;
   padding-top: 20px;
   padding-bottom: 20px;
 }
-
 
 .bg-primary-custom {
   background-color: #e4ecf7 !important;
   border-color: #e4ecf7;
 }
 
+/* Add these styles to handle multiple modals */
+.hirer-details-modal {
+  z-index: 1060 !important;
+}
+
+.hirer-details-modal .modal-backdrop {
+  z-index: 1059 !important;
+}
+
+.modal-backdrop:nth-of-type(2) {
+  z-index: 1059 !important;
+}
+
+.hirer-details-modal-width {
+  width: 800px;
+}
