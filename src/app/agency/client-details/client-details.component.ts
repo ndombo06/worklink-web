@@ -8,6 +8,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { lastValueFrom, map } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-client-details',
@@ -18,12 +19,14 @@ import { lastValueFrom, map } from 'rxjs';
 })
 export class ClientDetailsComponent implements OnInit {
     clientService = inject(ClientService)
+    private toastr = inject(ToastrService);
     private route = inject(ActivatedRoute);
     private modalService = inject(NgbModal);
     private fb = inject(FormBuilder);
 
     clientId = toSignal(this.route.params.pipe(map(params => params['id'])), { requireSync: true });
     selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
+    isAddingDocument = signal(false);
 
     clientResource = resource({
         request: () => ({ clientId: this.clientId() }),
@@ -52,8 +55,8 @@ export class ClientDetailsComponent implements OnInit {
     initDocumentForm() {
         this.documentForm = this.fb.group({
             docType: ['', Validators.required],
-            expiryDate: ['', Validators.required],
-            documentFile: ['']
+            expiryDate: [''],
+            documentFile: ['', Validators.required]
         });
     }
 
@@ -73,8 +76,10 @@ export class ClientDetailsComponent implements OnInit {
     }
 
     closeModal(): void {
-        this.modalService.dismissAll();
-        this.resetForm();
+        if (!this.isAddingDocument()) {
+            this.modalService.dismissAll();
+            this.resetForm();
+        }
     }
 
     resetForm(): void {
@@ -90,24 +95,103 @@ export class ClientDetailsComponent implements OnInit {
         const file = event.target.files[0];
         if (file) {
             this.selectedFile = file;
-            // We don't need to patch the form value anymore since we're using selectedFile
         }
     }
 
-    onSubmitDocument() {
-        if (this.documentForm.valid && this.selectedFile) {
+    compressImage(
+        file: File,
+        maxWidth: number,
+        maxHeight: number,
+        quality: number
+    ): Promise<File> {
+        return new Promise((resolve) => {
+            const img = new Image();
+            const reader = new FileReader();
+
+            reader.onload = (event: any) => {
+                img.src = event.target.result;
+            };
+
+            img.onload = () => {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxWidth || height > maxHeight) {
+                    if (width > height) {
+                        height = Math.floor((maxHeight / width) * height);
+                        width = maxWidth;
+                    } else {
+                        width = Math.floor((maxWidth / height) * width);
+                        height = maxHeight;
+                    }
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d')!;
+                ctx.drawImage(img, 0, 0, width, height);
+
+                canvas.toBlob(
+                    (blob) => {
+                        if (blob) {
+                            resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+                        } else {
+                            resolve(file);
+                        }
+                    },
+                    'image/jpeg',
+                    quality
+                );
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async onSubmitDocument() {
+        // Only check for docType and file
+        if (!this.documentForm.get('docType')?.value || !this.selectedFile) {
+            this.toastr.error('Please fill in all required fields');
+            return;
+        }
+
+        this.isAddingDocument.set(true);
+
+        try {
+            let fileToUpload = this.selectedFile;
+
+            if (this.selectedFile.type.startsWith('image/')) {
+                fileToUpload = await this.compressImage(this.selectedFile, 1024, 1024, 0.7);
+            }
+
             const formData = new FormData();
-            formData.append('file', this.selectedFile);
-            formData.append('docType', this.documentForm.get('docType')?.value);
-            formData.append('expiryDate', this.documentForm.get('expiryDate')?.value);
+            formData.append('file', fileToUpload);
 
-            // Add your API call here to upload the document
-            console.log('Uploading document:', formData);
+            const uploadResponse = await lastValueFrom(
+                this.clientService.uploadClientDocument(formData)
+            );
 
-            // Close modal after successful upload
+            const documentData = {
+                id: this.clientId(),
+                clientDocs: [{
+                    url: uploadResponse.fileUrl,
+                    name: this.documentForm.get('docType')?.value
+                }]
+            };
+
+            await lastValueFrom(
+                this.clientService.addClientDocument(documentData)
+            );
+
+            this.toastr.success('Document uploaded successfully');
             this.modalService.dismissAll();
-            this.documentForm.reset();
-            this.selectedFile = null;
+            this.resetForm();
+        } catch (error) {
+            this.toastr.error('Failed to upload document');
+            console.error('Upload error:', error);
+        } finally {
+            this.isAddingDocument.set(false);
         }
     }
 
@@ -140,7 +224,6 @@ export class ClientDetailsComponent implements OnInit {
 
     get isFormValid(): boolean {
         return this.documentForm.get('docType')?.value &&
-            this.documentForm.get('expiryDate')?.value &&
             this.selectedFile !== null;
     }
 }

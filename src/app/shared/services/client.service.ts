@@ -1,5 +1,5 @@
-import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { catchError, Observable, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Injectable } from '@angular/core';
 
@@ -14,6 +14,13 @@ export class ClientService {
     constructor(
         private http: HttpClient
     ) { }
+
+    private handleError(message: string) {
+        return (error: HttpErrorResponse) => {
+            console.error('Upload Error:', error);
+            return throwError(() => new Error(message));
+        }
+    }
 
     getPaginatedClients(page, size): Observable<any> {
         return this.http.get(`${this.base_url}/clients/${page}/${size}`);
@@ -57,4 +64,13 @@ export class ClientService {
         return this.http.put(`${this.base_url}/client-link/${client}/${agent}`, null);
     }
 
+    addClientDocument(data): Observable<any> {
+        return this.http.post(`${this.base_url}/client/docs`, data);
+    }
+
+    uploadClientDocument(formData: FormData) {
+        return this.http.post<{ fileUrl: string, fileName: string }>(`${this.base_url}/files/upload`, formData).pipe(
+            catchError(this.handleError("Failed to upload client documents."))
+        );
+    }
 }
