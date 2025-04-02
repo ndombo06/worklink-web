@@ -11,7 +11,7 @@ import {
     ViewChild,
 } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { Comment } from 'src/app/shared/services/types';
@@ -844,29 +844,26 @@ export class ReturnComponent implements OnInit, OnChanges {
         }, 'image/jpeg');
     }
 
+    // Add property to store the modal reference
+    private ratingModalRef: NgbModalRef | null = null;
+
     async initiateVehicleCheck(): Promise<void> {
-        // First validate the form
         this.hasSubmitted.set(true);
         if (this.returnForm.invalid || this.mileageError) {
             this.toast.error('Please fill out all required fields.');
             return;
         }
 
-        // Open rating modal
-        const modalRef = this.modalService.open(this.hirerRatingModal, {
+        // Store the modal reference
+        this.ratingModalRef = this.modalService.open(this.hirerRatingModal, {
             centered: true,
             size: 'lg'
         });
 
         try {
-            // Wait for modal result
-            await modalRef.result;
-            // If modal was closed with submit button, rating was already submitted
-            // Now proceed with vehicle check
+            await this.ratingModalRef.result;
             await this.handleSubmit();
         } catch (dismissReason) {
-            // Modal was dismissed (closed without rating)
-            // Still proceed with vehicle check
             await this.handleSubmit();
         }
     }
@@ -886,12 +883,18 @@ export class ReturnComponent implements OnInit, OnChanges {
             .subscribe({
                 next: () => {
                     this.toast.success('Rating submitted successfully');
-                    this.modalService.dismissAll(); // Close the rating modal
+                    // Close only the rating modal
+                    if (this.ratingModalRef) {
+                        this.ratingModalRef.close();
+                    }
                 },
                 error: (error) => {
                     console.error('Rating submission error:', error);
                     this.toast.error('Failed to submit rating');
-                    this.modalService.dismissAll(); // Close the modal even on error
+                    // Close only the rating modal even on error
+                    if (this.ratingModalRef) {
+                        this.ratingModalRef.close();
+                    }
                 }
             });
     }
@@ -940,6 +943,7 @@ export class ReturnComponent implements OnInit, OnChanges {
             this.bookingService.returnVehicle(payload).subscribe({
                 next: (response) => {
                     this.toast.success('Vehicle return details submitted successfully!');
+                    // Close all remaining modals after successful submission
                     this.modalService.dismissAll();
                     this.resetForm();
                     this.updated.emit(true);
