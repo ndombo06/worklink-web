@@ -745,8 +745,10 @@ export class HandOverComponent implements OnInit {
 
     private handleFile(file: File, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
         if (documentType === 'LICENCE') {
+            this.selectedLicenseFile = file;
             this.uploadLicense(file);
         } else {
+            this.selectedResidenceFile = file;
             this.uploadProofOfResidence(file);
         }
     }
@@ -842,5 +844,11 @@ export class HandOverComponent implements OnInit {
 
             reader.readAsDataURL(file);
         });
+    }
+
+    viewDocument(event: Event, file: File) {
+        event.stopPropagation(); // Prevent triggering the file input click
+        const fileUrl = URL.createObjectURL(file);
+        window.open(fileUrl, '_blank');
     }
 }

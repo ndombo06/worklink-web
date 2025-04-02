@@ -1266,12 +1266,20 @@
                   </div>
                 </ng-container>
                 <ng-template #licenseSelected>
-                  <div class="upload-icon">
-                    <i class="fas fa-file-alt"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div class="selected-file">
-                      {{ selectedLicenseFile.name }}
+                  <div class="d-flex flex-column align-items-center">
+                    <div class="upload-icon mb-2">
+                      <i class="fas fa-file-alt fa-2x text-primary"></i>
+                    </div>
+                    <div class="upload-text text-center">
+                      <div class="selected-file mb-2">
+                        {{ selectedLicenseFile.name }}
+                      </div>
+                      <button
+                        class="btn btn-link text-primary p-0"
+                        (click)="viewDocument($event, selectedLicenseFile)"
+                      >
+                        <i class="fas fa-eye me-1"></i>View
+                      </button>
                     </div>
                   </div>
                 </ng-template>
@@ -1309,12 +1317,20 @@
                   </div>
                 </ng-container>
                 <ng-template #residenceSelected>
-                  <div class="upload-icon">
-                    <i class="fas fa-file-alt"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div class="selected-file">
-                      {{ selectedResidenceFile.name }}
+                  <div class="d-flex flex-column align-items-center">
+                    <div class="upload-icon mb-2">
+                      <i class="fas fa-file-alt fa-2x text-primary"></i>
+                    </div>
+                    <div class="upload-text text-center">
+                      <div class="selected-file mb-2">
+                        {{ selectedResidenceFile.name }}
+                      </div>
+                      <button
+                        class="btn btn-link text-primary p-0"
+                        (click)="viewDocument($event, selectedResidenceFile)"
+                      >
+                        <i class="fas fa-eye me-1"></i>View
+                      </button>
                     </div>
                   </div>
                 </ng-template>
