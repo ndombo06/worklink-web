@@ -176,3 +176,38 @@
     margin-bottom: -3px;
   }
 }
+
+.hirer-rating-modal-width {
+  width: 700px; /* You can adjust this value as needed */
+  max-width: 90vw;
+}
+
+.rating-category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.rating-info {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.rating-title {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.rating-subtitle {
+  color: #6c757d;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.stars {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 175px;
+  justify-content: flex-end;
+}

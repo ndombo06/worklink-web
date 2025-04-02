@@ -73,11 +73,15 @@
                 </p>
                 <p class="mb-1">
                   <strong>Booking Start Date: </strong>
-                  <span class="fw-bold">{{ log.start | date:"d MMMM y HH:mm" }}hrs</span>
+                  <span class="fw-bold"
+                    >{{ log.start | date : "d MMMM y HH:mm" }}hrs</span
+                  >
                 </p>
                 <p class="mb-1">
                   <strong>Booking End Date: </strong>
-                  <span class="fw-bold">{{ log.end |  date:"d MMMM y hh:mm a" }}</span>
+                  <span class="fw-bold">{{
+                    log.end | date : "d MMMM y hh:mm a"
+                  }}</span>
                 </p>
               </div>
 
@@ -747,9 +751,9 @@
         <div>
           <div class="text-center mb-2">
             <button
-              type="submit"
+              type="button"
               class="btn btn-primary btn-lg px-5 py-2"
-              (click)="captureScreenshot()"
+              (click)="initiateVehicleCheck()"
               [disabled]="!returnForm.get('acknowledgeTerms')?.value"
             >
               Complete vehicle check
@@ -1335,4 +1339,57 @@
 
 <ng-template #noData>
   <p>No Vehicle data available.</p>
+</ng-template>
+
+<ng-template #hirerRatingModal let-modal>
+  <div class="modal-header bg-main text-white hirer-rating-modal-width">
+    <h5 class="modal-title text-center w-100">Hirer Rating</h5>
+    <button
+      type="button"
+      class="btn-close btn-close-white"
+      aria-label="Close"
+      (click)="modal.dismiss()"
+    ></button>
+  </div>
+  <div class="modal-body p-4 hirer-rating-modal-width">
+    <div class="rating-categories mb-4">
+      <div *ngFor="let item of ratingItems" class="rating-category">
+        <div class="rating-info">
+          <h6 class="rating-title">{{ item.title }}</h6>
+          <p class="rating-subtitle">{{ item.subtitle }}</p>
+        </div>
+        <div class="stars">
+          <i
+            *ngFor="let star of [1, 2, 3, 4, 5]"
+            [class]="
+              'fas fa-star ' +
+              (star <= item.rating ? 'text-warning' : 'text-muted')
+            "
+            (click)="setRating(item, star)"
+            style="cursor: pointer; font-size: 1.5rem"
+          >
+          </i>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ratingComment" class="form-label">Additional Comments</label>
+      <textarea
+        id="ratingComment"
+        class="form-control"
+        rows="3"
+        [(ngModel)]="ratingComment"
+        placeholder="Enter your comments here..."
+      ></textarea>
+    </div>
+  </div>
+  <div class="modal-footer hirer-rating-modal-width">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary" (click)="submitRating()">
+      Submit Rating
+    </button>
+  </div>
 </ng-template>
