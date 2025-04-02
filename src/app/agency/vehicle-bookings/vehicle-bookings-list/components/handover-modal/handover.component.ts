@@ -33,6 +33,8 @@ import { CommentService } from 'src/app/shared/services/comment.service';
 import { Comment } from 'src/app/shared/services/types';
 import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
+import { ClientService } from 'src/app/shared/services/client.service';
+import { lastValueFrom } from 'rxjs';
 
 @Component({
     selector: 'handover-modal',
@@ -79,7 +81,8 @@ export class HandOverComponent implements OnInit {
         private bookingService: VehicleBookingService,
         private commentService: CommentService,
         private cdr: ChangeDetectorRef,
-        private pdfService: PDFService
+        private pdfService: PDFService,
+        private clientService: ClientService
     ) {
         this.agencyId = this.storageService.decrypt(
             localStorage.getItem('agentId')
@@ -363,30 +366,6 @@ export class HandOverComponent implements OnInit {
 
         this.toast.success('Comment deleted successfully.');
     }
-
-    // const file = new File([blob], 'signature.jpg', { type: 'image/jpeg' });
-    //     const formData = new FormData();
-    //     formData.append('file', file);
-
-    //     // Call API to upload the signature
-    //     this.bookingService.uploadSignature(formData).subscribe({
-    //       next: (response) => {
-    //         if (response && response.fileUrl) {
-    //           this.vehicleForm.get('signatureOut')?.setValue(response.fileUrl);
-    //           console.log('Signature URL saved:', response.fileUrl);
-    //           this.toast.success('Signature saved and uploaded successfully!');
-    //         } else {
-    //           console.error('API response does not contain fileUrl:', response);
-    //           this.toast.error('Failed to retrieve the signature URL.');
-    //         }
-    //         modal.close();
-    //       },
-    //       error: (error) => {
-    //         console.error('Error uploading signature:', error);
-    //         this.toast.error('Failed to upload the signature.');
-    //       },
-    //     });
-    //   }, 'image/jpeg');
 
     dataURLToBlob(dataURL: string): Promise<Blob> {
         return fetch(dataURL)
@@ -766,10 +745,102 @@ export class HandOverComponent implements OnInit {
 
     private handleFile(file: File, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
         if (documentType === 'LICENCE') {
-            this.selectedLicenseFile = file;
+            this.uploadLicense(file);
         } else {
-            this.selectedResidenceFile = file;
+            this.uploadProofOfResidence(file);
         }
-        // Here you can add additional logic for file upload
+    }
+
+    async uploadClientDocument(file: File, documentType: 'DRIVER' | 'PROOF_RESIDENCE'): Promise<void> {
+        try {
+            let fileToUpload = file;
+
+            if (file.type.startsWith('image/')) {
+                fileToUpload = await this.compressImage(file, 1024, 1024, 0.7);
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileToUpload);
+
+            const uploadResponse = await lastValueFrom(
+                this.clientService.uploadClientDocument(formData)
+            );
+
+            const documentData = {
+                id: this.log.client.id,
+                clientDocs: [{
+                    url: uploadResponse.fileUrl,
+                    name: documentType
+                }]
+            };
+
+            await lastValueFrom(
+                this.clientService.addClientDocument(documentData)
+            );
+
+            this.toast.success('Document uploaded successfully');
+        } catch (error) {
+            this.toast.error('Failed to upload document');
+            console.error('License upload error:', error);
+        }
+    }
+
+    async uploadProofOfResidence(file: File): Promise<void> {
+        await this.uploadClientDocument(file, 'PROOF_RESIDENCE');
+    }
+
+    async uploadLicense(file: File): Promise<void> {
+        await this.uploadClientDocument(file, 'DRIVER');
+    }
+
+    compressImage(
+        file: File,
+        maxWidth: number,
+        maxHeight: number,
+        quality: number
+    ): Promise<File> {
+        return new Promise((resolve) => {
+            const img = new Image();
+            const reader = new FileReader();
+
+            reader.onload = (event: any) => {
+                img.src = event.target.result;
+            };
+
+            img.onload = () => {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxWidth || height > maxHeight) {
+                    if (width > height) {
+                        height = Math.floor((maxHeight / width) * height);
+                        width = maxWidth;
+                    } else {
+                        width = Math.floor((maxWidth / height) * width);
+                        height = maxHeight;
+                    }
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d')!;
+                ctx.drawImage(img, 0, 0, width, height);
+
+                canvas.toBlob(
+                    (blob) => {
+                        if (blob) {
+                            resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+                        } else {
+                            resolve(file);
+                        }
+                    },
+                    'image/jpeg',
+                    quality
+                );
+            };
+
+            reader.readAsDataURL(file);
+        });
     }
 }
