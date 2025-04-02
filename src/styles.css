@@ -198,9 +198,10 @@ mat-slider {
   z-index: 1059 !important;
 }
 
-.modal-backdrop:nth-of-type(2) {
+/* This causing backdrop issues */
+/* .modal-backdrop:nth-of-type(2) {
   z-index: 1059 !important;
-}
+} */
 
 .hirer-details-modal-width {
   width: 800px;
