@@ -37,8 +37,8 @@ export class PromoCodeListComponent implements OnInit {
   selectedPromotion: any;
 
   operators = [
-    { value: Operator.EQUALITY.toString(), name: 'Equals', icon: 'fas fa-equals' },
-    { value: Operator.NON_EQUALITY.toString(), name: 'Not Equals', icon: 'fas fa-not-equal' },
+    // { value: Operator.EQUALITY.toString(), name: 'Equals', icon: 'fas fa-equals' },
+    // { value: Operator.NON_EQUALITY.toString(), name: 'Not Equals', icon: 'fas fa-not-equal' },
     // { value: Operator.CONTAINS, name: 'Contains', icon: 'fas fa-search' },
     // { value: Operator.NOT_CONTAINS, name: 'Does Not Contain', icon: 'fas fa-times' },
     { value: Operator.IN.toString(), name: 'In', icon: 'fas fa-check' },
@@ -115,15 +115,15 @@ export class PromoCodeListComponent implements OnInit {
       selectedFilters: [],
       agencyId: [this.agencyId],
       names: new FormControl(),
-      nameOperator: new FormControl(Operator.EQUALITY.toString()),
+      nameOperator: new FormControl(Operator.IN.toString()),
       models: new FormControl(),
-      modelOperator: new FormControl(Operator.EQUALITY.toString()),
+      modelOperator: new FormControl(Operator.IN.toString()),
       colors: new FormControl(),
-      colorOperator: new FormControl(Operator.EQUALITY.toString()),
+      colorOperator: new FormControl(Operator.IN.toString()),
       fuelTypes: new FormControl(),
-      fuelTypeOperator: new FormControl(Operator.EQUALITY.toString()),
+      fuelTypeOperator: new FormControl(Operator.IN.toString()),
       types: new FormControl(),
-      typeOperator: new FormControl(Operator.EQUALITY.toString())
+      typeOperator: new FormControl(Operator.IN.toString())
     });
   }
 
@@ -215,6 +215,7 @@ export class PromoCodeListComponent implements OnInit {
   openModal(modal){
     this.selectedPromotion = null; 
     this.selectedVehiclesPage = null; 
+    this.getFilteredVehcles();
     this.initVehicleFilters();
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
@@ -224,6 +225,7 @@ export class PromoCodeListComponent implements OnInit {
     this.initVehicleFilters();
     this.selectedPromotion = code;
     this.codeForm.patchValue(code); 
+    this.getFilteredVehcles();
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
