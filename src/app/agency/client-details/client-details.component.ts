@@ -27,6 +27,7 @@ export class ClientDetailsComponent implements OnInit {
     clientId = toSignal(this.route.params.pipe(map(params => params['id'])), { requireSync: true });
     selectedTab = signal<'BOOKINGS' | 'DOCUMENTS'>('BOOKINGS');
     isAddingDocument = signal(false);
+    showValidationErrors = false;
 
     clientResource = resource({
         request: () => ({ clientId: this.clientId() }),
@@ -83,6 +84,7 @@ export class ClientDetailsComponent implements OnInit {
     }
 
     resetForm(): void {
+        this.showValidationErrors = false;  // Reset the flag when resetting form
         this.documentForm.patchValue({
             docType: '',
             expiryDate: '',
@@ -150,6 +152,8 @@ export class ClientDetailsComponent implements OnInit {
     }
 
     async onSubmitDocument() {
+        this.showValidationErrors = true;  // Set this flag when attempting to submit
+
         // Only check for docType and file
         if (!this.documentForm.get('docType')?.value || !this.selectedFile) {
             this.toastr.error('Please fill in all required fields');

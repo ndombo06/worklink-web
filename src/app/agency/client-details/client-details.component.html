@@ -199,7 +199,7 @@
         </select>
         <small
           class="text-danger"
-          *ngIf="documentForm.get('docType')?.touched && documentForm.get('docType')?.errors?.['required']"
+          *ngIf="showValidationErrors && documentForm.get('docType')?.errors?.['required']"
         >
           Document type is required
         </small>
@@ -240,7 +240,7 @@
         </div>
         <small
           class="text-danger"
-          *ngIf="documentForm.get('documentFile')?.touched && !selectedFile"
+          *ngIf="showValidationErrors && !selectedFile"
         >
           Please select a file
         </small>
