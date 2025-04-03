@@ -135,8 +135,6 @@ export class HandOverComponent implements OnInit {
                 selected: this.isChecked(inventory.name), // Logic to determine checked status
             })
         );
-
-        console.log("+++++ Booking: ", this.log.client)
     }
 
     initForm() {
@@ -845,5 +843,17 @@ export class HandOverComponent implements OnInit {
 
     getDocumentByType(docType: string) {
         return this.log.client.clientDocs?.find(doc => doc.name === docType);
+    }
+
+    formatAddress(address: any): string | null {
+        if (!address) return null;
+
+        const addressParts = [
+            address.firstLine,
+            address.town,
+            address.country
+        ].filter(part => part); // Remove null/undefined/empty values
+
+        return addressParts.length > 0 ? addressParts.join(', ') : null;
     }
 }

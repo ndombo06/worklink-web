@@ -116,14 +116,20 @@
 
                 <!-- Primary Contact Information -->
                 <div class="mb-3">
-                  <h5 class="mb-2">{{ log.firstname }} {{ log.surname }}</h5>
+                  <h5 class="mb-2">
+                    {{ log.client?.name || "Name not provided" }}
+                  </h5>
                   <div class="mb-2">
                     <i class="fas fa-envelope text-muted"></i>
-                    <span class="ms-2">{{ log.email }}</span>
+                    <span class="ms-2">{{
+                      log.client?.email || "Email not provided"
+                    }}</span>
                   </div>
                   <div class="mb-2">
                     <i class="fas fa-phone text-muted"></i>
-                    <span class="ms-2">{{ log.phone }}</span>
+                    <span class="ms-2">{{
+                      log.client?.telephone || "Phone number not provided"
+                    }}</span>
                   </div>
                 </div>
 
@@ -132,17 +138,21 @@
                   <div class="col-6">
                     <div class="mb-2">
                       <i class="fas fa-star text-warning"></i>
-                      <span class="ms-2">Not rated</span>
+                      <span class="ms-2">{{
+                        log.client?.rating
+                          ? log.client.rating.toFixed(1) + " stars"
+                          : "Not rated yet"
+                      }}</span>
                     </div>
                     <div class="mb-2">
                       <i
                         class="fas fa-check-circle"
                         [ngClass]="
-                          log.client.verified ? 'text-primary' : 'text-muted'
+                          log.client?.verified ? 'text-primary' : 'text-muted'
                         "
                       ></i>
                       <span class="ms-2">{{
-                        log.client.verified
+                        log.client?.verified
                           ? "Verified Hirer"
                           : "Unverified Hirer"
                       }}</span>
@@ -150,12 +160,19 @@
                   </div>
                   <div class="col-6">
                     <div class="mb-2">
-                      <i class="fas fa-map-marker-alt text-muted"></i>
-                      <span class="ms-2">Address not added</span>
+                      <i class="fas fa-id-card text-muted"></i>
+                      <span class="ms-2">{{
+                        getDocumentByType("DRIVER")
+                          ? "License uploaded"
+                          : "License not uploaded"
+                      }}</span>
                     </div>
                     <div class="mb-2">
-                      <i class="fas fa-id-card text-muted"></i>
-                      <span class="ms-2">License not uploaded</span>
+                      <i class="fas fa-map-marker-alt text-muted"></i>
+                      <span class="ms-2">{{
+                        formatAddress(log.client?.address) ||
+                          "Address not provided"
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -1234,7 +1251,7 @@
                 <div class="info-item">
                   <i class="fas fa-map-marker-alt"></i>
                   <span class="mt-1">{{
-                    log.client?.address || "Address not provided"
+                    formatAddress(log.client?.address) || "Address not provided"
                   }}</span>
                 </div>
                 <div class="info-item">
