@@ -83,6 +83,9 @@ export class BookingDetailsComponent {
             "CLEANLINESS": "Vehicle cleanliness",
             "PROCESS": "Pick-up and drop-off process",
             "COMFORT": "Vehicle comfort",
+            // Add new hirer rating descriptions
+            "TIMELINESS": "Vehicle returned on time",
+            "REPEAT": "Would rent to this hirer again"
         }
         return ratingStatusDescriptions[status]
     }
