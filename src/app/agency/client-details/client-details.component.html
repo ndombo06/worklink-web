@@ -114,7 +114,10 @@
             *ngIf="selectedTab() == 'BOOKINGS'"
             [clientId]="clientId()"
           />
-          <app-documents-tab *ngIf="selectedTab() == 'DOCUMENTS'" />
+          <app-documents-tab
+            *ngIf="selectedTab() == 'DOCUMENTS'"
+            [documents]="client().clientDocs"
+          />
         </div>
       </div>
     </div>
@@ -144,10 +147,55 @@
         <label>Document Type</label>
         <select formControlName="docType" class="form-control" required>
           <option value="" disabled>Select document type</option>
-          <option value="DRIVER">Driver's License</option>
-          <option value="ID">ID</option>
-          <option value="PASSPORT">Passport</option>
-          <option value="PROOF_OF_RESIDENCE">Proof of Residence</option>
+          <option
+            value="DRIVER"
+            [disabled]="isDocumentUploaded('DRIVER')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('DRIVER')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Driver's License
+            {{ isDocumentUploaded("DRIVER") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="ID"
+            [disabled]="isDocumentUploaded('ID')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('ID')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            ID {{ isDocumentUploaded("ID") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="PASSPORT"
+            [disabled]="isDocumentUploaded('PASSPORT')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('PASSPORT')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Passport
+            {{ isDocumentUploaded("PASSPORT") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="PROOF_RESIDENCE"
+            [disabled]="isDocumentUploaded('PROOF_RESIDENCE')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('PROOF_RESIDENCE')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Proof of Residence
+            {{
+              isDocumentUploaded("PROOF_RESIDENCE") ? "(Already uploaded)" : ""
+            }}
+          </option>
         </select>
         <small
           class="text-danger"

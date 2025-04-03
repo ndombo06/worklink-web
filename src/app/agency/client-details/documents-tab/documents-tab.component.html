@@ -9,11 +9,17 @@
       </tr>
     </thead>
     <tbody>
-      @for (document of documents; track document.id) {
+      @for (document of documents(); track document.id) {
       <tr>
-        <td>{{ document.description }}</td>
-        <td>{{ document.createdOn }}</td>
-        <td>{{ document.expiresOn }}</td>
+        <td>{{ documentNameToDescription(document.name) }}</td>
+        <td>{{ document.createdDate | date : "dd MMM, yyyy, 'at' h:mma" }}</td>
+        <td>
+          {{
+            document.expireyDate
+              ? (document.expireyDate | date : "d MMMM y HH:mm")
+              : "No expiry date"
+          }}
+        </td>
         <td>
           <span
             class="text-primary-custom pointer"
@@ -35,7 +41,7 @@
   <ng-template #documentModal let-modal>
     <div class="view-document-modal modal-header bg-main text-white">
       <h5 class="modal-title text-center w-100">
-        {{ selectedDocument?.description }}
+        {{ documentNameToDescription(selectedDocument().name) }}
       </h5>
       <span
         type="button"
@@ -50,7 +56,7 @@
       <!-- Document Preview -->
       <div class="document-preview mb-3">
         <img
-          [src]="selectedDocument?.url"
+          [src]="selectedDocument().url"
           class="img-fluid"
           alt="Document preview"
         />
@@ -58,8 +64,8 @@
 
       <!-- Upload Info -->
       <div class="upload-info mb-3">
-        <p class="mb-1">Uploaded {{ selectedDocument?.createdOn }}</p>
-        <p class="mb-0">Expires {{ selectedDocument?.expiresOn }}</p>
+        <p class="mb-1">Uploaded {{ selectedDocument().createdDate }}</p>
+        <p class="mb-0">Expires {{ selectedDocument().expiryDate }}</p>
       </div>
 
       <!-- Re-upload Button -->

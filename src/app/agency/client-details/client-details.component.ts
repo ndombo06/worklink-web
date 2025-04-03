@@ -226,4 +226,8 @@ export class ClientDetailsComponent implements OnInit {
         return this.documentForm.get('docType')?.value &&
             this.selectedFile !== null;
     }
+
+    isDocumentUploaded(docType: string): boolean {
+        return this.client()?.clientDocs?.some(doc => doc.name === docType) ?? false;
+    }
 }
