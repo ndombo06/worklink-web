@@ -234,4 +234,16 @@ export class ClientDetailsComponent implements OnInit {
     isDocumentUploaded(docType: string): boolean {
         return this.client()?.clientDocs?.some(doc => doc.name === docType) ?? false;
     }
+
+    formatAddress(address: any): string | null {
+        if (!address) return null;
+
+        const addressParts = [
+            address.firstLine,
+            address.town,
+            address.country
+        ].filter(part => part); // Remove null/undefined/empty values
+
+        return addressParts.length > 0 ? addressParts.join(', ') : null;
+    }
 }

@@ -68,23 +68,25 @@
         </thead>
         <tbody>
           <tr *ngFor="let c of clients">
-            <td class="text-primary-custom">{{ c.name }}</td>
-            <td class="text-primary-custom">{{ c.rating.toFixed(2) }}</td>
-            <td>{{ c.totalBooking }}</td>
+            <td class="text-primary-custom">{{ c?.name || "-" }}</td>
+            <td class="text-primary-custom">
+              {{ c?.rating ? c.rating.toFixed(2) : "-" }}
+            </td>
+            <td>{{ c?.totalBooking || "-" }}</td>
             <td>
               <i
                 class="bi bi-patch-check-fill fa-lg mr-2"
                 [ngClass]="{
-                  'text-primary': c.verified,
-                  'text-secondary': !c.verified
+                  'text-primary': c?.verified,
+                  'text-secondary': !c?.verified
                 }"
               ></i>
-              <span>{{ c.isVerified ? "Verified" : "Unverified" }}</span>
+              <span>{{ c?.verified ? "Verified" : "Unverified" }}</span>
             </td>
 
             <td *ngIf="!isCarRental">{{ c.service }}</td>
-            <td>{{ c.telephone }}</td>
-            <td>{{ c.email }}</td>
+            <td>{{ c?.telephone || "-" }}</td>
+            <td>{{ c?.email || "-" }}</td>
             <td>
               <a
                 [routerLink]="['/agency/clients', c.id]"

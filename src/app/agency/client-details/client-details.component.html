@@ -64,7 +64,7 @@
               <div class="d-flex align-items-center">
                 <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
                 <span class="ml-1">{{
-                  client().address ?? "Address not provided"
+                  formatAddress(client().address) ?? "Address not provided"
                 }}</span>
               </div>
             </div>
