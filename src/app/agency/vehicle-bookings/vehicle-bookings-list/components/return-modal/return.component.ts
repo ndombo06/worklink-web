@@ -874,6 +874,18 @@ export class ReturnComponent implements OnInit, OnChanges {
             return;
         }
 
+        // Check if any rating is 0
+        const hasZeroRating = this.ratingItems.some(item => item.rate === 0);
+
+        // Check if comment is empty or only whitespace
+        const isCommentEmpty = !this.ratingComment || this.ratingComment.trim() === '';
+
+        // If any rating is 0 or there's no comment, show error
+        if (hasZeroRating || isCommentEmpty) {
+            this.toast.error('Please provide all ratings and a comment');
+            return;
+        }
+
         const payload = {
             comment: this.ratingComment,
             ratingItems: this.ratingItems
@@ -883,7 +895,6 @@ export class ReturnComponent implements OnInit, OnChanges {
             .subscribe({
                 next: () => {
                     this.toast.success('Rating submitted successfully');
-                    // Close only the rating modal
                     if (this.ratingModalRef) {
                         this.ratingModalRef.close();
                     }
@@ -891,7 +902,6 @@ export class ReturnComponent implements OnInit, OnChanges {
                 error: (error) => {
                     console.error('Rating submission error:', error);
                     this.toast.error('Failed to submit rating');
-                    // Close only the rating modal even on error
                     if (this.ratingModalRef) {
                         this.ratingModalRef.close();
                     }
