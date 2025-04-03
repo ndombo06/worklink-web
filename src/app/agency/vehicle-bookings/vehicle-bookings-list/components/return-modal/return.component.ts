@@ -24,7 +24,7 @@ interface RatingItem {
     status: string;
     title: string;
     subtitle: string;
-    rating: number;
+    rate: number;
 }
 
 @Component({
@@ -74,25 +74,25 @@ export class ReturnComponent implements OnInit, OnChanges {
             status: 'TIMELINESS',
             title: 'Timeliness',
             subtitle: 'Did the hirer return the vehicle on time?',
-            rating: 0
+            rate: 0
         },
         {
             status: 'CONDITION',
             title: 'Vehicle Condition',
             subtitle: 'Was the vehicle returned in good condition?',
-            rating: 0
+            rate: 0
         },
         {
             status: 'PROFESSIONALISM',
             title: 'Professionalism',
             subtitle: 'How would you rate the hirer\'s professionalism?',
-            rating: 0
+            rate: 0
         },
         {
             status: 'REPEAT',
             title: 'Repeat Business',
             subtitle: 'Would you rent to this hirer again?',
-            rating: 0
+            rate: 0
         }
     ];
 
@@ -988,6 +988,6 @@ export class ReturnComponent implements OnInit, OnChanges {
     }
 
     setRating(item: RatingItem, rating: number): void {
-        item.rating = rating;
+        item.rate = rating;
     }
 }

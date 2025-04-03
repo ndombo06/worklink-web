@@ -1363,7 +1363,7 @@
             *ngFor="let star of [1, 2, 3, 4, 5]"
             [class]="
               'fas fa-star ' +
-              (star <= item.rating ? 'text-warning' : 'text-muted')
+              (star <= item.rate ? 'text-warning' : 'text-muted')
             "
             (click)="setRating(item, star)"
             style="cursor: pointer; font-size: 1.5rem"
