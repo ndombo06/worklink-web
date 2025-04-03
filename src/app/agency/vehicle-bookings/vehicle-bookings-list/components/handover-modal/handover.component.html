@@ -1193,15 +1193,19 @@
 
           <div class="details-column">
             <div class="contact-info-container">
-              <h5 class="mb-2">{{ log.client.name }}</h5>
+              <h5 class="mb-2">
+                {{ log.client?.name || "Name not provided" }}
+              </h5>
               <div class="contact-info-grid">
                 <div class="info-item">
                   <i class="fas fa-envelope"></i>
-                  <span>{{ log.client.email }}</span>
+                  <span>{{ log.client?.email || "Email not provided" }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-phone"></i>
-                  <span>{{ log.client.telephone }}</span>
+                  <span>{{
+                    log.client?.telephone || "Phone number not provided"
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -1210,40 +1214,39 @@
               <div class="hirer-info-grid">
                 <div class="info-item">
                   <i class="fas fa-star text-warning"></i>
-                  @let rating = log.client?.rating.toFixed(1);
                   <span class="mt-1">{{
-                    rating ? rating + " stars" : "Not rated yet"
+                    log.client?.rating
+                      ? (log.client.rating | number : "1.1-1") + " stars"
+                      : "Not rated yet"
                   }}</span>
                 </div>
                 <div class="info-item">
                   <i
                     class="fas fa-check-circle"
                     [ngClass]="
-                      log.client.verified ? 'text-primary' : 'text-muted'
+                      log.client?.verified ? 'text-primary' : 'text-muted'
                     "
                   ></i>
                   <span class="mt-1">{{
-                    log.client.verified ? "Verified Hirer" : "Unverified Hirer"
+                    log.client?.verified ? "Verified Hirer" : "Unverified Hirer"
                   }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-map-marker-alt"></i>
-                  <span class="mt-1">
-                    {{
-                      log.client.address
-                        ? log.client.address
-                        : "Address not set"
-                    }}
-                  </span>
+                  <span class="mt-1">{{
+                    log.client?.address || "Address not provided"
+                  }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-bookmark"></i>
-                  <span class="mt-1"
-                    >{{ log.client.totalBooking }}
-                    {{
-                      log.client.totalBooking === 1 ? "Booking" : "Bookings"
-                    }}</span
-                  >
+                  <span class="mt-1">{{
+                    log.client?.totalBooking
+                      ? log.client.totalBooking +
+                        (log.client.totalBooking === 1
+                          ? " Booking"
+                          : " Bookings")
+                      : "No bookings yet"
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -1265,6 +1268,40 @@
           <div class="col-md-6">
             <h6 class="mb-3">Driver's License</h6>
             <div class="document-upload-container">
+              @if (getDocumentByType('DRIVER'); as licenseDoc) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">Driver's License</div>
+                  <a
+                    href="{{ licenseDoc.url }}"
+                    target="_blank"
+                    class="btn btn-link text-primary p-0"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </a>
+                </div>
+              </div>
+              } @else if (selectedLicenseFile) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">
+                    {{ selectedLicenseFile.name }}
+                  </div>
+                  <button
+                    class="btn btn-link text-primary p-0"
+                    (click)="viewDocument($event, selectedLicenseFile)"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </button>
+                </div>
+              </div>
+              } @else {
               <div
                 class="upload-area"
                 (click)="licenseInput.click()"
@@ -1278,44 +1315,57 @@
                   accept="application/pdf,image/*"
                   (change)="onFileChange($event, 'LICENCE')"
                 />
-                <ng-container
-                  *ngIf="!selectedLicenseFile; else licenseSelected"
-                >
-                  <div class="upload-icon">
-                    <i class="fas fa-plus"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div>Click to upload document</div>
-                    <small class="text-muted"
-                      >Supported formats: PDF, JPG, PNG</small
-                    >
-                  </div>
-                </ng-container>
-                <ng-template #licenseSelected>
-                  <div class="d-flex flex-column align-items-center">
-                    <div class="upload-icon mb-2">
-                      <i class="fas fa-file-alt fa-2x text-primary"></i>
-                    </div>
-                    <div class="upload-text text-center">
-                      <div class="selected-file mb-2">
-                        {{ selectedLicenseFile.name }}
-                      </div>
-                      <button
-                        class="btn btn-link text-primary p-0"
-                        (click)="viewDocument($event, selectedLicenseFile)"
-                      >
-                        <i class="fas fa-eye me-1"></i>View
-                      </button>
-                    </div>
-                  </div>
-                </ng-template>
+                <div class="upload-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <div class="upload-text">
+                  <div>Click to upload document</div>
+                  <small class="text-muted"
+                    >Supported formats: PDF, JPG, PNG</small
+                  >
+                </div>
               </div>
+              }
             </div>
           </div>
 
           <div class="col-md-6">
             <h6 class="mb-3">Proof of residence</h6>
             <div class="document-upload-container">
+              @if (getDocumentByType('PROOF_RESIDENCE'); as residenceDoc) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">Proof of Residence</div>
+                  <a
+                    href="{{ residenceDoc.url }}"
+                    target="_blank"
+                    class="btn btn-link text-primary p-0"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </a>
+                </div>
+              </div>
+              } @else if (selectedResidenceFile) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">
+                    {{ selectedResidenceFile.name }}
+                  </div>
+                  <button
+                    class="btn btn-link text-primary p-0"
+                    (click)="viewDocument($event, selectedResidenceFile)"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </button>
+                </div>
+              </div>
+              } @else {
               <div
                 class="upload-area"
                 (click)="residenceInput.click()"
@@ -1329,38 +1379,17 @@
                   accept="application/pdf,image/*"
                   (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
                 />
-                <ng-container
-                  *ngIf="!selectedResidenceFile; else residenceSelected"
-                >
-                  <div class="upload-icon">
-                    <i class="fas fa-plus"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div>Click to upload document</div>
-                    <small class="text-muted"
-                      >Supported formats: PDF, JPG, PNG</small
-                    >
-                  </div>
-                </ng-container>
-                <ng-template #residenceSelected>
-                  <div class="d-flex flex-column align-items-center">
-                    <div class="upload-icon mb-2">
-                      <i class="fas fa-file-alt fa-2x text-primary"></i>
-                    </div>
-                    <div class="upload-text text-center">
-                      <div class="selected-file mb-2">
-                        {{ selectedResidenceFile.name }}
-                      </div>
-                      <button
-                        class="btn btn-link text-primary p-0"
-                        (click)="viewDocument($event, selectedResidenceFile)"
-                      >
-                        <i class="fas fa-eye me-1"></i>View
-                      </button>
-                    </div>
-                  </div>
-                </ng-template>
+                <div class="upload-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <div class="upload-text">
+                  <div>Click to upload document</div>
+                  <small class="text-muted"
+                    >Supported formats: PDF, JPG, PNG</small
+                  >
+                </div>
               </div>
+              }
             </div>
           </div>
         </div>

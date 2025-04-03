@@ -842,4 +842,8 @@ export class HandOverComponent implements OnInit {
         const fileUrl = URL.createObjectURL(file);
         window.open(fileUrl, '_blank');
     }
+
+    getDocumentByType(docType: string) {
+        return this.log.client.clientDocs?.find(doc => doc.name === docType);
+    }
 }
