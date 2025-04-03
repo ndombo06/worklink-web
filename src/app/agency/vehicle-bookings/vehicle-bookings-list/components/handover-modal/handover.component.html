@@ -135,8 +135,17 @@
                       <span class="ms-2">Not rated</span>
                     </div>
                     <div class="mb-2">
-                      <i class="fas fa-check-circle text-muted"></i>
-                      <span class="ms-2">Unverified Hirer</span>
+                      <i
+                        class="fas fa-check-circle"
+                        [ngClass]="
+                          log.client.verified ? 'text-primary' : 'text-muted'
+                        "
+                      ></i>
+                      <span class="ms-2">{{
+                        log.client.verified
+                          ? "Verified Hirer"
+                          : "Unverified Hirer"
+                      }}</span>
                     </div>
                   </div>
                   <div class="col-6">
@@ -1176,7 +1185,7 @@
         <div class="hirer-details-container">
           <div class="avatar-column">
             <img
-              src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
+              src="assets/images/placeholder-avatar.png"
               alt="Profile photo"
               class="rounded-circle"
             />
@@ -1184,15 +1193,15 @@
 
           <div class="details-column">
             <div class="contact-info-container">
-              <h5 class="mb-2">Mr Denny Mutamba</h5>
+              <h5 class="mb-2">{{ log.client.name }}</h5>
               <div class="contact-info-grid">
                 <div class="info-item">
-                  <i class="fas fa-phone"></i>
-                  <span>+263783665385</span>
+                  <i class="fas fa-envelope"></i>
+                  <span>{{ log.client.email }}</span>
                 </div>
                 <div class="info-item">
-                  <i class="fas fa-envelope"></i>
-                  <span>dennymgmail.com</span>
+                  <i class="fas fa-phone"></i>
+                  <span>{{ log.client.telephone }}</span>
                 </div>
               </div>
             </div>
@@ -1201,29 +1210,46 @@
               <div class="hirer-info-grid">
                 <div class="info-item">
                   <i class="fas fa-star text-warning"></i>
-                  <span class="mt-1">Not rated</span>
+                  @let rating = log.client?.rating.toFixed(1);
+                  <span class="mt-1">{{
+                    rating ? rating + " stars" : "Not rated yet"
+                  }}</span>
                 </div>
                 <div class="info-item">
-                  <i class="fas fa-check-circle text-muted"></i>
-                  <span class="mt-1">Unverified Hirer</span>
+                  <i
+                    class="fas fa-check-circle"
+                    [ngClass]="
+                      log.client.verified ? 'text-primary' : 'text-muted'
+                    "
+                  ></i>
+                  <span class="mt-1">{{
+                    log.client.verified ? "Verified Hirer" : "Unverified Hirer"
+                  }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-map-marker-alt"></i>
-                  <span class="mt-1"
-                    >7 San Fernando, Cnr Fifth & Fife Ave, Harare,
-                    Zimbabwe</span
-                  >
+                  <span class="mt-1">
+                    {{
+                      log.client.address
+                        ? log.client.address
+                        : "Address not set"
+                    }}
+                  </span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-bookmark"></i>
-                  <span class="mt-1">0 Bookings</span>
+                  <span class="mt-1"
+                    >{{ log.client.totalBooking }}
+                    {{
+                      log.client.totalBooking === 1 ? "Booking" : "Bookings"
+                    }}</span
+                  >
                 </div>
               </div>
             </div>
           </div>
 
           <div class="actions-column">
-            <button class="btn btn-primary mb-2">Verify Hirer</button>
             <button class="btn btn-outline-primary">Edit Address</button>
           </div>
         </div>

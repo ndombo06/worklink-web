@@ -7,28 +7,18 @@ import {
     OnInit,
     Output,
     signal,
-    TemplateRef,
     ViewChild,
 } from '@angular/core';
 import {
-    NgForm,
-    ControlValueAccessor,
-    NG_VALUE_ACCESSOR,
     FormGroup,
-    UntypedFormBuilder,
     FormBuilder,
     Validators,
     FormArray,
 } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import jsPDF from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { TransportService } from 'src/app/shared/services/transport.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
-import { WorkerService } from 'src/app/shared/services/worker.service';
-import { environment } from 'src/environments/environment';
-import { VehicleService } from '../../../../../shared/services/vehicle-service';
 import { CommentService } from 'src/app/shared/services/comment.service';
 import { Comment } from 'src/app/shared/services/types';
 import html2canvas from 'html2canvas';
@@ -122,7 +112,6 @@ export class HandOverComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log('Vehicle Log Data:', this.log, new Date(this.log.end).toISOString());
         this.initForm();
 
         this.vehicleBookingForm.patchValue({
@@ -146,6 +135,8 @@ export class HandOverComponent implements OnInit {
                 selected: this.isChecked(inventory.name), // Logic to determine checked status
             })
         );
+
+        console.log("+++++ Booking: ", this.log.client)
     }
 
     initForm() {
