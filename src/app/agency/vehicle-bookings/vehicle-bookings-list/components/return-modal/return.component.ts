@@ -8,11 +8,10 @@ import {
     OnInit,
     Output,
     signal,
-    TemplateRef,
     ViewChild,
 } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { Comment } from 'src/app/shared/services/types';
@@ -20,6 +19,13 @@ import { CommentService } from 'src/app/shared/services/comment.service';
 import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 import { firstValueFrom } from 'rxjs';
+
+interface RatingItem {
+    status: string;
+    title: string;
+    subtitle: string;
+    rate: number;
+}
 
 @Component({
     selector: 'return-modal',
@@ -32,6 +38,8 @@ export class ReturnComponent implements OnInit, OnChanges {
     @Output() updated = new EventEmitter<boolean>();
     @ViewChild('signatureCanvas')
     signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
+    @ViewChild('hirerRatingModal')
+    hirerRatingModal: any;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
     @Input() checkoutItems: string = ''; // Input from backend
     previewImages: string[] = []; 
@@ -62,6 +70,35 @@ export class ReturnComponent implements OnInit, OnChanges {
 
     damageImages: any[] = []; // Stores images
     uploadUrls: string[] = []; // Stores uploaded image URLs
+
+    ratingItems: RatingItem[] = [
+        {
+            status: 'TIMELINESS',
+            title: 'Timeliness',
+            subtitle: 'Did the hirer return the vehicle on time?',
+            rate: 0
+        },
+        {
+            status: 'CONDITION',
+            title: 'Vehicle Condition',
+            subtitle: 'Was the vehicle returned in good condition?',
+            rate: 0
+        },
+        {
+            status: 'PROFESSIONALISM',
+            title: 'Professionalism',
+            subtitle: 'How would you rate the hirer\'s professionalism?',
+            rate: 0
+        },
+        {
+            status: 'REPEAT',
+            title: 'Repeat Business',
+            subtitle: 'Would you rent to this hirer again?',
+            rate: 0
+        }
+    ];
+
+    ratingComment: string = '';
 
     constructor(
         private fb: FormBuilder,
@@ -817,51 +854,81 @@ export class ReturnComponent implements OnInit, OnChanges {
         }, 'image/jpeg');
     }
 
-    async handleSubmit(): Promise<void> {
+    // Add property to store the modal reference
+    private ratingModalRef: NgbModalRef | null = null;
+
+    async initiateVehicleCheck(): Promise<void> {
         this.hasSubmitted.set(true);
         if (this.returnForm.invalid || this.mileageError) {
             this.toast.error('Please fill out all required fields.');
             return;
         }
 
+        // Store the modal reference
+        this.ratingModalRef = this.modalService.open(this.hirerRatingModal, {
+            centered: true,
+            size: 'lg'
+        });
+
+        try {
+            await this.ratingModalRef.result;
+            await this.handleSubmit();
+        } catch (dismissReason) {
+            await this.handleSubmit();
+        }
+    }
+
+    submitRating(): void {
+        if (!this.log.id) {
+            this.toast.error('Booking ID not found');
+            return;
+        }
+
+        // Check if any rating is 0
+        const hasZeroRating = this.ratingItems.some(item => item.rate === 0);
+
+        // Check if comment is empty or only whitespace
+        const isCommentEmpty = !this.ratingComment || this.ratingComment.trim() === '';
+
+        // If any rating is 0 or there's no comment, show error
+        if (hasZeroRating || isCommentEmpty) {
+            this.toast.error('Please provide all ratings and a comment');
+            return;
+        }
+
+        const payload = {
+            comment: this.ratingComment,
+            ratingItems: this.ratingItems
+        };
+
+        this.bookingService.rateClientForBooking(this.log.id.toString(), payload)
+            .subscribe({
+                next: () => {
+                    this.toast.success('Rating submitted successfully');
+                    if (this.ratingModalRef) {
+                        this.ratingModalRef.close();
+                    }
+                },
+                error: (error) => {
+                    console.error('Rating submission error:', error);
+                    this.toast.error('Failed to submit rating');
+                    if (this.ratingModalRef) {
+                        this.ratingModalRef.close();
+                    }
+                }
+            });
+    }
+
+    async handleSubmit(): Promise<void> {
         try {
             const damagePhotos = this.uploadUrls.map((url) => ({ url }));
             const selectedItems = this.items.controls
                 .filter((control) => control.get('userChecked')?.value)
                 .map((control) => control.get('name')?.value)
-                .join(', '); // Convert to comma-separated string
+                .join(', ');
 
+            // Capture screenshot
             const uploadedImageUrl = await this.captureScreenshot();
-
-            // const excessCharge = this.calculateMileageCharges();
-
-            // ✅ Ensure excess charge is not zero before adding
-            // if (excessCharge > 0) {
-            //     // Remove any previous excess charge entry before adding a new one
-            //     this.extraCharges.controls = this.extraCharges.controls.filter(
-            //         (control) =>
-            //             control.get('description')?.value !== 'Excess Mileage Cost'
-            //     );
-
-            //     // ✅ Add to extraCharges FormArray
-            //     this.extraCharges.push(
-            //         this.fb.group({
-            //             area: ['Mileage'], // Define it under "Mileage"
-            //             description: ['Excess Mileage Cost'], // Fixed description
-            //             charge: [excessCharge, [Validators.required, Validators.min(0)]], // Amount
-            //             type: ['EXTRA'], // Mark it as an extra charge
-            //         })
-            //     );
-            // }
-
-            this.returnForm.patchValue({ damageImageIn: uploadedImageUrl });
-
-            // ✅ Extract damage info and extraCharges separately
-            const damageInfoData = this.damageInfoIn.value.map((item: any) => ({
-                area: item.area,
-                description: item.description,
-                charge: item.charge || 0, // Ensure charge is always a number
-            }));
 
             const extraData = this.extraCharges.value.map((item: any) => ({
                 area: item.area,
@@ -873,29 +940,37 @@ export class ReturnComponent implements OnInit, OnChanges {
             const { fuelIn, id, mileageIn, signatureIn, signatureInName } =
                 this.returnForm.value;
 
+            // Get damage info from the FormArray
+            const damageInfoData = this.damageInfoIn.value.map((damage: any) => ({
+                area: damage.area,
+                description: damage.description,
+                charge: damage.charge || 0
+            }));
+
             const payload = {
                 fuelIn,
                 id,
-                damageImageIn: uploadedImageUrl, // Ensure image is updated
+                damageImageIn: uploadedImageUrl,
                 mileageIn,
                 signatureIn,
                 signatureInName,
                 checkoutItems: selectedItems,
                 damageInfoIn: damageInfoData,
                 extraCharges: extraData,
-                damagePhotos, // ✅ Sending the damage photos as an array
+                damagePhotos,
             };
 
             this.bookingService.returnVehicle(payload).subscribe({
                 next: (response) => {
                     this.toast.success('Vehicle return details submitted successfully!');
+                    // Close all remaining modals after successful submission
                     this.modalService.dismissAll();
                     this.resetForm();
-                    this.updated.emit(true); // Add this line to emit the update event
+                    this.updated.emit(true);
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
-                },
+                }
             });
         } catch (error) {
             this.toast.error('An error occurred during the image upload or form submission.');
@@ -930,5 +1005,9 @@ export class ReturnComponent implements OnInit, OnChanges {
         } finally {
             this.isGeneratingPDF.set(false);
         }
+    }
+
+    setRating(item: RatingItem, rating: number): void {
+        item.rate = rating;
     }
 }

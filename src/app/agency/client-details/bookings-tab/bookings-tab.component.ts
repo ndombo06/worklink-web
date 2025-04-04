@@ -1,6 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, effect, inject, input, resource, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
+import { lastValueFrom } from 'rxjs';
 
 interface Booking {
     id: number;
@@ -18,48 +20,52 @@ interface Booking {
     imports: [CommonModule, RouterModule]
 })
 export class BookingsTabComponent {
-    clientId = input<string>()
+    vehicleBookingService = inject(VehicleBookingService)
 
-    bookings: Booking[] = [
-        {
-            id: 1,
-            date: '2024-03-15',
-            vehicle: 'Toyota Fortuner',
-            regNo: 'KDD 123G',
-            daysHired: 3,
-            amount: 3600
-        },
-        {
-            id: 2,
-            date: '2024-03-14',
-            vehicle: 'VW Polo',
-            regNo: 'KCE 445H',
-            daysHired: 5,
-            amount: 3250
-        },
-        {
-            id: 3,
-            date: '2024-03-10',
-            vehicle: 'Ford Ranger',
-            regNo: 'KBZ 789J',
-            daysHired: 2,
-            amount: 1800
-        },
-        {
-            id: 4,
-            date: '2024-03-08',
-            vehicle: 'Mercedes C200',
-            regNo: 'KCA 234K',
-            daysHired: 1,
-            amount: 1500
-        },
-        {
-            id: 5,
-            date: '2024-03-05',
-            vehicle: 'BMW X3',
-            regNo: 'KDE 567L',
-            daysHired: 4,
-            amount: 5200
+    clientId = input<string>()
+    page = signal(0)
+    pageSize = signal(10)
+
+    params = computed(() => ({
+        page: this.page(),
+        pageSize: this.pageSize(),
+        clientId: this.clientId()
+    }))
+
+    bookingsResource = resource({
+        request: this.params,
+        loader: ({ request: { clientId, page, pageSize } }) => {
+            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId, page, pageSize))
         }
-    ];
+    })
+
+    bookings = this.bookingsResource.value
+    loading = this.bookingsResource.isLoading
+    error = this.bookingsResource.error
+
+    constructor() {
+        effect(() => {
+            if (this.error()) {
+                console.log(this.error())
+            }
+        })
+    }
+
+    nextPage() {
+        const currentBookings = this.bookings();
+        if (currentBookings && !currentBookings.last) {
+            this.page.update(page => page + 1);
+        }
+    }
+
+    previousPage() {
+        const currentBookings = this.bookings();
+        if (currentBookings && !currentBookings.first && this.page() > 0) {
+            this.page.update(page => page - 1);
+        }
+    }
+
+    calculateDaysHired(booking) {
+        return booking.invoices[0].invoiceItemResult.filter(item => item.description.includes("Car rental for")).length
+    }
 }

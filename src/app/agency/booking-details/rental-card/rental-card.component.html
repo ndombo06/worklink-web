@@ -1,18 +1,32 @@
+@let placeholderImg = "assets/images/placeholder-vehicle-image.jpeg";
 <div class="rental-card-container">
   <div class="rental-card">
     <div class="car-image-container">
       <img
-        src="https://imageio.forbes.com/specials-images/imageserve/5d35eacaf1176b0008974b54/2020-Chevrolet-Corvette-Stingray/0x0.jpg?format=jpg&crop=4560,2565,x790,y784,safe&width=960"
+        [src]="booking().vehicle.mainPhoto || placeholderImg"
         alt="Chevrolet Corvette"
         class="car-image"
       />
     </div>
 
     <div class="car-details">
-      <h2 class="car-title">Toyota Fortuner</h2>
-      <p class="car-subtitle">D4D</p>
-      <p class="car-price">$120/Day</p>
+      <h2 class="car-title">{{ booking().vehicle.name }}</h2>
+      <p class="car-subtitle">{{ booking().vehicle.model }}</p>
+      <p class="car-price">${{ rate().toFixed(2) }}/Day</p>
+      @if(booking().rating === 0) {
       <p class="car-rating">Not yet rated</p>
+      } @else {
+      <p class="car-rating">
+        @for (star of [1,2,3,4,5]; track star) { @if (booking().vehicle.rating
+        >= star) {
+        <i class="fas fa-star text-warning"></i>
+        } @else if (booking().vehicle.rating >= star - 0.5) {
+        <i class="fas fa-star-half-alt text-warning"></i>
+        } @else {
+        <i class="far fa-star text-warning"></i>
+        } } ({{ booking().vehicle.rating.toFixed(1) }})
+      </p>
+      }
     </div>
 
     <div class="separator"></div>
@@ -22,7 +36,7 @@
         <i class="bi bi-gear-wide-connected spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Engine Size</span>
-          <span class="spec-value">2.4</span>
+          <span class="spec-value">{{ booking().vehicle.engineSize }}</span>
         </div>
       </div>
 
@@ -30,7 +44,9 @@
         <i class="bi bi-snow spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Air Conditioning</span>
-          <span class="spec-value">Yes</span>
+          <span class="spec-value">{{
+            booking().vehicle.airConditioning ? "Yes" : "No"
+          }}</span>
         </div>
       </div>
 
@@ -38,7 +54,7 @@
         <i class="bi bi-door-closed spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Doors</span>
-          <span class="spec-value">5</span>
+          <span class="spec-value">{{ booking().vehicle.doors }}</span>
         </div>
       </div>
 
@@ -46,7 +62,7 @@
         <i class="bi bi-people spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Seats</span>
-          <span class="spec-value">7</span>
+          <span class="spec-value">{{ booking().vehicle.seats }}</span>
         </div>
       </div>
 
@@ -54,7 +70,7 @@
         <i class="fas fa-gas-pump spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Fuel Type</span>
-          <span class="spec-value">DIESEL</span>
+          <span class="spec-value">{{ booking().vehicle.fuelType }}</span>
         </div>
       </div>
 
@@ -62,7 +78,9 @@
         <i class="bi bi-gear spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Transmission Type</span>
-          <span class="spec-value">AUTO</span>
+          <span class="spec-value">{{
+            booking().vehicle.transmissionType
+          }}</span>
         </div>
       </div>
 
@@ -70,7 +88,9 @@
         <i class="bi bi-speedometer2 spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Mileage Allowance</span>
-          <span class="spec-value">200KM/day</span>
+          <span class="spec-value"
+            >{{ booking().vehicle.maxDailyMileage }}KM/day</span
+          >
         </div>
       </div>
 
@@ -78,7 +98,9 @@
         <i class="bi bi-cash-coin spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Excess Mileage Rate</span>
-          <span class="spec-value">$0.75</span>
+          <span class="spec-value"
+            >${{ booking().vehicle.excessMileageRate.toFixed(2) }}</span
+          >
         </div>
       </div>
     </div>
@@ -88,13 +110,23 @@
     <div class="trip-details">
       <div class="trip-point pickup">
         <h3 class="trip-title">Pick Up</h3>
-        <p class="trip-date">24 Mar 2025, at 08:00AM</p>
-        <p class="trip-location">Harare</p>
+        <p class="trip-date">
+          {{ booking().start | date : "dd MMM yyyy, 'at' hh:mma" }}
+        </p>
+        <p class="trip-location">
+          {{ booking().vehicle.location.city }},
+          {{ booking().vehicle.location.country }}
+        </p>
       </div>
       <div class="trip-point dropoff">
         <h3 class="trip-title">Drop Off</h3>
-        <p class="trip-date">25 Mar 2025, at 08:00AM</p>
-        <p class="trip-location">Harare</p>
+        <p class="trip-date">
+          {{ booking().end | date : "dd MMM yyyy, 'at' hh:mma" }}
+        </p>
+        <p class="trip-location">
+          {{ booking().vehicle.location.city }},
+          {{ booking().vehicle.location.country }}
+        </p>
       </div>
     </div>
   </div>

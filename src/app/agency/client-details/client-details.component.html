@@ -9,141 +9,123 @@
       <span>Hirers</span>
     </div>
 
-    <!-- Hirer Info -->
+    @if(loading()) {
+    <div>Loading hirer...</div>
+    } @if(error()) {
+    <div>Error loading hirer</div>
+    } @else if (client()) {
     <div>
-      <div class="client-details">
-        <!-- Hirer Image -->
-        <img
-          src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
-          alt="Profile photo"
-          class="client-image"
-        />
+      <!-- Hirer Info -->
+      <div>
+        <div class="client-details">
+          <!-- Hirer Image -->
+          <img
+            src="assets/images/placeholder-avatar.png"
+            alt="Profile photo"
+            class="client-image"
+          />
 
-        <!-- Hirer Info -->
-        <div class="ms-4">
-          <h3 class="mb-2">Mr Denny Mutamba</h3>
-          <div class="client-info-grid">
-            <div class="d-flex align-items-center">
+          <!-- Hirer Info -->
+          <div class="ms-4">
+            <h3 class="mb-2">{{ client().name }}</h3>
+            <div class="client-info-grid">
               <div class="d-flex align-items-center">
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star text-primary-custom"></i>
-                <i class="fas fa-star-half-alt text-primary-custom"></i>
+                <div class="d-flex align-items-center">
+                  @for (star of [1,2,3,4,5]; track $index) { @if
+                  (client().rating >= star) {
+                  <i class="fas fa-star text-primary-custom"></i>
+                  } @else if (client().rating >= star - 0.5) {
+                  <i class="fas fa-star-half-alt text-primary-custom"></i>
+                  } @else {
+                  <i class="far fa-star text-primary-custom"></i>
+                  } }
+                </div>
+                <span class="ml-1 mt-1">{{ client().rating.toFixed(2) }}</span>
               </div>
-              <span class="ml-1 mt-1">4.5</span>
-            </div>
 
-            <div class="d-flex align-items-center">
-              <i class="fas fa-check-circle text-primary-custom me-2"></i>
-              <span class="ml-1">Verified Hirer</span>
-            </div>
+              <div class="d-flex align-items-center">
+                <i
+                  class="fas fa-check-circle me-2"
+                  [ngClass]="{
+                    'text-primary-custom': client().verified,
+                    'text-secondary': !client().verified
+                  }"
+                ></i>
+                <span class="ml-1">{{
+                  client().verified ? "Verified Hirer" : "Unverified Hirer"
+                }}</span>
+              </div>
 
-            <div class="d-flex align-items-center">
-              <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
-              <span class="ml-1">Harare, Zimbabwe</span>
-            </div>
+              <div class="d-flex align-items-center">
+                <i class="fas fa-bookmark text-primary-custom me-2"></i>
+                <span class="ml-1">{{ client().totalBooking }} Bookings</span>
+              </div>
 
-            <div class="d-flex align-items-center">
-              <i class="fas fa-bookmark text-primary-custom me-2"></i>
-              <span class="ml-1">15 Bookings</span>
+              <div class="d-flex align-items-center">
+                <i class="fas fa-map-marker-alt text-primary-custom me-2"></i>
+                <span class="ml-1">{{
+                  formatAddress(client().address) ?? "Address not provided"
+                }}</span>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div>
+          <div class="d-flex align-items-center">
+            <div class="row text-center mx-0 my-1 flex-grow-1">
+              <div
+                class="col-4 pointer col-md-2"
+                (click)="selectTab('BOOKINGS')"
+                [ngClass]="{
+                  'bg-custom-danger': selectedTab() == 'BOOKINGS',
+                  'bg-custom-unselected': selectedTab() != 'BOOKINGS'
+                }"
+                style="border-top-left-radius: 5px"
+              >
+                Bookings
+              </div>
+              <div
+                class="col-4 col-md-2 pointer"
+                (click)="selectTab('DOCUMENTS')"
+                [ngClass]="{
+                  'bg-custom-danger': selectedTab() == 'DOCUMENTS',
+                  'bg-custom-unselected': selectedTab() != 'DOCUMENTS'
+                }"
+              >
+                Documents
+              </div>
+            </div>
+            <button
+              *ngIf="selectedTab() === 'DOCUMENTS'"
+              class="btn btn-primary"
+              (click)="openAddDocumentModal(addDocumentModal)"
+            >
+              Add Document
+            </button>
           </div>
         </div>
 
-        <!-- Verify Hirer Action -->
-        <div class="mt-1">
-          <button
-            class="btn btn-primary"
-            (click)="openVerifyModal(verifyHirerModal)"
-          >
-            Verify hirer
-          </button>
+        <div>
+          <app-bookings-tab
+            *ngIf="selectedTab() == 'BOOKINGS'"
+            [clientId]="clientId()"
+          />
+          <app-documents-tab
+            *ngIf="selectedTab() == 'DOCUMENTS'"
+            [documents]="client().clientDocs"
+          />
         </div>
       </div>
     </div>
-
-    <!-- Tabs -->
-    <div class="tabs-container">
-      <div>
-        <div class="d-flex align-items-center">
-          <div class="row text-center mx-0 my-1 flex-grow-1">
-            <div
-              class="col-4 pointer col-md-2"
-              (click)="selectTab('BOOKINGS')"
-              [ngClass]="{
-                'bg-custom-danger': selectedTab() == 'BOOKINGS',
-                'bg-custom-unselected': selectedTab() != 'BOOKINGS'
-              }"
-              style="border-top-left-radius: 5px"
-            >
-              Bookings
-            </div>
-            <div
-              class="col-4 col-md-2 pointer"
-              (click)="selectTab('DOCUMENTS')"
-              [ngClass]="{
-                'bg-custom-danger': selectedTab() == 'DOCUMENTS',
-                'bg-custom-unselected': selectedTab() != 'DOCUMENTS'
-              }"
-            >
-              Documents
-            </div>
-          </div>
-          <button
-            *ngIf="selectedTab() === 'DOCUMENTS'"
-            class="btn btn-primary"
-            (click)="openAddDocumentModal(addDocumentModal)"
-          >
-            Add Document
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <app-bookings-tab
-          *ngIf="selectedTab() == 'BOOKINGS'"
-          [clientId]="clientId"
-        />
-        <app-documents-tab *ngIf="selectedTab() == 'DOCUMENTS'" />
-      </div>
-    </div>
+    }
   </div>
 </main>
 
 <!-- Modals -->
-
-<!-- Verify Hirer Modal -->
-<ng-template #verifyHirerModal let-modal>
-  <div class="verify-hirer-modal modal-body text-center p-4 rounded">
-    <div class="mb-4">
-      <i
-        class="bi bi-shield-fill-exclamation text-warning"
-        style="font-size: 2rem"
-      ></i>
-    </div>
-
-    <h4 class="mb-4">Mark this hirer as verified?</h4>
-
-    <p class="text-muted mb-4">
-      By clicking "Verify" you acknowledge that the hirer has provided all
-      required legal documents for vehicle renting.
-    </p>
-
-    <div class="d-flex justify-content-center actions">
-      <button class="btn btn-light px-4 modal-btn" (click)="modal.dismiss()">
-        Cancel
-      </button>
-      <button
-        class="btn btn-primary px-4 modal-btn verify-btn"
-        (click)="verifyHirer(); modal.close()"
-      >
-        Verify
-      </button>
-    </div>
-  </div>
-</ng-template>
-
 <!-- Add Document Modal -->
 <ng-template #addDocumentModal let-modal>
   <div class="add-document-modal modal-header bg-main text-white">
@@ -152,6 +134,8 @@
       type="button"
       class="close text-white shadow-none"
       (click)="modal.dismiss()"
+      [class.disabled]="isAddingDocument()"
+      [style.cursor]="isAddingDocument() ? 'not-allowed' : 'pointer'"
     >
       <span aria-hidden="true">&times;</span>
     </span>
@@ -163,20 +147,67 @@
         <label>Document Type</label>
         <select formControlName="docType" class="form-control" required>
           <option value="" disabled>Select document type</option>
-          <option value="PROOF_OF_RESIDENCE">Proof of Residence</option>
-          <option value="LICENCE">Licence</option>
-          <option value="PASSPORT_ID">Passport/ID</option>
+          <option
+            value="DRIVER"
+            [disabled]="isDocumentUploaded('DRIVER')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('DRIVER')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Driver's License
+            {{ isDocumentUploaded("DRIVER") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="ID"
+            [disabled]="isDocumentUploaded('ID')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('ID')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            ID {{ isDocumentUploaded("ID") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="PASSPORT"
+            [disabled]="isDocumentUploaded('PASSPORT')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('PASSPORT')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Passport
+            {{ isDocumentUploaded("PASSPORT") ? "(Already uploaded)" : "" }}
+          </option>
+          <option
+            value="PROOF_RESIDENCE"
+            [disabled]="isDocumentUploaded('PROOF_RESIDENCE')"
+            [ngStyle]="{
+              'text-decoration': isDocumentUploaded('PROOF_RESIDENCE')
+                ? 'line-through'
+                : 'none'
+            }"
+          >
+            Proof of Residence
+            {{
+              isDocumentUploaded("PROOF_RESIDENCE") ? "(Already uploaded)" : ""
+            }}
+          </option>
         </select>
+        <small
+          class="text-danger"
+          *ngIf="showValidationErrors && documentForm.get('docType')?.errors?.['required']"
+        >
+          Document type is required
+        </small>
       </div>
 
       <div class="form-group">
         <label>Expiry Date</label>
-        <input
-          type="date"
-          class="form-control"
-          formControlName="expiryDate"
-          required
-        />
+        <input type="date" class="form-control" formControlName="expiryDate" />
       </div>
       <div class="form-group">
         <label>Select Document (PDF or Image)</label>
@@ -207,6 +238,12 @@
             </ng-template>
           </div>
         </div>
+        <small
+          class="text-danger"
+          *ngIf="showValidationErrors && !selectedFile"
+        >
+          Please select a file
+        </small>
       </div>
 
       <div
@@ -216,15 +253,18 @@
           type="button"
           class="btn btn-light px-4 modal-btn"
           (click)="closeModal()"
+          [disabled]="isAddingDocument()"
         >
           Cancel
         </button>
         <button
           type="submit"
           class="btn btn-primary px-4 modal-btn"
-          [disabled]="!documentForm.valid || !selectedFile"
+          [disabled]="
+            !documentForm.valid || !selectedFile || isAddingDocument()
+          "
         >
-          Upload
+          @if (isAddingDocument()) { Uploading... } @else { Upload }
         </button>
       </div>
     </form>

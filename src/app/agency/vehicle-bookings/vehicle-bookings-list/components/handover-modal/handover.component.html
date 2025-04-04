@@ -116,14 +116,20 @@
 
                 <!-- Primary Contact Information -->
                 <div class="mb-3">
-                  <h5 class="mb-2">{{ log.firstname }} {{ log.surname }}</h5>
+                  <h5 class="mb-2">
+                    {{ log.client?.name || "Name not provided" }}
+                  </h5>
                   <div class="mb-2">
                     <i class="fas fa-envelope text-muted"></i>
-                    <span class="ms-2">{{ log.email }}</span>
+                    <span class="ms-2">{{
+                      log.client?.email || "Email not provided"
+                    }}</span>
                   </div>
                   <div class="mb-2">
                     <i class="fas fa-phone text-muted"></i>
-                    <span class="ms-2">{{ log.phone }}</span>
+                    <span class="ms-2">{{
+                      log.client?.telephone || "Phone number not provided"
+                    }}</span>
                   </div>
                 </div>
 
@@ -132,21 +138,41 @@
                   <div class="col-6">
                     <div class="mb-2">
                       <i class="fas fa-star text-warning"></i>
-                      <span class="ms-2">Not rated</span>
+                      <span class="ms-2">{{
+                        log.client?.rating
+                          ? log.client.rating.toFixed(1) + " stars"
+                          : "Not rated yet"
+                      }}</span>
                     </div>
                     <div class="mb-2">
-                      <i class="fas fa-check-circle text-muted"></i>
-                      <span class="ms-2">Unverified Hirer</span>
+                      <i
+                        class="fas fa-check-circle"
+                        [ngClass]="
+                          log.client?.verified ? 'text-primary' : 'text-muted'
+                        "
+                      ></i>
+                      <span class="ms-2">{{
+                        log.client?.verified
+                          ? "Verified Hirer"
+                          : "Unverified Hirer"
+                      }}</span>
                     </div>
                   </div>
                   <div class="col-6">
                     <div class="mb-2">
-                      <i class="fas fa-map-marker-alt text-muted"></i>
-                      <span class="ms-2">Address not added</span>
+                      <i class="fas fa-id-card text-muted"></i>
+                      <span class="ms-2">{{
+                        getDocumentByType("DRIVER")
+                          ? "License uploaded"
+                          : "License not uploaded"
+                      }}</span>
                     </div>
                     <div class="mb-2">
-                      <i class="fas fa-id-card text-muted"></i>
-                      <span class="ms-2">License not uploaded</span>
+                      <i class="fas fa-map-marker-alt text-muted"></i>
+                      <span class="ms-2">{{
+                        formatAddress(log.client?.address) ||
+                          "Address not provided"
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -1177,7 +1203,7 @@
         <div class="hirer-details-container">
           <div class="avatar-column">
             <img
-              src="https://media.istockphoto.com/id/1386479313/photo/happy-millennial-afro-american-business-woman-posing-isolated-on-white.jpg?s=612x612&w=0&k=20&c=8ssXDNTp1XAPan8Bg6mJRwG7EXHshFO5o0v9SIj96nY="
+              src="assets/images/placeholder-avatar.png"
               alt="Profile photo"
               class="rounded-circle"
             />
@@ -1185,15 +1211,19 @@
 
           <div class="details-column">
             <div class="contact-info-container">
-              <h5 class="mb-2">Mr Denny Mutamba</h5>
+              <h5 class="mb-2">
+                {{ log.client?.name || "Name not provided" }}
+              </h5>
               <div class="contact-info-grid">
                 <div class="info-item">
-                  <i class="fas fa-phone"></i>
-                  <span>+263783665385</span>
+                  <i class="fas fa-envelope"></i>
+                  <span>{{ log.client?.email || "Email not provided" }}</span>
                 </div>
                 <div class="info-item">
-                  <i class="fas fa-envelope"></i>
-                  <span>dennymgmail.com</span>
+                  <i class="fas fa-phone"></i>
+                  <span>{{
+                    log.client?.telephone || "Phone number not provided"
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -1202,29 +1232,45 @@
               <div class="hirer-info-grid">
                 <div class="info-item">
                   <i class="fas fa-star text-warning"></i>
-                  <span class="mt-1">Not rated</span>
+                  <span class="mt-1">{{
+                    log.client?.rating
+                      ? (log.client.rating | number : "1.1-1") + " stars"
+                      : "Not rated yet"
+                  }}</span>
                 </div>
                 <div class="info-item">
-                  <i class="fas fa-check-circle text-muted"></i>
-                  <span class="mt-1">Unverified Hirer</span>
+                  <i
+                    class="fas fa-check-circle"
+                    [ngClass]="
+                      log.client?.verified ? 'text-primary' : 'text-muted'
+                    "
+                  ></i>
+                  <span class="mt-1">{{
+                    log.client?.verified ? "Verified Hirer" : "Unverified Hirer"
+                  }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-map-marker-alt"></i>
-                  <span class="mt-1"
-                    >7 San Fernando, Cnr Fifth & Fife Ave, Harare,
-                    Zimbabwe</span
-                  >
+                  <span class="mt-1">{{
+                    formatAddress(log.client?.address) || "Address not provided"
+                  }}</span>
                 </div>
                 <div class="info-item">
                   <i class="fas fa-bookmark"></i>
-                  <span class="mt-1">0 Bookings</span>
+                  <span class="mt-1">{{
+                    log.client?.totalBooking
+                      ? log.client.totalBooking +
+                        (log.client.totalBooking === 1
+                          ? " Booking"
+                          : " Bookings")
+                      : "No bookings yet"
+                  }}</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="actions-column">
-            <button class="btn btn-primary mb-2">Verify Hirer</button>
             <button class="btn btn-outline-primary">Edit Address</button>
           </div>
         </div>
@@ -1240,6 +1286,40 @@
           <div class="col-md-6">
             <h6 class="mb-3">Driver's License</h6>
             <div class="document-upload-container">
+              @if (getDocumentByType('DRIVER'); as licenseDoc) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">Driver's License</div>
+                  <a
+                    href="{{ licenseDoc.url }}"
+                    target="_blank"
+                    class="btn btn-link text-primary p-0"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </a>
+                </div>
+              </div>
+              } @else if (selectedLicenseFile) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">
+                    {{ selectedLicenseFile.name }}
+                  </div>
+                  <button
+                    class="btn btn-link text-primary p-0"
+                    (click)="viewDocument($event, selectedLicenseFile)"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </button>
+                </div>
+              </div>
+              } @else {
               <div
                 class="upload-area"
                 (click)="licenseInput.click()"
@@ -1253,36 +1333,57 @@
                   accept="application/pdf,image/*"
                   (change)="onFileChange($event, 'LICENCE')"
                 />
-                <ng-container
-                  *ngIf="!selectedLicenseFile; else licenseSelected"
-                >
-                  <div class="upload-icon">
-                    <i class="fas fa-plus"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div>Click to upload document</div>
-                    <small class="text-muted"
-                      >Supported formats: PDF, JPG, PNG</small
-                    >
-                  </div>
-                </ng-container>
-                <ng-template #licenseSelected>
-                  <div class="upload-icon">
-                    <i class="fas fa-file-alt"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div class="selected-file">
-                      {{ selectedLicenseFile.name }}
-                    </div>
-                  </div>
-                </ng-template>
+                <div class="upload-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <div class="upload-text">
+                  <div>Click to upload document</div>
+                  <small class="text-muted"
+                    >Supported formats: PDF, JPG, PNG</small
+                  >
+                </div>
               </div>
+              }
             </div>
           </div>
 
           <div class="col-md-6">
             <h6 class="mb-3">Proof of residence</h6>
             <div class="document-upload-container">
+              @if (getDocumentByType('PROOF_RESIDENCE'); as residenceDoc) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">Proof of Residence</div>
+                  <a
+                    href="{{ residenceDoc.url }}"
+                    target="_blank"
+                    class="btn btn-link text-primary p-0"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </a>
+                </div>
+              </div>
+              } @else if (selectedResidenceFile) {
+              <div class="d-flex flex-column align-items-center upload-area">
+                <div class="upload-icon mb-2">
+                  <i class="fas fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <div class="upload-text text-center">
+                  <div class="selected-file mb-2">
+                    {{ selectedResidenceFile.name }}
+                  </div>
+                  <button
+                    class="btn btn-link text-primary p-0"
+                    (click)="viewDocument($event, selectedResidenceFile)"
+                  >
+                    <i class="fas fa-eye me-1"></i>View
+                  </button>
+                </div>
+              </div>
+              } @else {
               <div
                 class="upload-area"
                 (click)="residenceInput.click()"
@@ -1296,30 +1397,17 @@
                   accept="application/pdf,image/*"
                   (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
                 />
-                <ng-container
-                  *ngIf="!selectedResidenceFile; else residenceSelected"
-                >
-                  <div class="upload-icon">
-                    <i class="fas fa-plus"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div>Click to upload document</div>
-                    <small class="text-muted"
-                      >Supported formats: PDF, JPG, PNG</small
-                    >
-                  </div>
-                </ng-container>
-                <ng-template #residenceSelected>
-                  <div class="upload-icon">
-                    <i class="fas fa-file-alt"></i>
-                  </div>
-                  <div class="upload-text">
-                    <div class="selected-file">
-                      {{ selectedResidenceFile.name }}
-                    </div>
-                  </div>
-                </ng-template>
+                <div class="upload-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <div class="upload-text">
+                  <div>Click to upload document</div>
+                  <small class="text-muted"
+                    >Supported formats: PDF, JPG, PNG</small
+                  >
+                </div>
               </div>
+              }
             </div>
           </div>
         </div>

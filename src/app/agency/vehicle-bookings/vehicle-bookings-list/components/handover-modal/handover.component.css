@@ -132,18 +132,22 @@
 }
 
 .upload-area {
-  border: 2px dashed #dee2e6;
-  border-radius: 8px;
-  padding: 2rem;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  padding: 20px;
   text-align: center;
-  cursor: pointer;
+  background: #f8f9fa;
   transition: all 0.3s ease;
-  background-color: #f8f9fa;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .upload-area:hover {
-  border-color: #007bff;
-  background-color: #f1f8ff;
+  border-color: #0d6efd;
+  background: #f1f8ff;
 }
 
 .upload-icon {
