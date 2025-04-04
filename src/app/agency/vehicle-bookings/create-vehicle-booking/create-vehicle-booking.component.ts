@@ -224,6 +224,8 @@ export class CreateVehicleBookingComponent implements OnInit {
             this.vehicles.reload();
         }
 
+        this.queryPickup.set(pickupTime.toISOString());
+        this.queryDropOff.set(dropoffTime.toISOString());
         this.vehicles.reload();
     }
 
