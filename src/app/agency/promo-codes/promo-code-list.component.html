@@ -3,7 +3,8 @@
   <div class="container-fluid">
     <div class="">
       <div class="text-left">
-        <h3>Promotions</h3>
+        <h3>Promotions</h3> 
+
       </div>
     </div>
   </div>
@@ -55,12 +56,12 @@
                 Created Date
                 <app-sort-icon [sortBy]="sortBy" column="createdDate" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
-              <th>Times Used</th>
+              <th class="text-center" >Times Used</th>
               <th (click)="sort('expiryDate')" class="pointer">
                 Expiry Date
                 <app-sort-icon [sortBy]="sortBy" column="expiryDate" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
-              <th (click)="sort('discount')" class="pointer">
+              <th (click)="sort('discount')" class="pointer text-center">
                 Discount %
                 <app-sort-icon [sortBy]="sortBy" column="discount" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
@@ -76,9 +77,9 @@
               <td>{{ code?.id }}</td>
               <td>{{ code?.code }}</td>
               <td>{{ code?.createdDate | date : "dd/MM/yyyy HH:mm"}}</td>
-              <td class="text-right">{{ code?.usageCount}}</td>
+              <td class="text-center">{{ code?.usageCount}}</td>
               <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
-              <td class="text-right">{{ code?.discount }}</td>
+              <td class="text-center">{{ code?.discount }}</td>
               <td>{{ code?.status }}</td>
               <td>
 
@@ -252,12 +253,28 @@
 
                             <span class="mr-1">
                               <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm">
-                                <option *ngFor="let operator of operators" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
+                                <option *ngFor="let operator of (operators)" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
                               </select> 
                             </span>
 
                             <span>
-                              <input (change)="getFilteredVehcles()" *ngIf="f.type=='text'" [formControlName]="f.formControlName" type="text" class="form-control form-control-sm" >
+                              <!-- <input (change)="getFilteredVehcles()"  [formControlName]="f.formControlName" type="text" class="form-control form-control-sm" > -->
+                              
+
+
+
+                              <ng-select  *ngIf="f.type=='text'" [items]="[]"
+                              [formControlName]="f.formControlName"
+                              bindLabel="name"
+                              (change)="getFilteredVehcles()"
+                              bindValue="id"
+                              [addTag]="addCustomUser"
+                              [multiple]="true"
+                              placeholder="Select {{f.name}}"
+                              [(ngModel)]="selectedUserIds"></ng-select>
+
+
+
                               <ng-select
                               (change)="getFilteredVehcles()"
                               *ngIf="f.type=='selector'" [formControlName]="f.formControlName"
@@ -322,7 +339,7 @@
                       <div class="col-6">
                         <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this discount</h4>
                         <div>
-                          <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.make+" "+ v.regno}}</p>
+                          <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.model+" "+ v.regno}}</p>
                         </div>
                       </div>
 

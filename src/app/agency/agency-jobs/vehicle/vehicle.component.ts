@@ -129,7 +129,7 @@ export class VehicleComponent implements OnInit {
 
 
     get vehicleAddons(): FormArray {
-        return this.addForm.get('vehicleAddons') as FormArray;
+        return (this.addForm?.get('vehicleAddons')??[]) as FormArray;
     }
 
     // Method to create a new add-on form group
@@ -142,14 +142,14 @@ export class VehicleComponent implements OnInit {
 
     // Add a new add-on item
     addAddOn(): void {
-        if (this.vehicleAddons.length < this.maxvehicleAddons) {
-            this.vehicleAddons.push(this.createAddOn());
+        if (this.vehicleAddons?.length < this.maxvehicleAddons) {
+            this.vehicleAddons?.push(this.createAddOn());
         }
     }
 
     // Remove an add-on item by index
     removeAddOn(index: number): void {
-        this.vehicleAddons.removeAt(index);
+        this.vehicleAddons?.removeAt(index);
     }
 
     onDoorSelected(door: string) {

@@ -1,5 +1,5 @@
 import { Component, OnInit, resource, signal, TemplateRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { FuelTypesUtil } from 'src/app/shared/models/FulelTypes.enum';
@@ -45,12 +45,14 @@ export class PromoCodeListComponent implements OnInit {
     { value: Operator.NOT_IN.toString(), name: 'Not In', icon: 'fas fa-times' }
   ];
 
+
  
   filters = [
-    {active: false, name: "Make", operators: this.operators, formControlName: "names", operatorFormControlName: "nameOperator", values: vehicleMakes, type:"selector"},
-    {active: false, name: "Model", operators: this.operators, formControlName: "models", operatorFormControlName: "modelOperator", values: "", type:"text"},
-    {active: false, name: "Fuel Type", operators: this.operators, formControlName: "fuelTypes", operatorFormControlName: "fuelTypeOperator", values: FuelTypesUtil.getValues(), type:"selector"},
-    {active: false, name: "Vehicle Type", operators: this.operators, formControlName: "types", operatorFormControlName: "typeOperator", values: VehicleTypesUtil.getValues(), type:"selector"},
+    {name: "Make", operators: this.operators, formControlName: "names", operatorFormControlName: "nameOperator", values: vehicleMakes, type:"selector"},
+    {name: "Model", operators: this.operators, formControlName: "models", operatorFormControlName: "modelOperator", values: "", type:"text"},
+    {name: "Fuel Type", operators: this.operators, formControlName: "fuelTypes", operatorFormControlName: "fuelTypeOperator", values: FuelTypesUtil.getValues(), type:"selector"},
+    {name: "Vehicle Type", operators: this.operators, formControlName: "types", operatorFormControlName: "typeOperator", values: VehicleTypesUtil.getValues(), type:"selector"},
+    // {name: "Vehicle Id", operators: this.operators, formControlName: "vehicleIds", operatorFormControlName: "vehicleOperator", values: [], type:"text"},
   ];
 
   vehicleFilterForm: FormGroup;
@@ -100,15 +102,15 @@ export class PromoCodeListComponent implements OnInit {
 
       
 
-  ngOnInit(): void {
-    console.log(this.vehicleFilterForm.value, this.agencyId)
+  ngOnInit(): void { 
     this.loadPromoCodes();
-
-    this.vehicleFilterForm.valueChanges.subscribe(()=>{
-      this.getFilteredVehcles();
-    })
-
   }
+
+  addCustomUser = (term) => ({id: term, name: term});
+  addVehicle = (term) => ({id: term, name: term});
+  selectedUserIds: number[];
+  selectedVehicles = [];
+  users = [];
 
   initVehicleFilters(){
     this.vehicleFilterForm = this.fb.group({
@@ -123,7 +125,10 @@ export class PromoCodeListComponent implements OnInit {
       fuelTypes: new FormControl(),
       fuelTypeOperator: new FormControl(Operator.IN.toString()),
       types: new FormControl(),
-      typeOperator: new FormControl(Operator.IN.toString())
+      typeOperator: new FormControl(Operator.IN.toString()),
+      vehicleIds: new FormControl() ,
+      vehicles: new FormControl() ,
+      vehicleOperator:  new FormControl(Operator.IN.toString()) ,
     });
   }
 
@@ -137,7 +142,12 @@ export class PromoCodeListComponent implements OnInit {
   }
 
 
-  getFilteredVehcles(): void {
+  getFilteredVehcles(): void { 
+    let selectedVehicles = this.vehicleFilterForm.value.vehicleIds?.map((vehicle) => { return {id: Number(vehicle) ,}}) || [];
+    console.log(selectedVehicles);
+    this.vehicleFilterForm.patchValue({
+      vehicles: selectedVehicles,
+    });
     this.assetService.getFilteredVehicles(this.vehicleFilterForm.value, 0,15)
       .subscribe((page: Page<PromoCode>) => {
         this.selectedVehiclesPage = page;
@@ -171,9 +181,13 @@ export class PromoCodeListComponent implements OnInit {
   createCode(form: FormGroup<any>) {
     if(form.invalid) this.toast.warning("Enter required fields");
 
+    form.patchValue({vehicleFilter: this.vehicleFilterForm.value,});
+
     let expiryDate = new Date(form.value.expiryDate);
+    let startDate = new Date(form.value.startDate);
     let data = form.value;
     data.expiryDate = expiryDate.toISOString();
+    data.startDate = startDate.toISOString();
 
     form.value.id ==null ?
     this.promoCodeService.createPromoCode(data)
@@ -202,6 +216,9 @@ export class PromoCodeListComponent implements OnInit {
     this.pageNumber = 0;
   }
 
+ 
+
+
 
   handlePageChange(event) {
     if(event == 'next'){
@@ -224,7 +241,13 @@ export class PromoCodeListComponent implements OnInit {
     this.selectedPromotion = null;
     this.initVehicleFilters();
     this.selectedPromotion = code;
+    this.vehicleFilterForm.patchValue(code.vehicleFilter);
     this.codeForm.patchValue(code); 
+    this.codeForm.patchValue({
+      selectedFilters: this.filters.filter((filter) => {
+        return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
+      }),
+     }); 
     this.getFilteredVehcles();
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
