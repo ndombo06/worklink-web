@@ -203,17 +203,7 @@
                           Start date must be in the future.
                         </div> -->
                       </div>
-                      <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Discount Percentage</label>
-                        <input
-                          type="number"
-                          max="50"
-                          min="0"
-                          formControlName="discount"
-                          class="form-control form-control-sm half-width-input"
-                          placeholder="Enter discount percent"
-                        />
-                      </div>
+
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1" matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled">
                           Bookings Limit </label>
@@ -247,6 +237,55 @@
                         />
                       </div>
 
+                      <div class="col-12"><hr></div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1">Promotion Type</label>
+                        <select formControlName="promotionType" class="form-control form-control-sm half-width-input">
+                            <option *ngFor="let type of promotionTypes" selected [value]="type.id">
+                            {{ type.name }}
+                            </option>
+                        </select>
+                      </div>
+                      <div class="col-6">
+                        @if(codeForm.value.promotionType == 'DISCOUNT'){
+                          <label class="form-label mb-1">Discount Percentage</label>
+                          <input
+                            type="number"
+                            max="50"
+                            min="0"
+                            formControlName="discount"
+                            class="form-control form-control-sm half-width-input"
+                            placeholder="Enter discount percent"
+                          />
+                        }
+                        @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
+                          <label class="form-label mb-1">Mileage Limit</label>
+                          <input
+                            type="number"
+                            max="50"
+                            min="0"
+                            formControlName="discount"
+                            class="form-control form-control-sm half-width-input"
+                            placeholder="Enter the new mileage limit"
+                          />
+                        }
+                        @if(codeForm.value.promotionType == 'EXTRA_DAYS'){
+                          <label class="form-label mb-1">Number of free days</label>
+                          <input
+                            type="number"
+                            max="50"
+                            min="0"
+                            formControlName="discount"
+                            class="form-control form-control-sm half-width-input"
+                            placeholder="Enter number of free days"
+                          />
+                        }
+                        @if(codeForm.value.promotionType == 'OTHER_AWARD'){
+                          <p class="form-label mb-1">Promotion wil be based on the title and description</p>
+                          
+                        }
+                        
+                      </div>
                       <div class="col-12"><hr></div>
  
                       <!-- Vehicle Selector -->

@@ -63,6 +63,12 @@ export class PromoCodeListComponent implements OnInit {
   selectedVehiclesPage: Page<PromoCode>;
   userType: any;
   locations: any;
+  promotionTypes: any = [
+    { id: 'DISCOUNT', name: 'Discount Offer' },
+    { id: 'EXTRA_MILEAGE', name: 'Extra Mileage' },
+    { id: 'EXTRA_DAYS', name: 'Extra Days' },
+    { id: 'OTHER_AWARD', name: 'Special Award' },
+  ];
 
   constructor(private promoCodeService: PromoCodeService,
     private modalService: NgbModal,
@@ -84,6 +90,12 @@ export class PromoCodeListComponent implements OnInit {
           id : new FormControl(),
           title : [''], 
           description : [''], 
+          promotionType : ['DISCOUNT'], 
+          extraMileage : [''],  
+          extraDays : [''], 
+
+
+
           filterType : [this.userType =='agency'? 'vehicles': 'filters'], 
           daysHired : [0], 
           discount : [0, Validators.required],
