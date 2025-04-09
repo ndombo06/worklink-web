@@ -52,9 +52,9 @@
                 Code
                 <app-sort-icon [sortBy]="sortBy" column="code" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
-              <th (click)="sort('createdDate')" class="pointer" >
-                Created Date
-                <app-sort-icon [sortBy]="sortBy" column="createdDate" [directionAsc]="directionAsc"></app-sort-icon>
+              <th (click)="sort('startDate')" class="pointer" >
+                Start Date
+                <app-sort-icon [sortBy]="sortBy" column="startDate" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
               <th class="text-center" >Times Used</th>
               <th (click)="sort('expiryDate')" class="pointer">
@@ -182,18 +182,26 @@
                         <input
                           type="datetime-local"
                           formControlName="startDate"
-                          class="form-control form-control-sm half-width-input"
+                          [min]="minDate"
+                            class="form-control form-control-sm half-width-input"
                           placeholder="Enter expiry date of the code"
                         />
+                        <!-- <div *ngIf="codeForm.get('startDate').hasError('notFutureDate') && codeForm.get('startDate').touched" class="text-danger">
+                          Start date must be in the future.
+                        </div> -->
                       </div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Expiry Date</label>
                         <input
                           type="datetime-local"
                           formControlName="expiryDate"
+                          [min]="minDate"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter expiry date of the code"
                         />
+                        <!-- <div *ngIf="codeForm.get('expiryDate').hasError('notFutureDate') && codeForm.get('expiryDate').touched" class="text-danger">
+                          Start date must be in the future.
+                        </div> -->
                       </div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Discount Percentage</label>
@@ -207,14 +215,15 @@
                         />
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Usage Limit</label>
+                        <label class="form-label mb-1" matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled">
+                          Bookings Limit </label>
                         <input
                           type="number"
                           max="1000"
                           min="1"
                           formControlName="usageLimit"
                           class="form-control form-control-sm half-width-input"
-                          placeholder="Enter maximum number of orders on this promo"
+                          placeholder="Enter maximum number of bookings on this promotion"
                         />
                       </div>
                       <div class="col-6 mb-3">
@@ -243,103 +252,177 @@
                       <!-- Vehicle Selector -->
                       <div class="col-6">
 
-                        <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
-
-                          <div *ngFor="let f of vehicleFilterForm.value.selectedFilters" class="d-flex text-left ">
-                            
-                            <span>
-                              <p style="width:110px" class="btn btn-default text-left"><b>{{f.name}}</b></p>
-                            </span>
-
-                            <span class="mr-1">
-                              <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm">
-                                <option *ngFor="let operator of (operators)" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
-                              </select> 
-                            </span>
-
-                            <span>
-                              <!-- <input (change)="getFilteredVehcles()"  [formControlName]="f.formControlName" type="text" class="form-control form-control-sm" > -->
-                              
-
-
-
-                              <ng-select  *ngIf="f.type=='text'" [items]="[]"
-                              [formControlName]="f.formControlName"
-                              bindLabel="name"
-                              (change)="getFilteredVehcles()"
-                              bindValue="id"
-                              [addTag]="addCustomUser"
-                              [multiple]="true"
-                              placeholder="Select {{f.name}}"
-                              [(ngModel)]="selectedUserIds"></ng-select>
-
-
-
-                              <ng-select
-                              (change)="getFilteredVehcles()"
-                              *ngIf="f.type=='selector'" [formControlName]="f.formControlName"
-                              [items]="f.values"
-                              [virtualScroll]="true"
-                              placeholder="Choose {{f.name}}"
-                              [multiple]="true"
-                              ></ng-select>
-                            </span>
-
-
-                            <!-- @if (vehicles.isLoading()) {
-                            <mat-progress-bar mode="query" />
-                            } @if (vehicles.error()) {
-                            <div class="text-danger">
-                              An error occured while fetching your vehicles
-                            </div>
-                            } @if ( (vehicles.hasValue() && (vehicles.value().length>0  || addForm.value.vehicle!=null)) ) {
-                            <app-vehicle-selector
-                              (vehicleSelected)="onVehicleSelect($event)"
-                              formControlName="vehicleId"
-                              [vehicles]="vehicles.value()"
-                              [placeholder]="
-                                addForm.value.vehicle?.name
-                                  ? addForm.value.vehicle?.name +
-                                    ', ' +
-                                    addForm.value.vehicle?.model
-                                  : 'Search reg number, make or model'
-                              "
-                            ></app-vehicle-selector>
-                            }@if(vehicles.value()?.length === 0 && addForm.value.vehicle==null ) {
-                            <div class="text-info">
-                              No vehicles available on these dates in your fleet
-                            </div>
-
-                            } -->
-
-                    
- 
-
+                        <div *ngIf="userType == 'agency'" class="mb-3">
+                          <label class="form-label mb-1">Filter Type</label>
+                          <span class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="filterType" 
+                              value="vehicles" 
+                              (change)="initVehicleFilters(); getFilteredVehcles()"
+                            />
+                            <label class="form-check-label" for="filterTypeVehicles">
+                              Vehicles
+                            </label>
+                          </span>
+                          <span class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="filterType" 
+                              value="filters" 
+                              (change)="initVehicleFilters(); getFilteredVehcles()"
+                            />
+                            <label class="form-check-label" for="filterTypeFilters">
+                              Filters
+                            </label>
+                          </span>
                         </div>
 
-                          <div class="text-left mt-2">
-                            <ng-select (change)="getFilteredVehcles()"
-                            [items]="filters"
-                            [virtualScroll]="true"
-                            bindLabel="name" 
-                            formControlName="selectedFilters"
-                            placeholder="Choose vehicles with filters"
-                            [multiple]="true"
-                            (change)="printFilters()"
-                            ></ng-select>
-                          </div>
+
+                        @if(codeForm.value.filterType=='vehicles'){
+                          <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
+
+                              
+                              <label>
+                                Select Vehicles
+                              </label>
 
 
 
 
 
-                   
-                        </form>
+                                @if (vehicles.isLoading()) {
+                                <mat-progress-bar mode="query" />
+                                } @if (vehicles.error()) {
+                                <div class="text-danger">
+                                  An error occured while fetching your vehicles
+                                </div>
+                                } @if ( (vehicles.hasValue() && (vehicles.value()?.length>0)) ) {
+
+
+
+                                  <ng-select
+                                  (change)="getFilteredVehcles()" 
+                                  formControlName="vehicleIds"
+                                  bindLabel="model"
+                                  bindValue="id"
+                                  [items]="vehicles.value()"
+                                  [virtualScroll]="true"
+                                  placeholder="Choose vehicles"
+                                  [multiple]="true"
+                                  ></ng-select>
+
+
+                                }@if(vehicles.value()?.length === 0 ) {
+                                <div class="text-info">
+                                  No vehicles available on these dates in your fleet
+                                </div>
+              
+                                }
+
+
+
+
+
+
+                             
+
+                                
+                     
+                          </form>
+                        }
+                        @else{
+                          <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
+
+                            <div *ngFor="let f of vehicleFilterForm.value.selectedFilters" class="d-flex text-left ">
+                              
+                              <span>
+                                <p style="width:110px" class="btn btn-default text-left"><b>{{f.name}}</b></p>
+                              </span>
+  
+                              <span class="mr-1">
+                                <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm">
+                                  <option *ngFor="let operator of (operators)" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
+                                </select> 
+                              </span>
+  
+                              <span> 
+  
+  
+                                <ng-select  *ngIf="f.type=='text'" [items]="[]"
+                                [formControlName]="f.formControlName"
+                                bindLabel="name"
+                                (change)="getFilteredVehcles()"
+                                bindValue="id"
+                                [addTag]="addCustomUser"
+                                [multiple]="true"
+                                placeholder="Select {{f.name}}"
+                                [(ngModel)]="selectedUserIds"></ng-select>
+ 
+  
+  
+  
+  
+                                <ng-select
+                                (change)="getFilteredVehcles()"
+                                *ngIf="f.type=='location'" [formControlName]="f.formControlName"
+                                [items]="f.values"
+                                bindLabel="city"
+                                bindValue="id"
+                                [virtualScroll]="true"
+                                placeholder="Choose {{f.name}}"
+                                [multiple]="true"
+                                ></ng-select>
+  
+  
+  
+                                <ng-select
+                                (change)="getFilteredVehcles()"
+                                *ngIf="f.type=='selector'" [formControlName]="f.formControlName"
+                                [items]="f.values"
+                                [virtualScroll]="true"
+                                placeholder="Choose {{f.name}}"
+                                [multiple]="true"
+                                ></ng-select>
+
+                              </span>
+  
+   
+  
+                      
+   
+  
+                            </div>
+  
+                            <div class="text-left mt-2">
+                              <ng-select (change)="getFilteredVehcles()"
+                              [items]="filters"
+                              [virtualScroll]="true"
+                              bindLabel="name" 
+                              formControlName="selectedFilters"
+                              placeholder="Choose vehicles with filters"
+                              [multiple]="true"
+                              (change)="printFilters()"
+                              ></ng-select>
+                            </div>
+  
+  
+  
+  
+  
+                     
+                          </form>
+                        }
+
+          
                       </div>
                       <div class="col-6">
                         <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this discount</h4>
                         <div>
                           <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.model+" "+ v.regno}}</p>
+                          ...
                         </div>
                       </div>
 
