@@ -18,7 +18,7 @@
           </tr>
       </thead>
       <tbody>
-          <tr *ngFor="let d of job.documents;">
+          <tr *ngFor="let d of job?.documents;">
               <td>{{d.name}}</td>
               <td>{{d.createdDate  | date: 'dd/MM/yy'}}</td>
               <td>{{d.expiryDate  | date: 'dd/MM/yy'}}</td>
@@ -70,7 +70,7 @@
 <ng-template #document let-modal>
   <div class="">
     <div class="modal-header bg-main text-white">
-        <h5 class="modal-title text-center w-100">Add new document</h5>
+        <h5 class="modal-title text-center w-100">Add Document</h5>
         <span type="button" class="close bg-transparent text-white shadow-none" role="button" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
         <span aria-hidden="true">&times;</span>
       </span>
@@ -94,7 +94,7 @@
                                       </div>
 
 
-                                      <div *ngIf="vehicleDocumentForm.value.docName=='Service'"  class="form-group">
+                                      <div *ngIf="vehicleDocumentForm?.value?.docName=='Service'"  class="form-group">
                                         <label>Last Service Date</label>
                                         <input type="date"class="form-control" formControlName="lastDate" required />
                                       </div>

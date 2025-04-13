@@ -96,7 +96,7 @@ export class VehicleTab2Component implements OnChanges {
       lastDate: [''],
       lastMileage: [''],
       expiryMileage: [''],
-      vehicleId: [this.job.id],
+      vehicleId: [this.job?.id],
     });
   }
 
@@ -210,10 +210,8 @@ export class VehicleTab2Component implements OnChanges {
 
   onSubmit() {
 
-    // if(this.documentFile == null)
-    //   return this.toast.error('Please select a file to upload');
-
-    if(this.vehicleDocumentForm.invalid)
+    console.log(this.vehicleDocumentForm.value);
+    if(this.vehicleDocumentForm.value.docName==null || this.vehicleDocumentForm.value.docName=='')
       return this.toast.error('Please fill all the required fields');
 
 
