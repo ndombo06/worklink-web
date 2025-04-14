@@ -149,8 +149,8 @@ export class VehicleBookingService {
     }
 
 
-    getClientBookings(clientId: string, page = 0, pageSize = 0) {
-        return this.http.get<any>(`${this.base_url}/vehicle-booking/client/${clientId}/${page}/${pageSize}`);
+    getClientBookings(clientId: string,agencyId:number, page = 0, pageSize = 0) {
+        return this.http.get<any>(`${this.base_url}/vehicle-booking/client/${clientId}/${page}/${pageSize}?agencyId=${agencyId}`);
     }
 
     rateClientForBooking(bookingId: string, data: any) {

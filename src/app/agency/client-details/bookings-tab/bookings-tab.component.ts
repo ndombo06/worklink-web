@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { lastValueFrom } from 'rxjs';
+import { AssetService } from 'src/app/shared/services/asset.service';
+import { StorageService } from 'src/app/shared/services/storage.service';
 
 interface Booking {
     id: number;
@@ -21,6 +23,7 @@ interface Booking {
 })
 export class BookingsTabComponent {
     vehicleBookingService = inject(VehicleBookingService)
+    storageService = inject(StorageService)
 
     clientId = input<string>()
     page = signal(0)
@@ -29,13 +32,14 @@ export class BookingsTabComponent {
     params = computed(() => ({
         page: this.page(),
         pageSize: this.pageSize(),
-        clientId: this.clientId()
+        clientId: this.clientId(),
+        agencyId: this.storageService.decrypt(localStorage.getItem('agentId')),
     }))
 
     bookingsResource = resource({
         request: this.params,
-        loader: ({ request: { clientId, page, pageSize } }) => {
-            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId, page, pageSize))
+        loader: ({ request: { clientId, agencyId, page, pageSize } }) => {
+            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId,agencyId, page, pageSize))
         }
     })
 
@@ -66,6 +70,6 @@ export class BookingsTabComponent {
     }
 
     calculateDaysHired(booking) {
-        return booking.invoices[0].invoiceItemResult.filter(item => item.description.includes("Car rental for")).length
+        return booking.invoices[0]?.invoiceItemResult.filter(item => item.description.includes("Car rental for")).length
     }
 }

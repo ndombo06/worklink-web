@@ -148,8 +148,7 @@
         <select formControlName="docType" class="form-control" required>
           <option value="" disabled>Select document type</option>
           <option
-            value="DRIVER"
-            [disabled]="isDocumentUploaded('DRIVER')"
+            value="DRIVER" 
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('DRIVER')
                 ? 'line-through'
@@ -160,8 +159,7 @@
             {{ isDocumentUploaded("DRIVER") ? "(Already uploaded)" : "" }}
           </option>
           <option
-            value="ID"
-            [disabled]="isDocumentUploaded('ID')"
+            value="ID" 
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('ID')
                 ? 'line-through'

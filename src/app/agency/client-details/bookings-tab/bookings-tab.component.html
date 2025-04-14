@@ -21,14 +21,14 @@
       <tr>
         <td colspan="7" class="text-center">Error loading hirer bookings</td>
       </tr>
-      } @else { @for (booking of bookings().content; track booking.id) {
+      } @else { @for (booking of bookings()?.content; track booking.id) {
       <tr>
         <td>{{ booking.id }}</td>
         <td>{{ booking.start | date : "MMM d, y, h:mm a" }}</td>
         <td>{{ booking.vehicle.name }} {{ booking.vehicle.model }}</td>
         <td>{{ booking.vehicle.regno }}</td>
         <td>{{ calculateDaysHired(booking) }}</td>
-        <td>${{ booking.invoices[0].totalAmount.toFixed(2) }}</td>
+        <td>${{ booking.invoices[0]?.totalAmount.toFixed(2) }}</td>
         <td>
           <a
             [routerLink]="[
