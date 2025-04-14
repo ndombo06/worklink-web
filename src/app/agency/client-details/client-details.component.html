@@ -30,6 +30,7 @@
             <h3 class="mb-2">{{ client().name }}</h3>
             <div class="client-info-grid">
               <div class="d-flex align-items-center">
+                @if(client().rating) {
                 <div class="d-flex align-items-center">
                   @for (star of [1,2,3,4,5]; track $index) { @if
                   (client().rating >= star) {
@@ -41,6 +42,10 @@
                   } }
                 </div>
                 <span class="ml-1 mt-1">{{ client().rating.toFixed(2) }}</span>
+                } @else {
+                <i class="far fa-star text-primary-custom"></i>
+                <span class="ml-1 mt-1">Not yet rated</span>
+                }
               </div>
 
               <div class="d-flex align-items-center">
@@ -148,7 +153,7 @@
         <select formControlName="docType" class="form-control" required>
           <option value="" disabled>Select document type</option>
           <option
-            value="DRIVER" 
+            value="DRIVER"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('DRIVER')
                 ? 'line-through'
@@ -159,7 +164,7 @@
             {{ isDocumentUploaded("DRIVER") ? "(Already uploaded)" : "" }}
           </option>
           <option
-            value="ID" 
+            value="ID"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('ID')
                 ? 'line-through'
