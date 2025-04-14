@@ -154,6 +154,7 @@
           <option value="" disabled>Select document type</option>
           <option
             value="DRIVER"
+            [disabled]="isDocumentUploaded('DRIVER')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('DRIVER')
                 ? 'line-through'
@@ -165,6 +166,7 @@
           </option>
           <option
             value="ID"
+            [disabled]="isDocumentUploaded('ID')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('ID')
                 ? 'line-through'
@@ -209,11 +211,7 @@
       </div>
 
       <div class="form-group">
-        <label>Expiry Date</label>
-        <input type="date" class="form-control" formControlName="expiryDate" />
-      </div>
-      <div class="form-group">
-        <label>Select Document (PDF or Image)</label>
+        <label>Select Document (Image)</label>
         <div
           class="custom-file-upload"
           (dragover)="onDragOver($event)"
@@ -223,7 +221,7 @@
             type="file"
             class="file-input"
             formControlName="documentFile"
-            accept="application/pdf,image/*"
+            accept="image/png,image/jpeg,image/jpg,image/webp"
             (change)="onFileChange($event)"
             required
             #fileInput
@@ -232,7 +230,9 @@
             <ng-container *ngIf="!selectedFile; else fileSelected">
               <i class="fas fa-cloud-upload-alt"></i>
               <span>Choose a file or drag it here</span>
-              <small class="text-muted">Supported formats: PDF, Images</small>
+              <small class="text-muted"
+                >Supported formats: PNG, JPG, JPEG, WEBP</small
+              >
             </ng-container>
             <ng-template #fileSelected>
               <i class="fas fa-file-alt"></i>

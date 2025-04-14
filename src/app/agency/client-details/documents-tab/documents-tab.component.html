@@ -4,8 +4,6 @@
       <tr class="text-left">
         <th>Document</th>
         <th>Upload Date</th>
-        <th>Expiry Date</th>
-        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -13,21 +11,6 @@
       <tr>
         <td>{{ documentNameToDescription(document.name) }}</td>
         <td>{{ document.createdDate | date : "dd MMM, yyyy, 'at' h:mma" }}</td>
-        <td>
-          {{
-            document.expireyDate
-              ? (document.expireyDate | date : "d MMMM y HH:mm")
-              : "No expiry date"
-          }}
-        </td>
-        <td>
-          <span
-            class="text-primary-custom pointer"
-            (click)="viewDocument(document, documentModal)"
-          >
-            <i class="fa fa-eye" title="View document"></i>
-          </span>
-        </td>
       </tr>
       } @empty {
       <tr>
