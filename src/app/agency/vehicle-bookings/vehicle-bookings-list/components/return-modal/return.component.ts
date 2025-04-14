@@ -42,7 +42,7 @@ export class ReturnComponent implements OnInit, OnChanges {
     hirerRatingModal: any;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
     @Input() checkoutItems: string = ''; // Input from backend
-    previewImages: string[] = []; 
+    previewImages: string[] = [];
     popupImage: string | null = null;
 
     hasSubmitted = signal(false);
@@ -75,13 +75,13 @@ export class ReturnComponent implements OnInit, OnChanges {
         {
             status: 'TIMELINESS',
             title: 'Timeliness',
-            subtitle: 'Did the hirer return the vehicle on time?',
+            subtitle: 'How punctual was the hirer in returning the vehicle?',
             rate: 0
         },
         {
             status: 'CONDITION',
             title: 'Vehicle Condition',
-            subtitle: 'Was the vehicle returned in good condition?',
+            subtitle: 'What was the condition of the vehicle upon return?',
             rate: 0
         },
         {
@@ -93,7 +93,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         {
             status: 'REPEAT',
             title: 'Repeat Business',
-            subtitle: 'Would you rent to this hirer again?',
+            subtitle: 'How likely are you to rent to this hirer again?',
             rate: 0
         }
     ];
@@ -158,15 +158,15 @@ export class ReturnComponent implements OnInit, OnChanges {
             }
         });
     }
-    
+
     openPopup(image: string): void {
         this.popupImage = image;
-      }
-      
-      closePopup(): void {
+    }
+
+    closePopup(): void {
         this.popupImage = null;
-      }
-      
+    }
+
     private updateExcessMileageCharge(): void {
         const excessCharge = this.calculateMileageCharges();
 

@@ -573,9 +573,9 @@
 
             <!-- Thumbnails Container -->
             <div class="thumbnails-container">
-              <img 
-                *ngFor="let image of previewImages" 
-                [src]="image" 
+              <img
+                *ngFor="let image of previewImages"
+                [src]="image"
                 class="thumbnail"
                 (click)="openPopup(image)"
                 alt="Damage Image Thumbnail"
@@ -584,7 +584,11 @@
 
             <!-- Popup Modal -->
             <div *ngIf="popupImage" class="popup" (click)="closePopup()">
-              <img [src]="popupImage" class="popup-image" alt="Full Size Image" />
+              <img
+                [src]="popupImage"
+                class="popup-image"
+                alt="Full Size Image"
+              />
             </div>
 
             <!-- Image Previews (Centered) -->
@@ -1360,12 +1364,13 @@
 <ng-template #hirerRatingModal let-modal>
   <div class="modal-header bg-main text-white hirer-rating-modal-width">
     <h5 class="modal-title text-center w-100">Hirer Rating</h5>
-    <button
-      type="button"
-      class="btn-close btn-close-white"
+    <span
+      class="close text-white shadow-none"
       aria-label="Close"
       (click)="modal.dismiss()"
-    ></button>
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
   </div>
   <div class="modal-body p-4 hirer-rating-modal-width">
     <div class="rating-categories mb-4">
