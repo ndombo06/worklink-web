@@ -264,7 +264,7 @@
                             type="number"
                             max="50"
                             min="0"
-                            formControlName="discount"
+                            formControlName="extraMileage"
                             class="form-control form-control-sm half-width-input"
                             placeholder="Enter the new mileage limit"
                           />
@@ -275,7 +275,7 @@
                             type="number"
                             max="50"
                             min="0"
-                            formControlName="discount"
+                            formControlName="extraDays"
                             class="form-control form-control-sm half-width-input"
                             placeholder="Enter number of free days"
                           />
@@ -458,7 +458,7 @@
           
                       </div>
                       <div class="col-6">
-                        <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this discount</h4>
+                        <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this promotion</h4>
                         <div>
                           <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.model+" "+ v.regno}}</p>
                           ...
