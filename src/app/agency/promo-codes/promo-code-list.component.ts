@@ -81,33 +81,14 @@ export class PromoCodeListComponent implements OnInit {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
     this.userType = this.storageService.decrypt(localStorage.getItem('userType'));
 
+    this.initCodeForm();
 
-   this.initVehicleFilters();
+
+    this.initVehicleFilters();
     
     console.log(this.vehicleFilterForm.value, this.agencyId)
 
-    this.codeForm = this.fb.group({
-          id : new FormControl(),
-          title : [''], 
-          description : [''], 
-          promotionType : ['DISCOUNT'], 
-          extraMileage : [''],  
-          extraDays : [''], 
 
-
-
-          filterType : [this.userType =='agency'? 'vehicles': 'filters'], 
-          daysHired : [0], 
-          discount : [0, Validators.required],
-          expiryDate : ['', [Validators.required, futureDateValidator]],
-          startDate : ['', [Validators.required, futureDateValidator]],
-          code : [],
-          usageLimit : ['', Validators.required],
-          agency : this.fb.group({
-            id: [this.agencyId],
-          }),
-          vehicleFilter: this.vehicleFilterForm
-        })
   }
 
 
@@ -133,6 +114,31 @@ export class PromoCodeListComponent implements OnInit {
   
 
   
+  }
+
+  initCodeForm(){
+    this.codeForm = this.fb.group({
+      id : new FormControl(),
+      title : [''], 
+      description : [''], 
+      promotionType : ['DISCOUNT'], 
+      extraMileage : [''],  
+      extraDays : [''], 
+
+
+
+      filterType : [this.userType =='agency'? 'vehicles': 'filters'], 
+      daysHired : [0], 
+      discount : [0, Validators.required],
+      expiryDate : ['', [Validators.required, futureDateValidator]],
+      startDate : ['', [Validators.required, futureDateValidator]],
+      code : [],
+      usageLimit : ['', Validators.required],
+      agency : this.fb.group({
+        id: [this.agencyId],
+      }),
+      vehicleFilter: this.vehicleFilterForm
+    })
   }
 
   getLocations(){
@@ -175,6 +181,8 @@ export class PromoCodeListComponent implements OnInit {
       locationIds: new FormControl() , 
       locationOperator:  new FormControl(Operator.IN.toString()) ,
     });
+
+
   }
 
   loadPromoCodes(): void {
@@ -280,6 +288,7 @@ export class PromoCodeListComponent implements OnInit {
     this.selectedVehiclesPage = null; 
     this.getFilteredVehcles();
     this.initVehicleFilters();
+    this.initCodeForm();
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
@@ -295,17 +304,23 @@ export class PromoCodeListComponent implements OnInit {
 
     this.selectedPromotion = null;
     this.initVehicleFilters();
+    this.initCodeForm();
     this.selectedPromotion = code;
     this.vehicleFilterForm.patchValue(code.vehicleFilter);
-    this.codeForm.patchValue(code); 
-    this.codeForm.patchValue({
-      startDate: code.startDate ? this.editTime(code.startDate) : null,
-      expiryDate: code.expiryDate ? this.editTime(code.expiryDate): null,
+    this.vehicleFilterForm.patchValue({
       selectedFilters: this.filters.filter((filter) => {
         return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
       }),
+    });
+    this.codeForm.patchValue(code); 
+    this.codeForm.patchValue({ 
+      filterType: code.vehicleFilter.vehicleIds?.length > 0 ? 'vehicles' : 'filters',
+      startDate: code.startDate ? this.editTime(code.startDate) : null,
+      expiryDate: code.expiryDate ? this.editTime(code.expiryDate): null,
+
      }); 
     this.getFilteredVehcles();
+    console.log(this.codeForm.value );
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
