@@ -52,7 +52,7 @@ export class PromoCodeListComponent implements OnInit {
     // { value: Operator.NON_EQUALITY.toString(), name: 'Not Equals', icon: 'fas fa-not-equal' },
     // { value: Operator.CONTAINS, name: 'Contains', icon: 'fas fa-search' },
     // { value: Operator.NOT_CONTAINS, name: 'Does Not Contain', icon: 'fas fa-times' },
-    { value: Operator.IN.toString(), name: 'Inlcude', icon: 'fas fa-check' },
+    { value: Operator.IN.toString(), name: 'Include', icon: 'fas fa-check' },
     { value: Operator.NOT_IN.toString(), name: 'Exclude', icon: 'fas fa-times' }
   ];
 
