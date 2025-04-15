@@ -564,7 +564,7 @@
               </div>
 
               <div class="col-12">
-                <h4>Vehicle Daily Rate</h4>
+                <h4>Vehicle daily rate</h4>
                 <div class="form-group row">
                   <div
                     *ngFor="
@@ -576,6 +576,8 @@
                   >
                     <form [formGroup]="r">
                       <label>{{ r.value.desc }}</label>
+                      div class="input-group">
+                        <span class="input-group-text">$</span>
                       <input
                         type="number"
                         maxlength="255"
@@ -626,7 +628,7 @@
                   class="col-md-4"
                   *ngIf="addForm.get('maxDailyMileage')?.value !== '0'"
                 >
-                  <h4>Excess Mileage Rate</h4>
+                  <h4>Excess mileage rate per kilometer</h4>
                   <div class="form-group">
                     <input
                       type="number"
