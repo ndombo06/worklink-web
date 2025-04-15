@@ -606,6 +606,8 @@
                       formControlName="depositAmt"
                       placeholder="$0.00"
                       class="form-control"
+                      min="0"
+                      oninput="validity.valid||(value='');"
                     />
                   </div>
                 </div>

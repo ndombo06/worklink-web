@@ -122,6 +122,8 @@ export class VehicleComponent implements OnInit {
         });
     }
 
+    
+
     ngOnDestroy() {
         this.maxDailyMileage$.unsubscribe();
     }
