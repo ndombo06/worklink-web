@@ -41,7 +41,7 @@ export class VehicleComponent implements OnInit {
     isRental = environment.isCarRental;
 
     selectedInventory: any = null; // Store selected inventory item for modal
-
+    selectedVehiclePromotions: any[] = []; // Store selected vehicle's promotions for modal
 
     warningThreshold = 30;
 
@@ -96,6 +96,7 @@ export class VehicleComponent implements OnInit {
     selectedDoor: string = '';
     selectedSeat: string = '';
     agencyLocations: any;
+    selectedVehicle: any;
 
     constructor(
         private shiftsService: ShiftService,
@@ -345,7 +346,7 @@ export class VehicleComponent implements OnInit {
 
                 this.vehicles = array;
                 this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
-                console.log(this.filteredVehicles);
+                console.log('Vehicles data:', this.filteredVehicles);
                 this.calculateExpiryWarnings(); // ✅ Call here after getting vehicles
 
 
@@ -361,6 +362,18 @@ export class VehicleComponent implements OnInit {
     openInventoryModal(inventoryItem: any, modal: TemplateRef<any>): void {
         this.selectedInventory = inventoryItem;
         this.modalService.open(modal, { centered: true });
+    }
+
+    // Check if a vehicle has any promotions
+    hasPromotions(vehicle: any): boolean {
+        return vehicle.promotions && vehicle.promotions.length > 0;
+    }
+
+    // Open modal to display vehicle promotions
+    openPromotionsModal(vehicle: any, modal: TemplateRef<any>): void {
+        this.selectedVehiclePromotions = vehicle.promotions || [];
+        this.selectedVehicle = vehicle;
+        this.modalService.open(modal, { centered: true, size: 'lg' });
     }
 
 

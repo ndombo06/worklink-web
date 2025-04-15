@@ -119,10 +119,16 @@
 
               <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
                 ><span class="mr-3 text-primary-custom pointer">
-                  <i class="fa fa-eye" title="edit"></i> </span
+                  <i class="fa fa-eye" title="view"></i> </span
               ></a>
 
-              <i class="fas fa-calendar-alt"></i>
+              <i class="mr-3 fas fa-calendar-alt"></i>
+
+              <!-- Promotion indicator and button -->
+              <span *ngIf="hasPromotions(d)" class="mr-3 text-success pointer" (click)="openPromotionsModal(d, promotionsModal)">
+                <!-- <small class="ml-1 badge badge-success">{{ d.promotions?.length }}</small> -->
+                <i class="fas fa-tag" title="Has promotions" style="font-size: 1.1em;"></i>
+              </span>
 
               <app-warning-icon [job]="d"></app-warning-icon>
 
@@ -736,4 +742,68 @@
       </div>
     </div>
   </div>
+</ng-template>
+
+<!-- Promotions Modal -->
+<ng-template #promotionsModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title">Vehicle Promotions</h5>
+    <button type="button" class="close text-white" aria-label="Close" (click)="modal.dismiss()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div *ngIf="selectedVehiclePromotions.length === 0" class="text-center">
+      <p>No promotions available for this vehicle.</p>
+    </div>
+    <div *ngIf="selectedVehiclePromotions.length > 0">
+      <div class="alert alert-info">
+        <strong>Vehicle:</strong> {{ selectedVehicle?.name || 'N/A' }} {{ selectedVehicle?.model || '' }} ({{ selectedVehicle?.regno || '' }})
+      </div>
+      <table class="table table-striped mb-0 styled-table text-left">
+        <thead  >
+          <tr>
+            <th>Title</th>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Value</th>
+            <th>Start Date</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let promo of selectedVehiclePromotions">
+            <td>
+              <strong>{{ promo.title || 'N/A' }}</strong>
+              <div *ngIf="promo.description" class="small text-muted">{{ promo.description }}</div>
+            </td>
+            <td><code>{{ promo.code || '' }}</code></td>
+            <td>{{ promo.promotionType || 'DISCOUNT' }}</td>
+            <td>
+              <span *ngIf="promo.promotionType === 'DISCOUNT' || !promo.promotionType">{{ promo.discount }}%</span>
+              <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'">{{ promo.extraMileage }} miles</span>
+              <span *ngIf="promo.promotionType === 'EXTRA_DAYS'">{{ promo.extraDays }} days</span>
+              <span *ngIf="promo.promotionType === 'OTHER_AWARD'">Special</span>
+            </td>
+            <td>{{ promo.startDate | date:'dd/MM/yyyy' }}</td>
+            <td>{{ promo.expiryDate | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <span [ngClass]="{
+                'badge btn badge-success': promo.status === 'ACTIVE',
+                'badge btn badge-secondary': promo.status === 'INACTIVE',
+                'badge btn badge-danger': promo.status === 'CANCELLED'
+              }">
+                {{ promo.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- <div class="modal-footer">
+    <a routerLink="/{{ userType }}/promo-codes"  (click)="modal.dismiss()"class="btn btn-primary mr-2">Go to Promotions</a>
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Close</button>
+  </div> -->
 </ng-template>
