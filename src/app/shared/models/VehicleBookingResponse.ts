@@ -1,4 +1,4 @@
-export interface VehicleBookingResponse {
+export class VehicleBooking {
   id: number;
   invoices: Invoice[];
   firstname: string | null;
@@ -12,7 +12,7 @@ export interface VehicleBookingResponse {
   cancelReason: string | null;
   fullPayment: boolean;
   vehicle: Vehicle;
-  vehicleAddons: any[]; // Adjust type if you have a specific interface for addons
+  vehicleAddons: any[];
   vehicleAddonsIds: number[];
   checkoutItems: any | null;
   returnItems: any | null;
@@ -29,7 +29,7 @@ export interface VehicleBookingResponse {
   signatureOutName: string | null;
   signatureIn: string | null;
   signatureInName: string | null;
-  damageInfoOut: any[]; // You can create a dedicated interface if needed
+  damageInfoOut: any[];
   damageInfoIn: any[];
   extraCharges: any[];
   damagePhotos: any | null;
@@ -38,10 +38,13 @@ export interface VehicleBookingResponse {
   email: string;
   location: Location;
   discount: number | null;
+  // daysHired: number | null;
   status: string;
   end: string;
-  start: string;
-}
+  start: string; 
+
+ }
+ 
 
 export interface Invoice {
   id: number;

@@ -2,7 +2,7 @@
   <!-- Header Part -->
   <div class="container-fluid">
     <div class="row">
-      <div class="col-3 text-left">
+      <div class="col-12 text-left">
         <h3>Bookings Manager</h3>
       </div>
     </div>
@@ -15,14 +15,39 @@
           type="text"
           class="form-control text-center"
           [(ngModel)]="searchTerm"
-          placeholder="Search by ID, vehicle name, model, or reg number..."
+          placeholder="Search for booking"
         />
       </div>
+
+
+      <div class="col-3 text-left">
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="start"
+          placeholder="Start Date"
+        />
+      </div>
+      <div class="col-3 text-left">
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="end"
+          placeholder="End Date"
+        />
+      </div>
+
+
       <div *ngIf="userType == 'agency'" class="col-3 text-left">
         <button class="btn btn-primary" (click)="openModal(addModal)">
           Add Booking
         </button>
       </div>
+    </div>
+    <div class="text-left mt-1">
+      <button class="btn btn-primary" (click)="resetFilters()">
+        Reset Filters
+      </button>
     </div>
   </div>
 
@@ -69,7 +94,9 @@
 
       <div>
         <app-bookings-table
-          [searchTerm]="searchTerm"
+          [searchCriteria]="searchTerm"
+          [start]="start"
+          [end]="end"
           [selectedTab]="selectedTab"
           [transportStatus]="selectedTab"
           (updated)="refreshPage($event)"

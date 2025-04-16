@@ -1,9 +1,19 @@
 <table class="table table-striped mb-0 styled-table text-center">
   <thead class="">
     <tr class="text-center">
-      <th>Id</th>
-      <th>Start Date</th>
-      <th>Model</th>
+      <th (click)="sort('id')">
+        Id
+        <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
+      </th>
+      <th (click)="sort('start')">
+        Start Date
+        <app-sort-icon [sortBy]="sortBy" column="start" [directionAsc]="directionAsc"></app-sort-icon>
+      </th> 
+      <th (click)="sort('model')">
+        Model
+        <app-sort-icon [sortBy]="sortBy" column="model" [directionAsc]="directionAsc"></app-sort-icon>
+      </th>  
+      
       <th>Reg Number</th>
       <th *ngIf="userType == 'admin'">Provider</th>
       <th>Days Hired</th>
@@ -12,44 +22,44 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let log of vehicles">
-      <td>{{ log?.id }}</td>
-      <td>{{ log?.start ? (log?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
-      <td>{{ log?.vehicle.name + " " + log?.vehicle.model }}</td>
-      <td>{{ log?.vehicle.regno }}</td>
-      <td *ngIf="userType == 'admin'">{{ log?.vehicle.agency.name }}</td>
-      <td>{{ log?.daysHired }}</td>
+    <tr *ngFor="let booking of page?.content">
+      <td>{{ booking?.id }}</td>
+      <td>{{ booking?.start ? (booking?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
+      <td>{{ booking?.vehicle.name + " " + booking?.vehicle.model }}</td>
+      <td>{{ booking?.vehicle.regno }}</td>
+      <td *ngIf="userType == 'admin'">{{ booking?.vehicle.agency.name }}</td>
+      <td>{{ daysHired(booking) }}</td>
       <td>
-        {{ log?.invoices[0]?.totalAmount | number : "1.2-2" }}
+        {{ booking?.invoices[0]?.totalAmount | number : "1.2-2" }}
       </td>
       <td>
         <span
           class="m-1 text-primary-custom pointer"
-          *ngIf="log?.status === 'BOOKED' && userType == 'agency'"
-          (click)="viewDetails(log, vehicleHandOver)"
+          *ngIf="booking?.status === 'BOOKED' && userType == 'agency'"
+          (click)="viewDetails(booking, vehicleHandOver)"
         >
           <i class="fa fa-eye" title="view"></i>
         </span>
 
         <span
           class="m-1 text-primary-custom pointer"
-          *ngIf="log?.status === 'WAITINGAUTH' && userType == 'agency'"
-          (click)="viewDetails(log, vehicleReturn)"
+          *ngIf="booking?.status === 'WAITINGAUTH' && userType == 'agency'"
+          (click)="viewDetails(booking, vehicleReturn)"
         >
           <i class="fa fa-eye" title="view"></i>
         </span>
 
         <span
           class="m-1 text-primary-custom pointer"
-          *ngIf="log?.status === 'COMPLETE' && userType == 'agency'"
-          (click)="viewDetails(log, vehicleComplete)"
+          *ngIf="booking?.status === 'COMPLETE' && userType == 'agency'"
+          (click)="viewDetails(booking, vehicleComplete)"
         >
           <i class="fa fa-eye" title="view"></i>
         </span>
 
         <span
           class="m-1 text-primary-custom pointer"
-          (click)="viewDetails(log, invoicesModal)"
+          (click)="viewDetails(booking, invoicesModal)"
         >
           <i class="fa fa-file" title="view"></i>
         </span>
@@ -58,27 +68,31 @@
   </tbody>
 </table>
 
-<section class="pagination-container" *ngIf="vehicles">
+<section class="pagination-container" *ngIf="page">
   <div class="container-fluid">
     <div class="row m-0">
-      <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-        Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of
-        {{ totalItems }}
+      <div class="col-sm-6 d-flex col-md-6 text-left ">
+        <span class="acontent-center pr-2">
+          Showing {{ page.number * page.size + 1 }} - {{ page.number * page.size + page.numberOfElements }} of
+        {{ page.totalElements }}
+        </span>
+
+        <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); getVehicleBookingStatus()">
+          <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
+        </select>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 text-right">
+      <div class="col-sm-6 col-md-6 text-right">
         <button
           class="btn text-white"
           (click)="handlePageChange('prev')"
-          [disabled]="first"
+          [disabled]="page.first"
         >
           <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
         </button>
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
         <button
           class="btn text-white"
           (click)="handlePageChange('next')"
-          [disabled]="last"
+          [disabled]="page.last"
         >
           Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
         </button>

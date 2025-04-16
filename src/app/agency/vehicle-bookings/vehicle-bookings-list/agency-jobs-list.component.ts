@@ -18,6 +18,7 @@ import { HttpClient } from '@angular/common/http';
     standalone: false
 })
 export class VehicleBookingsListComponent {
+
     updateBookings = signal(false)
     executeRefreshBookings = this.refreshBookings.bind(this)
 
@@ -30,6 +31,9 @@ export class VehicleBookingsListComponent {
 
     selectedTab: string = 'BOOKED';
     searchTerm: string = ''; // User's search term
+    start: Date = null;
+    end: Date = null;
+
     clients: any;
 
     page: number = 1;
@@ -82,6 +86,14 @@ export class VehicleBookingsListComponent {
     refreshPage(changes): void {
         console.log("refreshing page")
     }
+
+    resetFilters(){
+
+        this.start = null;
+        this.end = null;
+        this.searchCriteria = null;
+    }
+
 
     refreshBookings(): void {
         this.updateBookings.set(true)

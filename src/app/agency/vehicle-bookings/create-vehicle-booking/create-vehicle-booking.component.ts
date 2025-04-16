@@ -1,7 +1,7 @@
 import { Component, input, Input, OnInit, output, resource, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
-import { VehicleBookingResponse } from 'src/app/shared/models/VehicleBookingResponse';
+import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
 import { Vehicle, WeekDay } from 'src/app/shared/models/VehicleResponse';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -34,7 +34,7 @@ export class CreateVehicleBookingComponent implements OnInit {
     bookingSubmitted: boolean = false;
     bookingDetails: any = {};
     availableAddons: any[] = [];
-    createdBooking: VehicleBookingResponse;
+    createdBooking: VehicleBooking;
     agencyId: any;
     total = signal(0)
     subTotal = signal(0)

@@ -89,10 +89,8 @@ export class VehicleBookingService {
             })
         );
     }
-    getAgencyLogsByStatus(statuses, agencyId, page, size, logType, assignee, startDate, endDate): Observable<any> {
-        if (this.userType == 'agency')
-            return this.http.get(`${this.base_url}/vehicle-booking/agency/${agencyId}/${page}/${size}?statuses=${statuses}`);
-        else return this.http.get(`${this.base_url}/vehicle-booking/${page}/${size}?statuses=${statuses}`);
+    getBookings(statuses, agencyId, page, size, start, end, searchCriteria, sortBy, directionAsc): Observable<any> {
+         return this.http.get(`${this.base_url}/vehicle-booking/${page}/${size}?agencyId=${agencyId}&statuses=${statuses}&start=${start}&end=${end}&searchCriteria=${searchCriteria}&sortBy=${sortBy}&sortOrder=${ directionAsc?'ASC': 'DESC'}`);
     }
 
     getVehicleBookingsByStatus(status: string): Observable<any> {

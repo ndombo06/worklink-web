@@ -1,3 +1,5 @@
+import { VehicleBooking } from "./VehicleBookingResponse";
+
 export class Vehicle {
     id: number;
     name: string;
@@ -122,11 +124,11 @@ export class VehicleInventory {
     price: number;
 }
 
-export class VehicleBooking {
-    id: number;
-    startZoned: Date;
-    endZoned: Date;
-}
+// export class VehicleBooking {
+//     id: number;
+//     startZoned: Date;
+//     endZoned: Date;
+// }
 
 export class VehicleDocument {
     id: number;

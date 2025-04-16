@@ -15,6 +15,9 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
 import { Router } from '@angular/router';
+// import { VehicleBooking } from 'src/app/shared/models/VehicleResponse';
+import { Page } from 'src/app/shared/models/page.model';
+import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
 
 @Component({
     selector: 'app-bookings-table',
@@ -34,28 +37,31 @@ export class JobsTableComponent implements OnChanges {
     @Input('transportStatus') transportStatus = '';
     @Input() log: any[] = []; // Receives filtered bookings
     @Input() selectedTab: string = ''; // Receives selectedTab from Parent
-    @Input() searchTerm: string = ''; // Receives search term from Parent
-
+    // @Input() searchTerm: string = ''; // Receives search term from Parent
+    @Input() start: Date = null;
+    @Input() end: Date = null;
 
     @Output() updated = new EventEmitter<boolean>();
 
     selectedBookings: any[] = [];
     selectedJob: any;
     isLoading: boolean = false; // Loading state
-    page = 1;
-    pageSize = 25;
-    totalItems = 0;
-    showin = 0;
-    first: boolean;
-    last: boolean;
+    page: Page<VehicleBooking>;
     selectedVehicle: any;
     userType: any;
     bookingDetails: any;
     errorMessage: null;
-    bookingId: any;
+    // bookingId: any;
     vehicles: any[] = []; // Vehicles displayed in the table
     allVehicles: any[] = []; // All vehicles fetched
     currency = environment.currency;
+
+    sortBy: String = 'id';
+    // sortOrder: any;
+    directionAsc: Boolean = false;
+    pageSize = 25;
+    pageNumber = 0;
+
 
     constructor(
         private router: Router,
@@ -74,26 +80,19 @@ export class JobsTableComponent implements OnChanges {
         });
     }
 
-    ngOnChanges(changes: SimpleChanges): void {
-        this.filterVehicles();
+    ngOnChanges(changes: SimpleChanges): void { 
         this.vehicles = [];
         this.getVehicleBookingStatus();
     }
 
-
-    handlePageChange(event) {
-        if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <= 0)
-            return (this.page = 0);
-
-        if (event == 'next') {
-            this.page += 1;
-        } else if (event == 'prev' && this.page != 1) {
-            this.page -= 1;
-        }
-
+    sort(sortBy: string){
+        this.pageNumber = 0;
+        if(this.sortBy === sortBy) this.directionAsc = !this.directionAsc ;
+        this.sortBy = sortBy;
         this.getVehicleBookingStatus();
-    }
-
+      }
+    
+ 
 
     debitNote(ref: String) {
         this.userType == 'agency' ?
@@ -103,63 +102,53 @@ export class JobsTableComponent implements OnChanges {
 
 
     getVehicleBookingStatus() {
+        this.page = null;
         this.bookingService
-            .getAgencyLogsByStatus(
+            .getBookings(
                 this.selectedTab,
                 this.storageService.decrypt(localStorage.getItem('agentId')) ?? '',
-                this.page - 1,
+                this.pageNumber ,
                 this.pageSize,
-                null,
-                null,
-                null,
-                null
+                this.start!=null?new Date(this.start)?.toISOString():'',
+                this.end!=null?new Date(this.end)?.toISOString():'', 
+                this.searchCriteria,
+                this.sortBy,
+                this.directionAsc
             )
-            .subscribe((data) => {
-                this.totalItems = data.totalElements;
-                this.first = data.first;
-                this.last = data.last;
+            .subscribe((data: Page<VehicleBooking>) => {
 
-                if (this.page * this.pageSize > data.totalElements) {
-                    this.showin = data.totalElements;
-                } else {
-                    this.showin = this.page * this.pageSize;
-                }
+  
 
-                this.allVehicles = data.content.map((vehicle) => {
-                    vehicle.daysHired = this.calculateDaysHired(vehicle);
-                    return vehicle;
-                });
+                this.page = data;
 
-                this.filterVehicles();
+ 
+ 
             });
     }
 
-    // Filter vehicles based on searchTerm and selectedTab
-    filterVehicles() {
-        this.vehicles = this.allVehicles.filter(
-            (vehicle) =>
-                vehicle.status === this.selectedTab &&
-                (!this.searchTerm || // If searchTerm is empty, don't filter by text
-                    vehicle.id.toString().includes(this.searchTerm) ||
-                    vehicle.vehicle.name
-                        .toLowerCase()
-                        .includes(this.searchTerm.toLowerCase()) ||
-                    vehicle.vehicle.model
-                        .toLowerCase()
-                        .includes(this.searchTerm.toLowerCase()) ||
-                    vehicle.vehicle.regno
-                        .toLowerCase()
-                        .includes(this.searchTerm.toLowerCase()))
-        );
+    daysHired(booking: VehicleBooking): number {
+        const startDate = new Date(booking.start);
+        const endDate = new Date(booking.end);
+        endDate.setHours(endDate.getHours() + 1); // Add an hour to the enddate for the grace period
+        const timeDifference = endDate.getTime() - startDate.getTime();
+        return Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
+      }
+    
+  handlePageChange(event) {
+    if(event == 'next'){
+      this.pageNumber += 1;
+    }else if(event == 'prev'){
+      this.pageNumber -= 1;
     }
+    this.getVehicleBookingStatus();
+  }
 
+  resetPageNumber(){
+    this.pageNumber = 0;
+  }
+ 
     // Helper function to calculate days hired
-    calculateDaysHired(booking): number {
-        const items = booking.invoices[0]?.invoiceItemResult;
-        return items?.filter(
-            (item) => item.description && item.description.includes('Car rental for')
-        ).length; // Round up to include partial days as full days
-    }
+
 
 
     // View Details: Open modal
