@@ -1284,7 +1284,7 @@
                   </a>
                 </div>
               </div>
-              } @else if (selectedLicenseFile) {
+              } @else if (selectedLicenseFile && selectedLicenseUrl) {
               <div class="d-flex flex-column align-items-center upload-area">
                 <div class="upload-icon mb-2">
                   <i class="fas fa-file-alt fa-2x text-primary"></i>
@@ -1293,12 +1293,13 @@
                   <div class="selected-file mb-2">
                     {{ selectedLicenseFile.name }}
                   </div>
-                  <button
+                  <a
+                    [href]="selectedLicenseUrl"
+                    target="_blank"
                     class="btn btn-link text-primary p-0"
-                    (click)="viewDocument($event, selectedLicenseFile)"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </button>
+                  </a>
                 </div>
               </div>
               } @else {
@@ -1348,7 +1349,7 @@
                   </a>
                 </div>
               </div>
-              } @else if (selectedResidenceFile) {
+              } @else if (selectedResidenceFile && selectedResidenceUrl) {
               <div class="d-flex flex-column align-items-center upload-area">
                 <div class="upload-icon mb-2">
                   <i class="fas fa-file-alt fa-2x text-primary"></i>
@@ -1357,12 +1358,13 @@
                   <div class="selected-file mb-2">
                     {{ selectedResidenceFile.name }}
                   </div>
-                  <button
+                  <a
+                    [href]="selectedResidenceUrl"
+                    target="_blank"
                     class="btn btn-link text-primary p-0"
-                    (click)="viewDocument($event, selectedResidenceFile)"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </button>
+                  </a>
                 </div>
               </div>
               } @else {

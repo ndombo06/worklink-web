@@ -672,6 +672,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         // ✅ Force UI update
         this.cdr.detectChanges();
+
+        // Reset document URLs
+        this.selectedLicenseUrl = null;
+        this.selectedResidenceUrl = null;
     }
 
     async downloadPDF() {
@@ -701,6 +705,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     selectedLicenseFile: File | null = null;
     selectedResidenceFile: File | null = null;
+
+    // Add these properties to store URLs
+    selectedLicenseUrl: string | null = null;
+    selectedResidenceUrl: string | null = null;
 
     @ViewChild('licenseInput') licenseInput!: ElementRef;
     @ViewChild('residenceInput') residenceInput!: ElementRef;
@@ -751,6 +759,13 @@ export class HandOverComponent implements OnInit, OnDestroy {
             const uploadResponse = await lastValueFrom(
                 this.clientService.uploadClientDocument(formData)
             );
+
+            // Store the URL based on document type
+            if (documentType === 'DRIVER') {
+                this.selectedLicenseUrl = uploadResponse.fileUrl;
+            } else {
+                this.selectedResidenceUrl = uploadResponse.fileUrl;
+            }
 
             const documentData = {
                 id: this.log.client.id,
