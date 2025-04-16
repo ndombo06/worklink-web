@@ -919,7 +919,18 @@ export class ReturnComponent implements OnInit, OnChanges {
             });
     }
 
+    private async waitForUIUpdate(): Promise<void> {
+        this.cdr.detectChanges();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
     async handleSubmit(): Promise<void> {
+        // If there's an open comment box, close it
+        if (this.newCommentPosition) {
+            this.cancelNewComment();
+            await this.waitForUIUpdate();
+        }
+
         try {
             const damagePhotos = this.uploadUrls.map((url) => ({ url }));
             const selectedItems = this.items.controls
