@@ -6,6 +6,7 @@ import {
     Input,
     OnChanges,
     OnInit,
+    OnDestroy,
     Output,
     signal,
     ViewChild,
@@ -33,7 +34,7 @@ interface RatingItem {
     styleUrls: ['./return.component.css'],
     standalone: false,
 })
-export class ReturnComponent implements OnInit, OnChanges {
+export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     @Input() log: any = {}; // Booking log details
     @Output() updated = new EventEmitter<boolean>();
     @ViewChild('signatureCanvas')
@@ -157,6 +158,19 @@ export class ReturnComponent implements OnInit, OnChanges {
                 this.updateExcessMileageCharge();
             }
         });
+    }
+
+    ngOnDestroy(): void {
+        // Clear all comments when component is destroyed (modal closed)
+        this.comments = [];
+        this.commentService.updateComments([]);
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+
+        // If you have a FormArray for damage info like in the handover component
+        if (this.extraCharges) {
+            this.extraCharges.clear();
+        }
     }
 
     openPopup(image: string): void {

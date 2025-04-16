@@ -6,6 +6,7 @@ import {
     input,
     Input,
     OnInit,
+    OnDestroy,
     Output,
     signal,
     ViewChild,
@@ -33,7 +34,7 @@ import { lastValueFrom } from 'rxjs';
     styleUrls: ['./handover.component.css'],
     standalone: false,
 })
-export class HandOverComponent implements OnInit {
+export class HandOverComponent implements OnInit, OnDestroy {
     @Input('teamLeaderView') teamLeaderView = false;
     @Input() dataFromParent!: string;
     @Input() log: any = {}; // Initialize with a default value
@@ -137,6 +138,15 @@ export class HandOverComponent implements OnInit {
                 selected: this.isChecked(inventory.name), // Logic to determine checked status
             })
         );
+    }
+
+    ngOnDestroy(): void {
+        // Clear all comments when component is destroyed (modal closed)
+        this.comments = [];
+        this.commentService.updateComments([]);
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+        this.damageInfoOut.clear();
     }
 
     initForm() {
