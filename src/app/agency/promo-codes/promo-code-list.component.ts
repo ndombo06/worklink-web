@@ -45,18 +45,19 @@ export class PromoCodeListComponent implements OnInit {
   codeForm: FormGroup;
   formSubmitted: false;
   selectedPromotion: any;
+  isEditMode: boolean = false;
 
   operators = [
     // { value: Operator.EQUALITY.toString(), name: 'Equals', icon: 'fas fa-equals' },
     // { value: Operator.NON_EQUALITY.toString(), name: 'Not Equals', icon: 'fas fa-not-equal' },
     // { value: Operator.CONTAINS, name: 'Contains', icon: 'fas fa-search' },
     // { value: Operator.NOT_CONTAINS, name: 'Does Not Contain', icon: 'fas fa-times' },
-    { value: Operator.IN.toString(), name: 'Inlcude', icon: 'fas fa-check' },
+    { value: Operator.IN.toString(), name: 'Include', icon: 'fas fa-check' },
     { value: Operator.NOT_IN.toString(), name: 'Exclude', icon: 'fas fa-times' }
   ];
 
 
- 
+
   filters =[];
 
   vehicleFilterForm: FormGroup;
@@ -81,39 +82,20 @@ export class PromoCodeListComponent implements OnInit {
     this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
     this.userType = this.storageService.decrypt(localStorage.getItem('userType'));
 
+    this.initCodeForm();
 
-   this.initVehicleFilters();
-    
+
+    this.initVehicleFilters();
+
     console.log(this.vehicleFilterForm.value, this.agencyId)
 
-    this.codeForm = this.fb.group({
-          id : new FormControl(),
-          title : [''], 
-          description : [''], 
-          promotionType : ['DISCOUNT'], 
-          extraMileage : [''],  
-          extraDays : [''], 
 
-
-
-          filterType : [this.userType =='agency'? 'vehicles': 'filters'], 
-          daysHired : [0], 
-          discount : [0, Validators.required],
-          expiryDate : ['', [Validators.required, futureDateValidator]],
-          startDate : ['', [Validators.required, futureDateValidator]],
-          code : [],
-          usageLimit : ['', Validators.required],
-          agency : this.fb.group({
-            id: [this.agencyId],
-          }),
-          vehicleFilter: this.vehicleFilterForm
-        })
   }
 
 
       queryPickup = signal((new Date(1970,0,1)).toISOString());
       queryDropOff = signal((new Date(1970,0,2)).toISOString());
-      
+
       vehicles = resource<Vehicle[], { queryPickup: string, queryDropOff: string }>({
           request: () => ({ queryPickup: this.queryPickup(), queryDropOff: this.queryDropOff() }),
           loader: async ({ request, abortSignal }) => {
@@ -124,21 +106,46 @@ export class PromoCodeListComponent implements OnInit {
           }
       });
 
-      
 
-  ngOnInit(): void { 
+
+  ngOnInit(): void {
     this.loadPromoCodes();
-    this.minDate = this.today.toISOString().slice(0, 16);  
+    this.minDate = this.today.toISOString().slice(0, 16);
     this.getLocations();
-  
 
-  
+
+
+  }
+
+  initCodeForm(){
+    this.codeForm = this.fb.group({
+      id : new FormControl(),
+      title : [''],
+      description : [''],
+      promotionType : ['DISCOUNT'],
+      extraMileage : [''],
+      extraDays : [''],
+
+
+
+      filterType : [this.userType =='agency'? 'vehicles': 'filters'],
+      daysHired : [0],
+      discount : [0, Validators.required],
+      expiryDate : ['', [Validators.required, futureDateValidator]],
+      startDate : ['', [Validators.required, futureDateValidator]],
+      code : [],
+      usageLimit : ['', Validators.required],
+      agency : this.fb.group({
+        id: [this.agencyId],
+      }),
+      vehicleFilter: this.vehicleFilterForm
+    })
   }
 
   getLocations(){
     this.shiftsService.getPaginatedShiftLocations(0, 1000).subscribe(
       data => {
-        this.locations = data.content; 
+        this.locations = data.content;
         this.filters = [
           {name: "Make", operators: this.operators, formControlName: "names", operatorFormControlName: "nameOperator", values: vehicleMakes, type:"selector"},
           {name: "Model", operators: this.operators, formControlName: "models", operatorFormControlName: "modelOperator", values: "", type:"text"},
@@ -170,11 +177,13 @@ export class PromoCodeListComponent implements OnInit {
       fuelTypeOperator: new FormControl(Operator.IN.toString()),
       types: new FormControl(),
       typeOperator: new FormControl(Operator.IN.toString()),
-      vehicleIds: new FormControl() , 
+      vehicleIds: new FormControl() ,
       vehicleOperator:  new FormControl(Operator.IN.toString()) ,
-      locationIds: new FormControl() , 
+      locationIds: new FormControl() ,
       locationOperator:  new FormControl(Operator.IN.toString()) ,
     });
+
+
   }
 
   loadPromoCodes(): void {
@@ -187,7 +196,7 @@ export class PromoCodeListComponent implements OnInit {
   }
 
 
-  getFilteredVehcles(): void { 
+  getFilteredVehcles(): void {
     let selectedVehicles = this.vehicleFilterForm.value.vehicleIds?.map((vehicle) => { return {id: Number(vehicle) ,}}) || [];
     console.log(selectedVehicles);
     this.vehicleFilterForm.patchValue({
@@ -224,10 +233,14 @@ export class PromoCodeListComponent implements OnInit {
 
 
   createCode(form: FormGroup<any>) {
-    if(form.value.code == "") form.patchValue({code: null});
-    if(form.invalid) this.toast.warning("Enter required fields");
+    form.patchValue({vehicleFilters: this.vehicleFilterForm.value,});
 
-    form.patchValue({vehicleFilter: this.vehicleFilterForm.value,});
+    if(form.value.code == "") form.patchValue({code: null});
+    if(form.invalid) {
+      this.toast.warning("Enter required fields");
+      return;
+    }
+
 
     let expiryDate = new Date(form.value.expiryDate);
     let startDate = new Date(form.value.startDate);
@@ -235,20 +248,28 @@ export class PromoCodeListComponent implements OnInit {
     data.expiryDate = expiryDate.toISOString();
     data.startDate = startDate.toISOString();
 
-    form.value.id ==null ?
-    this.promoCodeService.createPromoCode(data)
-    .subscribe((PromoCode) => {
-      this.toast.success("Promotion created");
-      this.modalService.dismissAll();
-      this.loadPromoCodes();
-    }):
-    this.promoCodeService.updatePromoCode(data)
-    .subscribe((PromoCode) => {
-      this.toast.success("Promotion created");
-      this.modalService.dismissAll();
-      this.loadPromoCodes();
-    })
-    ;
+    // Check if the promotion has an ID
+    if(form.value.id == null) {
+      form.patchValue({vehicleFilter: this.vehicleFilterForm.value,});
+
+      // Create new promotion
+      this.promoCodeService.createPromoCode(data)
+      .subscribe((PromoCode) => {
+        this.toast.success("Promotion created");
+        this.modalService.dismissAll();
+        this.loadPromoCodes();
+      });
+    } else { 
+      data.vehicleFilter = this.vehicleFilterForm.value;
+
+      // Update existing promotion
+      this.promoCodeService.updatePromoCode(data)
+      .subscribe((PromoCode) => {
+        this.toast.success("Promotion updated");
+        this.modalService.dismissAll();
+        this.loadPromoCodes();
+      });
+    }
   }
 
   sort(sortBy: string){
@@ -262,7 +283,7 @@ export class PromoCodeListComponent implements OnInit {
     this.pageNumber = 0;
   }
 
- 
+
 
 
 
@@ -276,36 +297,47 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   openModal(modal){
-    this.selectedPromotion = null; 
-    this.selectedVehiclesPage = null; 
+    this.selectedPromotion = null;
+    this.selectedVehiclesPage = null;
     this.getFilteredVehcles();
     this.initVehicleFilters();
+    this.initCodeForm();
+    this.isEditMode = false; 
+
+    this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
   editTime(date){
     let startDate = new Date(date);
-    const offset = startDate.getTimezoneOffset(); 
+    const offset = startDate.getTimezoneOffset();
     startDate.setMinutes(startDate.getMinutes() - offset);
     return startDate.toISOString().slice(0,16);
   }
 
   editCdoe(modal,code) {
-
-
     this.selectedPromotion = null;
     this.initVehicleFilters();
+    this.initCodeForm();
     this.selectedPromotion = code;
     this.vehicleFilterForm.patchValue(code.vehicleFilter);
-    this.codeForm.patchValue(code); 
-    this.codeForm.patchValue({
-      startDate: code.startDate ? this.editTime(code.startDate) : null,
-      expiryDate: code.expiryDate ? this.editTime(code.expiryDate): null,
+    this.vehicleFilterForm.patchValue({
       selectedFilters: this.filters.filter((filter) => {
         return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
       }),
-     }); 
+    });
+    this.codeForm.patchValue(code);
+    this.codeForm.patchValue({
+      filterType: code.vehicleFilter.vehicleIds?.length > 0 ? 'vehicles' : 'filters',
+      startDate: code.startDate ? this.editTime(code.startDate) : null,
+      expiryDate: code.expiryDate ? this.editTime(code.expiryDate): null,
+      vehicleFilters: this.vehicleFilterForm
+     });
     this.getFilteredVehcles();
+    this.isEditMode = true; 
+    this.vehicleFilterForm.disable(); // Set edit mode to true for editing existing promotions
+    // Set edit mode to true for editing existing promotions
+    console.log(this.codeForm.value );
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
