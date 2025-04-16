@@ -347,30 +347,31 @@
 
             <div class="container">
               <div class="row">
+                <!-- Check-out Damage Column -->
                 <div class="col-6">
+                  <h6 class="text-core-blue mb-3">
+                    Damage Recorded at Check-out
+                  </h6>
                   <div class="table-responsive mt-2">
                     <table class="table table-bordered">
                       <thead class="bg-custom-danger text-white p-2">
                         <tr class="card-header">
-                          <th># Area (Recorded)</th>
-                          <th>Description (Recorded)</th>
+                          <th>Area</th>
+                          <th>Description (Initial Condition)</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr
-                          *ngFor="
-                            let damage of log.damageInfoOut;
-                            let i = index
-                          "
+                          *ngFor="let damage of sortedDamageInfoOut"
                           class="mb-3"
                         >
                           <td>
-                            <strong>{{ i + 1 }}</strong>
+                            <strong>{{ damage.area }}</strong>
                           </td>
                           <td>
-                            <strong class="mb-1">
-                              {{ damage.description }}</strong
-                            >
+                            <strong class="mb-1">{{
+                              damage.description
+                            }}</strong>
                           </td>
                         </tr>
                       </tbody>
@@ -378,7 +379,11 @@
                   </div>
                 </div>
 
+                <!-- Check-in Damage Column -->
                 <div class="col-6">
+                  <h6 class="text-core-blue mb-3">
+                    Damage Recorded at Check-in
+                  </h6>
                   <div class="table-responsive mt-2">
                     <div
                       *ngIf="
@@ -390,27 +395,17 @@
                         <thead class="bg-custom-danger text-white p-2">
                           <tr class="card-header">
                             <th>Area</th>
-                            <th>Description</th>
+                            <th>Description (Return Condition)</th>
                             <th>Charge (USD)</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr
-                            *ngFor="
-                              let damage of log.damageInfoIn;
-                              let i = index
-                            "
-                          >
+                          <tr *ngFor="let damage of sortedDamageInfoIn">
                             <td>{{ damage.area }}</td>
                             <td>{{ damage.description }}</td>
                             <td>{{ damage.charge }}</td>
                           </tr>
-                          <tr
-                            *ngFor="
-                              let charge of log.extraCharges;
-                              let i = index
-                            "
-                          >
+                          <tr *ngFor="let charge of log.extraCharges">
                             <td>-</td>
                             <td>{{ charge.description }}</td>
                             <td>{{ charge.charge }}</td>

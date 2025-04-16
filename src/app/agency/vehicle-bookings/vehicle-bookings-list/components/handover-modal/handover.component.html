@@ -414,29 +414,6 @@
               </div>
             </div>
 
-            <!-- <div class="col-6">
-                <div class="card-header">
-                  <div class="bg-custom-danger text-white p-2">
-                    <strong>Damage Information</strong>
-                  </div>
-                </div>
-                <div class="comment-list">
-                  <div *ngFor="let comment of comments; let i = index" class="card comment-card p-2 mb-2">
-                    <div class="d-flex justify-content-between">
-                      <strong>Area #{{i + 1}}</strong>
-                      <button class="btn btn-danger btn-sm" (click)="deleteComment(i)">
-                        ×
-                      </button>
-                    </div>
-                    <p class="mb-1"><strong>Description:</strong> {{comment.text}}</p>
-                    <p><strong>Charge:</strong> <span class="text-muted">To be determined</span></p>
-                    <small class="text-muted">
-                      {{comment.timestamp | date:'short'}}
-                    </small>
-                  </div>
-                </div>
-              </div> -->
-
             <div class="col-6">
               <div class="table-responsive mt-2">
                 <table class="table table-bordered">
@@ -450,6 +427,11 @@
                     </tr>
                   </thead>
                   <tbody>
+                    <tr *ngIf="!damageInfoOut.controls.length">
+                      <td colspan="3" class="text-center text-muted">
+                        No damage information recorded.
+                      </td>
+                    </tr>
                     <tr
                       *ngFor="
                         let comment of damageInfoOut.controls;
@@ -552,7 +534,7 @@
             <div
               class="row d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
             >
-              <p>
+              <p class="p-3">
                 Vehicle Provider agrees that the above report is a true record
                 of the received condition and has understood
                 <a href="#" class="text-primary"

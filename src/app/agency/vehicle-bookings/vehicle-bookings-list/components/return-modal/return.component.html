@@ -431,15 +431,20 @@
         <div class="container mt-4">
           <div class="row">
             <div class="col-6">
-              <label for="">Recorded Damage Information</label>
+              <h6 class="text-core-blue mb-3">Damage Recorded at Check-out</h6>
               <table class="table table-bordered">
                 <thead class="bg-custom-danger text-white p-2">
                   <tr class="card-header">
                     <th style="width: 10%">Area</th>
-                    <th style="width: 90%">Description</th>
+                    <th style="width: 90%">Description (Initial Condition)</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr *ngIf="!sortedDamageInfo?.length">
+                    <td colspan="2" class="text-center text-muted">
+                      No damage information recorded at check-out.
+                    </td>
+                  </tr>
                   <tr *ngFor="let damage of sortedDamageInfo" class="mb-3">
                     <td>
                       <strong>{{ damage.area }}</strong>
@@ -453,18 +458,22 @@
             </div>
 
             <div class="col-6">
-              <!-- ✅ DAMAGE INFO FROM BACKEND -->
-              <label>Vehicle Damage Info</label>
+              <h6 class="text-core-blue mb-3">Damage Recorded at Check-in</h6>
               <table class="table table-bordered" formArrayName="damageInfoIn">
                 <thead>
                   <tr>
                     <th style="width: 5%">Area</th>
-                    <th style="width: 55%">Description</th>
+                    <th style="width: 55%">Description (Return Condition)</th>
                     <th style="width: 20%">Charge (USD)</th>
                     <th style="width: 20%">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr *ngIf="!damageInfoIn.length">
+                    <td colspan="4" class="text-center text-muted">
+                      No damage information recorded at check-in.
+                    </td>
+                  </tr>
                   <tr
                     *ngFor="let damage of damageInfoIn.controls; let i = index"
                     [formGroupName]="i"
