@@ -56,7 +56,6 @@ export class ClientDetailsComponent implements OnInit {
     initDocumentForm() {
         this.documentForm = this.fb.group({
             docType: ['', Validators.required],
-            expiryDate: [''],
             documentFile: ['', Validators.required]
         });
     }
@@ -71,8 +70,6 @@ export class ClientDetailsComponent implements OnInit {
 
         this.modalService.open(modal, {
             centered: true,
-            backdrop: 'static',
-            keyboard: false
         });
     }
 
@@ -96,6 +93,11 @@ export class ClientDetailsComponent implements OnInit {
     onFileChange(event: any): void {
         const file = event.target.files[0];
         if (file) {
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                this.toastr.error('Please select a valid image file (PNG, JPG, JPEG, or WEBP)');
+                return;
+            }
             this.selectedFile = file;
         }
     }
@@ -215,13 +217,16 @@ export class ClientDetailsComponent implements OnInit {
         const files = event.dataTransfer?.files;
         if (files && files.length > 0) {
             const file = files[0];
-            if (file.type.match(/^(image\/|application\/pdf)/)) {
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+            if (validTypes.includes(file.type)) {
                 this.selectedFile = file;
                 this.documentForm.patchValue({
                     documentFile: file
                 });
                 const event = { target: { files: [file] } };
                 this.onFileChange(event);
+            } else {
+                this.toastr.error('Please select a valid image file (PNG, JPG, JPEG, or WEBP)');
             }
         }
     }

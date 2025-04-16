@@ -6,6 +6,7 @@ import {
     Input,
     OnChanges,
     OnInit,
+    OnDestroy,
     Output,
     signal,
     ViewChild,
@@ -33,7 +34,7 @@ interface RatingItem {
     styleUrls: ['./return.component.css'],
     standalone: false,
 })
-export class ReturnComponent implements OnInit, OnChanges {
+export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     @Input() log: any = {}; // Booking log details
     @Output() updated = new EventEmitter<boolean>();
     @ViewChild('signatureCanvas')
@@ -42,7 +43,7 @@ export class ReturnComponent implements OnInit, OnChanges {
     hirerRatingModal: any;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
     @Input() checkoutItems: string = ''; // Input from backend
-    previewImages: string[] = []; 
+    previewImages: string[] = [];
     popupImage: string | null = null;
 
     hasSubmitted = signal(false);
@@ -75,13 +76,13 @@ export class ReturnComponent implements OnInit, OnChanges {
         {
             status: 'TIMELINESS',
             title: 'Timeliness',
-            subtitle: 'Did the hirer return the vehicle on time?',
+            subtitle: 'How punctual was the hirer in returning the vehicle?',
             rate: 0
         },
         {
             status: 'CONDITION',
             title: 'Vehicle Condition',
-            subtitle: 'Was the vehicle returned in good condition?',
+            subtitle: 'What was the condition of the vehicle upon return?',
             rate: 0
         },
         {
@@ -93,7 +94,7 @@ export class ReturnComponent implements OnInit, OnChanges {
         {
             status: 'REPEAT',
             title: 'Repeat Business',
-            subtitle: 'Would you rent to this hirer again?',
+            subtitle: 'How likely are you to rent to this hirer again?',
             rate: 0
         }
     ];
@@ -158,15 +159,28 @@ export class ReturnComponent implements OnInit, OnChanges {
             }
         });
     }
-    
+
+    ngOnDestroy(): void {
+        // Clear all comments when component is destroyed (modal closed)
+        this.comments = [];
+        this.commentService.updateComments([]);
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+
+        // If you have a FormArray for damage info like in the handover component
+        if (this.extraCharges) {
+            this.extraCharges.clear();
+        }
+    }
+
     openPopup(image: string): void {
         this.popupImage = image;
-      }
-      
-      closePopup(): void {
+    }
+
+    closePopup(): void {
         this.popupImage = null;
-      }
-      
+    }
+
     private updateExcessMileageCharge(): void {
         const excessCharge = this.calculateMileageCharges();
 
@@ -919,7 +933,18 @@ export class ReturnComponent implements OnInit, OnChanges {
             });
     }
 
+    private async waitForUIUpdate(): Promise<void> {
+        this.cdr.detectChanges();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
     async handleSubmit(): Promise<void> {
+        // If there's an open comment box, close it
+        if (this.newCommentPosition) {
+            this.cancelNewComment();
+            await this.waitForUIUpdate();
+        }
+
         try {
             const damagePhotos = this.uploadUrls.map((url) => ({ url }));
             const selectedItems = this.items.controls
@@ -1009,5 +1034,16 @@ export class ReturnComponent implements OnInit, OnChanges {
 
     setRating(item: RatingItem, rating: number): void {
         item.rate = rating;
+    }
+
+    get sortedDamageInfo(): any[] {
+        if (!this.log?.damageInfoOut) return [];
+
+        return [...this.log.damageInfoOut].sort((a, b) => {
+            // Convert area strings to numbers for proper numerical sorting
+            const areaA = parseInt(a.area, 10);
+            const areaB = parseInt(b.area, 10);
+            return areaA - areaB;
+        });
     }
 }

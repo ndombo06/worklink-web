@@ -6,6 +6,7 @@ import {
     input,
     Input,
     OnInit,
+    OnDestroy,
     Output,
     signal,
     ViewChild,
@@ -26,6 +27,7 @@ import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { lastValueFrom } from 'rxjs';
+import { DocumentViewerModalComponent } from 'src/app/shared/components/document-viewer-modal/document-viewer-modal.component';
 
 @Component({
     selector: 'handover-modal',
@@ -33,7 +35,7 @@ import { lastValueFrom } from 'rxjs';
     styleUrls: ['./handover.component.css'],
     standalone: false,
 })
-export class HandOverComponent implements OnInit {
+export class HandOverComponent implements OnInit, OnDestroy {
     @Input('teamLeaderView') teamLeaderView = false;
     @Input() dataFromParent!: string;
     @Input() log: any = {}; // Initialize with a default value
@@ -137,6 +139,15 @@ export class HandOverComponent implements OnInit {
                 selected: this.isChecked(inventory.name), // Logic to determine checked status
             })
         );
+    }
+
+    ngOnDestroy(): void {
+        // Clear all comments when component is destroyed (modal closed)
+        this.comments = [];
+        this.commentService.updateComments([]);
+        this.newCommentPosition = null;
+        this.newCommentText = '';
+        this.damageInfoOut.clear();
     }
 
     initForm() {
@@ -573,7 +584,18 @@ export class HandOverComponent implements OnInit {
         }, 'image/jpeg');
     }
 
+    private async waitForUIUpdate(): Promise<void> {
+        this.cdr.detectChanges();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
     async handleSubmit(): Promise<void> {
+        // If there's an open comment box, close it
+        if (this.newCommentPosition) {
+            this.cancelNewComment();
+            await this.waitForUIUpdate();
+        }
+
         this.hasSubmitted.set(true);
         if (this.vehicleBookingForm.invalid) {
             const invalidFields = Object.keys(this.vehicleBookingForm.controls).filter(field => {
@@ -589,15 +611,12 @@ export class HandOverComponent implements OnInit {
             const selectedInventories = this.vehicleInventories
                 .filter((item: any) => item.selected)
                 .map((item: any) => item.name)
-                .join(', '); // Convert to a comma-separated string
+                .join(', ');
 
-            // Set the selected inventories in the form
             this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
 
-            // Wait for the screenshot to be captured and uploaded
             await this.captureScreenshot();
 
-            // Extract only the required fields for the payload
             const {
                 fuelOut,
                 id,
@@ -608,17 +627,15 @@ export class HandOverComponent implements OnInit {
                 signatureOutName,
             } = this.vehicleBookingForm.value;
 
-            // Ensure the charge field is a string and set it to an empty string if undefined
             const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
                 ...item,
-                charge: item.charge || 0, // Default charge to empty string
+                charge: item.charge || 0,
             }));
 
-            // Create the payload object
             const payload = {
                 fuelOut,
                 id,
-                damageImage, // This should now have the uploaded file URL
+                damageImage,
                 mileageOut,
                 signatureOut,
                 signatureOutName,
@@ -626,25 +643,20 @@ export class HandOverComponent implements OnInit {
                 damageInfoOut: updatedDamageInfoOut,
             };
 
-            // Submit the payload
             this.bookingService.handoverVehicle(payload).subscribe({
                 next: (response) => {
-                    this.toast.success(
-                        'Vehicle handover details submitted successfully!'
-                    );
+                    this.toast.success('Vehicle handover details submitted successfully!');
                     this.modalService.dismissAll();
                     this.resetForm();
-                    this.updated.emit(true); // Add this line to emit the update event
+                    this.updated.emit(true);
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
                 },
             });
-            this.resetForm(); // Call reset function here
+            this.resetForm();
         } catch (error) {
-            this.toast.error(
-                'An error occurred during the image upload or form submission.'
-            );
+            this.toast.error('An error occurred during the image upload or form submission.');
         }
     }
 
@@ -661,6 +673,10 @@ export class HandOverComponent implements OnInit {
 
         // ✅ Force UI update
         this.cdr.detectChanges();
+
+        // Reset document URLs
+        this.selectedLicenseUrl = null;
+        this.selectedResidenceUrl = null;
     }
 
     async downloadPDF() {
@@ -690,6 +706,10 @@ export class HandOverComponent implements OnInit {
 
     selectedLicenseFile: File | null = null;
     selectedResidenceFile: File | null = null;
+
+    // Add these properties to store URLs
+    selectedLicenseUrl: string | null = null;
+    selectedResidenceUrl: string | null = null;
 
     @ViewChild('licenseInput') licenseInput!: ElementRef;
     @ViewChild('residenceInput') residenceInput!: ElementRef;
@@ -740,6 +760,13 @@ export class HandOverComponent implements OnInit {
             const uploadResponse = await lastValueFrom(
                 this.clientService.uploadClientDocument(formData)
             );
+
+            // Store the URL based on document type
+            if (documentType === 'DRIVER') {
+                this.selectedLicenseUrl = uploadResponse.fileUrl;
+            } else {
+                this.selectedResidenceUrl = uploadResponse.fileUrl;
+            }
 
             const documentData = {
                 id: this.log.client.id,
@@ -819,10 +846,22 @@ export class HandOverComponent implements OnInit {
         });
     }
 
-    viewDocument(event: Event, file: File) {
-        event.stopPropagation(); // Prevent triggering the file input click
-        const fileUrl = URL.createObjectURL(file);
-        window.open(fileUrl, '_blank');
+    viewUploadedDocument(url: string, documentType: string): void {
+        const titles = {
+            'DRIVER': "Driver's License",
+            'PROOF_RESIDENCE': 'Proof of Residence'
+        };
+
+        const modalRef = this.modalService.open(DocumentViewerModalComponent, {
+            centered: true,
+            size: 'md',
+            windowClass: 'document-viewer-modal',
+            backdropClass: 'modal-backdrop-custom',
+            animation: true
+        });
+
+        modalRef.componentInstance.documentUrl = url;
+        modalRef.componentInstance.title = titles[documentType] || 'Document';
     }
 
     getDocumentByType(docType: string) {
