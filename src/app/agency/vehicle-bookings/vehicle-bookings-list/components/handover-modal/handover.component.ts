@@ -573,7 +573,18 @@ export class HandOverComponent implements OnInit {
         }, 'image/jpeg');
     }
 
+    private async waitForUIUpdate(): Promise<void> {
+        this.cdr.detectChanges();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
     async handleSubmit(): Promise<void> {
+        // If there's an open comment box, close it
+        if (this.newCommentPosition) {
+            this.cancelNewComment();
+            await this.waitForUIUpdate();
+        }
+
         this.hasSubmitted.set(true);
         if (this.vehicleBookingForm.invalid) {
             const invalidFields = Object.keys(this.vehicleBookingForm.controls).filter(field => {
@@ -589,15 +600,12 @@ export class HandOverComponent implements OnInit {
             const selectedInventories = this.vehicleInventories
                 .filter((item: any) => item.selected)
                 .map((item: any) => item.name)
-                .join(', '); // Convert to a comma-separated string
+                .join(', ');
 
-            // Set the selected inventories in the form
             this.vehicleBookingForm.get('checkoutItems')?.setValue(selectedInventories);
 
-            // Wait for the screenshot to be captured and uploaded
             await this.captureScreenshot();
 
-            // Extract only the required fields for the payload
             const {
                 fuelOut,
                 id,
@@ -608,17 +616,15 @@ export class HandOverComponent implements OnInit {
                 signatureOutName,
             } = this.vehicleBookingForm.value;
 
-            // Ensure the charge field is a string and set it to an empty string if undefined
             const updatedDamageInfoOut = (damageInfoOut || []).map((item: any) => ({
                 ...item,
-                charge: item.charge || 0, // Default charge to empty string
+                charge: item.charge || 0,
             }));
 
-            // Create the payload object
             const payload = {
                 fuelOut,
                 id,
-                damageImage, // This should now have the uploaded file URL
+                damageImage,
                 mileageOut,
                 signatureOut,
                 signatureOutName,
@@ -626,25 +632,20 @@ export class HandOverComponent implements OnInit {
                 damageInfoOut: updatedDamageInfoOut,
             };
 
-            // Submit the payload
             this.bookingService.handoverVehicle(payload).subscribe({
                 next: (response) => {
-                    this.toast.success(
-                        'Vehicle handover details submitted successfully!'
-                    );
+                    this.toast.success('Vehicle handover details submitted successfully!');
                     this.modalService.dismissAll();
                     this.resetForm();
-                    this.updated.emit(true); // Add this line to emit the update event
+                    this.updated.emit(true);
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
                 },
             });
-            this.resetForm(); // Call reset function here
+            this.resetForm();
         } catch (error) {
-            this.toast.error(
-                'An error occurred during the image upload or form submission.'
-            );
+            this.toast.error('An error occurred during the image upload or form submission.');
         }
     }
 
