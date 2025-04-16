@@ -1010,4 +1010,15 @@ export class ReturnComponent implements OnInit, OnChanges {
     setRating(item: RatingItem, rating: number): void {
         item.rate = rating;
     }
+
+    get sortedDamageInfo(): any[] {
+        if (!this.log?.damageInfoOut) return [];
+
+        return [...this.log.damageInfoOut].sort((a, b) => {
+            // Convert area strings to numbers for proper numerical sorting
+            const areaA = parseInt(a.area, 10);
+            const areaB = parseInt(b.area, 10);
+            return areaA - areaB;
+        });
+    }
 }

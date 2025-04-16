@@ -440,15 +440,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr
-                    *ngFor="let log of log.damageInfoOut; let i = index"
-                    class="mb-3"
-                  >
+                  <tr *ngFor="let damage of sortedDamageInfo" class="mb-3">
                     <td>
-                      <strong>{{ i + 1 }}</strong>
+                      <strong>{{ damage.area }}</strong>
                     </td>
                     <td>
-                      <strong class="mb-1"> {{ log.description }}</strong>
+                      <strong class="mb-1">{{ damage.description }}</strong>
                     </td>
                   </tr>
                 </tbody>
