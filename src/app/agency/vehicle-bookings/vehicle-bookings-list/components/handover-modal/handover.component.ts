@@ -27,6 +27,7 @@ import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 import { ClientService } from 'src/app/shared/services/client.service';
 import { lastValueFrom } from 'rxjs';
+import { DocumentViewerModalComponent } from 'src/app/shared/components/document-viewer-modal/document-viewer-modal.component';
 
 @Component({
     selector: 'handover-modal',
@@ -845,10 +846,22 @@ export class HandOverComponent implements OnInit, OnDestroy {
         });
     }
 
-    viewDocument(event: Event, file: File) {
-        event.stopPropagation(); // Prevent triggering the file input click
-        const fileUrl = URL.createObjectURL(file);
-        window.open(fileUrl, '_blank');
+    viewUploadedDocument(url: string, documentType: string): void {
+        const titles = {
+            'DRIVER': "Driver's License",
+            'PROOF_RESIDENCE': 'Proof of Residence'
+        };
+
+        const modalRef = this.modalService.open(DocumentViewerModalComponent, {
+            centered: true,
+            size: 'md',
+            windowClass: 'document-viewer-modal',
+            backdropClass: 'modal-backdrop-custom',
+            animation: true
+        });
+
+        modalRef.componentInstance.documentUrl = url;
+        modalRef.componentInstance.title = titles[documentType] || 'Document';
     }
 
     getDocumentByType(docType: string) {

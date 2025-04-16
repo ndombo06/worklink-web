@@ -1275,13 +1275,12 @@
                 </div>
                 <div class="upload-text text-center">
                   <div class="selected-file mb-2">Driver's License</div>
-                  <a
-                    href="{{ licenseDoc.url }}"
-                    target="_blank"
+                  <button
+                    (click)="viewUploadedDocument(licenseDoc.url, 'DRIVER')"
                     class="btn btn-link text-primary p-0"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </a>
+                  </button>
                 </div>
               </div>
               } @else if (selectedLicenseFile && selectedLicenseUrl) {
@@ -1290,16 +1289,13 @@
                   <i class="fas fa-file-alt fa-2x text-primary"></i>
                 </div>
                 <div class="upload-text text-center">
-                  <div class="selected-file mb-2">
-                    {{ selectedLicenseFile.name }}
-                  </div>
-                  <a
-                    [href]="selectedLicenseUrl"
-                    target="_blank"
+                  <div class="selected-file mb-2">Driver's License</div>
+                  <button
+                    (click)="viewUploadedDocument(selectedLicenseUrl, 'DRIVER')"
                     class="btn btn-link text-primary p-0"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </a>
+                  </button>
                 </div>
               </div>
               } @else {
@@ -1340,13 +1336,14 @@
                 </div>
                 <div class="upload-text text-center">
                   <div class="selected-file mb-2">Proof of Residence</div>
-                  <a
-                    href="{{ residenceDoc.url }}"
-                    target="_blank"
+                  <button
+                    (click)="
+                      viewUploadedDocument(residenceDoc.url, 'PROOF_RESIDENCE')
+                    "
                     class="btn btn-link text-primary p-0"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </a>
+                  </button>
                 </div>
               </div>
               } @else if (selectedResidenceFile && selectedResidenceUrl) {
@@ -1355,16 +1352,18 @@
                   <i class="fas fa-file-alt fa-2x text-primary"></i>
                 </div>
                 <div class="upload-text text-center">
-                  <div class="selected-file mb-2">
-                    {{ selectedResidenceFile.name }}
-                  </div>
-                  <a
-                    [href]="selectedResidenceUrl"
-                    target="_blank"
+                  <div class="selected-file mb-2">Proof of Residence</div>
+                  <button
+                    (click)="
+                      viewUploadedDocument(
+                        selectedResidenceUrl,
+                        'PROOF_RESIDENCE'
+                      )
+                    "
                     class="btn btn-link text-primary p-0"
                   >
                     <i class="fas fa-eye me-1"></i>View
-                  </a>
+                  </button>
                 </div>
               </div>
               } @else {

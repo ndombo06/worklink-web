@@ -192,3 +192,16 @@
   width: 120px;
   white-space: nowrap;
 }
+
+/* Ensure proper modal stacking */
+::ng-deep .document-viewer-modal {
+  z-index: 1060 !important;
+}
+
+::ng-deep .document-viewer-modal .modal-dialog {
+  max-width: 600px;
+}
+
+::ng-deep .modal-backdrop-custom {
+  z-index: 1055 !important;
+}
