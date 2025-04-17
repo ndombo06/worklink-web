@@ -1,6 +1,5 @@
 import {
     Component,
-    Input,
     OnChanges,
     Output,
     EventEmitter,
@@ -8,6 +7,10 @@ import {
     TemplateRef,
     input,
     effect,
+    signal,
+    computed,
+    inject,
+    resource
 } from '@angular/core';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,6 +18,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { environment } from 'src/environments/environment';
 import { Router } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
 // import { VehicleBooking } from 'src/app/shared/models/VehicleResponse';
 import { Page } from 'src/app/shared/models/page.model';
 import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
@@ -29,17 +33,18 @@ export class VehicleBookingsTableComponent implements OnChanges {
     refreshBookings = this.refreshPage.bind(this)
     updatedBookings = input(false)
 
-    @Input() agencyFilter: string = '';
-    @Input() searchCriteria: string = '';
-    @Input() clientFilter: string = '';
-    @Input() startDateFilter: string = '';
-    @Input() endDateFilter: string = '';
-    @Input('transportStatus') transportStatus = '';
-    @Input() log: any[] = []; // Receives filtered bookings
-    @Input() selectedTab: string = ''; // Receives selectedTab from Parent
-    // @Input() searchTerm: string = ''; // Receives search term from Parent
-    @Input() start: Date = null;
-    @Input() end: Date = null;
+    // Convert @Input properties to signals
+    agencyFilter = input<string>('');
+    searchCriteria = input<string>('');
+    clientFilter = input<string>('');
+    startDateFilter = input<string>('');
+    endDateFilter = input<string>('');
+    transportStatus = input<string>('');
+    log = input<any[]>([]); // Receives filtered bookings
+    selectedTab = input<string>(''); // Receives selectedTab from Parent
+    // searchTerm = input<string>(''); // Receives search term from Parent
+    start = input<Date | null>(null);
+    end = input<Date | null>(null);
 
     @Output() updated = new EventEmitter<boolean>();
 
@@ -56,43 +61,89 @@ export class VehicleBookingsTableComponent implements OnChanges {
     allVehicles: any[] = []; // All vehicles fetched
     currency = environment.currency;
 
-    sortBy: String = 'id';
-    // sortOrder: any;
-    directionAsc: Boolean = false;
-    pageSize = 25;
-    pageNumber = 0;
+    // These are now signals defined above
 
 
-    constructor(
-        private router: Router,
-        private authService: AuthService,
-        private bookingService: VehicleBookingService,
-        private modalService: NgbModal,
-        private storageService: StorageService
-    ) {
-        this.userType = authService.getUserType();
+    // Use inject for services
+    private router = inject(Router);
+    private authService = inject(AuthService);
+    private bookingService = inject(VehicleBookingService);
+    private modalService = inject(NgbModal);
+    private storageService = inject(StorageService);
 
+    // State signals
+    pageNumber = signal(0);
+    pageSize = signal(25);
+    sortBy = signal<string>('id');
+    directionAsc = signal(false);
+
+    // Computed values for resource request
+    resourceParams = computed(() => ({
+        selectedTab: this.selectedTab(),
+        agentId: this.storageService.decrypt(localStorage.getItem('agentId')) ?? '',
+        pageNumber: this.pageNumber(),
+        pageSize: this.pageSize(),
+        start: this.start() != null ? new Date(this.start())?.toISOString() : '',
+        end: this.end() != null ? new Date(this.end())?.toISOString() : '',
+        searchCriteria: this.searchCriteria(),
+        sortBy: this.sortBy(),
+        directionAsc: this.directionAsc()
+    }));
+
+    // Create resource for vehicle booking status
+    bookingsResource = resource({
+        request: this.resourceParams,
+        loader: ({ request }) => lastValueFrom(this.bookingService.getBookings(
+            request.selectedTab,
+            request.agentId,
+            request.pageNumber,
+            request.pageSize,
+            request.start,
+            request.end,
+            request.searchCriteria,
+            request.sortBy,
+            request.directionAsc
+        ))
+    });
+
+    // Method to refresh the resource
+    refreshResource(): void {
+        // Angular 19 uses invalidate() instead of refetch()
+        this.bookingsResource.reload();
+    }
+
+    constructor() {
+        this.userType = this.authService.getUserType();
+
+        // Effect for handling updates
         effect(() => {
             if (this.updatedBookings()) {
                 this.updated.emit(true);
-                this.getVehicleBookingStatus();
+                this.refreshResource();
+            }
+        });
+
+        // Effect to update page when resource changes
+        effect(() => {
+            if (this.bookingsResource.value()) {
+                this.page = this.bookingsResource.value();
             }
         });
     }
 
-    ngOnChanges(changes: SimpleChanges): void { 
+    ngOnChanges(_changes: SimpleChanges): void {
         this.vehicles = [];
-        this.getVehicleBookingStatus();
+        this.refreshResource();
     }
 
-    sort(sortBy: string){
-        this.pageNumber = 0;
-        if(this.sortBy === sortBy) this.directionAsc = !this.directionAsc ;
-        this.sortBy = sortBy;
-        this.getVehicleBookingStatus();
+    sort(sortByValue: string){
+        this.pageNumber.set(0);
+        if(this.sortBy() === sortByValue) this.directionAsc.update(value => !value);
+        this.sortBy.set(sortByValue);
+        this.refreshResource();
       }
-    
- 
+
+
 
     debitNote(ref: String) {
         this.userType == 'agency' ?
@@ -101,30 +152,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
     }
 
 
-    getVehicleBookingStatus() {
-        this.page = null;
-        this.bookingService
-            .getBookings(
-                this.selectedTab,
-                this.storageService.decrypt(localStorage.getItem('agentId')) ?? '',
-                this.pageNumber ,
-                this.pageSize,
-                this.start!=null?new Date(this.start)?.toISOString():'',
-                this.end!=null?new Date(this.end)?.toISOString():'', 
-                this.searchCriteria,
-                this.sortBy,
-                this.directionAsc
-            )
-            .subscribe((data: Page<VehicleBooking>) => {
-
-  
-
-                this.page = data;
-
- 
- 
-            });
-    }
+    // The getVehicleBookingStatus method is now replaced by the bookingsResource
 
     daysHired(booking: VehicleBooking): number {
         const startDate = new Date(booking.start);
@@ -133,20 +161,20 @@ export class VehicleBookingsTableComponent implements OnChanges {
         const timeDifference = endDate.getTime() - startDate.getTime();
         return Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
       }
-    
-  handlePageChange(event) {
+
+  handlePageChange(event: 'next' | 'prev') {
     if(event == 'next'){
-      this.pageNumber += 1;
+      this.pageNumber.update(value => value + 1);
     }else if(event == 'prev'){
-      this.pageNumber -= 1;
+      this.pageNumber.update(value => value - 1);
     }
-    this.getVehicleBookingStatus();
+    this.refreshResource();
   }
 
   resetPageNumber(){
-    this.pageNumber = 0;
+    this.pageNumber.set(0);
   }
- 
+
     // Helper function to calculate days hired
 
 
@@ -162,7 +190,8 @@ export class VehicleBookingsTableComponent implements OnChanges {
     }
 
     getBookingById(id: number): void {
-        this.bookingService.getVehicleBookingById(id).subscribe(
+        // Using lastValueFrom to avoid deprecated subscribe method
+        lastValueFrom(this.bookingService.getVehicleBookingById(id)).then(
             (response) => {
                 this.bookingDetails = response;
                 this.errorMessage = null;
@@ -174,8 +203,8 @@ export class VehicleBookingsTableComponent implements OnChanges {
     }
 
     // // Refresh Data After Changes
-    refreshPage(event: any): void {
+    refreshPage(_event: any): void {
         this.updated.emit(true);
-        this.getVehicleBookingStatus();
+        this.refreshResource();
     }
 }

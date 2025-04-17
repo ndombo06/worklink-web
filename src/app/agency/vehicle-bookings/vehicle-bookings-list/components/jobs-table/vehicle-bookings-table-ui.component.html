@@ -82,7 +82,7 @@
         {{ page.totalElements }}
         </span>
 
-        <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); getVehicleBookingStatus()">
+        <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); refreshResource()">
           <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
         </select>
       </div>
