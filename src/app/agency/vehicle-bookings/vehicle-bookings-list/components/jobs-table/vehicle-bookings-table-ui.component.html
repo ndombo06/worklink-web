@@ -9,13 +9,18 @@
         Start Date
         <app-sort-icon [sortBy]="sortBy" column="start" [directionAsc]="directionAsc"></app-sort-icon>
       </th> 
-      <th (click)="sort('model')">
+      <th (click)="sort('vehicle.model')">
         Model
-        <app-sort-icon [sortBy]="sortBy" column="model" [directionAsc]="directionAsc"></app-sort-icon>
+        <app-sort-icon [sortBy]="sortBy" column="vehicle.model" [directionAsc]="directionAsc"></app-sort-icon>
       </th>  
-      
-      <th>Reg Number</th>
-      <th *ngIf="userType == 'admin'">Provider</th>
+      <th (click)="sort('vehicle.regno')">
+        Reg Number
+        <app-sort-icon [sortBy]="sortBy" column="vehicle.regno" [directionAsc]="directionAsc"></app-sort-icon>
+      </th>  
+      <th *ngIf="userType == 'admin'" (click)="sort('vehicle.agency.name')">
+        Provider
+        <app-sort-icon [sortBy]="sortBy" column="vehicle.agency.name" [directionAsc]="directionAsc"></app-sort-icon>
+      </th>  
       <th>Days Hired</th>
       <th>Amount ({{ currency }})</th>
       <th>Actions</th>

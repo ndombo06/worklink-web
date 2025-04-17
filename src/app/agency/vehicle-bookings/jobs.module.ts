@@ -17,7 +17,6 @@ import { CompleteComponent } from './vehicle-bookings-list/components/complete-m
 import { DeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
 import { HandOverComponent } from './vehicle-bookings-list/components/handover-modal/handover.component';
 import { TransportInfoModalComponent } from './vehicle-bookings-list/components/info-modal/transport-info-modal';
-import { JobsTableComponent } from './vehicle-bookings-list/components/jobs-table/jobs-table.component';
 import { ReportFormComponent } from './vehicle-bookings-list/components/report-form/report-form.component';
 import { ReturnComponent } from './vehicle-bookings-list/components/return-modal/return.component';
 import { VehicleCompletedComponent } from './vehicle-bookings-list/components/vehicle-completed-form/vehicle-completed-form.component';
@@ -25,9 +24,10 @@ import { VehicleHandOverComponent } from './vehicle-bookings-list/components/veh
 import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
 import { AgencyJobsModule } from '../agency-jobs/jobs.module';
  import { SortIconComponent } from 'src/app/shared/components/icons/sort-icon.component';
+import { VehicleBookingsTableComponent } from './vehicle-bookings-list/components/jobs-table/vehicle-bookings-table.component';
 @NgModule({
     declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
-        JobsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
+        VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
     imports: [
         CommonModule,
         JobsRoutingModule,
@@ -50,7 +50,7 @@ import { AgencyJobsModule } from '../agency-jobs/jobs.module';
         VehicleHandOverComponent,
         VehicleReturnComponent,
         DeleteTransportModalComponent,
-        JobsTableComponent,
+        VehicleBookingsTableComponent,
         CompleteComponent
     ],
     providers: [DatePipe]

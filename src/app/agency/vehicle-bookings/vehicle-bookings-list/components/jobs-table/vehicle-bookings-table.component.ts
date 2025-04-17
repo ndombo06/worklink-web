@@ -21,11 +21,11 @@ import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
 
 @Component({
     selector: 'app-bookings-table',
-    templateUrl: './jobs-table-ui.component.html',
-    styleUrls: ['./jobs-table.component.css'],
+    templateUrl: './vehicle-bookings-table-ui.component.html',
+    styleUrls: ['./vehicle-bookings-table.component.css'],
     standalone: false,
 })
-export class JobsTableComponent implements OnChanges {
+export class VehicleBookingsTableComponent implements OnChanges {
     refreshBookings = this.refreshPage.bind(this)
     updatedBookings = input(false)
 
