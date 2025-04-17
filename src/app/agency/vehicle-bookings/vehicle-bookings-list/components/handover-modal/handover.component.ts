@@ -879,4 +879,6 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         return addressParts.length > 0 ? addressParts.join(', ') : null;
     }
+
+ 
 }

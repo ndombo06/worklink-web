@@ -68,6 +68,13 @@
         >
           <i class="fa fa-file" title="view"></i>
         </span>
+        <span *ngIf="booking.promotion!=null"
+          class="m-1 text-primary-custom pointer"
+          (click)="viewDetails(booking, invoicesModal)"
+        >
+        <i class="fas fa-tag" title="Booking has promotion"></i>                
+        </span>
+ 
       </td>
     </tr>
   </tbody>
@@ -154,6 +161,8 @@
                 >
                   <i class="fa fa-eye" title="View Invoice Details"></i>
                 </button>
+
+
               </td>
             </tr>
             } @empty {
