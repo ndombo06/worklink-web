@@ -205,3 +205,21 @@
 ::ng-deep .modal-backdrop-custom {
   z-index: 1055 !important;
 }
+
+/* Match document viewer modal stacking exactly */
+::ng-deep .edit-address-modal {
+  z-index: 1060 !important;
+}
+
+::ng-deep .edit-address-modal .modal-dialog {
+  max-width: 600px;
+}
+
+/* Button spacing */
+.d-flex.justify-content-end.gap-2 {
+  gap: 1rem !important;
+}
+
+.btn {
+  min-width: 100px;
+}
