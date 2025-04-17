@@ -206,7 +206,7 @@
 
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1" matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled">
-                          Bookings Limit </label>
+                          Bookings Limit (How many bookings can use this promotion) </label>
                         <input
                           type="number"
                           max="1000"
@@ -217,7 +217,7 @@
                         />
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Booked days to award promo </label>
+                        <label class="form-label mb-1">Required booked days to award promo </label>
                         <input
                           type="number"
                           max="1000"
@@ -237,16 +237,19 @@
                         />
                       </div>
 
-                      <div class="col-12"><hr></div>
-                      <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Promotion Type</label>
-                        <select formControlName="promotionType" class="form-control form-control-sm half-width-input">
-                            <option *ngFor="let type of promotionTypes" selected [value]="type.id">
+                      <div class="col-12" *ngIf="userType!='admin'"><hr></div>
+                      <div class="col-12" *ngIf="userType=='admin'">
+                        Promotion will be based on promotion title and description
+                      </div>
+                      <div class="col-6 mb-3" *ngIf="userType!='admin'" >
+                        <label class="form-label mb-1" >Promotion Type</label>
+                        <select formControlName="promotionType" class="form-control form-control-sm half-width-input" [hidden]="userType=='admin'">
+                            <option *ngFor="let type of promotionTypes" selected [value]="userType!='admin'?type.id:'OTHER_AWARD'">
                             {{ type.name }}
                             </option>
                         </select>
                       </div>
-                      <div class="col-6">
+                      <div class="col-6" *ngIf="userType!='admin'">
                         @if(codeForm.value.promotionType == 'DISCOUNT'){
                           <label class="form-label mb-1">Discount Percentage</label>
                           <input
@@ -259,15 +262,15 @@
                           />
                         }
                         @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
-                          <label class="form-label mb-1">Mileage Limit</label>
-                          <input
-                            type="number"
-                            max="50"
-                            min="0"
+                          <label class="form-label mb-1">Additional Mileage on Mileage Limit</label>
+                            <select
                             formControlName="extraMileage"
                             class="form-control form-control-sm half-width-input"
-                            placeholder="Enter the new mileage limit"
-                          />
+                            >
+                            <option [value]="100">100</option>
+                            <option [value]="200">200</option>
+                            <option [value]="'Unlimited'">Unlimited</option>
+                            </select>
                         }
                         @if(codeForm.value.promotionType == 'EXTRA_DAYS'){
                           <label class="form-label mb-1">Number of free days</label>
@@ -478,11 +481,11 @@
 
                       <div class="col-6 mt-2">
 
-                        @if(selectedPromotion?.status == 'INACTIVE') {
+                        <!-- @if(selectedPromotion?.status == 'INACTIVE') {
                           <button type="button" (click)="activatePromo()" class="btn btn-primary mr-1 btn-sm">
                             Activate Promotion
                           </button>
-                        }
+                        } -->
 
                         @if(selectedPromotion?.status == 'ACTIVE') {
                           <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">

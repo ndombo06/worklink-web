@@ -67,7 +67,7 @@ export class PromoCodeListComponent implements OnInit {
   promotionTypes: any = [
     { id: 'DISCOUNT', name: 'Discount Offer' },
     { id: 'EXTRA_MILEAGE', name: 'Extra Mileage' },
-    { id: 'EXTRA_DAYS', name: 'Extra Days' },
+    { id: 'EXTRA_DAYS', name: 'Free Days' },
     { id: 'OTHER_AWARD', name: 'Special Award' },
   ];
 
@@ -215,7 +215,7 @@ export class PromoCodeListComponent implements OnInit {
   cancelPromo() {
     this.promoCodeService.deletePromoCode(this.codeForm.value.id)
     .subscribe((PromoCode) => {
-      this.toast.success("Promotion cancelled");
+      this.toast.success("Promotion ended");
       this.modalService.dismissAll();
       this.loadPromoCodes();
     });
@@ -233,6 +233,9 @@ export class PromoCodeListComponent implements OnInit {
 
 
   createCode(form: FormGroup<any>) {
+    console.log(form.value,"Unlimited");
+    if(form.value.extraMileage == "Unlimited") form.patchValue({extraMileage: null});
+
     form.patchValue({vehicleFilters: this.vehicleFilterForm.value,});
 
     if(form.value.code == "") form.patchValue({code: null});
