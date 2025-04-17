@@ -36,6 +36,7 @@ import { DocumentViewerModalComponent } from 'src/app/shared/components/document
     standalone: false,
 })
 export class HandOverComponent implements OnInit, OnDestroy {
+    private activeEditAddressModal: any;
     @Input('teamLeaderView') teamLeaderView = false;
     @Input() dataFromParent!: string;
     @Input() log: any = {}; // Initialize with a default value
@@ -45,6 +46,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
     @ViewChild('signatureCanvas')
     signatureCanvasRef!: ElementRef<HTMLCanvasElement>;
     @ViewChild('imageContainer', { static: false }) imageContainer!: ElementRef;
+    @ViewChild('editAddressModal') editAddressModal: any;
+    addressForm: FormGroup;
+    isUpdatingAddress = signal(false);
 
     refreshBookings = input<Function>()
     hasSubmitted = signal(false);
@@ -82,6 +86,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
             localStorage.getItem('agentId')
         );
 
+        // Initialize address form
+        this.addressForm = this.fb.group({
+            firstLine: ['', Validators.required],
+            town: ['', Validators.required],
+            county: ['', Validators.required]
+        });
 
         this.vehicleBookingForm = this.fb.group({
             fuelOut: [0, [Validators.required, Validators.min(0)]],
@@ -692,6 +702,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
     }
 
     viewHirerDetails(): void {
+        // Reset the flag when opening the modal
+        this.documentUploaded = false;
+
         const modalRef = this.modalService.open(this.hirerDetailsModal, {
             centered: true,
             size: 'lg',
@@ -699,6 +712,30 @@ export class HandOverComponent implements OnInit, OnDestroy {
             backdropClass: 'modal-backdrop-custom',
             animation: true
         });
+
+        // Combined handling for both close and dismiss
+        const updateClientIfNeeded = async () => {
+            if (this.documentUploaded) {
+                try {
+                    const updatedClient = await lastValueFrom(
+                        this.clientService.getClientById(this.log.client.id)
+                    );
+
+                    if (updatedClient) {
+                        this.log.client = { ...updatedClient };
+                        this.cdr.markForCheck();
+                        this.cdr.detectChanges();
+                    }
+                } catch (error) {
+                    this.toast.error('Failed to refresh client data');
+                    console.error('Error fetching updated client:', error);
+                }
+            }
+        };
+
+        // Subscribe to both events with the same handler
+        modalRef.closed.subscribe(() => updateClientIfNeeded());
+        modalRef.dismissed.subscribe(() => updateClientIfNeeded());
     }
 
     // Add ViewChild decorator to get reference to the modal template
@@ -746,6 +783,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
         }
     }
 
+    // Add this property to track document uploads
+    private documentUploaded = false;
+
     async uploadClientDocument(file: File, documentType: 'DRIVER' | 'PROOF_RESIDENCE'): Promise<void> {
         try {
             let fileToUpload = file;
@@ -780,6 +820,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
                 this.clientService.addClientDocument(documentData)
             );
 
+            // Set the flag when document is uploaded successfully
+            this.documentUploaded = true;
             this.toast.success('Document uploaded successfully');
         } catch (error) {
             this.toast.error('Failed to upload document');
@@ -874,11 +916,80 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const addressParts = [
             address.firstLine,
             address.town,
-            address.country
-        ].filter(part => part); // Remove null/undefined/empty values
+            address.county
+        ].filter(Boolean);
 
         return addressParts.length > 0 ? addressParts.join(', ') : null;
     }
 
- 
+    openEditAddressModal(): void {
+        // Populate form with existing address data
+        if (this.log.client?.address) {
+            this.addressForm.patchValue({
+                firstLine: this.log.client.address.firstLine || '',
+                town: this.log.client.address.town || '',
+                county: this.log.client.address.county || ''
+            });
+        }
+
+        const modalRef = this.modalService.open(this.editAddressModal, {
+            centered: true,
+            size: 'md',
+            windowClass: 'edit-address-modal',
+            backdropClass: 'modal-backdrop-custom',
+            animation: true
+        });
+
+        // Store the modal reference for later use
+        this.activeEditAddressModal = modalRef;
+    }
+
+    async updateAddress(): Promise<void> {
+        if (this.addressForm.invalid) {
+            Object.keys(this.addressForm.controls).forEach(key => {
+                const control = this.addressForm.get(key);
+                if (control?.invalid) {
+                    control.markAsTouched();
+                }
+            });
+            return;
+        }
+
+        try {
+            this.isUpdatingAddress.set(true);
+            const formValue = this.addressForm.value;
+
+            const updateData = {
+                id: this.log.client?.id,
+                address: {
+                    firstLine: formValue.firstLine,
+                    secondLine: "",
+                    town: formValue.town,
+                    county: formValue.county,
+                    postcode: "",
+                    country: "",
+                },
+            };
+
+            await lastValueFrom(this.clientService.updateClient(updateData));
+
+            // Update the local client data
+            if (this.log.client) {
+                this.log.client.address = updateData.address;
+            }
+
+            // Close only the edit address modal
+            if (this.activeEditAddressModal) {
+                this.activeEditAddressModal.close();
+            }
+
+            this.toast.success('Address updated successfully');
+            this.cdr.detectChanges();
+        } catch (error) {
+            this.toast.error('Failed to update address');
+            console.error('Error updating address:', error);
+        } finally {
+            this.isUpdatingAddress.set(false);
+        }
+    }
 }

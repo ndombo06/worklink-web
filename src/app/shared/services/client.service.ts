@@ -35,7 +35,7 @@ export class ClientService {
     }
 
     updateClient(data): Observable<any> {
-        return this.http.put(`${this.base_url}/clients`, data);
+        return this.http.put(`${this.base_url}/client`, data);
     }
 
     searchClient(query, page, size): Observable<any> {

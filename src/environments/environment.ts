@@ -6,6 +6,8 @@ export const environment = {
     baseUrl: 'https://mykarlink.com',
     coreService: '/karlink-service',
     // coreService: '',
+    coreService: '/karlink-service',
+    // coreService: '',
     isCarRental: true,
     currency: '$',
     appName: 'Karlink',
