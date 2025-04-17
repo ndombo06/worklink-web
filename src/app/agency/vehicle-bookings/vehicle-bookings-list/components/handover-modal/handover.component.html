@@ -548,6 +548,27 @@
               </p>
             </div>
 
+            <!-- Add the warning alert here -->
+            <div class="col-12 mb-3 p-0" *ngIf="!getDocumentByType('DRIVER')">
+              <div
+                class="alert alert-warning d-flex align-items-center justify-content-between"
+                role="alert"
+              >
+                <div>
+                  <i class="fas fa-exclamation-triangle me-2"></i>
+                  Client's driving license has not been uploaded. This document
+                  is required for vehicle handover.
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm"
+                  (click)="viewHirerDetails()"
+                >
+                  Upload Documents
+                </button>
+              </div>
+            </div>
+
             <div class="card mt-2">
               <div class="card-body text-center">
                 <div class="d-flex justify-content-center align-items-center">

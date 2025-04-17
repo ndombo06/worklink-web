@@ -702,6 +702,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
     }
 
     viewHirerDetails(): void {
+        // Reset the flag when opening the modal
+        this.documentUploaded = false;
+
         const modalRef = this.modalService.open(this.hirerDetailsModal, {
             centered: true,
             size: 'lg',
@@ -709,6 +712,30 @@ export class HandOverComponent implements OnInit, OnDestroy {
             backdropClass: 'modal-backdrop-custom',
             animation: true
         });
+
+        // Combined handling for both close and dismiss
+        const updateClientIfNeeded = async () => {
+            if (this.documentUploaded) {
+                try {
+                    const updatedClient = await lastValueFrom(
+                        this.clientService.getClientById(this.log.client.id)
+                    );
+
+                    if (updatedClient) {
+                        this.log.client = { ...updatedClient };
+                        this.cdr.markForCheck();
+                        this.cdr.detectChanges();
+                    }
+                } catch (error) {
+                    this.toast.error('Failed to refresh client data');
+                    console.error('Error fetching updated client:', error);
+                }
+            }
+        };
+
+        // Subscribe to both events with the same handler
+        modalRef.closed.subscribe(() => updateClientIfNeeded());
+        modalRef.dismissed.subscribe(() => updateClientIfNeeded());
     }
 
     // Add ViewChild decorator to get reference to the modal template
@@ -756,6 +783,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
         }
     }
 
+    // Add this property to track document uploads
+    private documentUploaded = false;
+
     async uploadClientDocument(file: File, documentType: 'DRIVER' | 'PROOF_RESIDENCE'): Promise<void> {
         try {
             let fileToUpload = file;
@@ -790,6 +820,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
                 this.clientService.addClientDocument(documentData)
             );
 
+            // Set the flag when document is uploaded successfully
+            this.documentUploaded = true;
             this.toast.success('Document uploaded successfully');
         } catch (error) {
             this.toast.error('Failed to upload document');
