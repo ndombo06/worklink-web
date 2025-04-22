@@ -48,7 +48,7 @@ export class PromoCodeListComponent implements OnInit {
   minDate : string;
 
   promoCodes: PromoCode[] = null;
-  statuses: string[] = ["ACTIVE", "INACTIVE"];
+  statuses: string[] = ["ACTIVE", "INACTIVE", "COMPLETED"];
   selectedPromoCodes: string[] = null;
   page: Page<PromoCode>;
   pageNumber: number = 0;
@@ -436,8 +436,8 @@ export class PromoCodeListComponent implements OnInit {
     });
 
     // First patch the basic values (excluding dates)
-    const { startDate, expiryDate, ...basicValues } = code;
-    this.codeForm.patchValue(basicValues);
+    const { startDate, expiryDate,promotionType, ...basicValues } = code;
+    this.codeForm.patchValue(code);
 
     // Format and patch the dates separately to ensure they're in the correct format
     const formattedStartDate = this.editTime(startDate);
