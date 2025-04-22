@@ -76,7 +76,7 @@
             <tr *ngFor="let code of promoCodes">
               <td>{{ code?.id }}</td>
               <td>{{ code?.code }}</td>
-              <td>{{ code?.createdDate | date : "dd/MM/yyyy HH:mm"}}</td>
+              <td>{{ code?.startDate | date : "dd/MM/yyyy HH:mm"}}</td>
               <td class="text-center">{{ code?.usageCount}}</td>
               <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
               <td class="text-center">{{ code?.discount }}</td>
