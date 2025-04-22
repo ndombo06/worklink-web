@@ -7,11 +7,12 @@ import { Routes, RouterModule } from '@angular/router';
 import { AgencyTrainingsListComponent } from '../agency/agency-trainings/agency-training-list/agency-trainings-list.component';
 import { NewTrainingComponent } from '../agency/agency-trainings/new-training/new-training.component';
 import { ApproveTrainingComponent } from '../agency/agency-trainings/approve-training/approve-training.component';
-import { VehicleComponent } from '../agency/agency-jobs/vehicle/vehicle.component';
+// import { VehicleComponent } from '../agency/agency-jobs/vehicle/vehicle.component';
 import { ViewVehicleComponent } from '../agency/agency-jobs/vehicle/view-vehicle/view-vehicle.component';
 import { AgencyJobsListComponent } from '../agency/agency-jobs/agency-jobs-list/agency-jobs-list.component';
 import { VehicleBookingsListComponent } from '../agency/vehicle-bookings/vehicle-bookings-list/agency-jobs-list.component';
 import { PromoCodeListComponent } from '../agency/promo-codes/promo-code-list.component';
+import { VehicleListComponent } from '../agency/agency-jobs/vehicle/vehicle-list.component';
 
 const routes: Routes = [
   {
@@ -22,7 +23,7 @@ const routes: Routes = [
 
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: AdminHomeComponent },
-      { path: 'vehicles', component: VehicleComponent },
+      { path: 'vehicles', component: VehicleListComponent },
       { path: 'promo-codes', component: PromoCodeListComponent },
       { path: 'vehicle-bookings', component: VehicleBookingsListComponent },
       { path: 'jobs/vehicle/view/:id', component: ViewVehicleComponent },

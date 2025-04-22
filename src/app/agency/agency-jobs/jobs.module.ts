@@ -13,7 +13,7 @@ import { AgencyLogsListComponent } from './agency-logs-list/agency-logs-list.com
 import { JobsTableComponent } from './agency-jobs-list/components/jobs-table/jobs-table.component';
 import { LogsTableComponent } from './agency-logs-list/components/logs-table/logs-table.component';
 import { DeepCleaningLogComponent } from './agency-logs-list/components/create-deep-cleaning-log/deep-cleaning-log.component';
-import { VehicleComponent } from './vehicle/vehicle.component';
+// import { VehicleComponent } from './vehicle/vehicle.component';
 import { AddNewInventoryComponent } from './vehicle/view-vehicle/add-new-inventory/add-new-inventory.component';
 import { TransportInfoModalComponent } from './agency-jobs-list/components/info-modal/transport-info-modal';
 import { DriverInfoModalComponent } from './agency-logs-list/components/info-modal/driver-info-modal';
@@ -36,6 +36,7 @@ import { DoorSelectorComponent } from './vehicle/doors-selector/doors-selector.c
 import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.component';
 import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
 import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-selector.component';
+import { VehicleListComponent } from './vehicle/vehicle-list.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +50,7 @@ import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-sel
     RatesTabComponent,
     LogsTableComponent,
     DeepCleaningLogComponent,
-    VehicleComponent,
+    VehicleListComponent,
     CreateTransportJobComponent,
     ViewVehicleComponent,
     AboutVehicleTabComponent,

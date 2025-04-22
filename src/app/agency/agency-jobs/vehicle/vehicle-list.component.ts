@@ -20,12 +20,12 @@ import { environment } from 'src/environments/environment';
 declare var $: any;
 
 @Component({
-    selector: 'app-vehicle',
-    templateUrl: './vehicle.component.html',
-    styleUrls: ['./vehicle.component.css'],
+    selector: 'app-vehicle-list',
+    templateUrl: './vehicle-list.component.html',
+    styleUrls: ['./vehicle-list.component.css'],
     standalone: false,
 })
-export class VehicleComponent implements OnInit {
+export class VehicleListComponent implements OnInit {
 
     searchTerm = {
         make: '',
