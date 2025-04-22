@@ -15,8 +15,9 @@
         <input
           type="text"
           class="form-control text-center"
-          [(ngModel)]="searchQuery"
-          placeholder="Search by code">
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Search ">
       </div>
       <div class="col-md-3 text-left">
         <ng-select
@@ -24,7 +25,8 @@
           virtualScroll
           placeholder="Select statuses"
           multiple
-          [(ngModel)]="selectedPromoCodes"
+          [ngModel]="selectedPromoCodes()"
+          (ngModelChange)="selectedPromoCodes.set($event)"
           ></ng-select>
       </div>
       <div class="col-md-3 text-left">
@@ -50,34 +52,34 @@
             <tr>
               <th (click)="sort('id')">
                 Id
-                <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="id" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th (click)="sort('title')">
                 Title
-                <app-sort-icon [sortBy]="sortBy" column="title" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="title" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th (click)="sort('startDate')" class="pointer" >
                 Start Date
-                <app-sort-icon [sortBy]="sortBy" column="startDate" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="startDate" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th class="text-center" >Times Used</th>
               <th (click)="sort('expiryDate')" class="pointer">
                 Expiry Date
-                <app-sort-icon [sortBy]="sortBy" column="expiryDate" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="expiryDate" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th (click)="sort('discount')" class="pointer text-center">
                 Discount %
-                <app-sort-icon [sortBy]="sortBy" column="discount" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="discount" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th (click)="sort('status')" class="pointer">
                 Status
-                <app-sort-icon [sortBy]="sortBy" column="status" [directionAsc]="directionAsc"></app-sort-icon>
+                <app-sort-icon [sortBy]="sortBy()" column="status" [directionAsc]="directionAsc()"></app-sort-icon>
               </th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let code of promoCodes">
+            <tr *ngFor="let code of promoCodes()">
               <td>{{ code?.id }}</td>
               <td>{{ code?.title }}</td>
               <td>{{ code?.startDate | date : "dd/MM/yyyy HH:mm"}}</td>
@@ -99,34 +101,38 @@
           </tbody>
         </table>
 
-        <section class="pagination-container" *ngIf="page">
+        <section class="pagination-container" *ngIf="page()">
           <div class="container-fluid">
             <div class="row m-0">
               <div class="col-sm-6 d-flex col-md-6 text-left ">
                 <span class="acontent-center pr-2">
-                  Showing {{ page.number * page.size + 1 }} - {{ page.number * page.size + page.numberOfElements }} of
-                {{ page.totalElements }}
+                  <ng-container *ngIf="page() as pageData">
+                    Showing {{ pageData.number * pageData.size + 1 }} - {{ pageData.number * pageData.size + pageData.numberOfElements }} of
+                    {{ pageData.totalElements }}
+                  </ng-container>
                 </span>
 
-                <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); searchPromoCodes()">
+                <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); searchPromoCodes()">
                   <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
                 </select>
               </div>
               <div class="col-sm-6 col-md-6 text-right">
-                <button
-                  class="btn text-white"
-                  (click)="handlePageChange('prev')"
-                  [disabled]="page.first"
-                >
-                  <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
-                </button>
-                <button
-                  class="btn text-white"
-                  (click)="handlePageChange('next')"
-                  [disabled]="page.last"
-                >
-                  Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
-                </button>
+                <ng-container *ngIf="page() as pageData">
+                  <button
+                    class="btn text-white"
+                    (click)="handlePageChange('prev')"
+                    [disabled]="pageData.first"
+                  >
+                    <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+                  </button>
+                  <button
+                    class="btn text-white"
+                    (click)="handlePageChange('next')"
+                    [disabled]="pageData.last"
+                  >
+                    Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+                  </button>
+                </ng-container>
               </div>
             </div>
           </div>
@@ -511,7 +517,7 @@
                           </button>
                         } -->
 
-                        @if(selectedPromotion?.status == 'ACTIVE') {
+                        @if(selectedPromotion()?.status == 'ACTIVE') {
                           <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">
                             End Promotion
                           </button>

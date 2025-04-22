@@ -1,4 +1,4 @@
-import { Component, OnInit, resource, signal, TemplateRef } from '@angular/core';
+import { Component, OnInit, resource, signal, TemplateRef, computed, inject, effect } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -13,6 +13,7 @@ import { vehicleMakes } from '../agency-jobs/vehicle/vehicle-make-selector/vehic
 import { Vehicle } from 'src/app/shared/models/VehicleResponse';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
+import { lastValueFrom } from 'rxjs';
 
 export function futureDateValidator(control: AbstractControl): ValidationErrors | null {
   // If there's no value, don't apply this validator
@@ -42,25 +43,95 @@ export function futureDateValidator(control: AbstractControl): ValidationErrors 
   standalone: false,
 })
 export class PromoCodeListComponent implements OnInit {
+  // Inject services
+  private promoCodeService = inject(PromoCodeService);
+  private modalService = inject(NgbModal);
+  private storageService = inject(StorageService);
+  private fb = inject(FormBuilder);
+  private toast = inject(ToastrService);
+  private assetService = inject(AssetService);
+  private shiftsService = inject(ShiftService);
 
-
+  // Date related properties
   today = new Date();
-  minDate : string;
+  minDate: string;
 
-  promoCodes: PromoCode[] = null;
-  statuses: string[] = ["ACTIVE", "INACTIVE", "COMPLETED"];
-  selectedPromoCodes: string[] = null;
-  page: Page<PromoCode>;
-  pageNumber: number = 0;
-  pageSize: number = 25;
-  sortBy: string = 'createdDate';
-  directionAsc: Boolean = false;
-  searchQuery: string = '';
-  agencyId: any;
+  // Form related properties
   codeForm: FormGroup;
-  formSubmitted: false;
-  selectedPromotion: any;
-  isEditMode: boolean = false;
+  formSubmitted = false;
+  selectedPromotion = signal<PromoCode | null>(null);
+  isEditMode = signal(false);
+
+  // Agency and user info
+  agencyId: string;
+  userType: string;
+
+  // Filter state as signals
+  searchQuery = signal('');
+  selectedPromoCodes = signal<string[] | null>(null);
+  statuses: string[] = ["ACTIVE", "INACTIVE", "COMPLETED"];
+
+  // Pagination state as signals
+  pageNumber = signal(0);
+  pageSize = signal(25);
+  sortBy = signal('createdDate');
+  directionAsc = signal(false);
+
+  // Computed resource parameters
+  resourceParams = computed(() => ({
+    agencyId: this.agencyId,
+    status: this.selectedPromoCodes(),
+    query: this.searchQuery(),
+    page: this.pageNumber(),
+    size: this.pageSize(),
+    sort: this.sortBy(),
+    direction: this.directionAsc()
+  }));
+
+  // Define the type for our resource parameters
+  private resourceParamsType = {
+    agencyId: '',
+    status: null as string[] | null,
+    query: '',
+    page: 0,
+    size: 25,
+    sort: 'createdDate',
+    direction: false
+  };
+
+  // Resource for promotions
+  promotionsResource = resource<Page<PromoCode>, typeof this.resourceParamsType>({
+    request: () => ({
+      agencyId: this.agencyId,
+      status: this.selectedPromoCodes(),
+      query: this.searchQuery(),
+      page: this.pageNumber(),
+      size: this.pageSize(),
+      sort: this.sortBy(),
+      direction: this.directionAsc()
+    }),
+    loader: async ({ request }) => {
+      return await lastValueFrom(this.promoCodeService.getPromoCodes(
+        request.agencyId ? Number(request.agencyId) : undefined,
+        request.status,
+        request.query,
+        request.page,
+        request.size,
+        request.sort,
+        request.direction
+      ));
+    }
+  });
+
+  // Computed property for promotions list
+  promoCodes = computed(() => {
+    return this.promotionsResource.value()?.content || [];
+  });
+
+  // Computed property for page info
+  page = computed(() => {
+    return this.promotionsResource.value();
+  });
 
   operators = [
     // { value: Operator.EQUALITY.toString(), name: 'Equals', icon: 'fas fa-equals' },
@@ -77,7 +148,7 @@ export class PromoCodeListComponent implements OnInit {
 
   vehicleFilterForm: FormGroup;
   selectedVehiclesPage: Page<PromoCode>;
-  userType: any;
+  // userType: any;
   locations: any;
   promotionTypes: any = [
     { id: 'DISCOUNT', name: 'Discount Offer' },
@@ -86,25 +157,22 @@ export class PromoCodeListComponent implements OnInit {
     { id: 'OTHER_AWARD', name: 'Special Award' },
   ];
 
-  constructor(private promoCodeService: PromoCodeService,
-    private modalService: NgbModal,
-    private storageService: StorageService,
-    private fb: FormBuilder,
-    private toast: ToastrService,
-    private assetService: AssetService,
-    private shiftsService: ShiftService
-  ) {
-    this.agencyId =this.storageService.decrypt(localStorage.getItem('agentId'));
+  constructor() {
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     this.userType = this.storageService.decrypt(localStorage.getItem('userType'));
 
     this.initCodeForm();
-
-
     this.initVehicleFilters();
 
-    console.log(this.vehicleFilterForm.value, this.agencyId)
-
-
+    // Set up effect to refresh promotions when filters change
+    effect(() => {
+      // This will run whenever any of the dependencies change
+      console.log('Filters changed, refreshing promotions');
+      console.log('Search query:', this.searchQuery());
+      console.log('Selected statuses:', this.selectedPromoCodes());
+      console.log('Page:', this.pageNumber());
+      console.log('Sort:', this.sortBy(), this.directionAsc());
+    });
   }
 
 
@@ -124,12 +192,14 @@ export class PromoCodeListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.loadPromoCodes();
+    // Set minimum date for date inputs
     this.minDate = this.today.toISOString().slice(0, 16);
+
+    // Load locations for filters
     this.getLocations();
 
-
-
+    // Initial load of promotions will happen automatically through the resource
+    // because we're using signals that trigger the resource to reload
   }
 
   initCodeForm(){
@@ -194,8 +264,8 @@ export class PromoCodeListComponent implements OnInit {
     );
   }
 
-  addCustomUser = (term) => ({id: term, name: term});
-  addVehicle = (term) => ({id: term, name: term});
+  addCustomUser = (term: string) => ({id: term, name: term});
+  addVehicle = (term: string) => ({id: term, name: term});
   selectedUserIds: number[];
   selectedVehicles = [];
   users = [];
@@ -224,17 +294,14 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   loadPromoCodes(): void {
-    this.page = null;
-    this.promoCodeService.getPromoCodes(this.agencyId, this.selectedPromoCodes, this.searchQuery, this.pageNumber, this.pageSize, this.sortBy, this.directionAsc)
-      .subscribe((page: Page<PromoCode>) => {
-        this.page = page;
-        this.promoCodes = page.content;
-      });
+    // Refresh the resource to load promotions with current filters
+    // The resource will automatically use the current signal values
+    this.promotionsResource.reload();
   }
 
 
   getFilteredVehcles(): void {
-    let selectedVehicles = this.vehicleFilterForm.value.vehicleIds?.map((vehicle) => { return {id: Number(vehicle) ,}}) || [];
+    let selectedVehicles = this.vehicleFilterForm.value.vehicleIds?.map((vehicle: any) => { return {id: Number(vehicle) ,}}) || [];
     console.log(selectedVehicles);
     this.vehicleFilterForm.patchValue({
       vehicles: selectedVehicles,
@@ -251,7 +318,7 @@ export class PromoCodeListComponent implements OnInit {
 
   cancelPromo() {
     this.promoCodeService.deletePromoCode(this.codeForm.value.id)
-    .subscribe((PromoCode) => {
+    .subscribe(() => {
       this.toast.success("Promotion ended");
       this.modalService.dismissAll();
       this.loadPromoCodes();
@@ -261,7 +328,7 @@ export class PromoCodeListComponent implements OnInit {
 
     activatePromo() {
       this.promoCodeService.activatePromoCode(this.codeForm.value.id)
-      .subscribe((PromoCode) => {
+      .subscribe(() => {
         this.toast.success("Promotion activated");
         this.modalService.dismissAll();
         this.loadPromoCodes();
@@ -353,7 +420,7 @@ export class PromoCodeListComponent implements OnInit {
 
       // Create new promotion
       this.promoCodeService.createPromoCode(data)
-      .subscribe((PromoCode) => {
+      .subscribe(() => {
         this.toast.success("Promotion created");
         this.modalService.dismissAll();
         this.loadPromoCodes();
@@ -363,7 +430,7 @@ export class PromoCodeListComponent implements OnInit {
 
       // Update existing promotion
       this.promoCodeService.updatePromoCode(data)
-      .subscribe((PromoCode) => {
+      .subscribe(() => {
         this.toast.success("Promotion updated");
         this.modalService.dismissAll();
         this.loadPromoCodes();
@@ -372,14 +439,17 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   sort(sortBy: string){
-    this.pageNumber = 0;
-    if(this.sortBy === sortBy) this.directionAsc = !this.directionAsc ;
-    this.sortBy = sortBy;
+    this.pageNumber.set(0);
+    if(this.sortBy() === sortBy) {
+      this.directionAsc.set(!this.directionAsc());
+    } else {
+      this.sortBy.set(sortBy);
+    }
     this.loadPromoCodes();
   }
 
   resetPageNumber(){
-    this.pageNumber = 0;
+    this.pageNumber.set(0);
   }
 
   /**
@@ -394,8 +464,8 @@ export class PromoCodeListComponent implements OnInit {
    * Clear all search filters and reload promotions
    */
   clearFilters() {
-    this.searchQuery = '';
-    this.selectedPromoCodes = null;
+    this.searchQuery.set('');
+    this.selectedPromoCodes.set(null);
     this.resetPageNumber();
     this.loadPromoCodes();
   }
@@ -404,28 +474,28 @@ export class PromoCodeListComponent implements OnInit {
 
 
 
-  handlePageChange(event) {
-    if(event == 'next'){
-      this.pageNumber += 1;
-    }else if(event == 'prev'){
-      this.pageNumber -= 1;
+  handlePageChange(event: string) {
+    if(event === 'next'){
+      this.pageNumber.set(this.pageNumber() + 1);
+    } else if(event === 'prev'){
+      this.pageNumber.set(this.pageNumber() - 1);
     }
     this.loadPromoCodes();
   }
 
-  openModal(modal){
-    this.selectedPromotion = null;
+  openModal(modal: any){
+    this.selectedPromotion.set(null);
     this.selectedVehiclesPage = null;
     this.getFilteredVehcles();
     this.initVehicleFilters();
     this.initCodeForm();
-    this.isEditMode = false;
+    this.isEditMode.set(false);
 
     this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
-  editTime(date){
+  editTime(date: string): string | null {
     // Convert ISO date string to a format compatible with datetime-local input
     if (!date) return null;
 
@@ -441,14 +511,14 @@ export class PromoCodeListComponent implements OnInit {
     return startDate.toISOString().slice(0,16);
   }
 
-  editCdoe(modal, code) {
-    this.selectedPromotion = null;
+  editCdoe(modal: any, code: any) {
+    this.selectedPromotion.set(null);
     this.initVehicleFilters();
     this.initCodeForm();
-    this.selectedPromotion = code;
+    this.selectedPromotion.set(code);
     this.vehicleFilterForm.patchValue(code.vehicleFilter);
     this.vehicleFilterForm.patchValue({
-      selectedFilters: this.filters.filter((filter) => {
+      selectedFilters: this.filters.filter((filter: any) => {
         return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
       }),
     });
@@ -486,7 +556,7 @@ export class PromoCodeListComponent implements OnInit {
     }
 
     this.getFilteredVehcles();
-    this.isEditMode = true;
+    this.isEditMode.set(true);
     this.vehicleFilterForm.disable(); // Set edit mode to true for editing existing promotions
 
     // Log the form values to verify dates are correctly formatted
