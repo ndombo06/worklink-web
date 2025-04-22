@@ -16,6 +16,7 @@ import { SortIconComponent } from '../shared/components/icons/sort-icon.componen
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MultiInputComponent } from "../shared/components/multi-input/multi-input.component";
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { SharedComponentsModule } from '../shared/components/shared-components.module';
 
 
 @NgModule({
@@ -24,13 +25,13 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     CommonModule,
     AgencyRoutingModule,
     SharedModule,
+    SharedComponentsModule,
     FormsModule,
     NgSelectModule,
         CommonModule,
         MatProgressBarModule,
     ReactiveFormsModule,
-    MatDialogModule,
-    SortIconComponent,
+    MatDialogModule, 
     AgencyJobsModule,
     PipesModule,
     MultiInputComponent

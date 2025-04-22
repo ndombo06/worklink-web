@@ -37,6 +37,7 @@ import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.c
 import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
 import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-selector.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
+import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 
 @NgModule({
   declarations: [
@@ -77,6 +78,7 @@ import { VehicleListComponent } from './vehicle/vehicle-list.component';
     PipesModule,
     NgSelectModule,
     NgbModule, // Import NgbModule
+    SharedComponentsModule, // Import SharedComponentsModule for SortIconComponent
   ],
   exports: [
     TransportInfoModalComponent,

@@ -1,5 +1,5 @@
 import { AuthService } from './../../../shared/services/auth.service';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, computed, effect, inject, resource, signal } from '@angular/core';
 import {
     FormArray,
     FormGroup,
@@ -10,14 +10,15 @@ import {
 } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { Subscription } from 'rxjs';
-import { AgencyService } from 'src/app/shared/services/agency.service';
+import { Subscription, lastValueFrom } from 'rxjs';
+// AgencyService is not used in this component
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
+import { Page } from 'src/app/shared/models/page.model';
 
-declare var $: any;
+// jQuery is not used in this component
 
 @Component({
     selector: 'app-vehicle-list',
@@ -26,60 +27,141 @@ declare var $: any;
     standalone: false,
 })
 export class VehicleListComponent implements OnInit {
+    // Inject services
+    private shiftsService = inject(ShiftService);
+    private toast = inject(ToastrService);
+    private modalService = inject(NgbModal);
+    private assetService = inject(AssetService);
+    private storageService = inject(StorageService);
+    private fb = inject(UntypedFormBuilder);
+    private authService = inject(AuthService);
 
-    searchTerm = {
-        make: '',
-        regno: '',
-        status: '',
-        model: '',
-        location: {
-            city: ''
-        },
-        provider: ''
-    };
+    // Filter state as signals
+    searchMake = signal('');
+    searchRegno = signal('');
+    searchStatus = signal('');
+    searchModel = signal('');
+    searchLocation = signal('');
+    searchProvider = signal('');
+    searchCriteria = signal<string | null>(null);
+
+    // For backward compatibility with existing code
+    get searchTerm() {
+        return {
+            make: this.searchMake(),
+            regno: this.searchRegno(),
+            status: this.searchStatus(),
+            model: this.searchModel(),
+            location: {
+                city: this.searchLocation()
+            },
+            provider: this.searchProvider()
+        };
+    }
+
+    // Set search term properties with signals
+    set searchTerm(value: any) {
+        if (value.make !== undefined) this.searchMake.set(value.make);
+        if (value.regno !== undefined) this.searchRegno.set(value.regno);
+        if (value.status !== undefined) this.searchStatus.set(value.status);
+        if (value.model !== undefined) this.searchModel.set(value.model);
+        if (value.location?.city !== undefined) this.searchLocation.set(value.location.city);
+        if (value.provider !== undefined) this.searchProvider.set(value.provider);
+    }
 
     isRental = environment.isCarRental;
 
-    selectedInventory: any = null; // Store selected inventory item for modal
-    selectedVehiclePromotions: any[] = []; // Store selected vehicle's promotions for modal
+    // UI state as signals
+    selectedInventory = signal<any>(null); // Store selected inventory item for modal
+    selectedVehiclePromotions = signal<any[]>([]); // Store selected vehicle's promotions for modal
+    selectedVehicle = signal<any>(null);
+    selectedDirectorate = signal<any>(null);
+    submitted = signal(false);
 
     warningThreshold = 30;
 
-    displayedVehicles: any[] = []; // Stores currently displayed records
+    // Pagination state as signals
+    pageNumber = signal(0);
+    pageSize = signal(20);
+    sortBy = signal('');
+    directionAsc = signal(true);
 
-    // Sorting state
-    sortColumn: string = '';
-    sortDirection: 'asc' | 'desc' = 'asc';
+    // Computed resource parameters
+    resourceParams = computed(() => ({
+        agencyId: this.agencyId,
+        assetType: 'VEHICLE',
+        searchCriteria: this.searchCriteria(),
+        page: this.pageNumber(),
+        size: this.pageSize()
+    }));
 
-    filteredVehicles: any[] = [];
+    // Define the type for our resource parameters
+    private resourceParamsType = {
+        agencyId: '',
+        assetType: 'VEHICLE',
+        searchCriteria: null as string | null,
+        page: 0,
+        size: 20,
+        sort: '',
+        direction: true
+    };
 
-    vehicleLink: string = 'https://example.com/car-rental'; // Replace with your dynamic link
+    // Resource for vehicles
+    vehiclesResource = resource<Page<any>, typeof this.resourceParamsType>({
+        request: () => ({
+            agencyId: this.agencyId,
+            assetType: 'VEHICLE',
+            searchCriteria: this.searchCriteria(),
+            page: this.pageNumber(),
+            size: this.pageSize(),
+            sort: this.sortBy(),
+            direction: this.directionAsc()
+        }),
+        loader: async ({ request }) => {
+            return await lastValueFrom(this.assetService.getAgencyAssets(
+                request.agencyId,
+                request.assetType,
+                request.searchCriteria,
+                request.page,
+                request.size,
+                request.sort,
+                request.direction
+            ));
+        }
+    });
 
-    vehicles: any;
-    locations: any;
-    selectedDirectorate: any;
-    submitted = false;
+    // Computed properties for UI
+    vehicles = computed(() => {
+        return this.vehiclesResource.value()?.content || [];
+    });
 
-    locationFilter: number = null;
+    // Use the server-filtered vehicles directly
+    filteredVehicles = computed(() => {
+        return this.vehicles();
+    });
+
+    totalItems = computed(() => this.vehiclesResource.value()?.totalElements || 0);
+    first = computed(() => this.vehiclesResource.value()?.first || false);
+    last = computed(() => this.vehiclesResource.value()?.last || false);
+    showin = computed(() => {
+        const total = this.totalItems();
+        const page = this.pageNumber();
+        const size = this.pageSize();
+        return (page + 1) * size > total ? total : (page + 1) * size;
+    });
+
+    locationFilter = signal<number | null>(null);
 
     addForm: FormGroup;
     private maxDailyMileage$ = new Subscription();
 
     editForm: FormGroup;
 
-    page = 1;
-    pageSize = 20;
-    totalItems = 0;
-    showin = 0;
-    first: boolean;
-    last: boolean;
-
-    locationId: number = null;
-    agencyId: number = null;
-    shareLink: string = '';
+    locationId = signal<number | null>(null);
+    agencyId: string;
+    shareLink = signal('');
     userType: string;
     clients: any;
-    searchCriteria: string = null;
     isCarRental = environment.isCarRental;
     maxvehicleAddons = 6; // Limit the number of add-ons
 
@@ -96,25 +178,28 @@ export class VehicleListComponent implements OnInit {
     selectedDoor: string = '';
     selectedSeat: string = '';
     agencyLocations: any;
-    selectedVehicle: any;
 
-    constructor(
-        private shiftsService: ShiftService,
-        private toast: ToastrService,
-        private modalService: NgbModal,
-        private assetService: AssetService,
-        private agencyService: AgencyService,
-        private storageService: StorageService,
-        private fb: UntypedFormBuilder,
-        private authService: AuthService
-    ) {
-        this.userType = authService.getUserType();
+    constructor() {
+        this.userType = this.authService.getUserType();
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
-        this.getLocations();
+
+        // Initialize sortBy with a default value
+        this.sortBy.set('name');
+
+        // Set up effect to refresh vehicles when filters change
+        effect(() => {
+            // This will run whenever any of the dependencies change
+            console.log('Filters changed, refreshing vehicles');
+            console.log('Search criteria:', this.searchCriteria());
+            console.log('Page:', this.pageNumber());
+            console.log('Sort:', this.sortBy(), this.directionAsc());
+        });
     }
 
     ngOnInit(): void {
-        this.getVehicles();
+        // Initial load of vehicles will happen automatically through the resource
+        // because we're using signals that trigger the resource to reload
+        this.getLocations();
 
         this.addAddOn(); // Add initial input field
 
@@ -123,7 +208,7 @@ export class VehicleListComponent implements OnInit {
         });
     }
 
-    
+
 
     ngOnDestroy() {
         this.maxDailyMileage$.unsubscribe();
@@ -164,7 +249,7 @@ export class VehicleListComponent implements OnInit {
         this.selectedSeat = seat;
     }
 
-    formInit(modal) {
+    formInit(modal: any) {
         this.addForm = this.fb.group({
             agency: this.fb.group({
                 id: [
@@ -186,7 +271,7 @@ export class VehicleListComponent implements OnInit {
         this.openModal(modal);
     }
 
-    formInitRental(modal) {
+    formInitRental(modal: any) {
         this.addForm = this.fb.group({
             agency: this.fb.group({ id: [this.storageService.decrypt(localStorage.getItem('agentId')), Validators.required,], }),
             vehicleAddons: this.fb.array([]),
@@ -241,35 +326,7 @@ export class VehicleListComponent implements OnInit {
             ]),
         });
 
-        let y = {
-            "capacity:[''],": 0,
-            "carType:[''],": 'string',
-            "color:[''],": 'string',
-            "doors:[''],": 0,
-            "engineNumber:[''],": 'string',
-            "engineSize:[''],": 'string',
-            "forRental:[''],": true,
-            "fuelType:[''],": 'PETROL',
-            "mainPhoto:[''],": 'string',
-            "maxAge:[''],": 0,
-            "maxDailyMileage:[''],": 0,
-            "excessMileageRate:[''],": 0,
-            "minAge:[''],": 0,
-            "seats:[''],": 0,
-            "trackerId:[''],": 'string',
-            "transmissionType:[''],": 'AUTO',
-            "type:[''],": 'SUV',
-            "vehicleRates:[''],": [
-                {
-                    createdDate: 'yyyy-MM-dd',
-                    id: 0,
-                    lastModifiedDate: 'yyyy-MM-dd',
-                    rate: 0,
-                    version: 0,
-                    weekDay: 'MONDAY',
-                },
-            ],
-        };
+
 
         // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0
         const maxDailyMileageControl = this.addForm.get('maxDailyMileage');
@@ -288,7 +345,7 @@ export class VehicleListComponent implements OnInit {
         this.openModal(modal);
     }
 
-    track(item: any, index: number) {
+    track(_item: any, index: number) {
         return index;
     }
 
@@ -297,14 +354,11 @@ export class VehicleListComponent implements OnInit {
     }
 
 
-    handlePageChange(event) {
-        if (this.totalItems - ((this.page - 1) * (this.pageSize + 1) - this.showin) <= 0)
-            return (this.page = 0);
-
-        if (event === 'next' && !this.last) {
-            this.page += 1;
-        } else if (event === 'prev' && this.page > 1) {
-            this.page -= 1;
+    handlePageChange(event: string) {
+        if (event === 'next' && !this.last()) {
+            this.pageNumber.set(this.pageNumber() + 1);
+        } else if (event === 'prev' && this.pageNumber() > 0) {
+            this.pageNumber.set(this.pageNumber() - 1);
         }
 
         this.getVehicles();
@@ -314,47 +368,14 @@ export class VehicleListComponent implements OnInit {
 
 
     getVehicles() {
-        this.assetService
-            .getAgencyAssets(
-                this.storageService.decrypt(localStorage.getItem('agentId')),
-                'VEHICLE',
-                this.searchCriteria,
-                this.page - 1,
-                this.pageSize
-            )
-            .subscribe((data) => {
+        // Refresh the resource to load vehicles with current filters
+        // The resource will automatically use the current signal values
+        this.vehiclesResource.reload();
 
-                this.totalItems = data.totalElements;
-                this.first = data.first;
-                this.last = data.last;
-
-                if (this.page * this.pageSize > data.totalElements) {
-                    this.showin = data.totalElements;
-                }
-                else {
-                    this.showin = this.page * this.pageSize;
-                }
-
-                let array = data.content;
-                array.sort(function (a, b) {
-                    if (a.name < b.name) {
-                        return -1;
-                    }
-                    if (a.name > b.name) {
-                        return 1;
-                    }
-                    return 0;
-                });
-
-                this.vehicles = array;
-                this.filteredVehicles = [...this.vehicles]; // Initialize filtered data
-                console.log('Vehicles data:', this.filteredVehicles);
-                this.calculateExpiryWarnings(); // ✅ Call here after getting vehicles
-
-
-            });
-
-
+        // Calculate expiry warnings after data is loaded
+        if (this.vehicles()) {
+            this.calculateExpiryWarnings();
+        }
     }
 
     isInventoryExpiringSoon(inventory: any[]): boolean {
@@ -362,7 +383,7 @@ export class VehicleListComponent implements OnInit {
     }
 
     openInventoryModal(inventoryItem: any, modal: TemplateRef<any>): void {
-        this.selectedInventory = inventoryItem;
+        this.selectedInventory.set(inventoryItem);
         this.modalService.open(modal, { centered: true });
     }
 
@@ -373,16 +394,19 @@ export class VehicleListComponent implements OnInit {
 
     // Open modal to display vehicle promotions
     openPromotionsModal(vehicle: any, modal: TemplateRef<any>): void {
-        this.selectedVehiclePromotions = vehicle.promotions || [];
-        this.selectedVehicle = vehicle;
+        this.selectedVehiclePromotions.set(vehicle.promotions || []);
+        this.selectedVehicle.set(vehicle);
         this.modalService.open(modal, { centered: true, size: 'lg' });
     }
 
 
     calculateExpiryWarnings(): void {
         const today = new Date();
+        const vehicles = this.filteredVehicles();
 
-        this.filteredVehicles.forEach((vehicle: any) => {
+        if (!vehicles) return;
+
+        vehicles.forEach((vehicle: any) => {
             if (vehicle.inventory && vehicle.inventory.length > 0) {
                 vehicle.inventory.forEach((item: any) => {
                     const nextCheckDate = new Date(item.nextCheckDate);
@@ -402,47 +426,71 @@ export class VehicleListComponent implements OnInit {
 
 
     applyFilter(): void {
-        const { make, regno, status, model, location, provider } = this.searchTerm;
+        // Reset to first page when applying filters
+        this.pageNumber.set(0);
 
-        if (!make && !regno && !status && !model && (!location || !location.city) && !provider) {
-            this.filteredVehicles = [...this.vehicles]; // Reset to full data
-        } else {
-            this.filteredVehicles = this.vehicles.filter(vehicle =>
-                (make ? vehicle.name.toLowerCase().includes(make.toLowerCase()) : true) &&
-                (regno ? vehicle.regno.toLowerCase().includes(regno.toLowerCase()) : true) &&
-                (status ? vehicle.status.toLowerCase().includes(status.toLowerCase()) : true) &&
-                (model ? vehicle.model.toLowerCase().includes(model.toLowerCase()) : true) &&
-                (location && location.city ? vehicle.location.city.toLowerCase().includes(location.city.toLowerCase()) : true) &&
-                (provider ? vehicle.agency.name.toLowerCase().includes(provider.toLowerCase()) : true)
-            );
+        // Build search criteria string from filters
+        const { make, regno, status, model, location, provider } = this.searchTerm;
+        let criteria = '';
+
+        if (make) criteria += `make:${make},`;
+        if (regno) criteria += `regno:${regno},`;
+        if (status) criteria += `status:${status},`;
+        if (model) criteria += `model:${model},`;
+        if (location?.city) criteria += `location:${location.city},`;
+        if (provider) criteria += `provider:${provider},`;
+
+        // Remove trailing comma if exists
+        if (criteria.endsWith(',')) {
+            criteria = criteria.slice(0, -1);
         }
 
-        this.page = 1; // Reset to first page after filtering
-        this.getVehicles(); // Refresh pagination after filtering
+        // Update search criteria signal
+        this.searchCriteria.set(criteria.length > 0 ? criteria : null);
+
+        // Reload vehicles with new filters
+        this.getVehicles();
+    }
+
+    clearFilters(): void {
+        // Reset all filter signals
+        this.searchMake.set('');
+        this.searchRegno.set('');
+        this.searchStatus.set('');
+        this.searchModel.set('');
+        this.searchLocation.set('');
+        this.searchProvider.set('');
+        this.searchCriteria.set(null);
+
+        // Reset to first page
+        this.pageNumber.set(0);
+
+        // Reload vehicles without filters
+        this.getVehicles();
     }
 
 
 
 
-    sortBy(field: string): void {
-        if (this.sortColumn === field) {
+    sort(field: string): void {
+        // Reset to first page when sorting
+        this.pageNumber.set(0);
+
+        if (this.sortBy() === field) {
             // Toggle sorting direction
-            this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+            this.directionAsc.set(!this.directionAsc());
         } else {
             // Set new column to sort by
-            this.sortColumn = field;
-            this.sortDirection = 'asc';
+            this.sortBy.set(field);
+            this.directionAsc.set(true);
         }
 
-        // Sorting logic
-        this.filteredVehicles.sort((a, b) => {
-            const valueA = this.getFieldValue(a, field);
-            const valueB = this.getFieldValue(b, field);
+        // Reload vehicles with new sorting
+        this.getVehicles();
+    }
 
-            if (valueA < valueB) return this.sortDirection === 'asc' ? -1 : 1;
-            if (valueA > valueB) return this.sortDirection === 'asc' ? 1 : -1;
-            return 0;
-        });
+    resetPageNumber(): void {
+        this.pageNumber.set(0);
     }
 
     // Helper function to access nested fields like `agency.name`
@@ -450,26 +498,29 @@ export class VehicleListComponent implements OnInit {
         return field.includes('.') ? field.split('.').reduce((o, i) => o[i], obj) : obj[field];
     }
 
+    // Store locations data
+    locations = signal<any[]>([]);
+
     getLocations() {
         this.shiftsService
-            .getPaginatedAgencyVehicleLocations(this.page - 1, 1000)
+            .getPaginatedAgencyVehicleLocations(0, 1000)
             .subscribe((data) => {
                 this.agencyLocations = data;
             });
 
         this.shiftsService
-            .getPaginatedShiftLocations(this.page - 1, 1000)
+            .getPaginatedShiftLocations(0, 1000)
             .subscribe((data) => {
-                this.locations = data.content;
+                this.locations.set(data.content);
             });
     }
 
-    openModal(modal) {
+    openModal(modal: any) {
         this.modalService.open(modal, { centered: true });
     }
 
     createVehicle(form: UntypedFormGroup) {
-        this.submitted = true;
+        this.submitted.set(true);
         form.patchValue({
             location: { id: form.value.locationId },
         });
@@ -485,7 +536,7 @@ export class VehicleListComponent implements OnInit {
         }
 
         if (form.valid) {
-            this.assetService.createAsset(form.value).subscribe((resp) => {
+            this.assetService.createAsset(form.value).subscribe(() => {
                 this.modalService.dismissAll();
                 this.getVehicles();
                 this.toast.success('Vehicle Added Successfully');
@@ -501,7 +552,7 @@ export class VehicleListComponent implements OnInit {
         if (form.valid) {
             this.shiftsService
                 .updateShiftDirectorate(form.value)
-                .subscribe((resp) => {
+                .subscribe(() => {
                     // console.table(resp);
                     this.modalService.dismissAll();
                     this.getVehicles();
@@ -512,25 +563,26 @@ export class VehicleListComponent implements OnInit {
         }
     }
 
-    loadDirectorate(ref, modal, edit) {
+    loadDirectorate(ref: string, modal: any, edit: boolean) {
         if (ref) {
-            this.vehicles.forEach((r) => {
-                if (r.id == ref) {
-                    this.selectedDirectorate = r;
-                }
-            });
+            const vehiclesList = this.vehicles();
+            const vehicle = vehiclesList.find(r => r.id == ref);
+            if (vehicle) {
+                this.selectedDirectorate.set(vehicle);
+            }
 
-            if (edit && this.selectedDirectorate) {
+            if (edit && this.selectedDirectorate()) {
+                const directorate = this.selectedDirectorate();
                 this.editForm = this.fb.group({
-                    id: [this.selectedDirectorate.id, Validators.required],
+                    id: [directorate.id, Validators.required],
                     locationId: [
-                        this.getLocationId(this.selectedDirectorate.location),
+                        this.getLocationId(directorate.location),
                         Validators.required,
                     ],
-                    name: [this.selectedDirectorate.name, Validators.required],
-                    postCode: [this.selectedDirectorate.postCode, Validators.required],
+                    name: [directorate.name, Validators.required],
+                    postCode: [directorate.postCode, Validators.required],
                     phoneNumber: [
-                        this.selectedDirectorate.phoneNumber,
+                        directorate.phoneNumber,
                         Validators.required,
                     ],
                 });
@@ -542,18 +594,12 @@ export class VehicleListComponent implements OnInit {
         }
     }
 
-    getLocationId(ref) {
-        let lid;
+    getLocationId(ref: string): number | undefined {
+        if (!ref) return undefined;
 
-        if (ref) {
-            this.locations?.forEach((r) => {
-                if (r.name == ref) {
-                    lid = r.id;
-                }
-            });
-        }
-
-        return lid;
+        const locationsList = this.locations();
+        const location = locationsList?.find(r => r.name === ref);
+        return location?.id;
     }
 
     copyToClipboard(link: string): void {
@@ -561,7 +607,7 @@ export class VehicleListComponent implements OnInit {
             () => {
                 this.toast.success('Link copied to clipboard!');
             },
-            (err) => {
+            (_err) => {
                 this.toast.error('Failed to copy link!');
             }
         );
@@ -569,21 +615,21 @@ export class VehicleListComponent implements OnInit {
 
     copyDynamicLink(locationId: number, modal: NgbModalRef): void {
         if (locationId != null) {
-            const link = ` https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
-            this.shareLink = link;
+            const link = `https://mykarlink.com/vehicles/search?location=${locationId}&agencyId=${this.agencyId}`;
+            this.shareLink.set(link);
             navigator.clipboard.writeText(link).then(
                 () => {
                     this.toast.success('Link copied to clipboard!');
                 },
-                (err) => {
+                (error) => {
                     this.toast.error('Failed to copy link!');
-                    console.error('Clipboard copy failed:', err);
+                    console.error('Clipboard copy failed:', error);
                 }
             );
         } else {
             this.toast.warning('No location selected!');
         }
-        this.locationId = null; // Reset locationId or any other fields as needed
+        this.locationId.set(null); // Reset locationId or any other fields as needed
         // Close the modal
         modal.close();
     }

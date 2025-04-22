@@ -25,6 +25,7 @@ import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehic
 import { AgencyJobsModule } from '../agency-jobs/jobs.module';
  import { SortIconComponent } from 'src/app/shared/components/icons/sort-icon.component';
 import { VehicleBookingsTableComponent } from './vehicle-bookings-list/components/jobs-table/vehicle-bookings-table.component';
+import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 @NgModule({
     declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
         VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
@@ -36,7 +37,7 @@ import { VehicleBookingsTableComponent } from './vehicle-bookings-list/component
         ReactiveFormsModule,
         AgencyJobsModule,
         FormsModule, 
-        SortIconComponent,
+        SharedComponentsModule,
         PipesModule,
         NgSelectModule,
         MatProgressBarModule,

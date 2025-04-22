@@ -19,15 +19,15 @@
             type="text"
             class="form-control"
             placeholder="Reg No"
-            [(ngModel)]="searchTerm.regno"
-            (input)="applyFilter()"
+            [ngModel]="searchRegno()"
+            (ngModelChange)="searchRegno.set($event)"
           />
         </div>
         <div class="col-md-2">
           <select
             class="form-control"
-            [(ngModel)]="searchTerm.status"
-            (change)="applyFilter()"
+            [ngModel]="searchStatus()"
+            (ngModelChange)="searchStatus.set($event)"
           >
             <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
@@ -40,8 +40,8 @@
             type="text"
             class="form-control"
             placeholder="Model"
-            [(ngModel)]="searchTerm.model"
-            (input)="applyFilter()"
+            [ngModel]="searchModel()"
+            (ngModelChange)="searchModel.set($event)"
           />
         </div>
         <div class="col-md-2">
@@ -49,8 +49,8 @@
             type="text"
             class="form-control"
             placeholder="Location"
-            [ngModel]="searchTerm.location.city"
-            (ngModelChange)="searchTerm.location.city = $event; applyFilter()"
+            [ngModel]="searchLocation()"
+            (ngModelChange)="searchLocation.set($event)"
           />
         </div>
 
@@ -59,9 +59,18 @@
             type="text"
             class="form-control"
             placeholder="Provider"
-            [(ngModel)]="searchTerm.provider"
-            (input)="applyFilter()"
+            [ngModel]="searchProvider()"
+            (ngModelChange)="searchProvider.set($event)"
           />
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-primary" (click)="applyFilter()">
+            <i class="fa fa-search"></i> Search
+          </button>
+          <button class="btn btn-secondary ml-2" (click)="clearFilters()">
+            <i class="fa fa-times"></i> Clear
+          </button>
         </div>
 
         <span *ngIf="!isCarRental" class="pl-2">
@@ -89,18 +98,39 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType == 'admin'">Provider</th>
-            <th>Make</th>
-            <th>Model</th>
-            <th *ngIf="isRental">Fuel Type</th>
-            <th>Reg No</th>
-            <th>Location</th>
-            <th>Status</th>
+            <th *ngIf="userType == 'admin'" (click)="sort('agency.name')" class="pointer">
+              Provider
+              <app-sort-icon [sortBy]="sortBy()" column="agency.name" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('name')" class="pointer">
+              Make
+              <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('model')" class="pointer">
+              Model
+              <app-sort-icon [sortBy]="sortBy()" column="model" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th *ngIf="isRental" (click)="sort('fuelType')" class="pointer">
+              Fuel Type
+              <app-sort-icon [sortBy]="sortBy()" column="fuelType" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('regno')" class="pointer">
+              Reg No
+              <app-sort-icon [sortBy]="sortBy()" column="regno" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('location.city')" class="pointer">
+              Location
+              <app-sort-icon [sortBy]="sortBy()" column="location.city" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('status')" class="pointer">
+              Status
+              <app-sort-icon [sortBy]="sortBy()" column="status" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let d of filteredVehicles">
+          <tr *ngFor="let d of filteredVehicles()">
             <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
@@ -140,18 +170,24 @@
         </tbody>
       </table>
 
-      <section class="pagination-container" *ngIf="vehicles">
+      <section class="pagination-container" *ngIf="vehicles()">
         <div class="container-fluid">
           <div class="row m-0">
-            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-              Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of
-              {{ totalItems }}
+            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center d-flex">
+              <span class="acontent-center pr-2">
+                Showing {{ (pageNumber() * pageSize()) + 1 }} - {{ showin() }} of
+                {{ totalItems() }}
+              </span>
+
+              <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); getVehicles()">
+                <option *ngFor="let size of [10, 20, 25, 50, 100]" [value]="size">{{ size }}</option>
+              </select>
             </div>
             <div class="col-12 col-sm-6 col-md-4 text-right">
               <button
                 class="btn text-white"
                 (click)="handlePageChange('prev')"
-                [disabled]="first"
+                [disabled]="first()"
               >
                 <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
               </button>
@@ -160,7 +196,7 @@
               <button
                 class="btn text-white"
                 (click)="handlePageChange('next')"
-                [disabled]="last"
+                [disabled]="last()"
               >
                 Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
               </button>
@@ -185,20 +221,22 @@
     </button> -->
   </div>
   <div class="modal-body">
-    <p>
-      <strong>Date Installed:</strong>
-      {{ selectedInventory?.dateInstalled | date : "yyyy-MM-dd" }}
-    </p>
-    <p>
-      <strong>Next Check Date:</strong>
-      {{ selectedInventory?.nextCheckDate | date : "yyyy-MM-dd" }}
-    </p>
-    <p class="text-danger">This Item item is expiring soon!</p>
-    <div class="modal-footer bg-white">
-      <button type="button" class="btn btn-success" (click)="modal.dismiss()">
-        Close
-      </button>
-    </div>
+    <ng-container *ngIf="selectedInventory() as inventory">
+      <p>
+        <strong>Date Installed:</strong>
+        {{ inventory?.dateInstalled | date : "yyyy-MM-dd" }}
+      </p>
+      <p>
+        <strong>Next Check Date:</strong>
+        {{ inventory?.nextCheckDate | date : "yyyy-MM-dd" }}
+      </p>
+      <p class="text-danger">This Item item is expiring soon!</p>
+      <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success" (click)="modal.dismiss()">
+          Close
+        </button>
+      </div>
+    </ng-container>
   </div>
 </ng-template>
 
@@ -721,27 +759,27 @@
     <div class="modal-body">
       <div>
         <label>Location</label>
-        <select [(ngModel)]="locationId" class="form-control">
+        <select [ngModel]="locationId()" (ngModelChange)="locationId.set($event)" class="form-control">
           <option disabled>Select Location</option>
-          <option *ngFor="let l of agencyLocations" value="{{ l.id }}">
+          <option *ngFor="let l of agencyLocations" [value]="l.id">
             {{ l.city ?? l.name }}, {{ l.country }}
           </option>
         </select>
       </div>
       <div class="mt-3">
-        <p *ngIf="locationId != null">
+        <p *ngIf="locationId() != null">
           https://mykarlink.com/vehicles/search?location={{
-            locationId
+            locationId()
           }}&agencyId={{ agencyId }}
         </p>
         <button
           class="btn btn-success"
-          *ngIf="locationId != null"
-          (click)="copyDynamicLink(locationId, modal)"
+          *ngIf="locationId() != null"
+          (click)="copyDynamicLink(locationId(), modal)"
         >
           Copy Link
         </button>
-        <p *ngIf="locationId == null">Pick a location</p>
+        <p *ngIf="locationId() == null">Pick a location</p>
       </div>
     </div>
   </div>
@@ -756,54 +794,58 @@
     </button>
   </div>
   <div class="modal-body">
-    <div *ngIf="selectedVehiclePromotions.length === 0" class="text-center">
-      <p>No promotions available for this vehicle.</p>
-    </div>
-    <div *ngIf="selectedVehiclePromotions.length > 0">
-      <div class="alert alert-info">
-        <strong>Vehicle:</strong> {{ selectedVehicle?.name || 'N/A' }} {{ selectedVehicle?.model || '' }} ({{ selectedVehicle?.regno || '' }})
+    <ng-container *ngIf="selectedVehiclePromotions() as promotions">
+      <div *ngIf="promotions.length === 0" class="text-center">
+        <p>No promotions available for this vehicle.</p>
       </div>
-      <table class="table table-striped mb-0 styled-table text-left">
-        <thead  >
-          <tr>
-            <th>Title</th>
-            <th>Code</th>
-            <th>Type</th>
-            <th>Value</th>
-            <th>Start Date</th>
-            <th>Expiry Date</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let promo of selectedVehiclePromotions">
-            <td>
-              <strong>{{ promo.title || 'N/A' }}</strong>
-              <div *ngIf="promo.description" class="small text-muted">{{ promo.description }}</div>
-            </td>
-            <td><code>{{ promo.code || '' }}</code></td>
-            <td>{{ promo.promotionType || 'DISCOUNT' }}</td>
-            <td>
-              <span *ngIf="promo.promotionType === 'DISCOUNT' || !promo.promotionType">{{ promo.discount }}%</span>
-              <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'">{{ promo.extraMileage }} miles</span>
-              <span *ngIf="promo.promotionType === 'EXTRA_DAYS'">{{ promo.extraDays }} days</span>
-              <span *ngIf="promo.promotionType === 'OTHER_AWARD'">Special</span>
-            </td>
-            <td>{{ promo.startDate | date:'dd/MM/yyyy' }}</td>
-            <td>{{ promo.expiryDate | date:'dd/MM/yyyy' }}</td>
-            <td>
-              <span [ngClass]="{
-                'badge btn badge-success': promo.status === 'ACTIVE',
-                'badge btn badge-secondary': promo.status === 'INACTIVE',
-                'badge btn badge-danger': promo.status === 'CANCELLED'
-              }">
-                {{ promo.status }}
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div *ngIf="promotions.length > 0">
+        <ng-container *ngIf="selectedVehicle() as vehicle">
+          <div class="alert alert-info">
+            <strong>Vehicle:</strong> {{ vehicle?.name || 'N/A' }} {{ vehicle?.model || '' }} ({{ vehicle?.regno || '' }})
+          </div>
+        </ng-container>
+        <table class="table table-striped mb-0 styled-table text-left">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Code</th>
+              <th>Type</th>
+              <th>Value</th>
+              <th>Start Date</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let promo of promotions">
+              <td>
+                <strong>{{ promo.title || 'N/A' }}</strong>
+                <div *ngIf="promo.description" class="small text-muted">{{ promo.description }}</div>
+              </td>
+              <td><code>{{ promo.code || '' }}</code></td>
+              <td>{{ promo.promotionType || 'DISCOUNT' }}</td>
+              <td>
+                <span *ngIf="promo.promotionType === 'DISCOUNT' || !promo.promotionType">{{ promo.discount }}%</span>
+                <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'">{{ promo.extraMileage }} miles</span>
+                <span *ngIf="promo.promotionType === 'EXTRA_DAYS'">{{ promo.extraDays }} days</span>
+                <span *ngIf="promo.promotionType === 'OTHER_AWARD'">Special</span>
+              </td>
+              <td>{{ promo.startDate | date:'dd/MM/yyyy' }}</td>
+              <td>{{ promo.expiryDate | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <span [ngClass]="{
+                  'badge btn badge-success': promo.status === 'ACTIVE',
+                  'badge btn badge-secondary': promo.status === 'INACTIVE',
+                  'badge btn badge-danger': promo.status === 'CANCELLED'
+                }">
+                  {{ promo.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
   </div>
   <!-- <div class="modal-footer">
     <a routerLink="/{{ userType }}/promo-codes"  (click)="modal.dismiss()"class="btn btn-primary mr-2">Go to Promotions</a>

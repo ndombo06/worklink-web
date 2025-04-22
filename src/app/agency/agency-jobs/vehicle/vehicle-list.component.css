@@ -97,3 +97,7 @@ button.example-custom-date-class {
   text-decoration: underline;
 }
 
+.pointer {
+  cursor: pointer;
+}
+
