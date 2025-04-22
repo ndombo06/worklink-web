@@ -48,9 +48,9 @@
                 Id
                 <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
-              <th (click)="sort('code')">
-                Code
-                <app-sort-icon [sortBy]="sortBy" column="code" [directionAsc]="directionAsc"></app-sort-icon>
+              <th (click)="sort('title')">
+                Title
+                <app-sort-icon [sortBy]="sortBy" column="title" [directionAsc]="directionAsc"></app-sort-icon>
               </th>
               <th (click)="sort('startDate')" class="pointer" >
                 Start Date
@@ -75,7 +75,7 @@
           <tbody>
             <tr *ngFor="let code of promoCodes">
               <td>{{ code?.id }}</td>
-              <td>{{ code?.code }}</td>
+              <td>{{ code?.title }}</td>
               <td>{{ code?.startDate | date : "dd/MM/yyyy HH:mm"}}</td>
               <td class="text-center">{{ code?.usageCount}}</td>
               <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
@@ -178,43 +178,51 @@
                         ></textarea>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Promo Start Date</label>
+                        <label class="form-label mb-1">Promo Start Date <span class="text-danger">*</span></label>
                         <input
                           type="datetime-local"
                           formControlName="startDate"
-                          [min]="minDate"
-                            class="form-control form-control-sm half-width-input"
-                          placeholder="Enter expiry date of the code"
+                          [min]="!isEditMode ? minDate : null"
+                          [ngClass]="{'is-invalid': codeForm.get('startDate').invalid && codeForm.get('startDate').touched}"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter start date of the code"
                         />
-                        <!-- <div *ngIf="codeForm.get('startDate').hasError('notFutureDate') && codeForm.get('startDate').touched" class="text-danger">
-                          Start date must be in the future.
-                        </div> -->
+                        <div *ngIf="codeForm.get('startDate').invalid && codeForm.get('startDate').touched" class="invalid-feedback">
+                          <span *ngIf="codeForm.get('startDate').hasError('required')">Start date is required.</span>
+                          <span *ngIf="codeForm.get('startDate').hasError('notFutureDate') && !isEditMode">Start date must be in the future.</span>
+                        </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Expiry Date</label>
+                        <label class="form-label mb-1">Expiry Date <span class="text-danger">*</span></label>
                         <input
                           type="datetime-local"
                           formControlName="expiryDate"
                           [min]="minDate"
+                          [ngClass]="{'is-invalid': codeForm.get('expiryDate').invalid && codeForm.get('expiryDate').touched}"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter expiry date of the code"
                         />
-                        <!-- <div *ngIf="codeForm.get('expiryDate').hasError('notFutureDate') && codeForm.get('expiryDate').touched" class="text-danger">
-                          Start date must be in the future.
-                        </div> -->
+                        <div *ngIf="codeForm.get('expiryDate').invalid && codeForm.get('expiryDate').touched" class="invalid-feedback">
+                          <span *ngIf="codeForm.get('expiryDate').hasError('required')">Expiry date is required.</span>
+                          <span *ngIf="codeForm.get('expiryDate').hasError('notFutureDate')">Expiry date must be in the future.</span>
+                        </div>
                       </div>
 
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1" matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled">
-                          Bookings Limit (How many bookings can use this promotion) </label>
+                          Bookings Limit (How many bookings can use this promotion) <span class="text-danger">*</span></label>
                         <input
                           type="number"
                           max="1000"
                           min="1"
                           formControlName="usageLimit"
+                          [ngClass]="{'is-invalid': codeForm.get('usageLimit').invalid && codeForm.get('usageLimit').touched}"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter maximum number of bookings on this promotion"
                         />
+                        <div *ngIf="codeForm.get('usageLimit').invalid && codeForm.get('usageLimit').touched" class="invalid-feedback">
+                          Bookings limit is required.
+                        </div>
                       </div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Required booked days to award promo </label>
@@ -251,37 +259,49 @@
                       </div>
                       <div class="col-6" *ngIf="userType!='admin'">
                         @if(codeForm.value.promotionType == 'DISCOUNT'){
-                          <label class="form-label mb-1">Discount Percentage</label>
+                          <label class="form-label mb-1">Discount Percentage <span class="text-danger">*</span></label>
                           <input
                             type="number"
                             max="50"
                             min="0"
                             formControlName="discount"
+                            [ngClass]="{'is-invalid': codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'}"
                             class="form-control form-control-sm half-width-input"
                             placeholder="Enter discount percent"
                           />
+                          <div *ngIf="codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'" class="invalid-feedback">
+                            Discount percentage is required.
+                          </div>
                         }
                         @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
-                          <label class="form-label mb-1">Additional Mileage on Mileage Limit</label>
+                          <label class="form-label mb-1">Additional Mileage on Mileage Limit <span class="text-danger">*</span></label>
                             <select
                             formControlName="extraMileage"
+                            [ngClass]="{'is-invalid': codeForm.get('extraMileage').invalid && codeForm.get('extraMileage').touched && codeForm.value.promotionType == 'EXTRA_MILEAGE'}"
                             class="form-control form-control-sm half-width-input"
                             >
                             <option [value]="100">100</option>
                             <option [value]="200">200</option>
                             <option [value]="'Unlimited'">Unlimited</option>
                             </select>
+                            <div *ngIf="codeForm.get('extraMileage').invalid && codeForm.get('extraMileage').touched && codeForm.value.promotionType == 'EXTRA_MILEAGE'" class="invalid-feedback">
+                              Additional mileage is required.
+                            </div>
                         }
                         @if(codeForm.value.promotionType == 'EXTRA_DAYS'){
-                          <label class="form-label mb-1">Number of free days</label>
+                          <label class="form-label mb-1">Number of free days <span class="text-danger">*</span></label>
                           <input
                             type="number"
                             max="50"
                             min="0"
                             formControlName="extraDays"
+                            [ngClass]="{'is-invalid': codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'}"
                             class="form-control form-control-sm half-width-input"
                             placeholder="Enter number of free days"
                           />
+                          <div *ngIf="codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'" class="invalid-feedback">
+                            Number of free days is required.
+                          </div>
                         }
                         @if(codeForm.value.promotionType == 'OTHER_AWARD'){
                           <p class="form-label mb-1">Promotion wil be based on the title and description</p>
@@ -304,7 +324,7 @@
                               class="form-check-input"
                               type="radio"
                               formControlName="filterType"
-                              value="vehicles" 
+                              value="vehicles"
                               (change)="initVehicleFilters(); getFilteredVehcles()"
                             />
                             <label class="form-check-label" for="filterTypeVehicles">

@@ -15,9 +15,24 @@ import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 
 export function futureDateValidator(control: AbstractControl): ValidationErrors | null {
+  // If there's no value, don't apply this validator
+  if (!control.value) {
+    return null;
+  }
+
   const selectedDate = new Date(control.value);
   const today = new Date();
   today.setHours(0, 0, 0, 0); // Set time to the start of the day
+
+  // Check if we're in edit mode by looking for a parent form with an ID value
+  const parentForm = control.parent;
+  if (parentForm && parentForm.get('id') && parentForm.get('id').value) {
+    // We're editing an existing promotion, so don't validate past dates for start date
+    if (control === parentForm.get('startDate')) {
+      return null; // Allow any date for start date when editing
+    }
+  }
+
   return selectedDate > today ? null : { notFutureDate: true };
 }
 
@@ -140,6 +155,28 @@ export class PromoCodeListComponent implements OnInit {
       }),
       vehicleFilter: this.vehicleFilterForm
     })
+
+    // Add promotion type-specific validation
+    this.codeForm.get('promotionType').valueChanges.subscribe(type => {
+      // Reset validators for all promotion type fields
+      this.codeForm.get('discount').clearValidators();
+      this.codeForm.get('extraMileage').clearValidators();
+      this.codeForm.get('extraDays').clearValidators();
+
+      // Set validators based on selected promotion type
+      if (type === 'DISCOUNT') {
+        this.codeForm.get('discount').setValidators([Validators.required]);
+      } else if (type === 'EXTRA_MILEAGE') {
+        this.codeForm.get('extraMileage');
+      } else if (type === 'EXTRA_DAYS') {
+        this.codeForm.get('extraDays').setValidators([Validators.required]);
+      }
+
+      // Update validation status
+      this.codeForm.get('discount').updateValueAndValidity();
+      this.codeForm.get('extraMileage').updateValueAndValidity();
+      this.codeForm.get('extraDays').updateValueAndValidity();
+    })
   }
 
   getLocations(){
@@ -239,17 +276,76 @@ export class PromoCodeListComponent implements OnInit {
     form.patchValue({vehicleFilters: this.vehicleFilterForm.value,});
 
     if(form.value.code == "") form.patchValue({code: null});
+
+    // Check for form validity and mark fields as touched to show validation errors
     if(form.invalid) {
-      this.toast.warning("Enter required fields");
+      // Mark all fields as touched to trigger validation visuals
+      Object.keys(form.controls).forEach(key => {
+        const control = form.get(key);
+        control.markAsTouched();
+
+        // If it's a FormGroup, mark all its controls as touched too
+        if (control instanceof FormGroup) {
+          Object.keys(control.controls).forEach(nestedKey => {
+            control.get(nestedKey).markAsTouched();
+          });
+        }
+      });
+
+      // Show specific missing fields in toast message
+      let missingFields = [];
+
+      if (form.get('discount').invalid && form.value.promotionType === 'DISCOUNT') {
+        missingFields.push('Discount Percentage');
+      }
+
+      if (form.get('extraDays').invalid && form.value.promotionType === 'EXTRA_DAYS') {
+        missingFields.push('Number of free days');
+      }
+
+      if (form.get('extraMileage').invalid && form.value.promotionType === 'EXTRA_MILEAGE') {
+        missingFields.push('Additional Mileage');
+      }
+
+      if (form.get('startDate').invalid) {
+        // For editing, only check if the field is empty
+        if (this.isEditMode) {
+          if (!form.get('startDate').value) {
+            missingFields.push('Start Date');
+          }
+        } else {
+          missingFields.push('Start Date');
+        }
+      }
+
+      if (form.get('expiryDate').invalid) {
+        missingFields.push('Expiry Date');
+      }
+
+      if (form.get('usageLimit').invalid) {
+        missingFields.push('Bookings Limit');
+      }
+
+      const errorMessage = missingFields.length > 0
+        ? `Missing required fields: ${missingFields.join(', ')}`
+        : 'Please fill in all required fields';
+
+      this.toast.warning(errorMessage);
       return;
     }
 
+    // Convert form dates to ISO format for API submission
+    let data = { ...form.value };
 
-    let expiryDate = new Date(form.value.expiryDate);
-    let startDate = new Date(form.value.startDate);
-    let data = form.value;
-    data.expiryDate = expiryDate.toISOString();
-    data.startDate = startDate.toISOString();
+    if (form.value.startDate) {
+      let startDate = new Date(form.value.startDate);
+      data.startDate = startDate.toISOString();
+    }
+
+    if (form.value.expiryDate) {
+      let expiryDate = new Date(form.value.expiryDate);
+      data.expiryDate = expiryDate.toISOString();
+    }
 
     // Check if the promotion has an ID
     if(form.value.id == null) {
@@ -262,7 +358,7 @@ export class PromoCodeListComponent implements OnInit {
         this.modalService.dismissAll();
         this.loadPromoCodes();
       });
-    } else { 
+    } else {
       data.vehicleFilter = this.vehicleFilterForm.value;
 
       // Update existing promotion
@@ -305,20 +401,29 @@ export class PromoCodeListComponent implements OnInit {
     this.getFilteredVehcles();
     this.initVehicleFilters();
     this.initCodeForm();
-    this.isEditMode = false; 
+    this.isEditMode = false;
 
     this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
   editTime(date){
+    // Convert ISO date string to a format compatible with datetime-local input
+    if (!date) return null;
+
+    // Parse the ISO date string
     let startDate = new Date(date);
+
+    // Format the date to YYYY-MM-DDThh:mm format required by datetime-local
+    // We need to handle timezone offset to display the correct local time
     const offset = startDate.getTimezoneOffset();
     startDate.setMinutes(startDate.getMinutes() - offset);
+
+    // Format to YYYY-MM-DDThh:mm (slice removes seconds and milliseconds)
     return startDate.toISOString().slice(0,16);
   }
 
-  editCdoe(modal,code) {
+  editCdoe(modal, code) {
     this.selectedPromotion = null;
     this.initVehicleFilters();
     this.initCodeForm();
@@ -329,18 +434,46 @@ export class PromoCodeListComponent implements OnInit {
         return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
       }),
     });
-    this.codeForm.patchValue(code);
+
+    // First patch the basic values (excluding dates)
+    const { startDate, expiryDate, ...basicValues } = code;
+    this.codeForm.patchValue(basicValues);
+
+    // Format and patch the dates separately to ensure they're in the correct format
+    const formattedStartDate = this.editTime(startDate);
+    const formattedExpiryDate = this.editTime(expiryDate);
+
+    console.log('Original startDate:', startDate);
+    console.log('Formatted startDate:', formattedStartDate);
+
+    // Then patch the dates and other specific values
     this.codeForm.patchValue({
       filterType: code.vehicleFilter.vehicleIds?.length > 0 ? 'vehicles' : 'filters',
-      startDate: code.startDate ? this.editTime(code.startDate) : null,
-      expiryDate: code.expiryDate ? this.editTime(code.expiryDate): null,
+      startDate: formattedStartDate,
+      expiryDate: formattedExpiryDate,
       vehicleFilters: this.vehicleFilterForm
-     });
+    });
+
+    // For editing existing promotions, modify the validators for dates
+    // Remove the future date validator for start date if it's in the past
+    if (startDate) {
+      const startDateObj = new Date(startDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      if (startDateObj < today) {
+        // If start date is in the past, only require it to be present
+        this.codeForm.get('startDate').setValidators([Validators.required]);
+        this.codeForm.get('startDate').updateValueAndValidity();
+      }
+    }
+
     this.getFilteredVehcles();
-    this.isEditMode = true; 
+    this.isEditMode = true;
     this.vehicleFilterForm.disable(); // Set edit mode to true for editing existing promotions
-    // Set edit mode to true for editing existing promotions
-    console.log(this.codeForm.value );
+
+    // Log the form values to verify dates are correctly formatted
+    console.log('Form values after patching:', this.codeForm.value);
     this.modalService.open(modal, {centered: true, size: 'lg'});
   }
 
