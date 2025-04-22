@@ -180,7 +180,7 @@ export class PromoCodeListComponent implements OnInit {
   }
 
   getLocations(){
-    this.shiftsService.getPaginatedShiftLocations(0, 1000).subscribe(
+    this.shiftsService.getPaginatedAgencyVehicleLocations(0, 1000).subscribe(
       data => {
         this.locations = data.content;
         this.filters = [
