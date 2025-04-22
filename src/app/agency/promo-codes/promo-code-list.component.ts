@@ -182,7 +182,7 @@ export class PromoCodeListComponent implements OnInit {
   getLocations(){
     this.shiftsService.getPaginatedAgencyVehicleLocations(0, 1000).subscribe(
       data => {
-        this.locations = data.content;
+        this.locations = data;
         this.filters = [
           {name: "Make", operators: this.operators, formControlName: "names", operatorFormControlName: "nameOperator", values: vehicleMakes, type:"selector"},
           {name: "Model", operators: this.operators, formControlName: "models", operatorFormControlName: "modelOperator", values: "", type:"text"},
