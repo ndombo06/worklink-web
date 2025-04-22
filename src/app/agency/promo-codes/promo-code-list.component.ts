@@ -382,6 +382,24 @@ export class PromoCodeListComponent implements OnInit {
     this.pageNumber = 0;
   }
 
+  /**
+   * Search for promotions using the current filters
+   */
+  searchPromoCodes() {
+    this.resetPageNumber();
+    this.loadPromoCodes();
+  }
+
+  /**
+   * Clear all search filters and reload promotions
+   */
+  clearFilters() {
+    this.searchQuery = '';
+    this.selectedPromoCodes = null;
+    this.resetPageNumber();
+    this.loadPromoCodes();
+  }
+
 
 
 
@@ -435,15 +453,14 @@ export class PromoCodeListComponent implements OnInit {
       }),
     });
 
-    // First patch the basic values (excluding dates)
-    const { startDate, expiryDate,promotionType, ...basicValues } = code;
+    // First patch the basic values
     this.codeForm.patchValue(code);
 
     // Format and patch the dates separately to ensure they're in the correct format
-    const formattedStartDate = this.editTime(startDate);
-    const formattedExpiryDate = this.editTime(expiryDate);
+    const formattedStartDate = this.editTime(code.startDate);
+    const formattedExpiryDate = this.editTime(code.expiryDate);
 
-    console.log('Original startDate:', startDate);
+    console.log('Original startDate:', code.startDate);
     console.log('Formatted startDate:', formattedStartDate);
 
     // Then patch the dates and other specific values
@@ -456,8 +473,8 @@ export class PromoCodeListComponent implements OnInit {
 
     // For editing existing promotions, modify the validators for dates
     // Remove the future date validator for start date if it's in the past
-    if (startDate) {
-      const startDateObj = new Date(startDate);
+    if (code.startDate) {
+      const startDateObj = new Date(code.startDate);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 

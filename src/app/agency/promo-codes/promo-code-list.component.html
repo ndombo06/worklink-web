@@ -16,20 +16,24 @@
           type="text"
           class="form-control text-center"
           [(ngModel)]="searchQuery"
-          (change)="resetPageNumber(); loadPromoCodes()"
           placeholder="Search by code">
       </div>
-      <div class="col-md-4 text-left">
+      <div class="col-md-3 text-left">
         <ng-select
         [items]="statuses"
           virtualScroll
           placeholder="Select statuses"
           multiple
-          (change)="resetPageNumber(); loadPromoCodes()"
           [(ngModel)]="selectedPromoCodes"
           ></ng-select>
       </div>
-      <div class="col-4 text-left">
+      <div class="col-md-3 text-left">
+        <div class="btn-group">
+          <button class="btn btn-primary" (click)="searchPromoCodes()"><i class="fa fa-search"></i> Search</button>
+          <button class="btn btn-secondary" (click)="clearFilters()"><i class="fa fa-times"></i> Clear Filters</button>
+        </div>
+      </div>
+      <div class="col-md-3 text-left">
         <button class="btn btn-primary" (click)="openModal(addModal)">Add Promotion</button>
       </div>
     </div>
@@ -104,7 +108,7 @@
                 {{ page.totalElements }}
                 </span>
 
-                <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); loadPromoCodes()">
+                <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); searchPromoCodes()">
                   <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
                 </select>
               </div>
