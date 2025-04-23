@@ -17,6 +17,7 @@ import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
 import { Page } from 'src/app/shared/models/page.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 // jQuery is not used in this component
 
@@ -35,6 +36,8 @@ export class VehicleListComponent implements OnInit {
     private storageService = inject(StorageService);
     private fb = inject(UntypedFormBuilder);
     private authService = inject(AuthService);
+    private router = inject(Router);
+    private route = inject(ActivatedRoute);
 
     // Filter state as signals
     searchMake = signal('');
@@ -43,7 +46,6 @@ export class VehicleListComponent implements OnInit {
     searchModel = signal('');
     searchLocation = signal('');
     searchProvider = signal('');
-    searchCriteria = signal<string | null>(null);
 
     // For backward compatibility with existing code
     get searchTerm() {
@@ -90,7 +92,12 @@ export class VehicleListComponent implements OnInit {
     resourceParams = computed(() => ({
         agencyId: this.agencyId,
         assetType: 'VEHICLE',
-        searchCriteria: this.searchCriteria(),
+        make: this.searchMake(),
+        regno: this.searchRegno(),
+        status: this.searchStatus(),
+        model: this.searchModel(),
+        location: this.searchLocation(),
+        provider: this.searchProvider(),
         page: this.pageNumber(),
         size: this.pageSize()
     }));
@@ -99,7 +106,12 @@ export class VehicleListComponent implements OnInit {
     private resourceParamsType = {
         agencyId: '',
         assetType: 'VEHICLE',
-        searchCriteria: null as string | null,
+        make: '',
+        regno: '',
+        status: '',
+        model: '',
+        location: '',
+        provider: '',
         page: 0,
         size: 20,
         sort: '',
@@ -111,17 +123,30 @@ export class VehicleListComponent implements OnInit {
         request: () => ({
             agencyId: this.agencyId,
             assetType: 'VEHICLE',
-            searchCriteria: this.searchCriteria(),
+            make: this.searchMake(),
+            regno: this.searchRegno(),
+            status: this.searchStatus(),
+            model: this.searchModel(),
+            location: this.searchLocation(),
+            provider: this.searchProvider(),
             page: this.pageNumber(),
             size: this.pageSize(),
             sort: this.sortBy(),
             direction: this.directionAsc()
         }),
         loader: async ({ request }) => {
+            // Build filter parameters for the API call
+            let filterParams = '';
+            if (request.make) filterParams += `make:${request.make},`; 
+            // Remove trailing comma if exists
+            if (filterParams.endsWith(',')) {
+                filterParams = filterParams.slice(0, -1);
+            } 
+
             return await lastValueFrom(this.assetService.getAgencyAssets(
                 request.agencyId,
-                request.assetType,
-                request.searchCriteria,
+                request.status,
+                request.make,
                 request.page,
                 request.size,
                 request.sort,
@@ -190,13 +215,33 @@ export class VehicleListComponent implements OnInit {
         effect(() => {
             // This will run whenever any of the dependencies change
             console.log('Filters changed, refreshing vehicles');
-            console.log('Search criteria:', this.searchCriteria());
+            console.log('Filters:', this.searchTerm);
             console.log('Page:', this.pageNumber());
             console.log('Sort:', this.sortBy(), this.directionAsc());
+
+            // Update URL with current state
+            this.updateUrlWithState();
         });
     }
 
     ngOnInit(): void {
+        // Get state from URL query parameters if available
+        this.route.queryParams.subscribe(params => {
+            // Only set values if they exist in the URL
+            if (params['page'] !== undefined) this.pageNumber.set(Number(params['page']));
+            if (params['size'] !== undefined) this.pageSize.set(Number(params['size']));
+            if (params['sortBy'] !== undefined) this.sortBy.set(params['sortBy']);
+            if (params['directionAsc'] !== undefined) this.directionAsc.set(params['directionAsc'] === 'true');
+
+            // Set filter values if they exist
+            if (params['make'] !== undefined) this.searchMake.set(params['make']);
+            if (params['regno'] !== undefined) this.searchRegno.set(params['regno']);
+            if (params['status'] !== undefined) this.searchStatus.set(params['status']);
+            if (params['model'] !== undefined) this.searchModel.set(params['model']);
+            if (params['location'] !== undefined) this.searchLocation.set(params['location']);
+            if (params['provider'] !== undefined) this.searchProvider.set(params['provider']);
+        });
+
         // Initial load of vehicles will happen automatically through the resource
         // because we're using signals that trigger the resource to reload
         this.getLocations();
@@ -364,6 +409,33 @@ export class VehicleListComponent implements OnInit {
         this.getVehicles();
     }
 
+    // Update URL with current state
+    updateUrlWithState(): void {
+        // Build query params object with current state
+        const queryParams: any = {
+            page: this.pageNumber(),
+            size: this.pageSize(),
+            sortBy: this.sortBy(),
+            directionAsc: this.directionAsc().toString()
+        };
+
+        // Add filter values if they exist
+        if (this.searchMake()) queryParams.make = this.searchMake();
+        if (this.searchRegno()) queryParams.regno = this.searchRegno();
+        if (this.searchStatus()) queryParams.status = this.searchStatus();
+        if (this.searchModel()) queryParams.model = this.searchModel();
+        if (this.searchLocation()) queryParams.location = this.searchLocation();
+        if (this.searchProvider()) queryParams.provider = this.searchProvider();
+
+        // Update URL without reloading the page
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: queryParams,
+            queryParamsHandling: 'merge', // Keep existing query params
+            replaceUrl: true // Replace the current URL to avoid adding to browser history
+        });
+    }
+
 
 
 
@@ -429,25 +501,6 @@ export class VehicleListComponent implements OnInit {
         // Reset to first page when applying filters
         this.pageNumber.set(0);
 
-        // Build search criteria string from filters
-        const { make, regno, status, model, location, provider } = this.searchTerm;
-        let criteria = '';
-
-        if (make) criteria += `make:${make},`;
-        if (regno) criteria += `regno:${regno},`;
-        if (status) criteria += `status:${status},`;
-        if (model) criteria += `model:${model},`;
-        if (location?.city) criteria += `location:${location.city},`;
-        if (provider) criteria += `provider:${provider},`;
-
-        // Remove trailing comma if exists
-        if (criteria.endsWith(',')) {
-            criteria = criteria.slice(0, -1);
-        }
-
-        // Update search criteria signal
-        this.searchCriteria.set(criteria.length > 0 ? criteria : null);
-
         // Reload vehicles with new filters
         this.getVehicles();
     }
@@ -460,10 +513,21 @@ export class VehicleListComponent implements OnInit {
         this.searchModel.set('');
         this.searchLocation.set('');
         this.searchProvider.set('');
-        this.searchCriteria.set(null);
 
         // Reset to first page
         this.pageNumber.set(0);
+
+        // Clear URL parameters by navigating with empty query params
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+                page: 0,
+                size: this.pageSize(),
+                sortBy: this.sortBy(),
+                directionAsc: this.directionAsc().toString()
+            },
+            replaceUrl: true
+        });
 
         // Reload vehicles without filters
         this.getVehicles();
@@ -487,10 +551,13 @@ export class VehicleListComponent implements OnInit {
 
         // Reload vehicles with new sorting
         this.getVehicles();
+
+        // The effect will update the URL automatically
     }
 
     resetPageNumber(): void {
         this.pageNumber.set(0);
+        // The effect will update the URL automatically
     }
 
     // Helper function to access nested fields like `agency.name`

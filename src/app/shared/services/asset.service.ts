@@ -27,18 +27,16 @@ export class AssetService {
     return this.http.post(`${this.base_url}/vehicle`,data);
   }
 
-  getAgencyAssets(agencyId, status: string, searchCriteria: string, page, size, sort?: string, direction?: boolean): Observable<any> {
+  getAgencyAssets(agencyId, status: string, searchQuery: string, page, size, sort?: string, direction?: boolean): Observable<any> {
     let url;
     let params = new HttpParams();
 
-    // Add search criteria if provided
-    if (searchCriteria) {
-      params = params.set('searchCriteria', searchCriteria);
-    }
 
     // Add sorting parameters if provided
     if (sort) {
       params = params.set('sort', sort);
+      params = params.set('status', status);
+      params = params.set('searchQuery', searchQuery);
       params = params.set('direction', direction ? 'ASC' : 'DESC');
     }
 

@@ -19,11 +19,11 @@
             type="text"
             class="form-control"
             placeholder="Reg No"
-            [ngModel]="searchRegno()"
-            (ngModelChange)="searchRegno.set($event)"
+            [ngModel]="searchMake()"
+            (ngModelChange)="searchMake.set($event)"
           />
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3">
           <select
             class="form-control"
             [ngModel]="searchStatus()"
@@ -35,7 +35,7 @@
             <option value="EDITED">Edited</option>
           </select>
         </div>
-        <div class="col-md-2">
+        <!-- <div class="col-md-2">
           <input
             type="text"
             class="form-control"
@@ -43,8 +43,8 @@
             [ngModel]="searchModel()"
             (ngModelChange)="searchModel.set($event)"
           />
-        </div>
-        <div class="col-md-2">
+        </div> -->
+        <!-- <div class="col-md-2">
           <input
             type="text"
             class="form-control"
@@ -52,9 +52,9 @@
             [ngModel]="searchLocation()"
             (ngModelChange)="searchLocation.set($event)"
           />
-        </div>
+        </div> -->
 
-        <div class="col-md-2" *ngIf="userType == 'admin'">
+        <div class="col-md-3" *ngIf="userType == 'admin'">
           <input
             type="text"
             class="form-control"
@@ -64,7 +64,7 @@
           />
         </div>
 
-        <div class="col-md-2">
+        <div class="col-md-4">
           <button class="btn btn-primary" (click)="applyFilter()">
             <i class="fa fa-search"></i> Search
           </button>
@@ -83,7 +83,7 @@
             class="btn btn-success"
             (click)="formInitRental(addRentalVehicleModal)"
           >
-            Add Rental Vehicle
+            Add Vehicle
           </button>
         </span>
         <span *ngIf="isCarRental && !('VIEW_AGENCY' | permission)" class="pl-2">
@@ -147,7 +147,7 @@
                 </span>
               </a> -->
 
-              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
+              <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]" [queryParams]="{returnToList: 'true'}"
                 ><span class="mr-3 text-primary-custom pointer">
                   <i class="fa fa-eye" title="view"></i> </span
               ></a>
