@@ -4,23 +4,24 @@
       <th (click)="sort('id')">
         Id
         <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
+
       </th>
       <th (click)="sort('start')">
         Start Date
         <app-sort-icon [sortBy]="sortBy" column="start" [directionAsc]="directionAsc"></app-sort-icon>
-      </th> 
+      </th>
       <th (click)="sort('vehicle.model')">
         Model
         <app-sort-icon [sortBy]="sortBy" column="vehicle.model" [directionAsc]="directionAsc"></app-sort-icon>
-      </th>  
+      </th>
       <th (click)="sort('vehicle.regno')">
         Reg Number
         <app-sort-icon [sortBy]="sortBy" column="vehicle.regno" [directionAsc]="directionAsc"></app-sort-icon>
-      </th>  
+      </th>
       <th *ngIf="userType == 'admin'" (click)="sort('vehicle.agency.name')">
         Provider
         <app-sort-icon [sortBy]="sortBy" column="vehicle.agency.name" [directionAsc]="directionAsc"></app-sort-icon>
-      </th>  
+      </th>
       <th>Days Hired</th>
       <th>Amount ({{ currency }})</th>
       <th>Actions</th>
@@ -28,7 +29,17 @@
   </thead>
   <tbody>
     <tr *ngFor="let booking of page?.content">
-      <td>{{ booking?.id }}</td>
+      <td>
+        {{ booking?.id }}
+        <small *ngIf="userType == 'admin'">
+          <span *ngIf="booking?.byAgency" class="badge badge-info ml-1" title="Created by Agency">
+            <i class="fas fa-building"></i>
+          </span>
+          <span *ngIf="!booking?.byAgency" class="badge badge-warning ml-1" title="Created by Hirer">
+            <i class="fas fa-user-shield"></i>
+          </span>
+        </small>
+      </td>
       <td>{{ booking?.start ? (booking?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
       <td>{{ booking?.vehicle.name + " " + booking?.vehicle.model }}</td>
       <td>{{ booking?.vehicle.regno }}</td>
@@ -72,9 +83,9 @@
           class="m-1 text-primary-custom pointer"
           (click)="viewDetails(booking, invoicesModal)"
         >
-        <i class="fas fa-tag text-success" title="Booking has promotion"></i>                
+        <i class="fas fa-tag text-success" title="Booking has promotion"></i>
         </span>
- 
+
       </td>
     </tr>
   </tbody>
