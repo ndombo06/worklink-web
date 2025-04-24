@@ -82,7 +82,13 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         {
             status: 'CONDITION',
             title: 'Vehicle Condition',
-            subtitle: 'What was the condition of the vehicle upon return?',
+            subtitle: 'How good was the condition of the vehicle upon return?',
+            rate: 0
+        },
+        {
+            status: 'CLEANLINESS',
+            title: 'Vehicle Cleanliness',
+            subtitle: 'How clean was the vehicle upon return?',
             rate: 0
         },
         {
