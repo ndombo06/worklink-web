@@ -36,10 +36,23 @@ export class BookingDetailsComponent {
     loading = this.bookingResource.isLoading;
     error = this.bookingResource.error
 
+    bookingRating = null;
+    hirerRating = null;
+
     constructor() {
         effect(() => {
             if (this.error()) {
                 console.error("Error fetching booking: \n", this.error())
+            }
+
+            if (this.booking()) {
+                this.bookingRating = this.booking()?.ratings?.find(
+                    (rating) => rating.type === "VEHICLE",
+                );
+
+                this.hirerRating = this.booking()?.ratings?.find(
+                    (rating) => rating.type === "CLIENT",
+                );
             }
         })
     }
@@ -78,14 +91,13 @@ export class BookingDetailsComponent {
 
     getRatingItemDescription(status: string) {
         const ratingStatusDescriptions = {
-            "PROFESSIONALISM": "Staff professionalism and helpfulness",
+            "PROFESSIONALISM": "Professionalism and helpfulness",
             "CONDITION": "Vehicle condition",
             "CLEANLINESS": "Vehicle cleanliness",
             "PROCESS": "Pick-up and drop-off process",
             "COMFORT": "Vehicle comfort",
-            // Add new hirer rating descriptions
             "TIMELINESS": "Vehicle returned on time",
-            "REPEAT": "Would rent to this hirer again"
+            "REPEAT": "Likelyhood of renting to this hirer again"
         }
         return ratingStatusDescriptions[status]
     }
