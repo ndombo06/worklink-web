@@ -773,7 +773,28 @@ export class HandOverComponent implements OnInit, OnDestroy {
         }
     }
 
+    private validateFile(file: File): boolean {
+        const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+        const maxSize = 10 * 1024 * 1024; // 10MB in bytes
+
+        if (!validTypes.includes(file.type)) {
+            this.toast.error('Please select a valid image file (PNG, JPG, JPEG, or WEBP)');
+            return false;
+        }
+
+        if (file.size > maxSize) {
+            this.toast.error('Image size must not exceed 10MB');
+            return false;
+        }
+
+        return true;
+    }
+
     private handleFile(file: File, documentType: 'LICENCE' | 'PROOF_OF_RESIDENCE'): void {
+        if (!this.validateFile(file)) {
+            return;
+        }
+
         if (documentType === 'LICENCE') {
             this.selectedLicenseFile = file;
             this.uploadLicense(file);

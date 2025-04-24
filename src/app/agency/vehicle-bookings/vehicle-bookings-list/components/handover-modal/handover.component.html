@@ -81,32 +81,41 @@
                   }}</span>
                 </div>
 
-
-
-
-                
-                          <!-- Promotion Information -->
-                          <div *ngIf="log.promotion!=null" class="promotion-section">
-                            <h6 class="promotion-title">
-                              <i class="fas fa-tag"></i>Promotion Applied
-                            </h6>
-                            <div class="promotion-item">
-                              <strong>{{ log.promotion.title || 'Discount' }}</strong>
-                              <div class="promotion-description">{{ log.promotion.description || 'Special offer applied to this booking' }}</div>
-                              <div>
-                                <span *ngIf="log.promotion.promotionType === 'DISCOUNT' || !log.promotion.promotionType" class="promotion-badge bg-success text-white">{{ log.promotion.discount }}% Off</span>
-                                <span *ngIf="log.promotion.promotionType === 'EXTRA_MILEAGE'" class="promotion-badge bg-info text-white">+{{ log.promotion.extraMileage }} miles</span>
-                                <span *ngIf="log.promotion.promotionType === 'EXTRA_DAYS'" class="promotion-badge bg-warning text-dark">+{{ log.promotion.extraDays }} free days</span>
-                              </div>
-                            </div>
-                          </div>
-
-
-
-
-
-
-
+                <!-- Promotion Information -->
+                <div *ngIf="log.promotion != null" class="promotion-section">
+                  <h6 class="promotion-title">
+                    <i class="fas fa-tag"></i>Promotion Applied
+                  </h6>
+                  <div class="promotion-item">
+                    <strong>{{ log.promotion.title || "Discount" }}</strong>
+                    <div class="promotion-description">
+                      {{
+                        log.promotion.description ||
+                          "Special offer applied to this booking"
+                      }}
+                    </div>
+                    <div>
+                      <span
+                        *ngIf="
+                          log.promotion.promotionType === 'DISCOUNT' ||
+                          !log.promotion.promotionType
+                        "
+                        class="promotion-badge bg-success text-white"
+                        >{{ log.promotion.discount }}% Off</span
+                      >
+                      <span
+                        *ngIf="log.promotion.promotionType === 'EXTRA_MILEAGE'"
+                        class="promotion-badge bg-info text-white"
+                        >+{{ log.promotion.extraMileage }} miles</span
+                      >
+                      <span
+                        *ngIf="log.promotion.promotionType === 'EXTRA_DAYS'"
+                        class="promotion-badge bg-warning text-dark"
+                        >+{{ log.promotion.extraDays }} free days</span
+                      >
+                    </div>
+                  </div>
+                </div>
 
                 <div class="mt-3">
                   <button
@@ -136,8 +145,6 @@
                   <i class="fas fa-tachometer-alt text-muted"></i>
                   <span class="ms-2">{{ log.vehicle?.mileage }}KM</span>
                 </div>
-
-
               </div>
 
               <!-- Hirer Details Column -->
@@ -220,7 +227,6 @@
               </div>
             </div>
           </div>
-
 
           <!-- Check Out Items Card -->
           <div class="card bg-light p-3 mb-3">
@@ -1366,7 +1372,7 @@
                   #licenseInput
                   type="file"
                   class="d-none"
-                  accept="application/pdf,image/*"
+                  accept="image/png,image/jpeg,image/jpg,image/webp"
                   (change)="onFileChange($event, 'LICENCE')"
                 />
                 <div class="upload-icon">
@@ -1375,7 +1381,7 @@
                 <div class="upload-text">
                   <div>Click to upload document</div>
                   <small class="text-muted"
-                    >Supported formats: PDF, JPG, PNG</small
+                    >Supported formats: JPG, PNG, JPEG, WEBM</small
                   >
                 </div>
               </div>
@@ -1434,7 +1440,7 @@
                   #residenceInput
                   type="file"
                   class="d-none"
-                  accept="application/pdf,image/*"
+                  accept="image/png,image/jpeg,image/jpg,image/webp"
                   (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
                 />
                 <div class="upload-icon">
@@ -1443,7 +1449,7 @@
                 <div class="upload-text">
                   <div>Click to upload document</div>
                   <small class="text-muted"
-                    >Supported formats: PDF, JPG, PNG</small
+                    >Supported formats: JPG, PNG, JPEG, WEBM</small
                   >
                 </div>
               </div>
