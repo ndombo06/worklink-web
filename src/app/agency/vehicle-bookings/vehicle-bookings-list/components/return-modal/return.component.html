@@ -776,7 +776,7 @@
         <!-- Trigger Button -->
         <div>
           <div class="text-center mb-2">
-            <button
+            <button *ngIf="!hasSubmitted()"
               type="button"
               class="btn btn-primary btn-lg px-5 py-2"
               (click)="initiateVehicleCheck()"

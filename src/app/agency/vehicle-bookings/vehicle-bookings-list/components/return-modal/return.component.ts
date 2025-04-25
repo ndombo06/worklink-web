@@ -881,6 +881,8 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         this.hasSubmitted.set(true);
         if (this.returnForm.invalid || this.mileageError) {
             this.toast.error('Please fill out all required fields.');
+            this.hasSubmitted.set(false);
+
             return;
         }
 
