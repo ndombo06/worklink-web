@@ -205,17 +205,17 @@ export class PromoCodeListComponent implements OnInit {
   initCodeForm(){
     this.codeForm = this.fb.group({
       id : new FormControl(),
-      title : [''],
-      description : [''],
-      promotionType : ['DISCOUNT'],
+      title : ['', Validators.required],
+      description : ['', Validators.required],
+      promotionType : ['DISCOUNT', Validators.required  ],
       extraMileage : [''],
-      extraDays : [''],
+      extraDays : ["", [Validators.min(1)]],
 
 
 
       filterType : [this.userType =='agency'? 'vehicles': 'filters'],
       daysHired : [0],
-      discount : [0, Validators.required],
+      discount : ["", [ Validators.min(1)]],
       expiryDate : ['', [Validators.required, futureDateValidator]],
       startDate : ['', [Validators.required, futureDateValidator]],
       code : [],
@@ -235,11 +235,11 @@ export class PromoCodeListComponent implements OnInit {
 
       // Set validators based on selected promotion type
       if (type === 'DISCOUNT') {
-        this.codeForm.get('discount').setValidators([Validators.required]);
+        this.codeForm.get('discount').setValidators([Validators.required, Validators.min(1)]);
       } else if (type === 'EXTRA_MILEAGE') {
         this.codeForm.get('extraMileage');
       } else if (type === 'EXTRA_DAYS') {
-        this.codeForm.get('extraDays').setValidators([Validators.required]);
+        this.codeForm.get('extraDays').setValidators([Validators.required, Validators.min(1)]);
       }
 
       // Update validation status
@@ -337,6 +337,23 @@ export class PromoCodeListComponent implements OnInit {
 
 
   createCode(form: FormGroup<any>) {
+
+    // Ensure promotion type-specific fields are not null
+    if (form.value.promotionType === 'DISCOUNT' && !form.value.discount) {
+      this.toast.warning('Discount value cannot be empty for Discount promotions.');
+      return;
+    }
+
+    if (form.value.promotionType === 'EXTRA_DAYS' && !form.value.extraDays) {
+      this.toast.warning('Extra Days value cannot be empty for Extra Days promotions.');
+      return;
+    }
+
+    if (form.value.promotionType === 'EXTRA_MILEAGE' && !form.value.extraMileage) {
+      this.toast.warning('Extra Mileage value cannot be empty for Extra Mileage promotions.');
+      return;
+    }
+
     console.log(form.value,"Unlimited");
     if(form.value.extraMileage == "Unlimited") form.patchValue({extraMileage: null});
 
@@ -362,12 +379,36 @@ export class PromoCodeListComponent implements OnInit {
       // Show specific missing fields in toast message
       let missingFields = [];
 
+      if (form.get('title').invalid) {
+        missingFields.push('Title');
+      }
+
+      if (form.get('description').invalid) {
+        missingFields.push('Description');
+      }
+
+      if (form.get('promotionType').invalid) {
+        missingFields.push('Promotion Type');
+      }
+
       if (form.get('discount').invalid && form.value.promotionType === 'DISCOUNT') {
-        missingFields.push('Discount Percentage');
+        if (form.get('discount').hasError('required')) {
+          missingFields.push('Discount Percentage');
+        } else if (form.get('discount').hasError('min')) {
+          missingFields.push('Discount Percentage (must be at least 1)');
+        } else {
+          missingFields.push('Discount Percentage');
+        }
       }
 
       if (form.get('extraDays').invalid && form.value.promotionType === 'EXTRA_DAYS') {
-        missingFields.push('Number of free days');
+        if (form.get('extraDays').hasError('required')) {
+          missingFields.push('Number of free days');
+        } else if (form.get('extraDays').hasError('min')) {
+          missingFields.push('Number of free days (must be at least 1)');
+        } else {
+          missingFields.push('Number of free days');
+        }
       }
 
       if (form.get('extraMileage').invalid && form.value.promotionType === 'EXTRA_MILEAGE') {
