@@ -252,7 +252,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
         const mileageUsed =
             this.returnForm.get('mileageIn').value - this.log.mileageOut;
-        const mileageAllowed = this.log.vehicle.maxDailyMileage * daysHired;
+        const mileageAllowed = (this.log.vehicle.maxDailyMileage +(this.log.promotion.promotionType=='EXTRA_MILEAGE'? this.log.promotion.extraMileage: 0)) * daysHired;
         const excessMileage = mileageUsed - mileageAllowed;
 
         if (excessMileage <= 0) {
