@@ -170,22 +170,30 @@
                         </h3>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Title</label>
+                        <label class="form-label mb-1">Title <span class="text-danger">*</span></label>
                         <input
                           type="text"
                           formControlName="title"
+                          [ngClass]="{'is-invalid': codeForm.get('title').invalid && codeForm.get('title').touched}"
                           class="form-control form-control-sm half-width-input"
-                          placeholder="Enter optional title"
+                          placeholder="Enter promotion title"
                         />
+                        <div *ngIf="codeForm.get('title').invalid && codeForm.get('title').touched" class="invalid-feedback">
+                          Title is required.
+                        </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Description</label>
+                        <label class="form-label mb-1">Description <span class="text-danger">*</span></label>
                         <textarea
                           type="text"
                           formControlName="description"
+                          [ngClass]="{'is-invalid': codeForm.get('description').invalid && codeForm.get('description').touched}"
                           class="form-control form-control-sm half-width-input"
-                          placeholder="Enter optional description"
+                          placeholder="Enter promotion description"
                         ></textarea>
+                        <div *ngIf="codeForm.get('description').invalid && codeForm.get('description').touched" class="invalid-feedback">
+                          Description is required.
+                        </div>
                       </div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1">Promo Start Date <span class="text-danger">*</span></label>
@@ -260,12 +268,20 @@
                         Promotion will be based on promotion title and description
                       </div>
                       <div class="col-6 mb-3" *ngIf="userType!='admin'" >
-                        <label class="form-label mb-1" >Promotion Type</label>
-                        <select formControlName="promotionType" class="form-control form-control-sm half-width-input" [hidden]="userType=='admin'">
+                        <label class="form-label mb-1" >Promotion Type <span class="text-danger">*</span></label>
+                        <select
+                          formControlName="promotionType"
+                          [ngClass]="{'is-invalid': codeForm.get('promotionType').invalid && codeForm.get('promotionType').touched}"
+                          class="form-control form-control-sm half-width-input"
+                          [hidden]="userType=='admin'"
+                        >
                             <option *ngFor="let type of promotionTypes" selected [value]="userType!='admin'?type.id:'OTHER_AWARD'">
                             {{ type.name }}
                             </option>
                         </select>
+                        <div *ngIf="codeForm.get('promotionType').invalid && codeForm.get('promotionType').touched" class="invalid-feedback">
+                          Promotion type is required.
+                        </div>
                       </div>
                       <div class="col-6" *ngIf="userType!='admin'">
                         @if(codeForm.value.promotionType == 'DISCOUNT'){
@@ -273,14 +289,15 @@
                           <input
                             type="number"
                             max="50"
-                            min="0"
+                            min="1"
                             formControlName="discount"
                             [ngClass]="{'is-invalid': codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'}"
                             class="form-control form-control-sm half-width-input"
-                            placeholder="Enter discount percent"
+                            placeholder="Enter discount percent (minimum 1)"
                           />
                           <div *ngIf="codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'" class="invalid-feedback">
-                            Discount percentage is required.
+                            <span *ngIf="codeForm.get('discount').hasError('required')">Discount percentage is required.</span>
+                            <span *ngIf="codeForm.get('discount').hasError('min')">Discount percentage must be at least 1.</span>
                           </div>
                         }
                         @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
@@ -303,14 +320,15 @@
                           <input
                             type="number"
                             max="50"
-                            min="0"
+                            min="1"
                             formControlName="extraDays"
                             [ngClass]="{'is-invalid': codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'}"
                             class="form-control form-control-sm half-width-input"
-                            placeholder="Enter number of free days"
+                            placeholder="Enter number of free days (minimum 1)"
                           />
                           <div *ngIf="codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'" class="invalid-feedback">
-                            Number of free days is required.
+                            <span *ngIf="codeForm.get('extraDays').hasError('required')">Number of free days is required.</span>
+                            <span *ngIf="codeForm.get('extraDays').hasError('min')">Number of free days must be at least 1.</span>
                           </div>
                         }
                         @if(codeForm.value.promotionType == 'OTHER_AWARD'){
@@ -323,11 +341,11 @@
 
                       <!-- Vehicle Selector -->
                       <div class="col-6">
-                        <div *ngIf="isEditMode" class="alert alert-info mb-2">
+                        <div *ngIf="isEditMode()" class="alert alert-info mb-2">
                           <small>Vehicle filters cannot be changed when editing an existing promotion.</small>
                         </div>
 
-                        <div *ngIf="userType == 'agency' && !isEditMode" class="mb-3">
+                        <div *ngIf="userType == 'agency' && !isEditMode()" class="mb-3">
                           <label class="form-label mb-1">Filter Type</label>
                           <span class="form-check">
                             <input
@@ -347,7 +365,7 @@
                               type="radio"
                               formControlName="filterType"
                               value="filters"
-                              [disabled]="isEditMode"
+                              [disabled]="isEditMode()"
                               (change)="initVehicleFilters(); getFilteredVehcles()"
                             />
                             <label class="form-check-label" for="filterTypeFilters">
@@ -388,7 +406,7 @@
                                   [virtualScroll]="true"
                                   placeholder="Choose vehicles"
                                   [multiple]="true"
-                                  [disabled]="isEditMode"
+                                  [disabled]="isEditMode()"
                                   ></ng-select>
 
 
@@ -420,7 +438,7 @@
                               </span>
 
                               <span class="mr-1">
-                                <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm" [disabled]="isEditMode">
+                                <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm" [disabled]="isEditMode()">
                                   <option *ngFor="let operator of (operators)" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
                                 </select>
                               </span>
@@ -435,7 +453,7 @@
                                 bindValue="id"
                                 [addTag]="addCustomUser"
                                 [multiple]="true"
-                                [disabled]="isEditMode"
+                                [disabled]="isEditMode()"
                                 placeholder="Select {{f.name}}"
                                 [(ngModel)]="selectedUserIds"></ng-select>
 
@@ -452,7 +470,7 @@
                                 [virtualScroll]="true"
                                 placeholder="Choose {{f.name}}"
                                 [multiple]="true"
-                                [disabled]="isEditMode"
+                                [disabled]="isEditMode()"
                                 ></ng-select>
 
 
@@ -464,7 +482,7 @@
                                 [virtualScroll]="true"
                                 placeholder="Choose {{f.name}}"
                                 [multiple]="true"
-                                [disabled]="isEditMode"
+                                [disabled]="isEditMode()"
                                 ></ng-select>
 
                               </span>
@@ -484,7 +502,7 @@
                               formControlName="selectedFilters"
                               placeholder="Choose vehicles with filters"
                               [multiple]="true"
-                              [disabled]="isEditMode"
+                              [disabled]="isEditMode()"
                               (change)="printFilters()"
                               ></ng-select>
                             </div>

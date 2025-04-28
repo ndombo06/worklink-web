@@ -252,7 +252,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
         const mileageUsed =
             this.returnForm.get('mileageIn').value - this.log.mileageOut;
-        const mileageAllowed = this.log.vehicle.maxDailyMileage * daysHired;
+        const mileageAllowed = (this.log.vehicle.maxDailyMileage +(this.log.promotion.promotionType=='EXTRA_MILEAGE'? this.log.promotion.extraMileage: 0)) * daysHired;
         const excessMileage = mileageUsed - mileageAllowed;
 
         if (excessMileage <= 0) {
@@ -881,6 +881,8 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         this.hasSubmitted.set(true);
         if (this.returnForm.invalid || this.mileageError) {
             this.toast.error('Please fill out all required fields.');
+            this.hasSubmitted.set(false);
+
             return;
         }
 
