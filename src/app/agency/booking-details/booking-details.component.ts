@@ -60,32 +60,24 @@ export class BookingDetailsComponent {
     openHirerRatingModal(modal: any) {
         this.modalService.open(modal, {
             centered: true,
-            backdrop: 'static',
-            keyboard: false
         });
     }
 
     openVehicleRatingModal(modal: any) {
         this.modalService.open(modal, {
             centered: true,
-            backdrop: 'static',
-            keyboard: false
         });
     }
 
     openConditionReportModal(modal: any) {
         this.modalService.open(modal, {
             centered: true,
-            backdrop: 'static',
-            keyboard: false
         });
     }
 
     openInvoiceModal(modal: any) {
         this.modalService.open(modal, {
             centered: true,
-            backdrop: 'static',
-            keyboard: false
         });
     }
 

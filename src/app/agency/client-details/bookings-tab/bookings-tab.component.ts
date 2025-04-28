@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { lastValueFrom } from 'rxjs';
-import { AssetService } from 'src/app/shared/services/asset.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 interface Booking {
@@ -39,7 +38,7 @@ export class BookingsTabComponent {
     bookingsResource = resource({
         request: this.params,
         loader: ({ request: { clientId, agencyId, page, pageSize } }) => {
-            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId,agencyId, page, pageSize))
+            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId, agencyId, page, pageSize))
         }
     })
 
