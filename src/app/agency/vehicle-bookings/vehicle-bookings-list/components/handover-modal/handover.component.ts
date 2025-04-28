@@ -599,7 +599,11 @@ export class HandOverComponent implements OnInit, OnDestroy {
         await new Promise(resolve => setTimeout(resolve, 0));
     }
 
+    isSubmitting = signal(false);
+
     async handleSubmit(): Promise<void> {
+        if (this.isSubmitting()) return; // Prevent double submission
+
         // If there's an open comment box, close it
         if (this.newCommentPosition) {
             this.cancelNewComment();
@@ -616,6 +620,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
             this.toast.error('Please fill out all required fields.' + invalidFields);
             return;
         }
+
+        this.isSubmitting.set(true); // Set submitting state to true
 
         try {
             const selectedInventories = this.vehicleInventories
@@ -663,9 +669,13 @@ export class HandOverComponent implements OnInit, OnDestroy {
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
                 },
+                complete: () => {
+                    this.isSubmitting.set(false); // Reset submitting state
+                }
             });
             this.resetForm();
         } catch (error) {
+            this.isSubmitting.set(false); // Reset submitting state on error
             this.toast.error('An error occurred during the image upload or form submission.');
         }
     }
