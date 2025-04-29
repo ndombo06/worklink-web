@@ -100,7 +100,10 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let d of filteredVehicles">
+          <tr *ngFor="let d of filteredVehicles"
+              class="pointer"
+              [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]"
+              style="cursor: pointer;">
             <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
@@ -116,22 +119,24 @@
                   <i class="fa fa-eye" title="edit"></i>
                 </span>
               </a> -->
-
-              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}"
-                ><span class="mr-3 text-primary-custom pointer">
-                  <i class="fa fa-eye" title="edit"></i> </span
-              ></a>
-
+        
+              <a routerLink="/{{ userType }}/jobs/vehicle/view/{{ d.id }}">
+                <span class="mr-3 text-primary-custom pointer">
+                  <i class="fa fa-eye" title="edit"></i>
+                </span>
+              </a>
+        
               <i class="fas fa-calendar-alt"></i>
-
+        
               <app-warning-icon [job]="d"></app-warning-icon>
-
+        
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
-                        <i class="fa fa-trash-alt" title="delete"></i>
-                    </span> -->
+                    <i class="fa fa-trash-alt" title="delete"></i>
+                </span> -->
             </td>
           </tr>
         </tbody>
+        
       </table>
 
       <section class="pagination-container" *ngIf="vehicles">
