@@ -608,7 +608,7 @@
               </div>
 
               <div class="col-12">
-                <h4>Vehicle daily rate</h4>
+                <h4>Vehicle Daily Rate</h4>
                 <div class="form-group row">
                   <div
                     *ngFor="
@@ -620,12 +620,12 @@
                   >
                     <form [formGroup]="r">
                       <label>{{ r.value.desc }}</label>
-                        <span class="input-group-text">$</span>
+                        
                       <input
-                        type="number"
+                        type="text"
                         maxlength="255"
-                        formControlName="rate"
-                        placeholder="$0.00"
+                        [value]="'$' + (r.get('rate')?.value || '')"
+                        (input)="onRateInput($event, i)"
                         class="form-control"
                         [defaultValue]="0"
                       />
