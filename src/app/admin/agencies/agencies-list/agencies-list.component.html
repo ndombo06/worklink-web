@@ -4,39 +4,35 @@
         <div class="col-12 col-sm-12 col-md-12 text-left">
             <h3>Service Provider</h3>
         </div>
-        <div class="row">
-            <!-- <div class="col-12 col-sm-12 col-md-4">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Search providers..."
+                    [ngModel]="searchQuery()"
+                    (ngModelChange)="searchQuery.set($event)"
+                />
+            </div>
+            <div class="col-md-3" *ngIf="true">
                 <select
                     class="form-control"
-                    (change)="getAgencies()"
-                    [(ngModel)]="agencyTypeFilter"
+                    [ngModel]="agencyTypeFilter()"
+                    (ngModelChange)="agencyTypeFilter.set($event)"
                 >
-                    <option value="" disabled>Select Service</option>
+                    <option value="">All Types</option>
                     <option value="DEFAULT">Agency</option>
                     <option value="TRAINER">Trainer</option>
                     <option value="TRANSPORTER">Transporter</option>
                 </select>
-            </div> -->
-
-            <div class="col-12 col-sm-6 col-md-4 text-center">
-                <div class="input-group">
-                    <input
-                        type="text"
-                        maxlength="255"
-                        class="form-control col-8 border-right-0"
-                        placeholder="Search Provider"
-                        aria-describedby="inputGroupPrepend2"
-                        required
-                    />
-                    <div class="input-group-prepend">
-                        <span
-                            class="input-group-text bg-transparent border-left-0"
-                            id="inputGroupPrepend2"
-                        >
-                            <i class="fa fa-search"></i>
-                        </span>
-                    </div>
-                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <button class="btn btn-primary" (click)="applyFilter()">
+                    <i class="fa fa-search"></i> Search
+                </button>
+                <button class="btn btn-secondary ml-2" (click)="clearFilters()">
+                    <i class="fa fa-times"></i> Clear
+                </button>
             </div>
         </div>
     </div>
@@ -47,79 +43,51 @@
             <table class="table table-striped mb-0 styled-table text-left">
                 <thead>
                     <tr class="text-left">
-                        <th>Provider Name</th>
-                        <th>No. of vehicles</th>
-                        <!-- <th >Service Type</th> -->
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <!-- <th>Status</th> -->
-                        <!-- <th *ngIf="userType == 'admin'">Actions</th> -->
+                        <th (click)="sort('name')" class="pointer">
+                            Provider Name
+                            <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
+                        <th (click)="sort('totalVehicles')" class="pointer">
+                            No. of vehicles
+                            <app-sort-icon [sortBy]="sortBy()" column="totalVehicles" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
+                        <th (click)="sort('telephone')" class="pointer">
+                            Phone
+                            <app-sort-icon [sortBy]="sortBy()" column="telephone" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
+                        <th (click)="sort('email')" class="pointer">
+                            Email
+                            <app-sort-icon [sortBy]="sortBy()" column="email" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let a of agencies">
+                    <tr *ngFor="let a of agencies()">
                         <td>{{ a.name }}</td>
                         <td>{{ a.totalVehicles }}</td>
-                        <!-- <td>
-                            {{
-                                a.agencyType == 'DEFAULT'
-                                    ? 'AGENCY'
-                                    : a.agencyType
-                            }}
-                        </td> -->
                         <td>{{ a.telephone }}</td>
                         <td>{{ a.email }}</td>
-                        <!-- <td>
-              <span *ngIf="a.status == 'ACTIVE'" title="Active">
-                <i class="fa fa-square text-success"></i>
-              </span>
-              <span *ngIf="a.status == 'INACTIVE'">
-                <i class="fa fa-square text-danger-custom" title="Inactive"></i>
-              </span>
-            </td> -->
-                        <!-- <td *ngIf="userType == 'admin'">
-                            <span
-                                class="mr-3 text-primary-custom pointer"
-                                *ngIf="userType != 'admin'"
-                                (click)="loadAgency(a.agencyId, edit)"
-                            >
-                                <i class="fa fa-eye" title="view"></i>
-                            </span>
-                            <span
-                                class="mr-3 text-success pointer"
-                                *ngIf="userType == 'admin'"
-                                title="Edit Provider Details"
-                                (click)="loadAgency(a.agencyId, edit)"
-                            >
-                                <i class="fa fa-pencil-alt" title="edit"></i>
-                            </span>
-                            <span class="text-danger-custom pointer mr-3" (click)="deactivateAgent(a.agencyId)" *ngIf="userType == 'admin' && a.status == 'ACTIVE'">
-                <i class="fa fa-lock"></i>
-              </span>
-              <span class="text-success pointer mr-3" (click)="activateAgent(a.agencyId)" *ngIf="userType == 'admin' && a.status == 'INACTIVE'">
-                <i class="fa fa-lock-open"></i>
-              </span> -->
-                            <!-- <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, a.agencyId)" *ngIf="userType == 'admin'">
-                <i class="fa fa-users-cog"></i>
-              </span>
-                        </td> -->
                     </tr>
                 </tbody>
             </table>
-            <section class="pagination-container" *ngIf="agencies">
+            <section class="pagination-container" *ngIf="agencies()">
                 <div class="container-fluid">
                     <div class="row m-0">
-                        <div
-                            class="col-12 col-sm-12 col-md-5 text-left acontent-center"
-                        >
-                            Showing {{ (page - 1) * pageSize + 1 }} -
-                            {{ showin }} of {{ totalItems }}
+                        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center d-flex">
+                            <span class="acontent-center pr-2">
+                                Showing {{ (pageNumber() * pageSize()) + 1 }} - {{ showin() }} of
+                                {{ totalItems() }}
+                            </span>
+
+                            <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); getAgencies()">
+                                <option *ngFor="let size of [10, 20, 25, 50, 100]" [value]="size">{{ size }}</option>
+                            </select>
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 text-right">
                             <button
                                 class="btn text-white"
                                 (click)="handlePageChange('prev')"
-                                [disabled]="first"
+                                [disabled]="first()"
                             >
                                 <i class="fa fa-caret-up"></i
                                 >&nbsp;&nbsp;Previous Page
@@ -129,7 +97,7 @@
                             <button
                                 class="btn text-white"
                                 (click)="handlePageChange('next')"
-                                [disabled]="last"
+                                [disabled]="last()"
                             >
                                 Next Page&nbsp;&nbsp;<i
                                     class="fa fa-caret-down"
@@ -220,7 +188,7 @@
                                             Select Service
                                         </option>
                                         <option
-                                            *ngFor="let s of services"
+                                            *ngFor="let s of services()"
                                             value="{{ s.id }}"
                                         >
                                             {{ s.name }}
@@ -448,7 +416,7 @@
                                             Select Service
                                         </option>
                                         <option
-                                            *ngFor="let s of services"
+                                            *ngFor="let s of services()"
                                             value="{{ s.id }}"
                                         >
                                             {{ s.name }}
@@ -582,8 +550,8 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody *ngIf="userList">
-                    <tr *ngFor="let u of userList">
+                <tbody *ngIf="userList()">
+                    <tr *ngFor="let u of userList()">
                         <td>{{ u.lastname }} {{ u.firstname }}</td>
                         <td>{{ u.username }}</td>
                         <td>{{ u.email }}</td>
