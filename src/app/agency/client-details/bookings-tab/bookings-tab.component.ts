@@ -26,7 +26,7 @@ export class BookingsTabComponent {
 
     clientId = input<string>()
     page = signal(0)
-    pageSize = signal(10)
+    pageSize = signal(25)
 
     params = computed(() => ({
         page: this.page(),

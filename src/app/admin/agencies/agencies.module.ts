@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { AgenciesRoutingModule } from './agencies-routing.module';
 import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 
 
 @NgModule({
@@ -14,7 +15,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     AgenciesRoutingModule,
     ReactiveFormsModule,
     NgxPaginationModule,
-    FormsModule
+    FormsModule,
+    SharedComponentsModule
   ]
 })
 export class AgenciesModule { }

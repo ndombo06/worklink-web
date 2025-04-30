@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 
@@ -12,11 +12,23 @@ export class AgencyService {
 
   constructor(private http: HttpClient) {}
 
-  getPaginatedAgencies(page, size, agencyTypeFilter?): Observable<any> {
-    if (agencyTypeFilter == null) agencyTypeFilter = '';
-    return this.http.get(
-      `${this.base_url}/agencies/${page}/${size}?agencyTypeFilter=${agencyTypeFilter}`
-    );
+  getPaginatedAgencies(page, size, agencyTypeFilter?: string, searchQuery?: string, phone?: string, email?: string, sort?: string, direction?: boolean): Observable<any> {
+    // Build query parameters
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('size', size.toString());
+
+    // Add optional filters
+    if (agencyTypeFilter) params = params.set('agencyTypeFilter', agencyTypeFilter);
+    if (searchQuery) params = params.set('searchQuery', searchQuery);
+
+    // Add sorting parameters if provided
+    if (sort) {
+      params = params.set('sort', sort);
+      params = params.set('direction', direction ? 'ASC' : 'DESC');
+    }
+
+    return this.http.get(`${this.base_url}/agencies/${page}/${size}`, { params });
   }
 
   getPaginatedDefaultAgencies(page, size): Observable<any> {

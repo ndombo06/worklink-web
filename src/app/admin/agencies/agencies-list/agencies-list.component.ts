@@ -1,6 +1,6 @@
 import { ClientService } from './../../../shared/services/client.service';
 import { ServicesService } from './../../../shared/services/services.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed, effect, resource, signal } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -9,7 +9,19 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
+import { ActivatedRoute, Router } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
 declare var $: any;
+
+interface Page<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  last: boolean;
+  first: boolean;
+  size: number;
+  number: number;
+}
 
 @Component({
     selector: 'app-agencies-list',
@@ -19,23 +31,94 @@ declare var $: any;
 })
 export class AgenciesListComponent implements OnInit {
 
-  agencies: any;
-  userList: any = [];
-  showUsers: boolean;
-  services: any;
-  agencyId: number;
-  selectedAgency: any;
+  // Search filter as signal
+  searchQuery = signal('');
+  agencyTypeFilter = signal('');
 
+  // UI state as signals
+  userList = signal<any[]>([]);
+  showUsers = signal(false);
+  services = signal<any[]>([]);
+  agencyId = signal<number | null>(null);
+  selectedAgency = signal<any>(null);
+  submitted = signal(false);
+
+  // Pagination state as signals
+  pageNumber = signal(0);
+  pageSize = signal(20);
+  sortBy = signal('name');
+  directionAsc = signal(true);
+
+  // Forms
   addForm: UntypedFormGroup;
   editForm: UntypedFormGroup;
-  agencyTypeFilter="";
 
-  page = 1;
-  pageSize = 20;
-  totalItems = 0;
-  showin = 0;
-  first: boolean;
-  last: boolean;
+  // Computed resource parameters
+  resourceParams = computed(() => ({
+    page: this.pageNumber(),
+    size: this.pageSize(),
+    sort: this.sortBy(),
+    direction: this.directionAsc(),
+    searchQuery: this.searchQuery(),
+    agencyType: this.agencyTypeFilter()
+  }));
+
+  // Define the type for our resource parameters
+  private resourceParamsType = {
+    page: 0,
+    size: 20,
+    sort: 'name',
+    direction: true,
+    searchQuery: '',
+    agencyType: ''
+  };
+
+  // Resource for agencies
+  agenciesResource = resource<Page<any>, typeof this.resourceParamsType>({
+    request: () => ({
+      page: this.pageNumber(),
+      size: this.pageSize(),
+      sort: this.sortBy(),
+      direction: this.directionAsc(),
+      searchQuery: this.searchQuery(),
+      agencyType: this.agencyTypeFilter()
+    }),
+    loader: async ({ request }) => {
+      if (this.userType === 'admin') {
+        return await lastValueFrom(this.agencyService.getPaginatedAgencies(
+          request.page,
+          request.size,
+          request.agencyType,
+          request.searchQuery,
+          undefined,
+          undefined,
+          request.sort,
+          request.direction
+        ));
+      } else {
+        return await lastValueFrom(this.clientService.getPaginatedClientAgencies(
+          request.page,
+          request.size,
+          this.storageService.decrypt(localStorage.getItem('clientId'))
+        ));
+      }
+    }
+  });
+
+  // Computed properties for UI
+  agencies = computed(() => {
+    return this.agenciesResource.value()?.content || [];
+  });
+
+  totalItems = computed(() => this.agenciesResource.value()?.totalElements || 0);
+  first = computed(() => this.agenciesResource.value()?.first || false);
+  last = computed(() => this.agenciesResource.value()?.last || false);
+  showin = computed(() => {
+    const total = this.totalItems();
+    const page = this.pageNumber();
+    const size = this.pageSize();
+    return (page + 1) * size > total ? total : (page + 1) * size;
+  });
 
   userType: string;
 
@@ -48,24 +131,74 @@ export class AgenciesListComponent implements OnInit {
     private authService: AuthService,
     private usersService: UsersService,
     private clientService: ClientService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.userType = authService.getUserType();
+
+    // Initialize sortBy with a default value
+    this.sortBy.set('name');
+
+    // Set up effect to refresh agencies when filters change
+    effect(() => {
+      // This will run whenever any of the dependencies change
+      console.log('Filters changed, refreshing agencies');
+      console.log('Filters:', this.searchQuery(), this.agencyTypeFilter());
+      console.log('Page:', this.pageNumber());
+      console.log('Sort:', this.sortBy(), this.directionAsc());
+
+      // Update URL with current state
+      this.updateUrlWithState();
+    });
   }
 
   ngOnInit(): void {
-    this.getAgencies();
-
+    // Initialize forms
     this.formInit();
-
     this.editForm = this.fb.group({
       id: 0
     });
 
+    // Get services for dropdowns
     this.getServices();
+
+    // Read URL parameters and set initial state
+    this.route.queryParams.subscribe(params => {
+      if (params['page']) this.pageNumber.set(Number(params['page']));
+      if (params['size']) this.pageSize.set(Number(params['size']));
+      if (params['sortBy']) this.sortBy.set(params['sortBy']);
+      if (params['directionAsc']) this.directionAsc.set(params['directionAsc'] === 'true');
+      if (params['searchQuery']) this.searchQuery.set(params['searchQuery']);
+      if (params['agencyType']) this.agencyTypeFilter.set(params['agencyType']);
+    });
+
+    // Load initial data
+    this.getAgencies();
   }
 
+  // Update URL with current state
+  updateUrlWithState(): void {
+    // Build query params object with current state
+    const queryParams: any = {
+      page: this.pageNumber(),
+      size: this.pageSize(),
+      sortBy: this.sortBy(),
+      directionAsc: this.directionAsc().toString()
+    };
 
+    // Add filter values if they exist
+    if (this.searchQuery()) queryParams.searchQuery = this.searchQuery();
+    if (this.agencyTypeFilter()) queryParams.agencyType = this.agencyTypeFilter();
+
+    // Update URL without reloading the page
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: queryParams,
+      queryParamsHandling: 'merge', // Keep existing query params
+      replaceUrl: true // Replace the current URL to avoid adding to browser history
+    });
+  }
 
   formInit(){
     this.addForm = this.fb.group({
@@ -90,96 +223,60 @@ export class AgenciesListComponent implements OnInit {
     });
   }
 
-  handlePageChange(event) {
-
-    if(event == 'next'){
-      this.page += 1;
-    }
-    else if(event == 'prev' && this.page != 1){
-      this.page -= 1;
+  handlePageChange(event: string) {
+    if (event === 'next' && !this.last()) {
+      this.pageNumber.set(this.pageNumber() + 1);
+    } else if (event === 'prev' && this.pageNumber() > 0) {
+      this.pageNumber.set(this.pageNumber() - 1);
     }
 
     this.getAgencies();
   }
 
+  resetPageNumber(): void {
+    this.pageNumber.set(0);
+  }
+
   getServices(){
     this.servicesService.getPaginatedServices(0, 100).subscribe(
       data => {
-        // console.table(data.content);
-        this.services = data.content;
+        this.services.set(data.content);
       }
     );
   }
 
   getAgencies(){
-    console.log(this.agencyTypeFilter);
-    if(this.userType == 'admin'){
-      this.agencyService.getPaginatedAgencies(this.page - 1, this.pageSize, this.agencyTypeFilter).subscribe(
-        data => {
-          // console.table(data.content);
-          this.totalItems = data.totalElements;
-          this.first = data.first;
-          this.last = data.last;
+    // Refresh the resource to load agencies with current filters
+    this.agenciesResource.reload();
+  }
 
-          if(this.page * this.pageSize > data.totalElements){
-            this.showin = data.totalElements;
-          }
-          else{
-            this.showin = this.page * this.pageSize;
-          }
-          let array = data.content;
-          array.sort(function(a, b){
-              if(a.name < b.name) { return -1; }
-              if(a.name > b.name) { return 1; }
-              return 0;
-          })
-          this.agencies = array;
-        },
-        err => {
+  applyFilter(): void {
+    this.resetPageNumber();
+    this.getAgencies();
+  }
 
-          if(err.status == 0){
-            this.toast.error('Network Connection Failure');
-          }
-           else if(err.error?.message){
-            this.toast.error(err.error.message);
-          }else if(err.status == 500){
-            this.toast.error('Internal Server Error')
-          }
+  clearFilters(): void {
+    this.searchQuery.set('');
+    this.agencyTypeFilter.set('');
+    this.resetPageNumber();
+    this.getAgencies();
+  }
 
-        }
-      );
+  sort(field: string): void {
+    // Reset to first page when sorting
+    this.pageNumber.set(0);
+
+    if (this.sortBy() === field) {
+      // Toggle sorting direction
+      this.directionAsc.set(!this.directionAsc());
+    } else {
+      // Set new column to sort by
+      this.sortBy.set(field);
+      this.directionAsc.set(true);
     }
-    else{
-      this.clientService.getPaginatedClientAgencies(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('clientId'))).subscribe(
-        data => {
-          // console.table(data.content);
-          this.totalItems = data.totalElements;
-          this.first = data.first;
-          this.last = data.last;
 
-          if(this.page * this.pageSize > data.totalElements){
-            this.showin = data.totalElements;
-          }
-          else{
-            this.showin = this.page * this.pageSize;
-          }
-
-          this.agencies = data.content;
-        },
-        err => {
-
-          if(err.status == 0){
-            this.toast.error('Network Connection Failure');
-          }
-           else if(err.error?.message){
-            this.toast.error(err.error.message);
-          }else if(err.status == 500){
-            this.toast.error('Internal Server Error')
-          }
-
-        }
-      );
-    }
+    // Reload agencies with new sorting
+    this.getAgencies();
   }
 
   openModal(modal){
@@ -187,20 +284,20 @@ export class AgenciesListComponent implements OnInit {
   }
 
   openBigModal(modal, ref){
-    this.agencyId = ref;
+    this.agencyId.set(ref);
     this.getUsers();
     this.modalService.open(modal, {centered: true, size: 'xl'});
   }
 
   newAgency(form: UntypedFormGroup){
-    // console.table(form.value);
-
+    this.submitted.set(true);
     if(form.valid){
       this.agencyService.createAgency(form.value).subscribe(
         resp => {
           this.modalService.dismissAll();
           this.getAgencies();
           this.toast.success('Agency Added Successfully');
+          this.submitted.set(false);
         }
       );
     }
@@ -210,15 +307,14 @@ export class AgenciesListComponent implements OnInit {
   }
 
   updateAgency(form: UntypedFormGroup){
-    // console.table(form.value);
-
+    this.submitted.set(true);
     if(form.valid){
       this.agencyService.updateAgency(form.value).subscribe(
         resp => {
-          // console.table(resp);
           this.modalService.dismissAll();
           this.getAgencies();
           this.toast.success('Agency Updated Successfully');
+          this.submitted.set(false);
         }
       );
     }
@@ -229,41 +325,34 @@ export class AgenciesListComponent implements OnInit {
 
   loadAgency(ref, modal){
     if(ref){
-      // console.log(ref);
-
-      this.agencies.forEach(r => {
-        if(r.agencyId == ref){
-          this.selectedAgency = r;
-        }
-      });
-
-      if(this.selectedAgency){
+      const agency = this.agencies().find(a => a.agencyId === ref);
+      if(agency){
+        this.selectedAgency.set(agency);
         this.editForm = this.fb.group({
-          agencyId: [this.selectedAgency.agencyId, Validators.required],
-          email: [this.selectedAgency.email, Validators.required],
-          name: [this.selectedAgency.name, Validators.required],
-          logo: [this.selectedAgency.logo, Validators.required],
-          serviceId: [this.getServiceId(this.selectedAgency.service), Validators.required],
+          agencyId: [agency.agencyId, Validators.required],
+          email: [agency.email, Validators.required],
+          name: [agency.name, Validators.required],
+          logo: [agency.logo, Validators.required],
+          serviceId: [this.getServiceId(agency.service), Validators.required],
           address: this.fb.group({
-            firstLine: [this.selectedAgency.address.firstLine, Validators.required],
-            postcode: [this.selectedAgency.address.postcode, Validators.required],
-            town: [this.selectedAgency.address.town, Validators.required],
+            firstLine: [agency.address.firstLine, Validators.required],
+            postcode: [agency.address.postcode, Validators.required],
+            town: [agency.address.town, Validators.required],
           }),
-          telephone: [this.selectedAgency.telephone, Validators.required],
+          telephone: [agency.telephone, Validators.required],
           agencyType: ["DEFAULT", Validators.required],
-          billingEmail: [this.selectedAgency.billingEmail, Validators.required],
+          billingEmail: [agency.billingEmail, Validators.required],
         });
       }
 
       this.openModal(modal);
     }
-
   }
 
   getServiceId(ref){
     let sid;
     if(ref){
-      this.services.forEach(r => {
+      this.services().forEach(r => {
         if(r.name == ref){
           sid = r.id;
         }
@@ -279,8 +368,6 @@ export class AgenciesListComponent implements OnInit {
   }
 
   checkEmail(ele){
-    // console.log(ele);
-
     var typed = ele.target.value;
 
     if(this.validateEmail(typed)){
@@ -294,12 +381,10 @@ export class AgenciesListComponent implements OnInit {
   }
 
   getUsers(){
-    this.usersService.getPaginatedAgencyUsers(0, 100, this.agencyId).subscribe(
+    this.usersService.getPaginatedAgencyUsers(0, 100, this.agencyId()).subscribe(
       data => {
-        // console.table(data.content);
-
-        this.userList = data.content;
-        this.showUsers = true;
+        this.userList.set(data.content);
+        this.showUsers.set(true);
       }
     );
   }
@@ -313,7 +398,6 @@ export class AgenciesListComponent implements OnInit {
   }
 
   activateUser(ref, role, enable){
-
     let formData: UntypedFormGroup = this.fb.group({
       userId : ref,
       roleName: role,
@@ -322,33 +406,25 @@ export class AgenciesListComponent implements OnInit {
 
     this.usersService.enableUser(formData.value).subscribe(
       resp => {
-        // console.log(resp);
         this.toast.success('User Status Changed.')
         this.getUsers();
       }
     );
-
   }
 
   activateAgent(ref){
     if(ref){
       this.agencyService.activateAgency(ref).subscribe(
         resp => {
-          // console.table(resp);
           this.getAgencies();
           this.toast.success('Agency Activated Successfully');
         },
         err => {
-
           if(err.status == 0){
             this.toast.error('Network Connection Failure');
-          // }
-          // else if(err.error?.message){
-          //   this.toast.error(err.error.message);
           }else if(err.status == 500){
             this.toast.error('Internal Server Error')
           }
-
         }
       );
     }
@@ -361,7 +437,6 @@ export class AgenciesListComponent implements OnInit {
     if(ref){
       this.agencyService.deactivateAgency(ref).subscribe(
         resp => {
-          // console.table(resp);
           this.getAgencies();
           this.toast.success('Agency De-activated Successfully');
         }
@@ -371,5 +446,4 @@ export class AgenciesListComponent implements OnInit {
       this.toast.warning('Missing Required Info.');
     }
   }
-
 }
