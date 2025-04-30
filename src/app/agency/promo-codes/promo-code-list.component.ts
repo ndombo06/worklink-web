@@ -207,7 +207,7 @@ export class PromoCodeListComponent implements OnInit {
       id : new FormControl(),
       title : ['', Validators.required],
       description : ['', Validators.required],
-      promotionType : ['DISCOUNT', Validators.required  ],
+      promotionType : [this.userType=="admin"?'OTHER_AWARD':'DISCOUNT', Validators.required  ],
       extraMileage : [''],
       extraDays : ["", [Validators.min(1)]],
 
@@ -354,11 +354,9 @@ export class PromoCodeListComponent implements OnInit {
       return;
     }
 
-    console.log(form.value,"Unlimited");
     if(form.value.extraMileage == "Unlimited") form.patchValue({extraMileage: null});
-
-    form.patchValue({vehicleFilters: this.vehicleFilterForm.value,});
-
+    
+    form.patchValue({vehicleFilter: this.vehicleFilterForm.value,});
     if(form.value.code == "") form.patchValue({code: null});
 
     // Check for form validity and mark fields as touched to show validation errors
@@ -557,12 +555,18 @@ export class PromoCodeListComponent implements OnInit {
     this.initVehicleFilters();
     this.initCodeForm();
     this.selectedPromotion.set(code);
+
+    if(code.vehicleFilter.locationIds?.length ==0){
+      code.vehicleFilter.locationIds = null;
+    }
+
     this.vehicleFilterForm.patchValue(code.vehicleFilter);
     this.vehicleFilterForm.patchValue({
       selectedFilters: this.filters.filter((filter: any) => {
         return filter.formControlName in code.vehicleFilter && code.vehicleFilter[filter.formControlName] != null;
       }),
     });
+
 
     // First patch the basic values
     this.codeForm.patchValue(code);
@@ -579,7 +583,7 @@ export class PromoCodeListComponent implements OnInit {
       filterType: code.vehicleFilter.vehicleIds?.length > 0 ? 'vehicles' : 'filters',
       startDate: formattedStartDate,
       expiryDate: formattedExpiryDate,
-      vehicleFilters: this.vehicleFilterForm
+      vehicleFilter: this.vehicleFilterForm
     });
 
     // For editing existing promotions, modify the validators for dates
