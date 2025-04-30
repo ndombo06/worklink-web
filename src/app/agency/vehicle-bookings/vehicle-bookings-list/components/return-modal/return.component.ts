@@ -48,6 +48,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
     hasSubmitted = signal(false);
     isGeneratingPDF = signal(false);
+    isSubmitting = signal(false);
     mileageError: string = ''; // Error message for mileage validation
     returnForm!: FormGroup;
     checkoutForm!: FormGroup;
@@ -252,7 +253,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
         const mileageUsed =
             this.returnForm.get('mileageIn').value - this.log.mileageOut;
-        const mileageAllowed = (this.log.vehicle.maxDailyMileage +(this.log.promotion.promotionType=='EXTRA_MILEAGE'? this.log.promotion.extraMileage: 0)) * daysHired;
+        const mileageAllowed = (this.log.vehicle.maxDailyMileage + (this.log.promotion.promotionType == 'EXTRA_MILEAGE' ? this.log.promotion.extraMileage : 0)) * daysHired;
         const excessMileage = mileageUsed - mileageAllowed;
 
         if (excessMileage <= 0) {
@@ -882,14 +883,15 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         if (this.returnForm.invalid || this.mileageError) {
             this.toast.error('Please fill out all required fields.');
             this.hasSubmitted.set(false);
-
             return;
         }
 
         // Store the modal reference
         this.ratingModalRef = this.modalService.open(this.hirerRatingModal, {
             centered: true,
-            size: 'lg'
+            size: 'lg',
+            backdrop: 'static', // Prevent closing by clicking outside
+            keyboard: false // Prevent closing with keyboard
         });
 
         try {
@@ -906,17 +908,15 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             return;
         }
 
-        // Check if any rating is 0
         const hasZeroRating = this.ratingItems.some(item => item.rate === 0);
-
-        // Check if comment is empty or only whitespace
         const isCommentEmpty = !this.ratingComment || this.ratingComment.trim() === '';
 
-        // If any rating is 0 or there's no comment, show error
         if (hasZeroRating || isCommentEmpty) {
             this.toast.error('Please provide all ratings and a comment');
             return;
         }
+
+        this.isSubmitting.set(true);
 
         const payload = {
             comment: this.ratingComment,
@@ -934,9 +934,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 error: (error) => {
                     console.error('Rating submission error:', error);
                     this.toast.error('Failed to submit rating');
-                    if (this.ratingModalRef) {
-                        this.ratingModalRef.close();
-                    }
+                    this.isSubmitting.set(false);
                 }
             });
     }
@@ -947,11 +945,15 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     async handleSubmit(): Promise<void> {
+        if (this.isSubmitting()) return; // Prevent double submission
+
         // If there's an open comment box, close it
         if (this.newCommentPosition) {
             this.cancelNewComment();
             await this.waitForUIUpdate();
         }
+
+        this.isSubmitting.set(true);
 
         try {
             const damagePhotos = this.uploadUrls.map((url) => ({ url }));
@@ -996,16 +998,20 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             this.bookingService.returnVehicle(payload).subscribe({
                 next: (response) => {
                     this.toast.success('Vehicle return details submitted successfully!');
-                    // Close all remaining modals after successful submission
                     this.modalService.dismissAll();
                     this.resetForm();
                     this.updated.emit(true);
                 },
                 error: () => {
                     this.toast.error('An error occurred while submitting the form.');
+                    this.isSubmitting.set(false);
+                },
+                complete: () => {
+                    this.isSubmitting.set(false);
                 }
             });
         } catch (error) {
+            this.isSubmitting.set(false);
             this.toast.error('An error occurred during the image upload or form submission.');
         }
     }

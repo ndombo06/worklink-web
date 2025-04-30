@@ -14,6 +14,8 @@
       *ngIf="vehicleBookingForm"
       [formGroup]="vehicleBookingForm"
       (ngSubmit)="handleSubmit()"
+      [class.disabled]="isSubmitting()"
+      [attr.disabled]="isSubmitting()"
     >
       <div id="formContent" class="container mt-4">
         <div class="row align-items-center justify-content-between">
@@ -632,9 +634,18 @@
             <button
               type="submit"
               class="btn btn-primary btn-lg px-5 mx-1 py-2"
-              [disabled]="!vehicleBookingForm.get('acknowledgeTerms')?.value"
+              [disabled]="
+                !vehicleBookingForm.get('acknowledgeTerms')?.value ||
+                isSubmitting()
+              "
             >
-              Dispatch
+              @if (isSubmitting()) {
+              <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true"
+              ></span>
+              Submitting... } @else { Dispatch }
             </button>
           </div>
         </div>

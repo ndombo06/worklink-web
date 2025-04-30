@@ -154,7 +154,6 @@
           <option value="" disabled>Select document type</option>
           <option
             value="DRIVER"
-            [disabled]="isDocumentUploaded('DRIVER')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('DRIVER')
                 ? 'line-through'
@@ -166,7 +165,6 @@
           </option>
           <option
             value="ID"
-            [disabled]="isDocumentUploaded('ID')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('ID')
                 ? 'line-through'
@@ -177,7 +175,6 @@
           </option>
           <option
             value="PASSPORT"
-            [disabled]="isDocumentUploaded('PASSPORT')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('PASSPORT')
                 ? 'line-through'
@@ -189,7 +186,6 @@
           </option>
           <option
             value="PROOF_RESIDENCE"
-            [disabled]="isDocumentUploaded('PROOF_RESIDENCE')"
             [ngStyle]="{
               'text-decoration': isDocumentUploaded('PROOF_RESIDENCE')
                 ? 'line-through'

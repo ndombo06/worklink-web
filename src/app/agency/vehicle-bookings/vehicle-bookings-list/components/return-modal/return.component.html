@@ -14,7 +14,7 @@
       *ngIf="returnForm"
       [formGroup]="returnForm"
       (ngSubmit)="handleSubmit()"
-      [class.disabled]="log.status === 'COMPLETE'"
+      [class.disabled]="log.status === 'COMPLETE' || isSubmitting()"
     >
       <div id="formContent" class="container mt-4">
         <div class="row align-items-center justify-content-between">
@@ -776,13 +776,22 @@
         <!-- Trigger Button -->
         <div>
           <div class="text-center mb-2">
-            <button *ngIf="!hasSubmitted()"
+            <button
+              *ngIf="!hasSubmitted()"
               type="button"
               class="btn btn-primary btn-lg px-5 py-2"
               (click)="initiateVehicleCheck()"
-              [disabled]="!returnForm.get('acknowledgeTerms')?.value"
+              [disabled]="
+                !returnForm.get('acknowledgeTerms')?.value || isSubmitting()
+              "
             >
-              Complete vehicle check
+              @if (isSubmitting()) {
+              <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true"
+              ></span>
+              Submitting... } @else { Complete vehicle check }
             </button>
           </div>
         </div>
@@ -1412,11 +1421,27 @@
     </div>
   </div>
   <div class="modal-footer hirer-rating-modal-width bg-white">
-    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="modal.dismiss()"
+      [disabled]="isSubmitting()"
+    >
       Cancel
     </button>
-    <button type="button" class="btn btn-primary" (click)="submitRating()">
-      Submit Rating
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="submitRating()"
+      [disabled]="isSubmitting()"
+    >
+      @if (isSubmitting()) {
+      <span
+        class="spinner-border spinner-border-sm me-2"
+        role="status"
+        aria-hidden="true"
+      ></span>
+      Submitting... } @else { Submit Rating }
     </button>
   </div>
 </ng-template>
