@@ -585,6 +585,29 @@
                   >the vehicle handover agreement terms.</a
                 >
               </p>
+
+              <div class="p-3 w-100">
+                <div class="alert alert-info ms-3 d-flex align-items-center">
+                  <i class="fas fa-exclamation-triangle mr-2"></i>
+                  <p class="m-0">
+                    <span *ngIf="log.vehicle.maxDailyMileage === 0">
+                      The daily mileage limit for this vehicle is
+                      <strong>Unlimited</strong>.
+                    </span>
+                    <span *ngIf="log.vehicle.maxDailyMileage !== 0">
+                      The daily mileage limit for this vehicle is
+                      <strong>{{ log.vehicle.maxDailyMileage }} KM/day</strong>.
+                      An excess mileage rate of
+                      <strong
+                        >${{
+                          log.vehicle.excessMileageRate.toFixed(2)
+                        }}/KM</strong
+                      >
+                      applies if this limit is exceeded.
+                    </span>
+                  </p>
+                </div>
+              </div>
             </div>
 
             <!-- Add the warning alert here -->
@@ -1187,29 +1210,32 @@
 
 <ng-template #signatureModal let-modal>
   <div
-    class="modal-dialog"
+    class="modal-dialog signature-modal-dialog"
     tabindex="-1"
     role="dialog"
     aria-labelledby="signatureModalTitle"
     aria-hidden="false"
   >
-    <div class="modal-content">
-      <div class="modal-header bg-white">
-        <h5 id="signatureModalTitle" class="modal-title">Customer Signature</h5>
-        <button
+    <div class="modal-content signature-modal-content">
+      <div class="modal-header bg-main text-white">
+        <h5 id="signatureModalTitle" class="modal-title text-center w-100">
+          Customer Signature
+        </h5>
+        <span
           type="button"
-          class="btn-close"
-          aria-label="Close"
+          class="close text-white shadow-none"
           (click)="modal.dismiss('Cross click')"
-        ></button>
+        >
+          <span aria-hidden="true">&times;</span>
+        </span>
       </div>
       <div class="modal-body">
         <!-- Canvas for signature -->
         <canvas
           #signatureCanvas
+          class="signature-canvas"
           width="500"
           height="200"
-          class="border"
         ></canvas>
       </div>
       <div class="modal-footer bg-white">

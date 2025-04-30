@@ -470,8 +470,19 @@ export class HandOverComponent implements OnInit, OnDestroy {
             return;
         }
 
+        // Make canvas responsive by setting its dimensions to match its display size
+        const displayWidth = canvas.clientWidth;
+        const displayHeight = canvas.clientHeight || 200; // Fallback height
+
+        // Update canvas dimensions
+        canvas.width = displayWidth;
+        canvas.height = displayHeight;
+
         this.canvasContext.fillStyle = 'white';
         this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+        this.canvasContext.lineWidth = 2;
+        this.canvasContext.lineCap = 'round';
+        this.canvasContext.strokeStyle = 'black';
 
         // Mouse events
         canvas.addEventListener('mousedown', this.startDrawing.bind(this));

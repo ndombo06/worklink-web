@@ -246,3 +246,22 @@
   border-radius: 10px;
 }
 
+.signature-modal-content {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.signature-canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid #dee2e6;
+  touch-action: none;
+}
+
+@media (max-width: 576px) {
+  .signature-modal-dialog {
+    margin: 0.5rem;
+    max-width: 100%;
+  }
+}
