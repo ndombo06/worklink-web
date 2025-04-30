@@ -585,6 +585,29 @@
                   >the vehicle handover agreement terms.</a
                 >
               </p>
+
+              <div class="p-3 w-100">
+                <div class="alert alert-info ms-3 d-flex align-items-center">
+                  <i class="fas fa-exclamation-triangle mr-2"></i>
+                  <p class="m-0">
+                    <span *ngIf="log.vehicle.maxDailyMileage === 0">
+                      The daily mileage limit for this vehicle is
+                      <strong>Unlimited</strong>.
+                    </span>
+                    <span *ngIf="log.vehicle.maxDailyMileage !== 0">
+                      The daily mileage limit for this vehicle is
+                      <strong>{{ log.vehicle.maxDailyMileage }} KM/day</strong>.
+                      An excess mileage rate of
+                      <strong
+                        >${{
+                          log.vehicle.excessMileageRate.toFixed(2)
+                        }}/KM</strong
+                      >
+                      applies if this limit is exceeded.
+                    </span>
+                  </p>
+                </div>
+              </div>
             </div>
 
             <!-- Add the warning alert here -->
