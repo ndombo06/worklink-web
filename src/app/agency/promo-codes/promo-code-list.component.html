@@ -487,14 +487,9 @@
 
                               </span>
 
-
-
-
-
-
                             </div>
 
-                            <div class="text-left mt-2">
+                            <div *ngIf="!isEditMode()" class="text-left mt-2">
                               <ng-select (change)="getFilteredVehcles()"
                               [items]="filters"
                               [virtualScroll]="true"
@@ -506,12 +501,6 @@
                               (change)="printFilters()"
                               ></ng-select>
                             </div>
-
-
-
-
-
-
                           </form>
                         }
 
