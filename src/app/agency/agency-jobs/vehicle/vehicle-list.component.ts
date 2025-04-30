@@ -259,6 +259,17 @@ export class VehicleListComponent implements OnInit {
         this.maxDailyMileage$.unsubscribe();
     }
 
+    onRateInput(event: any, index: number) {
+        let rawValue = event.target.value.replace(/\D/g, ''); 
+      
+        const control = this.ratesArray.at(index);
+        control.get('rate')?.setValue(rawValue);
+      
+        
+        event.target.value = '$' + rawValue;
+      }
+      
+
 
 
     get vehicleAddons(): FormArray {
