@@ -170,29 +170,40 @@
                         </h3>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Title <span class="text-danger">*</span></label>
+                        <label class="form-label mb-1">Title <span class="text-danger">*</span> <small>(Max 50 characters)</small></label>
                         <input
                           type="text"
                           formControlName="title"
                           [ngClass]="{'is-invalid': codeForm.get('title').invalid && codeForm.get('title').touched}"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion title"
+                          maxlength="50"
                         />
+                        <small class="text-muted">
+                          {{codeForm.get('title').value?.length || 0}}/50 characters
+                        </small>
                         <div *ngIf="codeForm.get('title').invalid && codeForm.get('title').touched" class="invalid-feedback">
-                          Title is required.
+                          <span *ngIf="codeForm.get('title').hasError('required')">Title is required.</span>
+                          <span *ngIf="codeForm.get('title').hasError('maxlength')">Title cannot exceed 50 characters.</span>
                         </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Description <span class="text-danger">*</span></label>
+                        <label class="form-label mb-1">Description <span class="text-danger">*</span> <small>(Max 200 characters)</small></label>
                         <textarea
                           type="text"
                           formControlName="description"
                           [ngClass]="{'is-invalid': codeForm.get('description').invalid && codeForm.get('description').touched}"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion description"
+                          maxlength="200"
+                          rows="3"
                         ></textarea>
+                        <small class="text-muted">
+                          {{codeForm.get('description').value?.length || 0}}/200 characters
+                        </small>
                         <div *ngIf="codeForm.get('description').invalid && codeForm.get('description').touched" class="invalid-feedback">
-                          Description is required.
+                          <span *ngIf="codeForm.get('description').hasError('required')">Description is required.</span>
+                          <span *ngIf="codeForm.get('description').hasError('maxlength')">Description cannot exceed 200 characters.</span>
                         </div>
                       </div>
                       <div class="col-6 mb-3">
@@ -431,6 +442,21 @@
                         @else{
                           <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
 
+
+                            <div *ngIf="!isEditMode()" class="text-left my-2">
+                              <ng-select (change)="getFilteredVehcles()"
+                              [items]="filters"
+                              [virtualScroll]="true"
+                              bindLabel="name"
+                              formControlName="selectedFilters"
+                              placeholder="Choose vehicles with filters"
+                              [multiple]="true"
+                              [disabled]="isEditMode()"
+                              (change)="printFilters()"
+                              ></ng-select>
+                            </div>
+
+
                             <div *ngFor="let f of vehicleFilterForm.value.selectedFilters" class="d-flex text-left ">
 
                               <span>
@@ -489,18 +515,6 @@
 
                             </div>
 
-                            <div *ngIf="!isEditMode()" class="text-left mt-2">
-                              <ng-select (change)="getFilteredVehcles()"
-                              [items]="filters"
-                              [virtualScroll]="true"
-                              bindLabel="name"
-                              formControlName="selectedFilters"
-                              placeholder="Choose vehicles with filters"
-                              [multiple]="true"
-                              [disabled]="isEditMode()"
-                              (change)="printFilters()"
-                              ></ng-select>
-                            </div>
                           </form>
                         }
 

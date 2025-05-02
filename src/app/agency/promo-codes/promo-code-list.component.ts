@@ -205,8 +205,8 @@ export class PromoCodeListComponent implements OnInit {
   initCodeForm(){
     this.codeForm = this.fb.group({
       id : new FormControl(),
-      title : ['', Validators.required],
-      description : ['', Validators.required],
+      title : ['', [Validators.required, Validators.maxLength(50)]],
+      description : ['', [Validators.required, Validators.maxLength(200)]],
       promotionType : [this.userType=="admin"?'OTHER_AWARD':'DISCOUNT', Validators.required  ],
       extraMileage : [''],
       extraDays : ["", [Validators.min(1)]],
@@ -355,7 +355,7 @@ export class PromoCodeListComponent implements OnInit {
     }
 
     if(form.value.extraMileage == "Unlimited") form.patchValue({extraMileage: null});
-    
+
     form.patchValue({vehicleFilter: this.vehicleFilterForm.value,});
     if(form.value.code == "") form.patchValue({code: null});
 
@@ -378,11 +378,23 @@ export class PromoCodeListComponent implements OnInit {
       let missingFields = [];
 
       if (form.get('title').invalid) {
-        missingFields.push('Title');
+        if (form.get('title').hasError('required')) {
+          missingFields.push('Title');
+        } else if (form.get('title').hasError('maxlength')) {
+          missingFields.push('Title (maximum 50 characters)');
+        } else {
+          missingFields.push('Title');
+        }
       }
 
       if (form.get('description').invalid) {
-        missingFields.push('Description');
+        if (form.get('description').hasError('required')) {
+          missingFields.push('Description');
+        } else if (form.get('description').hasError('maxlength')) {
+          missingFields.push('Description (maximum 200 characters)');
+        } else {
+          missingFields.push('Description');
+        }
       }
 
       if (form.get('promotionType').invalid) {
