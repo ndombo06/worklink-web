@@ -1036,4 +1036,17 @@ export class HandOverComponent implements OnInit, OnDestroy {
             this.isUpdatingAddress.set(false);
         }
     }
+
+    getTotalMileageAllowance(): number {
+        if (this.log.vehicle.maxDailyMileage === 0) {
+            return 0;
+        }
+
+        const baseMileage = this.log.vehicle.maxDailyMileage;
+        const extraMileage = this.log.promotion?.promotionType === 'EXTRA_MILEAGE'
+            ? this.log.promotion.extraMileage
+            : 0;
+
+        return baseMileage + extraMileage;
+    }
 }

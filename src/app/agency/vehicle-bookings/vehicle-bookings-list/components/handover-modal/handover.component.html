@@ -590,14 +590,20 @@
                 <div class="alert alert-info ms-3 d-flex align-items-center">
                   <i class="fas fa-exclamation-triangle mr-2"></i>
                   <p class="m-0">
-                    <span *ngIf="log.vehicle.maxDailyMileage === 0">
+                    <span *ngIf="getTotalMileageAllowance() === 0">
                       The daily mileage limit for this vehicle is
                       <strong>Unlimited</strong>.
                     </span>
-                    <span *ngIf="log.vehicle.maxDailyMileage !== 0">
+                    <span *ngIf="getTotalMileageAllowance() !== 0">
                       The daily mileage limit for this vehicle is
-                      <strong>{{ log.vehicle.maxDailyMileage }} KM/day</strong>.
-                      An excess mileage rate of
+                      <strong>{{ getTotalMileageAllowance() }} KM/day</strong>
+                      <span
+                        *ngIf="log.promotion?.promotionType === 'EXTRA_MILEAGE'"
+                        class="text-success"
+                      >
+                        (includes {{ log.promotion.extraMileage }} KM/day bonus
+                        from promotion) </span
+                      >. An excess mileage rate of
                       <strong
                         >${{
                           log.vehicle.excessMileageRate.toFixed(2)
