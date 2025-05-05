@@ -49,7 +49,8 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     hasSubmitted = signal(false);
     isGeneratingPDF = signal(false);
     isSubmitting = signal(false);
-    mileageError: string = ''; // Error message for mileage validation
+    isSubmittingRating = signal(false);
+    mileageError: string = '';
     returnForm!: FormGroup;
     checkoutForm!: FormGroup;
     comments: Comment[] = [];
@@ -958,7 +959,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             return;
         }
 
-        this.isSubmitting.set(true);
+        this.isSubmittingRating.set(true);
 
         const payload = {
             comment: this.ratingComment,
@@ -969,6 +970,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             .subscribe({
                 next: () => {
                     this.toast.success('Rating submitted successfully');
+                    this.isSubmittingRating.set(false);
                     if (this.ratingModalRef) {
                         this.ratingModalRef.close();
                     }
@@ -976,7 +978,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 error: (error) => {
                     console.error('Rating submission error:', error);
                     this.toast.error('Failed to submit rating');
-                    this.isSubmitting.set(false);
+                    this.isSubmittingRating.set(false);
+                },
+                complete: () => {
+                    this.isSubmittingRating.set(false);
                 }
             });
     }
