@@ -15,3 +15,17 @@
     padding: 3rem 1rem;
     background-repeat: no-repeat;
 }
+.bg-worker-card h3,
+.bg-worker-card h4 {
+  color: white !important;
+}
+
+.bg-agency-card h3,
+.bg-agency-card h4 {
+  color: white !important;
+}
+
+.bg-client-card h3,
+.bg-client-card h4 {
+  color: white !important;
+}
