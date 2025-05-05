@@ -136,12 +136,12 @@ export class VehicleBookingsTableComponent implements OnChanges {
         this.refreshResource();
     }
 
-    sort(sortByValue: string){
+    sort(sortByValue: string) {
         this.pageNumber.set(0);
-        if(this.sortBy() === sortByValue) this.directionAsc.update(value => !value);
+        if (this.sortBy() === sortByValue) this.directionAsc.update(value => !value);
         this.sortBy.set(sortByValue);
         this.refreshResource();
-      }
+    }
 
 
 
@@ -155,25 +155,31 @@ export class VehicleBookingsTableComponent implements OnChanges {
     // The getVehicleBookingStatus method is now replaced by the bookingsResource
 
     daysHired(booking: VehicleBooking): number {
-        const startDate = new Date(booking.start);
-        const endDate = new Date(booking.end);
-        endDate.setHours(endDate.getHours() + 1); // Add an hour to the enddate for the grace period
-        const timeDifference = endDate.getTime() - startDate.getTime();
-        return Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
-      }
+        if (booking.invoices && booking.invoices.length > 0) {
+            const rentalItems = booking.invoices[0].invoiceItemResult.filter(
+                item => item.description.includes("Car rental for")
+            );
+            if (rentalItems.length > 0) {
+                return rentalItems.length;
+            }
+        }
 
-  handlePageChange(event: 'next' | 'prev') {
-    if(event == 'next'){
-      this.pageNumber.update(value => value + 1);
-    }else if(event == 'prev'){
-      this.pageNumber.update(value => value - 1);
+        // Default fallback
+        return 1;
     }
-    this.refreshResource();
-  }
 
-  resetPageNumber(){
-    this.pageNumber.set(0);
-  }
+    handlePageChange(event: 'next' | 'prev') {
+        if (event == 'next') {
+            this.pageNumber.update(value => value + 1);
+        } else if (event == 'prev') {
+            this.pageNumber.update(value => value - 1);
+        }
+        this.refreshResource();
+    }
+
+    resetPageNumber() {
+        this.pageNumber.set(0);
+    }
 
     // Helper function to calculate days hired
 
