@@ -186,6 +186,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
             addons: this.fb.array([]),
             acceptTerms: [false]
         });
+
+        this.vehicleBookingForm.get('email')?.disable()
     }
 
 
