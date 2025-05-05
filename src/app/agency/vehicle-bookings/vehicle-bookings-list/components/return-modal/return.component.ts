@@ -49,7 +49,8 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     hasSubmitted = signal(false);
     isGeneratingPDF = signal(false);
     isSubmitting = signal(false);
-    mileageError: string = ''; // Error message for mileage validation
+    isSubmittingRating = signal(false);
+    mileageError: string = '';
     returnForm!: FormGroup;
     checkoutForm!: FormGroup;
     comments: Comment[] = [];
@@ -189,20 +190,20 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     private updateExcessMileageCharge(): void {
-        const excessCharge = this.calculateMileageCharges();
+        const mileageResult = this.calculateMileageCharges();
 
         // Remove any existing excess mileage charge
         this.extraCharges.controls = this.extraCharges.controls.filter(
-            (control) => control.get('description')?.value !== 'Excess Mileage Cost'
+            (control) => !control.get('description')?.value.includes('Excess Mileage Cost')
         );
 
         // Only add new charge if there is an excess
-        if (excessCharge > 0) {
+        if (mileageResult.excessCharge > 0) {
             this.extraCharges.push(
                 this.fb.group({
                     area: ['Mileage'],
-                    description: ['Excess Mileage Cost'],
-                    charge: [excessCharge, [Validators.required, Validators.min(0)]],
+                    description: [`Excess Mileage Cost (${mileageResult.excessMileage} km @ $${mileageResult.excessMileageRate}/km)`],
+                    charge: [mileageResult.excessCharge, [Validators.required, Validators.min(0)]],
                     type: ['EXTRA'],
                 })
             );
@@ -244,25 +245,68 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         }
     }
 
-    calculateMileageCharges() {
+    // Add this helper function to get total mileage allowance per day
+    getTotalMileageAllowance(): number {
         if (this.log.vehicle.maxDailyMileage === 0) {
-            return 0;
+            return 0; // Unlimited
         }
 
-        const daysHired = this.log.daysHired || 1;
+        const baseMileage = this.log.vehicle.maxDailyMileage;
+        const extraMileage = this.log.promotion?.promotionType === 'EXTRA_MILEAGE'
+            ? this.log.promotion.extraMileage
+            : 0;
 
-        const mileageUsed =
-            this.returnForm.get('mileageIn').value - this.log.mileageOut;
-        const mileageAllowed = (this.log.vehicle.maxDailyMileage + (this.log.promotion.promotionType == 'EXTRA_MILEAGE' ? this.log.promotion.extraMileage : 0)) * daysHired;
-        const excessMileage = mileageUsed - mileageAllowed;
+        return baseMileage + extraMileage;
+    }
 
+    calculateDaysHired(): number {
+        if (this.log.invoices && this.log.invoices.length > 0) {
+            const rentalItems = this.log.invoices[0].invoiceItemResult.filter(
+                item => item.description.includes("Car rental for")
+            );
+            if (rentalItems.length > 0) {
+                return rentalItems.length;
+            }
+        }
+
+        // Default fallback
+        return 1;
+    }
+
+    calculateMileageCharges() {
+        const totalDailyAllowance = this.getTotalMileageAllowance();
+        const excessMileageRate = this.log.vehicle.excessMileageRate;
+
+        // Create result object with default values
+        const result = {
+            excessCharge: 0,
+            excessMileage: 0,
+            excessMileageRate: excessMileageRate
+        };
+
+        // If unlimited mileage (0 means unlimited)
+        if (totalDailyAllowance === 0) {
+            return result;
+        }
+
+        const daysHired = this.calculateDaysHired();
+        const mileageUsed = this.returnForm.get('mileageIn').value - this.log.mileageOut;
+        const totalMileageAllowed = totalDailyAllowance * daysHired;
+        const excessMileage = Math.max(0, mileageUsed - totalMileageAllowed);
+
+        // No excess mileage charge if within allowance
         if (excessMileage <= 0) {
-            return 0;
+            return result;
         }
 
-        const excessMileageCharge =
-            excessMileage * this.log.vehicle.excessMileageRate;
-        return excessMileageCharge;
+        // Calculate excess charge
+        const excessMileageCharge = excessMileage * excessMileageRate;
+
+        // Update and return result object
+        result.excessCharge = excessMileageCharge;
+        result.excessMileage = excessMileage;
+
+        return result;
     }
 
     async onFileSelected(event: any): Promise<void> {
@@ -927,7 +971,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             return;
         }
 
-        this.isSubmitting.set(true);
+        this.isSubmittingRating.set(true);
 
         const payload = {
             comment: this.ratingComment,
@@ -938,6 +982,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             .subscribe({
                 next: () => {
                     this.toast.success('Rating submitted successfully');
+                    this.isSubmittingRating.set(false);
                     if (this.ratingModalRef) {
                         this.ratingModalRef.close();
                     }
@@ -945,7 +990,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 error: (error) => {
                     console.error('Rating submission error:', error);
                     this.toast.error('Failed to submit rating');
-                    this.isSubmitting.set(false);
+                    this.isSubmittingRating.set(false);
+                },
+                complete: () => {
+                    this.isSubmittingRating.set(false);
                 }
             });
     }

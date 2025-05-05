@@ -1428,7 +1428,7 @@
       type="button"
       class="btn btn-secondary"
       (click)="modal.dismiss()"
-      [disabled]="isSubmitting()"
+      [disabled]="isSubmittingRating()"
     >
       Cancel
     </button>
@@ -1436,9 +1436,9 @@
       type="button"
       class="btn btn-primary"
       (click)="submitRating()"
-      [disabled]="isSubmitting()"
+      [disabled]="isSubmittingRating()"
     >
-      @if (isSubmitting()) {
+      @if (isSubmittingRating()) {
       <span
         class="spinner-border spinner-border-sm me-2"
         role="status"

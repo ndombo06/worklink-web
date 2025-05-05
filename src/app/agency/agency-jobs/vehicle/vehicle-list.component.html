@@ -98,42 +98,76 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th *ngIf="userType == 'admin'" (click)="sort('agency.name')" class="pointer">
+            <th
+              *ngIf="userType == 'admin'"
+              (click)="sort('agency.name')"
+              class="pointer"
+            >
               Provider
-              <app-sort-icon [sortBy]="sortBy()" column="agency.name" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="agency.name"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th (click)="sort('name')" class="pointer">
               Make
-              <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="name"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th (click)="sort('model')" class="pointer">
               Model
-              <app-sort-icon [sortBy]="sortBy()" column="model" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="model"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th *ngIf="isRental" (click)="sort('fuelType')" class="pointer">
               Fuel Type
-              <app-sort-icon [sortBy]="sortBy()" column="fuelType" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="fuelType"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th (click)="sort('regno')" class="pointer">
               Reg No
-              <app-sort-icon [sortBy]="sortBy()" column="regno" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="regno"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th (click)="sort('location.city')" class="pointer">
               Location
-              <app-sort-icon [sortBy]="sortBy()" column="location.city" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="location.city"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th (click)="sort('status')" class="pointer">
               Status
-              <app-sort-icon [sortBy]="sortBy()" column="status" [directionAsc]="directionAsc()"></app-sort-icon>
+              <app-sort-icon
+                [sortBy]="sortBy()"
+                column="status"
+                [directionAsc]="directionAsc()"
+              ></app-sort-icon>
             </th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let d of filteredVehicles()"
-              class="pointer"
-              [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]"
-              style="cursor: pointer;">
+          <tr
+            *ngFor="let d of filteredVehicles()"
+            class="pointer"
+            [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]"
+            style="cursor: pointer"
+          >
             <td *ngIf="userType == 'admin'">
               {{ d.agency.name }}
             </td>
@@ -150,7 +184,9 @@
                 </span>
               </a> -->
 
-              <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]" [queryParams]="{returnToList: 'true'}"
+              <a
+                [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]"
+                [queryParams]="{ returnToList: 'true' }"
                 ><span class="mr-3 text-primary-custom pointer">
                   <i class="fa fa-eye" title="view"></i> </span
               ></a>
@@ -158,33 +194,54 @@
               <i class="mr-3 fas fa-calendar-alt"></i>
 
               <!-- Promotion indicator and button -->
-              <span *ngIf="hasPromotions(d)" class="mr-3 text-success pointer" (click)="openPromotionsModal(d, promotionsModal)">
+              <span
+                *ngIf="hasPromotions(d)"
+                class="mr-3 text-success pointer"
+                (click)="openPromotionsModal(d, promotionsModal)"
+              >
                 <!-- <small class="ml-1 badge badge-success">{{ d.promotions?.length }}</small> -->
-                <i class="fas fa-tag" title="Has promotions" style="font-size: 1.1em;"></i>
+                <i
+                  class="fas fa-tag"
+                  title="Has promotions"
+                  style="font-size: 1.1em"
+                ></i>
               </span>
 
               <app-warning-icon [job]="d"></app-warning-icon>
-        
+
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
                     <i class="fa fa-trash-alt" title="delete"></i>
                 </span> -->
             </td>
           </tr>
         </tbody>
-        
       </table>
 
       <section class="pagination-container" *ngIf="vehicles()">
         <div class="container-fluid">
           <div class="row m-0">
-            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center d-flex">
+            <div
+              class="col-12 col-sm-12 col-md-5 text-left acontent-center d-flex"
+            >
               <span class="acontent-center pr-2">
-                Showing {{ (pageNumber() * pageSize()) + 1 }} - {{ showin() }} of
+                Showing {{ pageNumber() * pageSize() + 1 }} - {{ showin() }} of
                 {{ totalItems() }}
               </span>
 
-              <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); getVehicles()">
-                <option *ngFor="let size of [10, 20, 25, 50, 100]" [value]="size">{{ size }}</option>
+              <select
+                style="width: min-content; justify-self: right"
+                class="form-control"
+                [ngModel]="pageSize()"
+                (ngModelChange)="
+                  pageSize.set($event); resetPageNumber(); getVehicles()
+                "
+              >
+                <option
+                  *ngFor="let size of [10, 20, 25, 50, 100]"
+                  [value]="size"
+                >
+                  {{ size }}
+                </option>
               </select>
             </div>
             <div class="col-12 col-sm-6 col-md-4 text-right">
@@ -378,7 +435,7 @@
                   </select>
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('type')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('type')?.errors?.['required']"
                   >
                     Vehicle type is required
                   </div>
@@ -389,7 +446,7 @@
                   <app-vehicle-make-selector formControlName="name" />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('name')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('name')?.errors?.['required']"
                   >
                     Body Type is required
                   </div>
@@ -406,7 +463,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('model')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('model')?.errors?.['required']"
                   >
                     Vehicle model is required
                   </div>
@@ -423,7 +480,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('color')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('color')?.errors?.['required']"
                   >
                     Colour is required
                   </div>
@@ -443,7 +500,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('doors')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('doors')?.errors?.['required']"
                   >
                     Number of doors is required
                   </div>
@@ -463,7 +520,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('seats')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('seats')?.errors?.['required']"
                   >
                     Number of seats is required
                   </div>
@@ -481,7 +538,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('regno')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('regno')?.errors?.['required']"
                   >
                     Registration number is required
                   </div>
@@ -498,7 +555,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('engineNumber')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('engineNumber')?.errors?.['required']"
                   >
                     Engine number is required
                   </div>
@@ -515,7 +572,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('trackerId')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('trackerId')?.errors?.['required']"
                   >
                     Tracker ID is required
                   </div>
@@ -534,7 +591,7 @@
                   </select>
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('transmissionType')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('transmissionType')?.errors?.['required']"
                   >
                     Transmission type is required
                   </div>
@@ -552,7 +609,7 @@
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('engineSize')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('engineSize')?.errors?.['required']"
                   >
                     Engine capacity is required
                   </div>
@@ -575,7 +632,7 @@
                   </select>
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('fuelType')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('fuelType')?.errors?.['required']"
                   >
                     Fuel type is required
                   </div>
@@ -586,12 +643,12 @@
                   <app-location-selector
                     formControlName="locationId"
                     id="location"
-                    [locations]="locations"
+                    [locations]="locations()"
                     placeholder="Vehicle Location"
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted && addForm.get('locationId')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('locationId')?.errors?.['required']"
                   >
                     Location is required
                   </div>
@@ -624,7 +681,7 @@
                   >
                     <form [formGroup]="r">
                       <label>{{ r.value.desc }}</label>
-                        
+
                       <input
                         type="text"
                         maxlength="255"
@@ -635,7 +692,7 @@
                       />
                       <div
                         class="error-message"
-                        *ngIf="submitted && r.get('rate')?.errors?.['required']"
+                        *ngIf="submitted() && r.get('rate')?.errors?.['required']"
                       >
                         Rate for {{ r.value.desc }} is required
                       </div>
@@ -763,7 +820,11 @@
     <div class="modal-body">
       <div>
         <label>Location</label>
-        <select [ngModel]="locationId()" (ngModelChange)="locationId.set($event)" class="form-control">
+        <select
+          [ngModel]="locationId()"
+          (ngModelChange)="locationId.set($event)"
+          class="form-control"
+        >
           <option disabled>Select Location</option>
           <option *ngFor="let l of agencyLocations" [value]="l.id">
             {{ l.city ?? l.name }}, {{ l.country }}
@@ -793,7 +854,12 @@
 <ng-template #promotionsModal let-modal>
   <div class="modal-header bg-main text-white">
     <h5 class="modal-title">Vehicle Promotions</h5>
-    <button type="button" class="close text-white" aria-label="Close" (click)="modal.dismiss()">
+    <button
+      type="button"
+      class="close text-white"
+      aria-label="Close"
+      (click)="modal.dismiss()"
+    >
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
@@ -805,7 +871,8 @@
       <div *ngIf="promotions.length > 0">
         <ng-container *ngIf="selectedVehicle() as vehicle">
           <div class="alert alert-info">
-            <strong>Vehicle:</strong> {{ vehicle?.name || 'N/A' }} {{ vehicle?.model || '' }} ({{ vehicle?.regno || '' }})
+            <strong>Vehicle:</strong> {{ vehicle?.name || "N/A" }}
+            {{ vehicle?.model || "" }} ({{ vehicle?.regno || "" }})
           </div>
         </ng-container>
         <table class="table table-striped mb-0 styled-table text-left">
@@ -823,25 +890,42 @@
           <tbody>
             <tr *ngFor="let promo of promotions">
               <td>
-                <strong>{{ promo.title || 'N/A' }}</strong>
-                <div *ngIf="promo.description" class="small text-muted">{{ promo.description }}</div>
+                <strong>{{ promo.title || "N/A" }}</strong>
+                <div *ngIf="promo.description" class="small text-muted">
+                  {{ promo.description }}
+                </div>
               </td>
-              <td><code>{{ promo.code || '' }}</code></td>
-              <td>{{ promo.promotionType || 'DISCOUNT' }}</td>
               <td>
-                <span *ngIf="promo.promotionType === 'DISCOUNT' || !promo.promotionType">{{ promo.discount }}%</span>
-                <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'">{{ promo.extraMileage }} miles</span>
-                <span *ngIf="promo.promotionType === 'EXTRA_DAYS'">{{ promo.extraDays }} days</span>
-                <span *ngIf="promo.promotionType === 'OTHER_AWARD'">Special</span>
+                <code>{{ promo.code || "" }}</code>
               </td>
-              <td>{{ promo.startDate | date:'dd/MM/yyyy' }}</td>
-              <td>{{ promo.expiryDate | date:'dd/MM/yyyy' }}</td>
+              <td>{{ promo.promotionType || "DISCOUNT" }}</td>
               <td>
-                <span [ngClass]="{
-                  'badge btn badge-success': promo.status === 'ACTIVE',
-                  'badge btn badge-secondary': promo.status === 'INACTIVE',
-                  'badge btn badge-danger': promo.status === 'CANCELLED'
-                }">
+                <span
+                  *ngIf="
+                    promo.promotionType === 'DISCOUNT' || !promo.promotionType
+                  "
+                  >{{ promo.discount }}%</span
+                >
+                <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'"
+                  >{{ promo.extraMileage }} miles</span
+                >
+                <span *ngIf="promo.promotionType === 'EXTRA_DAYS'"
+                  >{{ promo.extraDays }} days</span
+                >
+                <span *ngIf="promo.promotionType === 'OTHER_AWARD'"
+                  >Special</span
+                >
+              </td>
+              <td>{{ promo.startDate | date : "dd/MM/yyyy" }}</td>
+              <td>{{ promo.expiryDate | date : "dd/MM/yyyy" }}</td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'badge btn badge-success': promo.status === 'ACTIVE',
+                    'badge btn badge-secondary': promo.status === 'INACTIVE',
+                    'badge btn badge-danger': promo.status === 'CANCELLED'
+                  }"
+                >
                   {{ promo.status }}
                 </span>
               </td>

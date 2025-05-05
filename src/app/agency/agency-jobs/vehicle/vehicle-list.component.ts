@@ -137,11 +137,11 @@ export class VehicleListComponent implements OnInit {
         loader: async ({ request }) => {
             // Build filter parameters for the API call
             let filterParams = '';
-            if (request.make) filterParams += `make:${request.make},`; 
+            if (request.make) filterParams += `make:${request.make},`;
             // Remove trailing comma if exists
             if (filterParams.endsWith(',')) {
                 filterParams = filterParams.slice(0, -1);
-            } 
+            }
 
             return await lastValueFrom(this.assetService.getAgencyAssets(
                 request.agencyId,
@@ -260,20 +260,20 @@ export class VehicleListComponent implements OnInit {
     }
 
     onRateInput(event: any, index: number) {
-        let rawValue = event.target.value.replace(/\D/g, ''); 
-      
+        let rawValue = event.target.value.replace(/\D/g, '');
+
         const control = this.ratesArray.at(index);
         control.get('rate')?.setValue(rawValue);
-      
-        
+
+
         event.target.value = '$' + rawValue;
-      }
-      
+    }
+
 
 
 
     get vehicleAddons(): FormArray {
-        return (this.addForm?.get('vehicleAddons')??[]) as FormArray;
+        return (this.addForm?.get('vehicleAddons') ?? []) as FormArray;
     }
 
     // Method to create a new add-on form group
@@ -602,16 +602,6 @@ export class VehicleListComponent implements OnInit {
         form.patchValue({
             location: { id: form.value.locationId },
         });
-        const invalidFields = [];
-        if (!form.valid) {
-            const controls = form.controls;
-            for (const name in controls) {
-                if (controls[name].invalid) {
-                    invalidFields.push(name);
-                }
-            }
-            console.log("🚀 Invalid Fields:", invalidFields);
-        }
 
         if (form.valid) {
             this.assetService.createAsset(form.value).subscribe(() => {
@@ -620,7 +610,7 @@ export class VehicleListComponent implements OnInit {
                 this.toast.success('Vehicle Added Successfully');
             });
         } else {
-            this.toast.warning('Please add ' + invalidFields);
+            this.toast.warning('Please fill in all required fields');
         }
     }
 

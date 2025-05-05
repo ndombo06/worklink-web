@@ -186,6 +186,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
             addons: this.fb.array([]),
             acceptTerms: [false]
         });
+
+        this.vehicleBookingForm.get('email')?.disable()
     }
 
 
@@ -1033,5 +1035,18 @@ export class HandOverComponent implements OnInit, OnDestroy {
         } finally {
             this.isUpdatingAddress.set(false);
         }
+    }
+
+    getTotalMileageAllowance(): number {
+        if (this.log.vehicle.maxDailyMileage === 0) {
+            return 0;
+        }
+
+        const baseMileage = this.log.vehicle.maxDailyMileage;
+        const extraMileage = this.log.promotion?.promotionType === 'EXTRA_MILEAGE'
+            ? this.log.promotion.extraMileage
+            : 0;
+
+        return baseMileage + extraMileage;
     }
 }
