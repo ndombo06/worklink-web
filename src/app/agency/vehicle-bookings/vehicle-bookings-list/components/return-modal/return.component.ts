@@ -190,20 +190,20 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     private updateExcessMileageCharge(): void {
-        const excessCharge = this.calculateMileageCharges();
+        const mileageResult = this.calculateMileageCharges();
 
         // Remove any existing excess mileage charge
         this.extraCharges.controls = this.extraCharges.controls.filter(
-            (control) => control.get('description')?.value !== 'Excess Mileage Cost'
+            (control) => !control.get('description')?.value.includes('Excess Mileage Cost')
         );
 
         // Only add new charge if there is an excess
-        if (excessCharge > 0) {
+        if (mileageResult.excessCharge > 0) {
             this.extraCharges.push(
                 this.fb.group({
                     area: ['Mileage'],
-                    description: ['Excess Mileage Cost'],
-                    charge: [excessCharge, [Validators.required, Validators.min(0)]],
+                    description: [`Excess Mileage Cost (${mileageResult.excessMileage} km @ $${mileageResult.excessMileageRate}/km)`],
+                    charge: [mileageResult.excessCharge, [Validators.required, Validators.min(0)]],
                     type: ['EXTRA'],
                 })
             );
@@ -275,26 +275,38 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
     calculateMileageCharges() {
         const totalDailyAllowance = this.getTotalMileageAllowance();
+        const excessMileageRate = this.log.vehicle.excessMileageRate;
+
+        // Create result object with default values
+        const result = {
+            excessCharge: 0,
+            excessMileage: 0,
+            excessMileageRate: excessMileageRate
+        };
 
         // If unlimited mileage (0 means unlimited)
         if (totalDailyAllowance === 0) {
-            return 0;
+            return result;
         }
 
         const daysHired = this.calculateDaysHired();
-
         const mileageUsed = this.returnForm.get('mileageIn').value - this.log.mileageOut;
         const totalMileageAllowed = totalDailyAllowance * daysHired;
-        const excessMileage = mileageUsed - totalMileageAllowed;
+        const excessMileage = Math.max(0, mileageUsed - totalMileageAllowed);
 
         // No excess mileage charge if within allowance
         if (excessMileage <= 0) {
-            return 0;
+            return result;
         }
 
         // Calculate excess charge
-        const excessMileageCharge = excessMileage * this.log.vehicle.excessMileageRate;
-        return excessMileageCharge;
+        const excessMileageCharge = excessMileage * excessMileageRate;
+
+        // Update and return result object
+        result.excessCharge = excessMileageCharge;
+        result.excessMileage = excessMileage;
+
+        return result;
     }
 
     async onFileSelected(event: any): Promise<void> {
