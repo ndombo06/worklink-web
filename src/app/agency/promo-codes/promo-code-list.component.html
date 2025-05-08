@@ -532,11 +532,11 @@
 
                       <div class="col-6 mt-2">
 
-                        <!-- @if(selectedPromotion?.status == 'INACTIVE') {
+                        @if(selectedPromotion()?.status  == 'INACTIVE') {
                           <button type="button" (click)="activatePromo()" class="btn btn-primary mr-1 btn-sm">
                             Activate Promotion
                           </button>
-                        } -->
+                        }
 
                         @if(selectedPromotion()?.status == 'ACTIVE') {
                           <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">

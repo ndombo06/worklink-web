@@ -18,16 +18,16 @@
           <input
             type="text"
             class="form-control"
-            placeholder="Reg No"
+            placeholder="Search"
             [ngModel]="searchMake()"
-            (ngModelChange)="searchMake.set($event)"
+            (ngModelChange)="searchMake.set($event); resetPageNumber()"
           />
         </div>
         <div class="col-md-3">
           <select
             class="form-control"
             [ngModel]="searchStatus()"
-            (ngModelChange)="searchStatus.set($event)"
+            (ngModelChange)="searchStatus.set($event); resetPageNumber()"
           >
             <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
