@@ -5,6 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 import { StorageService } from './storage.service';
+import { EmailType } from '../models/email-type.enum';
 @Injectable({
     providedIn: 'root',
 })
@@ -162,5 +163,15 @@ export class VehicleBookingService {
 
     rateClientForBooking(bookingId: string, data: any) {
         return this.http.post<any>(`${this.base_url}/vehicle-booking/client/rating/${bookingId}`, data);
+    }
+
+    /**
+     * Resend a specific email type for a booking
+     * @param bookingId The ID of the booking
+     * @param emailType The type of email to resend
+     * @returns Observable with the updated booking
+     */
+    resendBookingEmail(bookingId: number, emailType: EmailType): Observable<any> {
+        return this.http.post<any>(`${this.base_url}/vehicle-booking/resend-email/${bookingId}/${emailType}`, {});
     }
 }

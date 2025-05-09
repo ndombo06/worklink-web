@@ -22,6 +22,8 @@ import { lastValueFrom } from 'rxjs';
 // import { VehicleBooking } from 'src/app/shared/models/VehicleResponse';
 import { Page } from 'src/app/shared/models/page.model';
 import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
+import { EmailType, EmailTypeUtil } from 'src/app/shared/models/email-type.enum';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-bookings-table',
@@ -70,6 +72,13 @@ export class VehicleBookingsTableComponent implements OnChanges {
     private bookingService = inject(VehicleBookingService);
     private modalService = inject(NgbModal);
     private storageService = inject(StorageService);
+    private toast = inject(ToastrService);
+
+    // Email types for dropdown
+    emailTypes = EmailTypeUtil.getValues().map(type => ({
+        value: type,
+        label: EmailTypeUtil.getDisplayName(EmailType[type])
+    }));
 
     // State signals
     pageNumber = signal(0);
@@ -212,5 +221,75 @@ export class VehicleBookingsTableComponent implements OnChanges {
     refreshPage(_event: any): void {
         this.updated.emit(true);
         this.refreshResource();
+    }
+
+    // Selected email type for confirmation
+    selectedEmailType: string = null;
+    selectedEmailTypeDisplay: string = '';
+    isConfirmingEmail: boolean = false;
+
+    /**
+     * Prepare to resend a specific email for a booking
+     * @param booking The booking object
+     * @param emailTypeStr The type of email to resend
+     */
+    prepareResendEmail(booking: any, emailTypeStr: string): void {
+        if (!booking || !booking.id) {
+            this.toast.error('Invalid booking information');
+            return;
+        }
+
+        this.selectedEmailType = emailTypeStr;
+        this.selectedEmailTypeDisplay = EmailTypeUtil.getDisplayName(EmailType[emailTypeStr]);
+        this.isConfirmingEmail = true;
+    }
+
+    /**
+     * Resend a specific email for a booking after confirmation
+     * @param booking The booking object
+     */
+    confirmResendEmail(booking: any): void {
+        if (!booking || !booking.id || !this.selectedEmailType) {
+            this.toast.error('Invalid booking or email information');
+            return;
+        }
+
+        const emailType = EmailType[this.selectedEmailType];
+        const displayName = this.selectedEmailTypeDisplay;
+
+        this.toast.info(`Resending ${displayName} email...`);
+        this.isConfirmingEmail = false;
+
+        lastValueFrom(this.bookingService.resendBookingEmail(booking.id, emailType))
+            .then(response => {
+                this.toast.success(`${displayName} email has been resent successfully`);
+            })
+            .catch(error => {
+                console.error('Error resending email:', error);
+                this.toast.error(`Failed to resend ${displayName} email. Please try again.`);
+            });
+    }
+
+    /**
+     * Cancel the email resend operation
+     */
+    cancelResendEmail(): void {
+        this.selectedEmailType = null;
+        this.selectedEmailTypeDisplay = '';
+        this.isConfirmingEmail = false;
+    }
+
+    /**
+     * Open email resend modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openResendEmailModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: true,
+            centered: true,
+        });
     }
 }
