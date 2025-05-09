@@ -29,7 +29,7 @@
             [ngModel]="searchStatus()"
             (ngModelChange)="searchStatus.set($event); resetPageNumber()"
           >
-            <option value="">All Status</option>
+            <option value=" ">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
             <option value="EDITED">Edited</option>
