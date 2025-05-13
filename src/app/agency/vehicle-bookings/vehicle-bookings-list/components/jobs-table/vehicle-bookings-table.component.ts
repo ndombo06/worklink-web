@@ -298,6 +298,21 @@ export class VehicleBookingsTableComponent implements OnChanges {
     }
 
     /**
+     * Open actions modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openActionsModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: true,
+            centered: true,
+            size: 'lg' // Make the modal larger to accommodate the action list
+        });
+    }
+
+    /**
      * Open cancel booking modal
      * @param booking The booking object
      * @param modalContent The modal template reference
