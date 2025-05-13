@@ -533,13 +533,15 @@
                       <div class="col-6 mt-2">
 
                         @if(selectedPromotion()?.status  == 'INACTIVE') {
-                          <button type="button" (click)="activatePromo()" class="btn btn-primary mr-1 btn-sm">
+                          <button type="button" (click)="activatePromo()" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
+                            <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
                             Activate Promotion
                           </button>
                         }
 
                         @if(selectedPromotion()?.status == 'ACTIVE') {
-                          <button type="button" (click)="cancelPromo()" class="btn btn-primary mr-1 btn-sm">
+                          <button type="button" (click)="cancelPromo()" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
+                            <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
                             End Promotion
                           </button>
                         }
@@ -551,10 +553,11 @@
 
 
                       <div class="col-12"><hr></div>
-                      <button type="submit" class="btn btn-primary mr-1 btn-sm">
+                      <button type="submit" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
+                        <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
                         Submit
                       </button>
-                      <button type="button" (click)="modal.dismiss" class="btn btn-danger btn-sm">
+                      <button type="button" [disabled]="isLoading()" (click)="modal.dismiss" class="btn btn-danger btn-sm">
                         Cancel
                       </button>
                       <div class="mb-4"></div>
