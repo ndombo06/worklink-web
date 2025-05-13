@@ -34,7 +34,6 @@ import { ToastrService } from 'ngx-toastr';
 export class VehicleBookingsTableComponent implements OnChanges {
     refreshBookings = this.refreshPage.bind(this)
     updatedBookings = input(false)
-
     // Convert @Input properties to signals
     agencyFilter = input<string>('');
     searchCriteria = input<string>('');
@@ -228,6 +227,11 @@ export class VehicleBookingsTableComponent implements OnChanges {
     selectedEmailTypeDisplay: string = '';
     isConfirmingEmail: boolean = false;
 
+    // Cancel booking properties
+    cancelReason: string = '';
+    isReasonRequired: boolean = false;
+    isReasonInvalid: boolean = false;
+
     /**
      * Prepare to resend a specific email for a booking
      * @param booking The booking object
@@ -291,5 +295,77 @@ export class VehicleBookingsTableComponent implements OnChanges {
             backdrop: true,
             centered: true,
         });
+    }
+
+    /**
+     * Open cancel booking modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openCancelBookingModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.cancelReason = '';
+        this.isReasonInvalid = false;
+
+        // Check if booking is within 48 hours of start time
+        const bookingStartDate = new Date(booking.start);
+        const now = new Date();
+        const hoursUntilBooking = (bookingStartDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+
+        this.isReasonRequired = hoursUntilBooking <= 48;
+
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: 'static', // Prevent closing on backdrop click for important actions
+            centered: true,
+        });
+    }
+
+    /**
+     * Cancel the cancellation process
+     */
+    cancelCancellation(): void {
+        this.cancelReason = '';
+        this.isReasonInvalid = false;
+    }
+
+    /**
+     * Confirm booking cancellation
+     * @param booking The booking to cancel
+     */
+    confirmCancelBooking(booking: any): void {
+        if (!booking || !booking.id) {
+            this.toast.error('Invalid booking information');
+            return;
+        }
+
+        // Validate reason if required
+        if (this.isReasonRequired && (!this.cancelReason || this.cancelReason.trim() === '')) {
+            this.isReasonInvalid = true;
+            return;
+        }
+
+        this.toast.info('Processing cancellation...');
+
+        // Determine if cancellation is by agency based on user type
+        const cancelledByAgency = this.userType === 'agency';
+
+        lastValueFrom(this.bookingService.cancelBooking(booking.id, this.cancelReason, cancelledByAgency))
+            .then(() => {
+                this.toast.success('Booking cancelled successfully');
+                this.refreshResource();
+                this.cancelReason = '';
+                this.isReasonInvalid = false;
+            })
+            .catch(error => {
+                console.error('Error cancelling booking:', error);
+                let errorMessage = 'Failed to cancel booking. Please try again.';
+
+                if (error.error && error.error.message) {
+                    errorMessage = error.error.message;
+                }
+
+                this.toast.error(errorMessage);
+            });
     }
 }

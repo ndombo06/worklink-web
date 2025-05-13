@@ -174,4 +174,18 @@ export class VehicleBookingService {
     resendBookingEmail(bookingId: number, emailType: EmailType): Observable<any> {
         return this.http.post<any>(`${this.base_url}/vehicle-booking/resend-email/${bookingId}/${emailType}`, {});
     }
+
+    /**
+     * Cancel a vehicle booking
+     * @param bookingId The ID of the booking to cancel
+     * @param cancelReason The reason for cancellation (required if within 48 hours of booking start)
+     * @param cancelledByAgency Whether the cancellation was initiated by the agency (true) or client (false)
+     * @returns Observable with the updated booking
+     */
+    cancelBooking(bookingId: number, cancelReason: string, cancelledByAgency: boolean): Observable<any> {
+        return this.http.post<any>(
+            `${this.base_url}/vehicle-booking/cancel/${bookingId}?reason=${cancelReason}&byAgency=${cancelledByAgency}`,
+            {}
+        );
+    }
 }

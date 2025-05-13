@@ -97,6 +97,14 @@
           <i class="fas fa-envelope" title="Resend Email"></i>
         </span>
 
+        <span
+          class="m-1 text-danger pointer"
+          *ngIf="booking?.status !== 'CANCELLED' && booking?.status !== 'COMPLETE'"
+          (click)="openCancelBookingModal(booking, cancelBookingModal)"
+        >
+          <i class="fas fa-times-circle" title="Cancel Booking"></i>
+        </span>
+
       </td>
     </tr>
   </tbody>
@@ -334,6 +342,97 @@
         </button>
         <button type="button" class="btn btn-primary" (click)="confirmResendEmail(selectedVehicle); modal.dismiss()">
           Confirm Send
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Cancel Booking Modal -->
+<ng-template #cancelBookingModal let-modal>
+  <div>
+    <div class="modal-header bg-danger text-white">
+      <h5 class="modal-title text-center w-100">Cancel Booking</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss(); cancelCancellation()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="container">
+        <div class="row mb-3">
+          <div class="col-12 text-center">
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle mr-2"></i>
+              <strong>Warning: This action cannot be undone</strong>
+            </div>
+            <p>Are you sure you want to cancel this booking?</p>
+          </div>
+        </div>
+
+        <!-- Booking Information -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-light">
+                <strong>Booking Information</strong>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
+                    <p class="mb-1"><strong>Customer:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                    <p class="mb-0"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
+                    <p class="mb-1"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
+                    <p class="mb-0"><strong>Start Date:</strong> {{ selectedVehicle?.start | date:'dd/MM/yyyy' }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cancellation Reason Form -->
+        <div class="row" *ngIf="isReasonRequired">
+          <div class="col-12">
+            <div class="form-group">
+              <label for="cancelReason" class="font-weight-bold">
+                Cancellation Reason <span class="text-danger">*</span>
+              </label>
+              <textarea
+                id="cancelReason"
+                class="form-control"
+                rows="3"
+                [(ngModel)]="cancelReason"
+                placeholder="Please provide a reason for cancellation"
+                [ngClass]="{'is-invalid': isReasonInvalid}"
+              ></textarea>
+              <div class="invalid-feedback" *ngIf="isReasonInvalid">
+                A reason is required for cancellations within 48 hours of the booking start time.
+              </div>
+              <small class="text-muted">
+                This booking is within 48 hours of the start time, so a cancellation reason is required.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer buttons -->
+      <div class="d-flex w-100 mt-3 justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss(); cancelCancellation()">
+          Back
+        </button>
+        <button type="button" class="btn btn-danger" (click)="confirmCancelBooking(selectedVehicle); modal.dismiss()">
+          Confirm Cancellation
         </button>
       </div>
     </div>
