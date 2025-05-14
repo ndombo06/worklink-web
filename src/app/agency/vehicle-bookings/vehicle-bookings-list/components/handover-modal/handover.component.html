@@ -108,7 +108,7 @@
                       <span
                         *ngIf="log.promotion.promotionType === 'EXTRA_MILEAGE'"
                         class="promotion-badge bg-info text-white"
-                        >+{{ log.promotion.extraMileage }} miles</span
+                        >+{{ log.promotion.extraMileage }} km</span
                       >
                       <span
                         *ngIf="log.promotion.promotionType === 'EXTRA_DAYS'"
@@ -354,7 +354,8 @@
               <div class="col d-flex align-items-center">
                 <span class="text-muted ms-2">
                   &#9432; The hirer is responsible for all fuel used once
-                  leaving our branch
+                  leaving our branch<br>
+                  The return mileage limit is <strong>{{ (getTotalMileageAllowance() * calculateDaysHired()) + vehicleBookingForm.value.mileageOut }}km</strong>
                 </span>
               </div>
             </div>

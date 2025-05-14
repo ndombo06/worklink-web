@@ -205,4 +205,31 @@ export class CompleteComponent implements OnInit, OnChanges {
             return areaA - areaB;
         });
     }
+
+    getTotalMileageAllowance(): number {
+        if (this.log.vehicle.maxDailyMileage === 0) {
+            return 0;
+        }
+
+        const baseMileage = this.log.vehicle.maxDailyMileage;
+        const extraMileage = this.log.promotion?.promotionType === 'EXTRA_MILEAGE'
+            ? this.log.promotion.extraMileage
+            : 0;
+
+        return baseMileage + extraMileage;
+    }
+
+    calculateDaysHired(): number {
+        if (this.log.invoices && this.log.invoices.length > 0) {
+            const rentalItems = this.log.invoices[0].invoiceItemResult.filter(
+                item => item.description.includes("Car rental for")
+            );
+            if (rentalItems.length > 0) {
+                return rentalItems.length;
+            }
+        }
+
+        // Default fallback
+        return 1;
+    }
 }

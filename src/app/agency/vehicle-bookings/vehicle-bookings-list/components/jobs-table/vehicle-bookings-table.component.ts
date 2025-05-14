@@ -22,6 +22,8 @@ import { lastValueFrom } from 'rxjs';
 // import { VehicleBooking } from 'src/app/shared/models/VehicleResponse';
 import { Page } from 'src/app/shared/models/page.model';
 import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
+import { EmailType, EmailTypeUtil } from 'src/app/shared/models/email-type.enum';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-bookings-table',
@@ -32,7 +34,6 @@ import { VehicleBooking } from 'src/app/shared/models/VehicleBookingResponse';
 export class VehicleBookingsTableComponent implements OnChanges {
     refreshBookings = this.refreshPage.bind(this)
     updatedBookings = input(false)
-
     // Convert @Input properties to signals
     agencyFilter = input<string>('');
     searchCriteria = input<string>('');
@@ -70,6 +71,13 @@ export class VehicleBookingsTableComponent implements OnChanges {
     private bookingService = inject(VehicleBookingService);
     private modalService = inject(NgbModal);
     private storageService = inject(StorageService);
+    private toast = inject(ToastrService);
+
+    // Email types for dropdown
+    emailTypes = EmailTypeUtil.getValues().map(type => ({
+        value: type,
+        label: EmailTypeUtil.getDisplayName(EmailType[type])
+    }));
 
     // State signals
     pageNumber = signal(0);
@@ -212,5 +220,167 @@ export class VehicleBookingsTableComponent implements OnChanges {
     refreshPage(_event: any): void {
         this.updated.emit(true);
         this.refreshResource();
+    }
+
+    // Selected email type for confirmation
+    selectedEmailType: string = null;
+    selectedEmailTypeDisplay: string = '';
+    isConfirmingEmail: boolean = false;
+
+    // Cancel booking properties
+    cancelReason: string = '';
+    isReasonRequired: boolean = false;
+    isReasonInvalid: boolean = false;
+
+    /**
+     * Prepare to resend a specific email for a booking
+     * @param booking The booking object
+     * @param emailTypeStr The type of email to resend
+     */
+    prepareResendEmail(booking: any, emailTypeStr: string): void {
+        if (!booking || !booking.id) {
+            this.toast.error('Invalid booking information');
+            return;
+        }
+
+        this.selectedEmailType = emailTypeStr;
+        this.selectedEmailTypeDisplay = EmailTypeUtil.getDisplayName(EmailType[emailTypeStr]);
+        this.isConfirmingEmail = true;
+    }
+
+    /**
+     * Resend a specific email for a booking after confirmation
+     * @param booking The booking object
+     */
+    confirmResendEmail(booking: any): void {
+        if (!booking || !booking.id || !this.selectedEmailType) {
+            this.toast.error('Invalid booking or email information');
+            return;
+        }
+
+        const emailType = EmailType[this.selectedEmailType];
+        const displayName = this.selectedEmailTypeDisplay;
+
+        this.toast.info(`Resending ${displayName} email...`);
+        this.isConfirmingEmail = false;
+
+        lastValueFrom(this.bookingService.resendBookingEmail(booking.id, emailType))
+            .then(response => {
+                this.toast.success(`${displayName} email has been resent successfully`);
+            })
+            .catch(error => {
+                console.error('Error resending email:', error);
+                this.toast.error(`Failed to resend ${displayName} email. Please try again.`);
+            });
+    }
+
+    /**
+     * Cancel the email resend operation
+     */
+    cancelResendEmail(): void {
+        this.selectedEmailType = null;
+        this.selectedEmailTypeDisplay = '';
+        this.isConfirmingEmail = false;
+    }
+
+    /**
+     * Open email resend modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openResendEmailModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: true,
+            centered: true,
+        });
+    }
+
+    /**
+     * Open actions modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openActionsModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: true,
+            centered: true,
+            size: 'lg' // Make the modal larger to accommodate the action list
+        });
+    }
+
+    /**
+     * Open cancel booking modal
+     * @param booking The booking object
+     * @param modalContent The modal template reference
+     */
+    openCancelBookingModal(booking: any, modalContent: TemplateRef<any>): void {
+        this.selectedVehicle = booking;
+        this.cancelReason = '';
+        this.isReasonInvalid = false;
+
+        // Check if booking is within 48 hours of start time
+        const bookingStartDate = new Date(booking.start);
+        const now = new Date();
+        const hoursUntilBooking = (bookingStartDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+
+        this.isReasonRequired = hoursUntilBooking <= 48;
+
+        this.modalService.open(modalContent, {
+            ariaLabelledBy: 'modal-basic-title',
+            backdrop: 'static', // Prevent closing on backdrop click for important actions
+            centered: true,
+        });
+    }
+
+    /**
+     * Cancel the cancellation process
+     */
+    cancelCancellation(): void {
+        this.cancelReason = '';
+        this.isReasonInvalid = false;
+    }
+
+    /**
+     * Confirm booking cancellation
+     * @param booking The booking to cancel
+     */
+    confirmCancelBooking(booking: any): void {
+        if (!booking || !booking.id) {
+            this.toast.error('Invalid booking information');
+            return;
+        }
+
+        // Validate reason if required
+        if (this.isReasonRequired && (!this.cancelReason || this.cancelReason.trim() === '')) {
+            this.isReasonInvalid = true;
+            return;
+        }
+
+        this.toast.info('Processing cancellation...');
+
+        // Determine if cancellation is by agency based on user type
+        const cancelledByAgency = this.userType === 'agency';
+
+        lastValueFrom(this.bookingService.cancelBooking(booking.id, this.cancelReason, cancelledByAgency))
+            .then(() => {
+                this.toast.success('Booking cancelled successfully');
+                this.refreshResource();
+                this.cancelReason = '';
+                this.isReasonInvalid = false;
+            })
+            .catch(error => {
+                console.error('Error cancelling booking:', error);
+                let errorMessage = 'Failed to cancel booking. Please try again.';
+
+                if (error.error && error.error.message) {
+                    errorMessage = error.error.message;
+                }
+
+                this.toast.error(errorMessage);
+            });
     }
 }

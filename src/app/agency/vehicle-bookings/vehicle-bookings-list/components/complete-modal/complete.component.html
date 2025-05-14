@@ -258,7 +258,8 @@
                 <div class="col d-flex align-items-center">
                   <span class="text-muted ms-2">
                     &#9432; The hirer is responsible for all fuel used once
-                    leaving our branch
+                    leaving our branch<br>
+                    The return mileage limit is <strong>{{ (getTotalMileageAllowance() * calculateDaysHired()) + returnForm.value.mileageOut }}km</strong>
                   </span>
                 </div>
                 <div class="col-3">

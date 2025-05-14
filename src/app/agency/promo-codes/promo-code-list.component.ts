@@ -13,7 +13,7 @@ import { vehicleMakes } from '../agency-jobs/vehicle/vehicle-make-selector/vehic
 import { Vehicle } from 'src/app/shared/models/VehicleResponse';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
-import { lastValueFrom } from 'rxjs';
+import { finalize, lastValueFrom } from 'rxjs';
 
 export function futureDateValidator(control: AbstractControl): ValidationErrors | null {
     // If there's no value, don't apply this validator
@@ -61,6 +61,7 @@ export class PromoCodeListComponent implements OnInit {
     formSubmitted = false;
     selectedPromotion = signal<PromoCode | null>(null);
     isEditMode = signal(false);
+    isLoading = signal(false);
 
     // Agency and user info
     agencyId: string;
@@ -317,7 +318,11 @@ export class PromoCodeListComponent implements OnInit {
     }
 
     cancelPromo() {
+        this.isLoading.set(true);
         this.promoCodeService.deletePromoCode(this.codeForm.value.id)
+            .pipe(
+                finalize(() => this.isLoading.set(false))
+            )
             .subscribe(() => {
                 this.toast.success("Promotion ended");
                 this.modalService.dismissAll();
@@ -327,7 +332,11 @@ export class PromoCodeListComponent implements OnInit {
 
 
     activatePromo() {
+        this.isLoading.set(true);
         this.promoCodeService.activatePromoCode(this.codeForm.value.id)
+            .pipe(
+                finalize(() => this.isLoading.set(false))
+            )
             .subscribe(() => {
                 this.toast.success("Promotion activated");
                 this.modalService.dismissAll();
@@ -466,11 +475,16 @@ export class PromoCodeListComponent implements OnInit {
         }
 
         // Check if the promotion has an ID
+        this.isLoading.set(true);
+
         if (form.value.id == null) {
             form.patchValue({ vehicleFilter: this.vehicleFilterForm.value, });
 
             // Create new promotion
             this.promoCodeService.createPromoCode(data)
+                .pipe(
+                    finalize(() => this.isLoading.set(false))
+                )
                 .subscribe(() => {
                     this.toast.success("Promotion created");
                     this.modalService.dismissAll();
@@ -481,6 +495,9 @@ export class PromoCodeListComponent implements OnInit {
 
             // Update existing promotion
             this.promoCodeService.updatePromoCode(data)
+                .pipe(
+                    finalize(() => this.isLoading.set(false))
+                )
                 .subscribe(() => {
                     this.toast.success("Promotion updated");
                     this.modalService.dismissAll();
@@ -541,9 +558,18 @@ export class PromoCodeListComponent implements OnInit {
         this.initVehicleFilters();
         this.initCodeForm();
         this.isEditMode.set(false);
+        this.isLoading.set(false);
 
         this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
-        this.modalService.open(modal, { centered: true, size: 'lg' });
+        const modalRef = this.modalService.open(modal, { centered: true, size: 'lg' });
+
+        // Reset loading state when modal is closed or dismissed
+        modalRef.dismissed.subscribe(() => {
+            this.isLoading.set(false);
+        });
+        modalRef.closed.subscribe(() => {
+            this.isLoading.set(false);
+        });
     }
 
     editTime(date: string): string | null {
@@ -567,6 +593,7 @@ export class PromoCodeListComponent implements OnInit {
         this.initVehicleFilters();
         this.initCodeForm();
         this.selectedPromotion.set(code);
+        this.isLoading.set(false);
 
         if (code.vehicleFilter.locationIds?.length == 0) {
             code.vehicleFilter.locationIds = null;
@@ -618,7 +645,15 @@ export class PromoCodeListComponent implements OnInit {
 
         // Log the form values to verify dates are correctly formatted
         console.log('Form values after patching:', this.codeForm.value);
-        this.modalService.open(modal, { centered: true, size: 'lg' });
+        const modalRef = this.modalService.open(modal, { centered: true, size: 'lg' });
+
+        // Reset loading state when modal is closed or dismissed
+        modalRef.dismissed.subscribe(() => {
+            this.isLoading.set(false);
+        });
+        modalRef.closed.subscribe(() => {
+            this.isLoading.set(false);
+        });
     }
 
 }

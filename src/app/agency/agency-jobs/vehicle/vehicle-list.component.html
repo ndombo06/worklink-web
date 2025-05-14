@@ -18,18 +18,18 @@
           <input
             type="text"
             class="form-control"
-            placeholder="Reg No"
+            placeholder="Search"
             [ngModel]="searchMake()"
-            (ngModelChange)="searchMake.set($event)"
+            (ngModelChange)="searchMake.set($event); resetPageNumber()"
           />
         </div>
         <div class="col-md-3">
           <select
             class="form-control"
             [ngModel]="searchStatus()"
-            (ngModelChange)="searchStatus.set($event)"
+            (ngModelChange)="searchStatus.set($event); resetPageNumber()"
           >
-            <option value="">All Status</option>
+            <option value=" ">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
             <option value="EDITED">Edited</option>
@@ -907,7 +907,7 @@
                   >{{ promo.discount }}%</span
                 >
                 <span *ngIf="promo.promotionType === 'EXTRA_MILEAGE'"
-                  >{{ promo.extraMileage }} miles</span
+                  >{{ promo.extraMileage }} km</span
                 >
                 <span *ngIf="promo.promotionType === 'EXTRA_DAYS'"
                   >{{ promo.extraDays }} days</span

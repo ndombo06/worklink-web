@@ -1037,6 +1037,21 @@ export class HandOverComponent implements OnInit, OnDestroy {
         }
     }
 
+    calculateDaysHired(): number {
+        if (this.log.invoices && this.log.invoices.length > 0) {
+            const rentalItems = this.log.invoices[0].invoiceItemResult.filter(
+                item => item.description.includes("Car rental for")
+            );
+            if (rentalItems.length > 0) {
+                return rentalItems.length;
+            }
+        }
+
+        // Default fallback
+        return 1;
+    }
+
+    
     getTotalMileageAllowance(): number {
         if (this.log.vehicle.maxDailyMileage === 0) {
             return 0;

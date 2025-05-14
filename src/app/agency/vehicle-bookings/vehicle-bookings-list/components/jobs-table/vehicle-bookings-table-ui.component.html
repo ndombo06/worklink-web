@@ -24,6 +24,7 @@
       </th>
       <th>Days Hired</th>
       <th>Amount ({{ currency }})</th>
+      <th *ngIf="userType == 'admin'">Reservation<br>Fee ({{ currency }})</th>
       <th>Actions</th>
     </tr>
   </thead>
@@ -48,44 +49,18 @@
       <td>
         {{ booking?.invoices[0]?.totalAmount | number : "1.2-2" }}
       </td>
+      <td *ngIf="userType == 'admin'">
+        {{  !booking?.byAgency ? ((booking?.invoices[0]?.subTotalAmount*0.07 ) | number : "1.2-2") : "_"}}
+      </td>
       <td>
-        <span
-          class="m-1 text-primary-custom pointer"
-          *ngIf="booking?.status === 'BOOKED' && userType == 'agency'"
-          (click)="viewDetails(booking, vehicleHandOver)"
+        <div
+          (click)="openActionsModal(booking, actionsModal)"
         >
-          <i class="fa fa-eye" title="view"></i>
-        </span>
-
-        <span
-          class="m-1 text-primary-custom pointer"
-          *ngIf="booking?.status === 'WAITINGAUTH' && userType == 'agency'"
-          (click)="viewDetails(booking, vehicleReturn)"
-        >
-          <i class="fa fa-eye" title="view"></i>
-        </span>
-
-        <span
-          class="m-1 text-primary-custom pointer"
-          *ngIf="booking?.status === 'COMPLETE' && userType == 'agency'"
-          (click)="viewDetails(booking, vehicleComplete)"
-        >
-          <i class="fa fa-eye" title="view"></i>
-        </span>
-
-        <span
-          class="m-1 text-primary-custom pointer"
-          (click)="viewDetails(booking, invoicesModal)"
-        >
-          <i class="fa fa-file" title="view"></i>
-        </span>
-        <span *ngIf="booking.promotion!=null"
-          class="m-1 text-primary-custom pointer"
-          (click)="viewDetails(booking, invoicesModal)"
-        >
-        <i class="fas fa-tag text-success" title="Booking has promotion"></i>
-        </span>
-
+            <i class="fas fa-ellipsis-h mr-1"></i>
+          <span *ngIf="booking.promotion!=null" class="badge badge-success ml-1" title="Booking has promotion">
+            <i class="fas fa-tag"></i>
+          </span>
+        </div>
       </td>
     </tr>
   </tbody>
@@ -227,4 +202,325 @@
 <!-- Report Modal -->
 <ng-template #reportForm>
   <app-report-form></app-report-form>
+</ng-template>
+
+<!-- Resend Email Modal -->
+<ng-template #resendEmailModal let-modal>
+  <div >
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Resend Booking Email</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss(); cancelResendEmail()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="container">
+        <!-- Email Type Selection View -->
+        <div *ngIf="!isConfirmingEmail">
+          <div class="row mb-3">
+            <div class="col-12">
+              <h6>Booking ID: {{ selectedVehicle?.id }}</h6>
+              <p class="text-muted">Select the type of email you want to resend:</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <div class="list-group">
+                <button
+                  *ngFor="let type of emailTypes"
+                  class="list-group-item list-group-item-action"
+                  (click)="prepareResendEmail(selectedVehicle, type.value)"
+                >
+                  {{ type.label }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmation View -->
+        <div *ngIf="isConfirmingEmail">
+          <div class="row mb-3">
+            <div class="col-12 text-center">
+              <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                <strong>Confirmation Required</strong>
+              </div>
+              <p>Are you sure you want to resend the following email?</p>
+              <h5 class="mt-3 mb-3">{{ selectedEmailTypeDisplay }}</h5>
+            </div>
+          </div>
+
+          <!-- Recipient Information -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <strong>Recipient Information</strong>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <p class="mb-1"><strong>Name:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                      <p class="mb-1"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
+                      <p class="mb-0"><strong>Phone:</strong> {{ selectedVehicle?.phone }}</p>
+                    </div>
+                    <div class="col-md-6">
+                      <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
+                      <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
+                      <p class="mb-0"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mt-3 text-center">This will send a new email to the recipient shown above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- </div>
+    <div class="modal-footer"> -->
+      <!-- Different footer buttons based on state -->
+      <div *ngIf="!isConfirmingEmail" class="d-flex w-100 mt-1 justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss(); cancelResendEmail()">
+          Cancel
+        </button>
+      </div>
+      <div *ngIf="isConfirmingEmail" class="d-flex w-100 mt-1 justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="cancelResendEmail()">
+          Back
+        </button>
+        <button type="button" class="btn btn-primary" (click)="confirmResendEmail(selectedVehicle); modal.dismiss()">
+          Confirm Send
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Actions Modal -->
+<ng-template #actionsModal let-modal>
+  <div>
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Booking Actions</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="container">
+        <!-- Booking Information -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-light">
+                <strong>Booking Information</strong>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
+                    <p class="mb-1"><strong>Customer:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                    <p class="mb-0"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
+                    <p class="mb-1"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
+                    <p class="mb-0"><strong>Start Date:</strong> {{ selectedVehicle?.start | date:'dd/MM/yyyy' }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Available Actions -->
+        <div class="row">
+          <div class="col-12">
+            <h6 class="mb-3">Available Actions:</h6>
+            <div class="list-group">
+              <!-- Handover Action -->
+              <button
+                *ngIf="selectedVehicle?.status === 'BOOKED' && userType == 'agency'"
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="viewDetails(selectedVehicle, vehicleHandOver); modal.dismiss()"
+              >
+                <i class="fa fa-car mr-3 text-primary-custom"></i>
+                <div>
+                  <strong>Vehicle Handover</strong>
+                  <p class="mb-0 small text-muted">Process vehicle handover to customer</p>
+                </div>
+              </button>
+
+              <!-- Return Action -->
+              <button
+                *ngIf="selectedVehicle?.status === 'WAITINGAUTH' && userType == 'agency'"
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="viewDetails(selectedVehicle, vehicleReturn); modal.dismiss()"
+              >
+                <i class="fa fa-undo mr-3 text-primary-custom"></i>
+                <div>
+                  <strong>Vehicle Return</strong>
+                  <p class="mb-0 small text-muted">Process vehicle return from customer</p>
+                </div>
+              </button>
+
+              <!-- Complete Action -->
+              <button
+                *ngIf="selectedVehicle?.status === 'COMPLETE' && userType == 'agency'"
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="viewDetails(selectedVehicle, vehicleComplete); modal.dismiss()"
+              >
+                <i class="fa fa-check-circle mr-3 text-success"></i>
+                <div>
+                  <strong>View Completed Booking</strong>
+                  <p class="mb-0 small text-muted">View details of completed booking</p>
+                </div>
+              </button>
+
+              <!-- View Invoices Action -->
+              <button
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="viewDetails(selectedVehicle, invoicesModal); modal.dismiss()"
+              >
+                <i class="fa fa-file mr-3 text-primary-custom"></i>
+                <div>
+                  <strong>View Invoices</strong>
+                  <p class="mb-0 small text-muted">View and manage booking invoices</p>
+                </div>
+              </button>
+
+              <!-- Resend Email Action -->
+              <button
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="openResendEmailModal(selectedVehicle, resendEmailModal); modal.dismiss()"
+              >
+                <i class="fas fa-envelope mr-3 text-primary-custom"></i>
+                <div>
+                  <strong>Resend Email</strong>
+                  <p class="mb-0 small text-muted">Resend booking confirmation or notification emails</p>
+                </div>
+              </button>
+
+              <!-- Cancel Booking Action -->
+              <button
+                *ngIf="selectedVehicle?.status !== 'CANCELLED' && selectedVehicle?.status !== 'COMPLETE'"
+                class="list-group-item list-group-item-action d-flex align-items-center"
+                (click)="openCancelBookingModal(selectedVehicle, cancelBookingModal); modal.dismiss()"
+              >
+                <i class="fas fa-times-circle mr-3 text-danger"></i>
+                <div>
+                  <strong>Cancel Booking</strong>
+                  <p class="mb-0 small text-muted">Cancel this vehicle booking</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Cancel Booking Modal -->
+<ng-template #cancelBookingModal let-modal>
+  <div>
+    <div class="modal-header bg-danger text-white">
+      <h5 class="modal-title text-center w-100">Cancel Booking</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss(); cancelCancellation()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="container">
+        <div class="row mb-3">
+          <div class="col-12 text-center">
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle mr-2"></i>
+              <strong>Warning: This action cannot be undone</strong>
+            </div>
+            <p>Are you sure you want to cancel this booking?</p>
+          </div>
+        </div>
+
+        <!-- Booking Information -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-light">
+                <strong>Booking Information</strong>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
+                    <p class="mb-1"><strong>Customer:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                    <p class="mb-0"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
+                    <p class="mb-1"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
+                    <p class="mb-0"><strong>Start Date:</strong> {{ selectedVehicle?.start | date:'dd/MM/yyyy' }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cancellation Reason Form -->
+        <div class="row" *ngIf="isReasonRequired">
+          <div class="col-12">
+            <div class="form-group">
+              <label for="cancelReason" class="font-weight-bold">
+                Cancellation Reason <span class="text-danger">*</span>
+              </label>
+              <textarea
+                id="cancelReason"
+                class="form-control"
+                rows="3"
+                [(ngModel)]="cancelReason"
+                placeholder="Please provide a reason for cancellation"
+                [ngClass]="{'is-invalid': isReasonInvalid}"
+              ></textarea>
+              <div class="invalid-feedback" *ngIf="isReasonInvalid">
+                A reason is required for cancellations within 48 hours of the booking start time.
+              </div>
+              <small class="text-muted">
+                This booking is within 48 hours of the start time, so a cancellation reason is required.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer buttons -->
+      <div class="d-flex w-100 mt-3 justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss(); cancelCancellation()">
+          Back
+        </button>
+        <button type="button" class="btn btn-danger" (click)="confirmCancelBooking(selectedVehicle); modal.dismiss()">
+          Confirm Cancellation
+        </button>
+      </div>
+    </div>
+  </div>
 </ng-template>
