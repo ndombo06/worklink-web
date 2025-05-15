@@ -18,7 +18,7 @@ export class EmailTypeUtil {
             case EmailType.BOOKING_RESERVED:
                 return 'Booking Reservation';
             case EmailType.AGENCY_BOOKING_RECEIVED:
-                return 'Agency Booking Notification';
+                return 'Provider Booking Notification';
             case EmailType.BOOKING_PAYMENT_FAILED:
                 return 'Payment Failure Notification';
             // case EmailType.BOOKING_CANCELLED:

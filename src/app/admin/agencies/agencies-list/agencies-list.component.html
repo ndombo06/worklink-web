@@ -14,7 +14,7 @@
                     (ngModelChange)="searchQuery.set($event)"
                 />
             </div>
-            <div class="col-md-3" *ngIf="true">
+            <!-- <div class="col-md-3" *ngIf="true">
                 <select
                     class="form-control"
                     [ngModel]="agencyTypeFilter()"
@@ -25,8 +25,8 @@
                     <option value="TRAINER">Trainer</option>
                     <option value="TRANSPORTER">Transporter</option>
                 </select>
-            </div>
-            <div class="col-md-4 mt-3">
+            </div> -->
+            <div class="col-md-4">
                 <button class="btn btn-primary" (click)="applyFilter()">
                     <i class="fa fa-search"></i> Search
                 </button>
