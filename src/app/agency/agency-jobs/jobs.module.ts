@@ -3,7 +3,7 @@ import { SafeUrl } from '@angular/platform-browser';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { NgModule } from '@angular/core';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -28,6 +28,7 @@ import { VehicleTab4Component } from './vehicle/view-vehicle/logs-tab/view-vehic
 import { PhotosTabComponent } from './vehicle/view-vehicle/photos-tab/photos-tab.component';
 import { SafeUrlPipe } from './vehicle/view-vehicle/add-new-inventory/safeUrl.pipe';
 import { RatesTabComponent } from './vehicle/view-vehicle/rates-tab/rates-tab.component';
+import { VehicleReportsTabComponent } from './vehicle/view-vehicle/vehicle-reports-tab/vehicle-reports-tab.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
 import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
@@ -59,6 +60,7 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
     VehicleInventoryTabComponent,
     VehicleTab4Component,
     PhotosTabComponent,
+    VehicleReportsTabComponent,
     JobsFilterPipe,
     SafeUrlPipe,
     AddNewInventoryComponent,
@@ -90,6 +92,7 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
     VehicleTab2Component,
     VehicleInventoryTabComponent,
     VehicleTab4Component,
+    VehicleReportsTabComponent,
     JobsTableComponent,
     VehicleSelectorComponent,
     CreateTransportJobComponent,
@@ -97,6 +100,6 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
     SeatSelectorComponent,
     WarningIconComponent,
   ],
-  providers: [DatePipe],
+  providers: [DatePipe, DecimalPipe],
 })
 export class AgencyJobsModule {}
