@@ -849,11 +849,14 @@
     <div class="container mt-5">
       <div class="card">
         <div class="card-header">
-          <div class="bg-custom-danger text-white p-2">
+          <div class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
+               style="cursor: pointer;"
+               (click)="hirerInfoCollapsed = !hirerInfoCollapsed">
             <strong>Important Hirer Information - Please Read Carefully</strong>
+            <i class="fas" [ngClass]="hirerInfoCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
           </div>
         </div>
-        <div class="card-body">
+        <div class="card-body" [ngClass]="{'d-none': hirerInfoCollapsed}">
           <div class="mb-4">
             <h6 class="text-core-blue mb-3">During your hire</h6>
 
@@ -1033,12 +1036,15 @@
           </div>
         </div>
         <div class="card-header">
-          <div class="bg-custom-danger text-white p-2">
+          <div class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
+               style="cursor: pointer;"
+               (click)="termsCollapsed = !termsCollapsed">
             <strong>Hire Terms and conditions</strong>
+            <i class="fas" [ngClass]="termsCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
           </div>
         </div>
 
-        <div class="card-body">
+        <div class="card-body" [ngClass]="{'d-none': termsCollapsed}">
           <div class="mb-4">
             <p>
               When you sign the rental agreement you accept the conditions

@@ -58,6 +58,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
     signatureOutName: string = '';
     isEditing: boolean = true; // Initially in editing mode
 
+    // Collapsible sections properties
+    hirerInfoCollapsed: boolean = true; // Collapsed by default
+    termsCollapsed: boolean = true; // Collapsed by default
+
     // Payment validation properties
     paymentValidated = signal(false);
     isValidatingPayment = signal(false);
