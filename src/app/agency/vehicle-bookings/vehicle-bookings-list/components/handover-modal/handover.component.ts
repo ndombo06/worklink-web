@@ -58,6 +58,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
     signatureOutName: string = '';
     isEditing: boolean = true; // Initially in editing mode
 
+    // Payment validation properties
+    paymentValidated = signal(false);
+    isValidatingPayment = signal(false);
+
     comments: Comment[] = []; // Holds the list of comments
     newCommentPosition: { x: number; y: number } | null = null;
     newCommentText: string = '';
@@ -94,6 +98,15 @@ export class HandOverComponent implements OnInit, OnDestroy {
         });
 
         this.vehicleBookingForm = this.fb.group({
+            // Payment validation fields
+            amountPaid: [0, [Validators.required, Validators.min(0)]],
+            paymentMethod: ['', Validators.required],
+            paymentReference: [''],
+            depositPaid: [0, [Validators.required, Validators.min(0)]],
+            depositMethod: ['', Validators.required],
+            depositReference: [''],
+
+            // Original fields
             fuelOut: [0, [Validators.required, Validators.min(0)]],
             id: ['', Validators.required],
             mileageOut: [null, [Validators.required, Validators.min(0)]],
@@ -129,8 +142,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.initForm();
 
         this.vehicleBookingForm.patchValue({
-            signatureOutName: this.log.client.name,
-            mileageOut: this.log.vehicle.mileage,
+            signatureOutName: this.log.client?.name,
+            mileageOut: this.log.vehicle?.mileage,
+            // Set default deposit amount from vehicle
+            depositPaid: this.log.vehicle?.depositAmt || 0
         });
 
         // Add validation to prevent the user from setting a mileageOut less than the current mileage
@@ -138,17 +153,107 @@ export class HandOverComponent implements OnInit, OnDestroy {
             .get('mileageOut')
             ?.setValidators([
                 Validators.required,
-                Validators.min(this.log.vehicle.mileage ?? 0),
+                Validators.min(this.log.vehicle?.mileage ?? 0),
             ]);
 
         this.populateVehicleInventories();
 
-        this.vehicleInventories = this.log.vehicle.inventory?.map(
+        this.vehicleInventories = this.log.vehicle?.inventory?.map(
             (inventory) => ({
                 ...inventory,
                 selected: this.isChecked(inventory.name), // Logic to determine checked status
             })
+        ) || [];
+    }
+
+    /**
+     * Calculate the total amount paid for an invoice
+     * @param invoice The invoice object
+     * @returns The total amount paid
+     */
+    getTotalPaid(invoice: any): number {
+        if (!invoice || !invoice.payments) {
+            return 0;
+        }
+        return invoice.payments.reduce((total: number, payment: any) => total + (payment.total || 0), 0);
+    }
+
+    /**
+     * Calculate the balance due for an invoice
+     * @param invoice The invoice object
+     * @returns The balance due
+     */
+    getBalanceDue(invoice: any): number {
+        if (!invoice) {
+            return 0;
+        }
+        const totalPaid = this.getTotalPaid(invoice);
+        return invoice.totalAmount - totalPaid;
+    }
+
+    /**
+     * Check if the payment form is valid
+     * @returns True if the payment form is valid
+     */
+    isPaymentFormValid(): boolean {
+        // Get the relevant form controls
+        const amountPaid = this.vehicleBookingForm.get('amountPaid');
+        const paymentMethod = this.vehicleBookingForm.get('paymentMethod');
+        const depositPaid = this.vehicleBookingForm.get('depositPaid');
+        const depositMethod = this.vehicleBookingForm.get('depositMethod');
+
+        // Check if all required fields are valid
+        return !!(
+            amountPaid?.valid &&
+            paymentMethod?.valid &&
+            depositPaid?.valid &&
+            depositMethod?.valid
         );
+    }
+
+    /**
+     * Validate payments and proceed to the vehicle condition section
+     */
+    validatePayments(): void {
+        if (!this.isPaymentFormValid()) {
+            this.toast.error('Please complete all required payment fields correctly.');
+            return;
+        }
+
+        this.isValidatingPayment.set(true);
+
+        // Get form values
+        const amountPaid = this.vehicleBookingForm.get('amountPaid')?.value || 0;
+        const depositPaid = this.vehicleBookingForm.get('depositPaid')?.value || 0;
+
+        // Check if deposit meets the minimum requirement
+        const requiredDeposit = this.log.vehicle?.depositAmt || 0;
+        if (depositPaid < requiredDeposit) {
+            this.toast.warning(`The deposit amount (${depositPaid}) is less than the required amount (${requiredDeposit}).`);
+            this.isValidatingPayment.set(false);
+            return;
+        }
+
+        // Check if there's a balance due and if the amount paid today covers it
+        let totalBalanceDue = 0;
+        if (this.log.invoices && this.log.invoices.length > 0) {
+            totalBalanceDue = this.log.invoices.reduce(
+                (total: number, invoice: any) => total + this.getBalanceDue(invoice),
+                0
+            );
+        }
+
+        if (amountPaid < totalBalanceDue) {
+            this.toast.warning(`The amount paid today (${amountPaid}) is less than the total balance due (${totalBalanceDue}).`);
+            // Allow to continue anyway after warning
+        }
+
+        // Simulate API call to record payment
+        setTimeout(() => {
+            this.paymentValidated.set(true);
+            this.isValidatingPayment.set(false);
+            this.toast.success('Payment validation successful. You can now proceed with the vehicle handover.');
+        }, 1000);
     }
 
     ngOnDestroy(): void {
@@ -162,6 +267,15 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     initForm() {
         this.vehicleBookingForm = this.fb.group({
+            // Payment validation fields
+            amountPaid: [0, [Validators.required, Validators.min(0)]],
+            paymentMethod: ['', Validators.required],
+            paymentReference: [''],
+            depositPaid: [this.log.vehicle?.depositAmt || 0, [Validators.required, Validators.min(0)]],
+            depositMethod: ['', Validators.required],
+            depositReference: [''],
+
+            // Original fields
             fuelOut: [0, [Validators.required, Validators.min(0)]],
             id: [this.log.id],
             mileageOut: ['', [Validators.required, Validators.min(0)]],
@@ -177,10 +291,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
             surname: [this.log.surname],
             email: [this.log.email],
             phone: [this.log.phone],
-            vehicleId: [this.log.vehicle.id],
+            vehicleId: [this.log.vehicle?.id],
             vehicle: [this.log.vehicle],
-            dropoffTime: [this.formatDateToLocalISOString(new Date(this.log.end))],
-            pickupTime: [this.formatDateToLocalISOString(new Date(this.log.start))],
+            dropoffTime: [this.formatDateToLocalISOString(new Date(this.log.end || new Date()))],
+            pickupTime: [this.formatDateToLocalISOString(new Date(this.log.start || new Date()))],
 
             discount: [0],
             addons: this.fb.array([]),
@@ -634,6 +748,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
             return;
         }
 
+        // Check if payment validation has been completed
+        if (!this.paymentValidated()) {
+            this.toast.error('Please validate payments and deposits before proceeding with the handover.');
+            return;
+        }
+
         this.isSubmitting.set(true); // Set submitting state to true
 
         try {
@@ -647,6 +767,15 @@ export class HandOverComponent implements OnInit, OnDestroy {
             await this.captureScreenshot();
 
             const {
+                // Payment and deposit information
+                amountPaid,
+                paymentMethod,
+                paymentReference,
+                depositPaid,
+                depositMethod,
+                depositReference,
+
+                // Vehicle condition information
                 fuelOut,
                 id,
                 mileageOut,
@@ -662,6 +791,17 @@ export class HandOverComponent implements OnInit, OnDestroy {
             }));
 
             const payload = {
+                // Include payment and deposit information
+                paymentInfo: {
+                    amountPaid,
+                    paymentMethod,
+                    paymentReference,
+                    depositPaid,
+                    depositMethod,
+                    depositReference,
+                },
+
+                // Original handover information
                 fuelOut,
                 id,
                 damageImage,
@@ -700,6 +840,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.comments = []; // Clear the comments list
         this.newCommentText = '';
         this.newCommentPosition = null;
+
+        // Reset payment validation state
+        this.paymentValidated.set(false);
+        this.isValidatingPayment.set(false);
 
         // ✅ Notify commentService to clear stored comments
         this.commentService.updateComments([]);
@@ -1051,7 +1195,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
         return 1;
     }
 
-    
+
     getTotalMileageAllowance(): number {
         if (this.log.vehicle.maxDailyMileage === 0) {
             return 0;

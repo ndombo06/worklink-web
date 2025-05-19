@@ -18,11 +18,174 @@
       [attr.disabled]="isSubmitting()"
     >
       <div id="formContent" class="container mt-4">
-        <div class="row align-items-center justify-content-between">
-          <!-- Left Section: Title -->
-          <div class="col-5">
-            <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+        <!-- Payment Validation Section -->
+        <div class="card mb-4" *ngIf="!paymentValidated()">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Payment Validation</h5>
           </div>
+          <div class="card-body">
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle mr-2"></i>
+              Please verify all payments and deposits before proceeding with the vehicle handover.
+            </div>
+
+            <!-- Invoice Details -->
+            <div class="mb-4">
+              <h6 class="text-core-blue mb-3">Invoice Details</h6>
+              <div class="table-responsive">
+                <table class="table table-bordered">
+                  <thead class="bg-light">
+                    <tr>
+                      <th>Invoice ID</th>
+                      <th>Total Amount</th>
+                      <th>Amount Paid</th>
+                      <th>Balance Due</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let invoice of log?.invoices">
+                      <td>{{ invoice.id }}</td>
+                      <td>{{ invoice.totalAmount | currency }}</td>
+                      <td>{{ getTotalPaid(invoice) | currency }}</td>
+                      <td>{{ getBalanceDue(invoice) | currency }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Payment Confirmation -->
+            <div class="mb-4">
+              <h6 class="text-core-blue mb-3">Payment Confirmation</h6>
+              <div class="form-group">
+                <label for="amountPaid">Amount Paid Today</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">$</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="amountPaid"
+                    formControlName="amountPaid"
+                    class="form-control"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div *ngIf="vehicleBookingForm.get('amountPaid')?.invalid && vehicleBookingForm.get('amountPaid')?.touched" class="text-danger mt-1">
+                  <small *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['required']">Amount paid is required</small>
+                  <small *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['min']">Amount must be greater than or equal to 0</small>
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" formControlName="paymentMethod" class="form-control">
+                  <option value="">Select payment method</option>
+                  <option value="CASH">Cash</option>
+                  <option value="CARD">Card</option>
+                  <option value="BANK_TRANSFER">Bank Transfer</option>
+                  <option value="MOBILE_MONEY">Mobile Money</option>
+                </select>
+                <div *ngIf="vehicleBookingForm.get('paymentMethod')?.invalid && vehicleBookingForm.get('paymentMethod')?.touched" class="text-danger mt-1">
+                  <small *ngIf="vehicleBookingForm.get('paymentMethod')?.errors?.['required']">Payment method is required</small>
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="paymentReference">Payment Reference</label>
+                <input
+                  type="text"
+                  id="paymentReference"
+                  formControlName="paymentReference"
+                  class="form-control"
+                  placeholder="Transaction ID, Receipt Number, etc."
+                />
+              </div>
+            </div>
+
+            <!-- Deposit Confirmation -->
+            <div class="mb-4">
+              <h6 class="text-core-blue mb-3">Deposit Confirmation</h6>
+              <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                Required deposit amount: <strong>{{ log?.vehicle?.depositAmt | currency }}</strong>
+              </div>
+
+              <div class="form-group">
+                <label for="depositPaid">Deposit Amount Received</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">$</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="depositPaid"
+                    formControlName="depositPaid"
+                    class="form-control"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div *ngIf="vehicleBookingForm.get('depositPaid')?.invalid && vehicleBookingForm.get('depositPaid')?.touched" class="text-danger mt-1">
+                  <small *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['required']">Deposit amount is required</small>
+                  <small *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['min']">Amount must be greater than or equal to 0</small>
+                </div>
+                <small class="text-muted mt-1">
+                  This deposit is returnable when the vehicle is returned in good condition.
+                </small>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="depositMethod">Deposit Payment Method</label>
+                <select id="depositMethod" formControlName="depositMethod" class="form-control">
+                  <option value="">Select payment method</option>
+                  <option value="CASH">Cash</option>
+                  <option value="CARD">Card</option>
+                  <option value="BANK_TRANSFER">Bank Transfer</option>
+                  <option value="MOBILE_MONEY">Mobile Money</option>
+                </select>
+                <div *ngIf="vehicleBookingForm.get('depositMethod')?.invalid && vehicleBookingForm.get('depositMethod')?.touched" class="text-danger mt-1">
+                  <small *ngIf="vehicleBookingForm.get('depositMethod')?.errors?.['required']">Deposit method is required</small>
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="depositReference">Deposit Reference</label>
+                <input
+                  type="text"
+                  id="depositReference"
+                  formControlName="depositReference"
+                  class="form-control"
+                  placeholder="Transaction ID, Receipt Number, etc."
+                />
+              </div>
+            </div>
+
+            <!-- Validation Button -->
+            <div class="text-center mt-4">
+              <button
+                type="button"
+                class="btn btn-primary btn-lg px-5"
+                (click)="validatePayments()"
+                [disabled]="!isPaymentFormValid() || isValidatingPayment()"
+              >
+                <i class="fas fa-check-circle mr-2"></i>
+                {{ isValidatingPayment() ? 'Validating...' : 'Validate Payments & Continue' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Condition Section (shown after payment validation) -->
+        <div *ngIf="paymentValidated()">
+          <div class="row align-items-center justify-content-between">
+            <!-- Left Section: Title -->
+            <div class="col-5">
+              <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
+            </div>
 
           <div class="col-2">
             <div class="d-flex mx-auto align-items-center">
@@ -680,6 +843,7 @@
           </div>
         </div>
       </div>
+    </div>
     </form>
 
     <div class="container mt-5">
