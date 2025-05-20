@@ -67,6 +67,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
     // Payment validation properties
     paymentValidated = signal(false);
     isValidatingPayment = signal(false);
+    isSkippingPayment = signal(false);
 
     comments: Comment[] = []; // Holds the list of comments
     newCommentPosition: { x: number; y: number } | null = null;
@@ -105,11 +106,11 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         this.vehicleBookingForm = this.fb.group({
             // Payment validation fields
-            amountPaid: [0, [Validators.required, Validators.min(0)]],
-            paymentMethod: ['', Validators.required],
+            amountPaid: [0, [Validators.min(0)]],
+            paymentMethod: [''],
             paymentReference: [''],
             depositPaid: [0, [Validators.required, Validators.min(0)]],
-            depositMethod: ['', Validators.required],
+            depositMethod: [''],
             depositReference: [''],
 
             // Original fields
@@ -198,6 +199,25 @@ export class HandOverComponent implements OnInit, OnDestroy {
     }
 
     /**
+     * Check if the booking is fully paid
+     * @returns True if all invoices are fully paid
+     */
+    isBookingFullyPaid(): boolean {
+        if (!this.log.invoices || this.log.invoices.length === 0) {
+            return false;
+        }
+
+        // Check if there's any balance due on any invoice
+        const totalBalanceDue = this.log.invoices.reduce(
+            (total: number, invoice: any) => total + this.getBalanceDue(invoice),
+            0
+        );
+
+        // If total balance due is 0 or less, the booking is fully paid
+        return totalBalanceDue <= 0;
+    }
+
+    /**
      * Check if the payment form is valid
      * @returns True if the payment form is valid
      */
@@ -206,20 +226,36 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const amountPaid = this.vehicleBookingForm.get('amountPaid');
         const paymentMethod = this.vehicleBookingForm.get('paymentMethod');
         const depositPaid = this.vehicleBookingForm.get('depositPaid');
-        const depositMethod = this.vehicleBookingForm.get('depositMethod');
-
-        // Check if all required fields are valid
-        return !!(
-            amountPaid?.valid &&
-            paymentMethod?.valid &&
-            depositPaid?.valid &&
-            depositMethod?.valid
-        );
+        const depositMethod = this.vehicleBookingForm.get('depositMethod'); 
+        
+        if (!this.isBookingFullyPaid()) {
+            // Require all fields to be set (not null or undefined)
+            return (
+            amountPaid?.value != null &&
+            paymentMethod?.value != null &&
+            depositPaid?.value != null &&
+            depositMethod?.value != null
+            );
+        } else {
+            // If fully paid, only require deposit fields to be set
+            return (
+            depositPaid?.value != null &&
+            depositMethod?.value != null
+            );
+        }
     }
 
+    
+    skipPaymentsCapture(): void {
+                        this.paymentValidated.set(true);
+                this.isValidatingPayment.set(false);
+    }
+    
     /**
      * Validate payments and proceed to the vehicle condition section
      */
+    
+
     validatePayments(): void {
         if (!this.isPaymentFormValid()) {
             this.toast.error('Please complete all required payment fields correctly.');
@@ -300,6 +336,32 @@ export class HandOverComponent implements OnInit, OnDestroy {
         });
     }
 
+    /**
+     * Skip payment validation and proceed to the vehicle condition section
+     * This is used when the booking is already fully paid or when the user wants to skip payment capture
+     */
+    skipPaymentValidation(): void {
+        this.isSkippingPayment.set(true);
+
+        // Show a confirmation dialog if the booking is not fully paid
+        if (!this.isBookingFullyPaid()) {
+            if (!confirm('This booking has an outstanding balance. Are you sure you want to skip payment capture?')) {
+                this.isSkippingPayment.set(false);
+                return;
+            }
+        }
+
+        // Set payment as validated without making any API calls
+        this.paymentValidated.set(true);
+        this.isSkippingPayment.set(false);
+
+        if (this.isBookingFullyPaid()) {
+            this.toast.info('Booking is already fully paid. Proceeding with vehicle handover.');
+        } else {
+            this.toast.warning('Payment capture skipped. You can proceed with the vehicle handover.');
+        }
+    }
+
     ngOnDestroy(): void {
         // Clear all comments when component is destroyed (modal closed)
         this.comments = [];
@@ -312,11 +374,11 @@ export class HandOverComponent implements OnInit, OnDestroy {
     initForm() {
         this.vehicleBookingForm = this.fb.group({
             // Payment validation fields
-            amountPaid: [0, [Validators.required, Validators.min(0)]],
-            paymentMethod: ['', Validators.required],
+            amountPaid: [0, [Validators.required]],
+            paymentMethod: [''],
             paymentReference: [''],
             depositPaid: [this.log.vehicle?.depositAmt || 0, [Validators.required, Validators.min(0)]],
-            depositMethod: ['', Validators.required],
+            depositMethod: [''],
             depositReference: [''],
 
             // Original fields

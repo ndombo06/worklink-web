@@ -24,9 +24,10 @@
             <h5 class="mb-0">Payment Validation</h5>
           </div>
           <div class="card-body">
-            <div class="alert alert-info">
-              <i class="fas fa-info-circle mr-2"></i>
-              Please verify all payments and deposits before proceeding with the vehicle handover.
+            <div class="alert" [ngClass]="{'alert-info': !isBookingFullyPaid(), 'alert-success': isBookingFullyPaid()}">
+              <i class="fas" [ngClass]="{'fa fa-info-circle': !isBookingFullyPaid(), 'fa fa-check-circle': isBookingFullyPaid()}" class="mr-2"></i>
+              <span *ngIf="isBookingFullyPaid()">This booking is already fully paid. You can skip payment capture.</span>
+              <span *ngIf="!isBookingFullyPaid()">Please verify all payments and deposits before proceeding with the vehicle handover.</span>
             </div>
 
             <!-- Invoice Details -->
@@ -55,9 +56,9 @@
             </div>
 
             <!-- Payment Confirmation -->
-            <div class="mb-4">
+            <div class="mb-4" >
               <h6 class="text-core-blue mb-3">Payment Confirmation</h6>
-              <div class="form-group">
+              <div [class.disabled]="isBookingFullyPaid()" class="form-group">
                 <label for="amountPaid">Amount Paid Today</label>
                 <div class="input-group">
                   <div class="input-group-prepend">
@@ -71,6 +72,7 @@
                     placeholder="0.00"
                     min="0"
                     step="0.01"
+                    [disabled]="isBookingFullyPaid()"
                   />
                 </div>
                 <div *ngIf="vehicleBookingForm.get('amountPaid')?.invalid && vehicleBookingForm.get('amountPaid')?.touched" class="text-danger mt-1">
@@ -79,9 +81,9 @@
                 </div>
               </div>
 
-              <div class="form-group mt-3">
+              <div [class.disabled]="isBookingFullyPaid()" class="form-group mt-3">
                 <label for="paymentMethod">Payment Method</label>
-                <select id="paymentMethod" formControlName="paymentMethod" class="form-control">
+                <select id="paymentMethod" formControlName="paymentMethod" class="form-control" [disabled]="isBookingFullyPaid()">
                   <option value="">Select payment method</option>
                   <option value="CASH">Cash</option>
                   <option value="CARD">Card</option>
@@ -93,7 +95,7 @@
                 </div>
               </div>
 
-              <div class="form-group mt-3">
+              <div [class.disabled]="isBookingFullyPaid()" class="form-group mt-3">
                 <label for="paymentReference">Payment Reference</label>
                 <input
                   type="text"
@@ -101,6 +103,7 @@
                   formControlName="paymentReference"
                   class="form-control"
                   placeholder="Transaction ID, Receipt Number, etc."
+                  [disabled]="isBookingFullyPaid()"
                 />
               </div>
             </div>
@@ -127,6 +130,7 @@
                     placeholder="0.00"
                     min="0"
                     step="0.01"
+                    [disabled]="isBookingFullyPaid()"
                   />
                 </div>
                 <div *ngIf="vehicleBookingForm.get('depositPaid')?.invalid && vehicleBookingForm.get('depositPaid')?.touched" class="text-danger mt-1">
@@ -140,7 +144,7 @@
 
               <div class="form-group mt-3">
                 <label for="depositMethod">Deposit Payment Method</label>
-                <select id="depositMethod" formControlName="depositMethod" class="form-control">
+                <select id="depositMethod" formControlName="depositMethod" class="form-control" [disabled]="isBookingFullyPaid()">
                   <option value="">Select payment method</option>
                   <option value="CASH">Cash</option>
                   <option value="CARD">Card</option>
@@ -160,12 +164,24 @@
                   formControlName="depositReference"
                   class="form-control"
                   placeholder="Transaction ID, Receipt Number, etc."
+                  [disabled]="isBookingFullyPaid()"
                 />
               </div>
             </div>
 
             <!-- Validation Button -->
             <div class="text-center mt-4">
+
+                            <button
+                type="button"
+                class="btn btn-danger btn-lg px-5"
+                (click)="skipPaymentsCapture()" 
+              >
+                <i class="fas fa-times-circle mr-2"></i>
+                Skip Payments Capture
+              </button>
+
+
               <button
                 type="button"
                 class="btn btn-primary btn-lg px-5"
@@ -175,6 +191,7 @@
                 <i class="fas fa-check-circle mr-2"></i>
                 {{ isValidatingPayment() ? 'Validating...' : 'Validate Payments & Continue' }}
               </button>
+
             </div>
           </div>
         </div>
