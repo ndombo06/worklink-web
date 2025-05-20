@@ -50,10 +50,10 @@
       </button>
     </div>
   </div>
-  <div class="container-fluid"> 
+  <div class="container-fluid">
     <div class="text-left mt-1">
       <div *ngIf="userType == 'admin'" class="d-block text-muted">
-        <i class="fas fa-building text-info"></i> = Booking by Vehicle Provider, <i class="fas fa-user-shield text-warning"></i> = Booking by Karlink 
+        <i class="fas fa-building text-info"></i> = Booking by Vehicle Provider, <i class="fas fa-user-shield text-warning"></i> = Booking by Karlink
       </div>
     </div>
   </div>
@@ -76,7 +76,7 @@
             Vehicle Hand Over
           </div>
           <div
-            class="col-6 col-sm-4 col-md-4 pointer text"
+            class="col-6 col-sm-4 col-md-3 pointer text"
             (click)="selectTab('WAITINGAUTH')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'WAITINGAUTH',
@@ -92,9 +92,19 @@
               'bg-custom-danger': selectedTab == 'COMPLETE',
               'bg-custom-unselected': selectedTab != 'COMPLETE'
             }"
-            style="border-top-right-radius: 5px"
           >
             Completed
+          </div>
+          <div
+            class="col-6 col-sm-4 col-md-3 pointer"
+            (click)="selectTab('CANCELLED')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'CANCELLED',
+              'bg-custom-unselected': selectedTab != 'CANCELLED'
+            }"
+            style="border-top-right-radius: 5px"
+          >
+            Cancelled
           </div>
         </div>
       </div>
