@@ -10,6 +10,8 @@ import {
     Output,
     signal,
     ViewChild,
+    ViewEncapsulation,
+    AfterViewInit,
 } from '@angular/core';
 import {
     FormGroup,
@@ -26,7 +28,7 @@ import { Comment } from 'src/app/shared/services/types';
 import html2canvas from 'html2canvas';
 import { PDFService } from 'src/app/shared/services/pdf.service';
 import { ClientService } from 'src/app/shared/services/client.service';
-import { lastValueFrom } from 'rxjs';
+import { lastValueFrom, Observable, forkJoin } from 'rxjs';
 import { DocumentViewerModalComponent } from 'src/app/shared/components/document-viewer-modal/document-viewer-modal.component';
 
 @Component({
@@ -228,7 +230,11 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         // Get form values
         const amountPaid = this.vehicleBookingForm.get('amountPaid')?.value || 0;
+        const paymentMethod = this.vehicleBookingForm.get('paymentMethod')?.value;
+        const paymentReference = this.vehicleBookingForm.get('paymentReference')?.value;
         const depositPaid = this.vehicleBookingForm.get('depositPaid')?.value || 0;
+        const depositMethod = this.vehicleBookingForm.get('depositMethod')?.value;
+        const depositReference = this.vehicleBookingForm.get('depositReference')?.value;
 
         // Check if deposit meets the minimum requirement
         const requiredDeposit = this.log.vehicle?.depositAmt || 0;
@@ -240,7 +246,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         // Check if there's a balance due and if the amount paid today covers it
         let totalBalanceDue = 0;
+        let invoiceId = null;
         if (this.log.invoices && this.log.invoices.length > 0) {
+            invoiceId = this.log.invoices[0].id;
             totalBalanceDue = this.log.invoices.reduce(
                 (total: number, invoice: any) => total + this.getBalanceDue(invoice),
                 0
@@ -252,12 +260,44 @@ export class HandOverComponent implements OnInit, OnDestroy {
             // Allow to continue anyway after warning
         }
 
-        // Simulate API call to record payment
-        setTimeout(() => {
-            this.paymentValidated.set(true);
-            this.isValidatingPayment.set(false);
-            this.toast.success('Payment validation successful. You can now proceed with the vehicle handover.');
-        }, 1000);
+        // Create an array to store our API call observables
+        const apiCalls: Observable<any>[] = [];
+
+        // Only record payment if amount is greater than 0 and we have an invoice
+        if (amountPaid > 0 && invoiceId) {
+            apiCalls.push(
+                this.bookingService.recordInvoicePayment(
+                    invoiceId,
+                    paymentMethod,
+                    amountPaid,
+                    paymentReference
+                )
+            );
+        }
+
+        // Always record deposit
+        apiCalls.push(
+            this.bookingService.recordDeposit(
+                this.log.id,
+                depositPaid,
+                depositMethod,
+                depositReference
+            )
+        );
+
+        // Execute all API calls in parallel
+        forkJoin(apiCalls).subscribe({
+            next: () => {
+                this.paymentValidated.set(true);
+                this.isValidatingPayment.set(false);
+                this.toast.success('Payment and deposit recorded successfully. You can now proceed with the vehicle handover.');
+            },
+            error: (error) => {
+                this.isValidatingPayment.set(false);
+                console.error('Error recording payment or deposit:', error);
+                this.toast.error('Failed to record payment or deposit. Please try again.');
+            }
+        });
     }
 
     ngOnDestroy(): void {
@@ -771,15 +811,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             await this.captureScreenshot();
 
             const {
-                // Payment and deposit information
-                amountPaid,
-                paymentMethod,
-                paymentReference,
-                depositPaid,
-                depositMethod,
-                depositReference,
-
-                // Vehicle condition information
+                // Vehicle condition information only - payment already processed
                 fuelOut,
                 id,
                 mileageOut,
@@ -795,16 +827,6 @@ export class HandOverComponent implements OnInit, OnDestroy {
             }));
 
             const payload = {
-                // Include payment and deposit information
-                paymentInfo: {
-                    amountPaid,
-                    paymentMethod,
-                    paymentReference,
-                    depositPaid,
-                    depositMethod,
-                    depositReference,
-                },
-
                 // Original handover information
                 fuelOut,
                 id,
@@ -817,7 +839,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             };
 
             this.bookingService.handoverVehicle(payload).subscribe({
-                next: (response) => {
+                next: () => {
                     this.toast.success('Vehicle handover details submitted successfully!');
                     this.modalService.dismissAll();
                     this.resetForm();

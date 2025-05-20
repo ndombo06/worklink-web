@@ -188,4 +188,41 @@ export class VehicleBookingService {
             {}
         );
     }
+
+    /**
+     * Record a payment for a vehicle booking invoice
+     * @param invoiceId The ID of the invoice
+     * @param paymentMethod The payment method used (CASH, CARD, BANK_TRANSFER, MOBILE_MONEY)
+     * @param amount The amount paid
+     * @param paymentReference Optional reference for the payment
+     * @returns Observable with the updated invoice
+     */
+    recordInvoicePayment(invoiceId: number, paymentMethod: string, amount: number, paymentReference?: string): Observable<any> {
+        return this.http.put<any>(
+            `${this.base_url}/invoice/agency/acknowledge?invoiceId=${invoiceId}&amount=${amount}&payStatus=${paymentMethod}&paymentRef=${paymentReference || ''}`,
+            {}
+        );
+    }
+
+    /**
+     * Record a deposit for a vehicle booking
+     * @param bookingId The ID of the booking
+     * @param depositAmount The amount of the deposit
+     * @param paymentMethod The payment method used (CASH, CARD, BANK_TRANSFER, MOBILE_MONEY)
+     * @param paymentReference Optional reference for the payment
+     * @returns Observable with the deposit record
+     */
+    recordDeposit(bookingId: number, depositAmount: number, paymentMethod: string, paymentReference?: string): Observable<any> {
+        const payload = {
+            bookingId: bookingId,
+            depositAmount: depositAmount,
+            paymentMethod: paymentMethod,
+            paymentReference: paymentReference || '',
+            collectedBy: parseInt(localStorage.getItem('agentId') || '0'),
+            collectedAt: new Date().toISOString(),
+            notes: 'Deposit collected during vehicle handover'
+        };
+
+        return this.http.post<any>(`${this.base_url}/vehicle-booking/deposit`, payload);
+    }
 }
