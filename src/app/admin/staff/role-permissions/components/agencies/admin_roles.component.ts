@@ -30,7 +30,7 @@ export class AdminRolesComponent implements OnInit {
   refEdit: number ;
   newRoleName : string;
 
-
+    isCarRental = environment.isCarRental;
   selectedClient: number;
 
   page = 1;

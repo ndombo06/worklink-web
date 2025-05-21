@@ -32,7 +32,7 @@ export class AgencyRolesComponent implements OnInit {
   endFilter: string  ;
   refEdit: number ;
   newRoleName : string;
-
+    isCarRental = environment.isCarRental;
 
   selectedClient: number;
 

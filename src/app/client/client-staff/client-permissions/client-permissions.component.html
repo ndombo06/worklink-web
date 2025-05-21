@@ -43,7 +43,7 @@
                         <td>
                             <div class="row">
                                 <div class="col-4">
-                                    <section class="d-flex w-100">
+                                    <section *ngIf="!isCarRental" class="d-flex w-100">
                                         <div class="w-50 ">
                                             <br>Shifts
                                         </div>
@@ -58,7 +58,7 @@
                                             </div>
                                         </div>
                                     </section>
-                                    <section class="d-flex w-100">
+                                    <section *ngIf="!isCarRental" class="d-flex w-100">
                                         <div class="w-50 ">
                                             Rates & Codes
                                         </div>
@@ -86,7 +86,7 @@
                                     </section>
                                 </div>
                                 <div class="col-4 border-left-secondary">
-                                    <section class="d-flex w-100">
+                                    <section *ngIf="!isCarRental" class="d-flex w-100">
                                         <div class="w-50 ">
                                             <br>Flexi-Workers
                                         </div>
@@ -181,7 +181,7 @@
                         <td>
                           <div class="row">
                               <div class="col-4">
-                                  <section class="d-flex w-100">
+                                  <section *ngIf="!isCarRental" class="d-flex w-100">
                                       <div class="w-50 ">
                                           <br>Shifts
                                       </div>
@@ -196,7 +196,7 @@
                                           </div>
                                       </div>
                                   </section>
-                                  <section class="d-flex w-100">
+                                  <section *ngIf="!isCarRental" class="d-flex w-100">
                                       <div class="w-50 ">
                                           Rates & Codes
                                       </div>
@@ -224,7 +224,7 @@
                                   </section>
                               </div>
                               <div class="col-4 border-left-secondary">
-                                  <section class="d-flex w-100">
+                                  <section *ngIf="!isCarRental" class="d-flex w-100">
                                       <div class="w-50 ">
                                           <br>Flexi-Workers
                                       </div>
