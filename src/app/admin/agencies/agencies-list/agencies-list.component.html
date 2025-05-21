@@ -43,6 +43,10 @@
             <table class="table table-striped mb-0 styled-table text-left">
                 <thead>
                     <tr class="text-left">
+                        <th (click)="sort('id')" class="pointer">
+                            Date Joined
+                            <app-sort-icon [sortBy]="sortBy()" column="id" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
                         <th (click)="sort('name')" class="pointer">
                             Provider Name
                             <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
@@ -62,6 +66,7 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let a of agencies()">
+                        <td>{{ a.createdDate  | date:'dd/MM/yyy' }}</td>
                         <td>{{ a.name }}</td>
                         <td>{{ a.totalVehicles }}</td>
                         <td>{{ a.telephone }}</td>
