@@ -15,6 +15,8 @@ import { Subscription, lastValueFrom } from 'rxjs';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { VehicleAvailabilityService } from 'src/app/shared/services/vehicle-availability.service';
+import { VehicleAvailabilityModalComponent } from 'src/app/shared/components/vehicle-availability-modal/vehicle-availability-modal.component';
 import { environment } from 'src/environments/environment';
 import { Page } from 'src/app/shared/models/page.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -34,6 +36,7 @@ export class VehicleListComponent implements OnInit {
     private modalService = inject(NgbModal);
     private assetService = inject(AssetService);
     private storageService = inject(StorageService);
+    private vehicleAvailabilityService = inject(VehicleAvailabilityService);
     private fb = inject(UntypedFormBuilder);
     private authService = inject(AuthService);
     private router = inject(Router);
@@ -480,6 +483,38 @@ export class VehicleListComponent implements OnInit {
         this.selectedVehiclePromotions.set(vehicle.promotions || []);
         this.selectedVehicle.set(vehicle);
         this.modalService.open(modal, { centered: true, size: 'lg' });
+    }
+
+    // Open modal to manage vehicle availability
+    openAvailabilityModal(vehicle: any, event: Event): void {
+        // Prevent the click from propagating to the row (which would navigate to vehicle details)
+        event.stopPropagation();
+
+        const modalRef = this.modalService.open(VehicleAvailabilityModalComponent, {
+            centered: true,
+            size: 'lg',
+            backdrop: 'static'
+        });
+
+        // Pass vehicle data to the modal component
+        modalRef.componentInstance.vehicleId = vehicle.id;
+        modalRef.componentInstance.vehicleName = `${vehicle.name} ${vehicle.model} (${vehicle.regno})`;
+
+        // Handle modal close/dismiss
+        modalRef.result.then(
+            (result) => {
+                // Modal closed with result
+                if (result) {
+                    this.toast.success('Vehicle availability updated successfully');
+                    // Refresh the vehicle list to show updated availability status
+                    this.getVehicles();
+                }
+            },
+            (reason) => {
+                // Modal dismissed
+                console.log('Modal dismissed', reason);
+            }
+        );
     }
 
 

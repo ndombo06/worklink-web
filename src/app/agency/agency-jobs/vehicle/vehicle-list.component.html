@@ -191,7 +191,10 @@
                   <i class="fa fa-eye" title="view"></i> </span
               ></a>
 
-              <i class="mr-3 fas fa-calendar-alt"></i>
+              <!-- Availability calendar button -->
+              <span class="mr-3 text-info pointer" (click)="openAvailabilityModal(d, $event)">
+                <i class="fas fa-calendar-alt" title="Manage availability"></i>
+              </span>
 
               <!-- Promotion indicator and button -->
               <span
