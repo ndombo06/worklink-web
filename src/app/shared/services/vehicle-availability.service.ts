@@ -21,13 +21,14 @@ export class VehicleAvailabilityService {
   }
 
   /**
-   * Update vehicle availability by adding unavailable dates
+   * Update vehicle availability by adding available or unavailable dates
    * @param vehicleId The ID of the vehicle
-   * @param dates Array of dates when the vehicle is unavailable
+   * @param dates Array of dates to update
+   * @param isAvailable Whether the dates should be marked as available (true) or unavailable (false)
    * @returns Observable of the updated vehicle availability
    */
-  updateVehicleAvailability(vehicleId: number, dates: string[]): Observable<any> {
-    return this.http.post(`${this.base_url}/vehicle/${vehicleId}/availability`, { dates });
+  updateVehicleAvailability(vehicleId: number, dates: string[], isAvailable: boolean): Observable<any> {
+    return this.http.post(`${this.base_url}/vehicle/${vehicleId}/availability?isAvailable=${isAvailable}`, { dates });
   }
 
   /**
