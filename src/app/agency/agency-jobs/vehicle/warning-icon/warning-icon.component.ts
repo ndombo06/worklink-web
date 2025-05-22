@@ -5,54 +5,19 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-warning-icon',
   standalone: false,
   template: `
-    <!-- <span
+    <span
       *ngIf="shouldDisplayWarning()"
       [ngClass]="getIconClasses()"
-      [title]="getTooltipText()"
-      (click)="openWarningModal()"
+      [title]="getTooltipText()" 
     >
       <i class="fa fa-exclamation-triangle fa-lg"></i>
-    </span> -->
-
-    <!-- Warning Modal -->
-    <ng-template #warningModal let-modal>
-      <div class="modal-header" [ngClass]="getModalHeaderClasses()">
-        <h5 class="modal-title">{{ getModalTitle() }}</h5>
-      </div>
-      <div class="modal-body">
-        <p>
-          <strong>Date Installed:</strong>
-          {{ job?.dateInstalled | date: 'yyyy-MM-dd' }}
-        </p>
-        <p>
-          <strong>Next Check Date:</strong>
-          {{ job?.nextCheckDate | date: 'yyyy-MM-dd' }}
-        </p>
-        <p [ngClass]="getModalBodyClasses()">
-          {{ getModalMessage() }}
-        </p>
-      </div>
-      <div class="modal-footer bg-white">
-        <button
-          type="button"
-          class="btn btn-success"
-          (click)="modal.dismiss()"
-        >
-          Close
-        </button>
-      </div>
-    </ng-template>
+    </span>
   `,
-  styles: [`
-    .pointer { cursor: pointer; }
-    .text-warning { color: #ffc107; }
-    .text-danger { color: #dc3545; }
-    .ml-2 { margin-left: 0.5rem; }
-  `],
 })
 // warning-icon.component.ts
 export class WarningIconComponent {
   @Input() job: any;
+  @Input() type: string;
 
   @ViewChild('warningModal', { static: true })
   warningModal!: TemplateRef<any>;
@@ -66,22 +31,37 @@ export class WarningIconComponent {
 
   /** Checks if any item in documents or inventory has expired */
   hasExpiredItems(): boolean {
-    if (this.job?.documents) {
+    if (this.job?.documents && (this.type == 'document' || this.type == null)) {
       return this.job.documents.some((doc: any) => this.isExpired(doc.expiryDate));
     }
-    if (this.job?.inventory) {
+    if (this.job?.inventory && (this.type == 'inventory' || this.type == null)) {
       return this.job.inventory.some((item: any) => this.isExpired(item.nextCheckDate));
     }
+
+
+    if (this.job.expiryDate && (this.type == 'document' || this.type == null)) {
+      return this.isExpired(this.job.expiryDate);
+    }
+    if (this.job.nextCheckDate && (this.type == 'inventory' || this.type == null)) {
+      return  this.isExpired(this.job.nextCheckDate);
+    }
+
     return false;
   }
 
   /** Checks if any item in documents or inventory is expiring soon */
   hasExpiringSoonItems(): boolean {
-    if (this.job?.documents) {
+    if (this.job?.documents && (this.type == 'document' || this.type == null)) {
       return this.job.documents.some((doc: any) => this.isExpiringSoon(doc.expiryDate));
     }
-    if (this.job?.inventory) {
+    if (this.job?.inventory && (this.type == 'inventory' || this.type == null)) {
       return this.job.inventory.some((item: any) => this.isExpiringSoon(item.nextCheckDate));
+    }
+    if (this.job.expiryDate && (this.type == 'document' || this.type == null)) {
+      return this.isExpiringSoon(this.job.expiryDate);
+    }
+    if (this.job.nextCheckDate && (this.type == 'inventory' || this.type == null)) {
+      return  this.isExpiringSoon(this.job.nextCheckDate);
     }
     return false;
   }
