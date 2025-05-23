@@ -109,7 +109,7 @@
                       <div class="tab">
                         <div class="container-fluid">
                             <div class="row m-2">
-                              <div class="col-md-4">
+                              <div *ngIf="!isCarRental" class="col-md-4">
                                   <table style="width:100%" align="left">
                                      <tr>
                                       <th>Shifts</th>
@@ -168,7 +168,7 @@
                                   </tr-->
                                  </table>
                               </div>
-                              <div class="col-md-4">
+                              <div *ngIf="!isCarRental" class="col-md-4">
                                   <table style="width:100%" align="left">
                                      <tr>
                                       <th>Rates & Code</th>
@@ -249,7 +249,7 @@
                               </div>
                             </div>
                             <div class="row m-2">
-                              <div class="col-md-4">
+                              <div *ngIf="!isCarRental" class="col-md-4">
                                   <table style="width:100%" align="left">
                                      <tr>
                                       <th>Flexi-Workers</th>

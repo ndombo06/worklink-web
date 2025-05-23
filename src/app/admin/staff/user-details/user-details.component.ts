@@ -18,7 +18,7 @@ export class UserDetailsComponent implements OnInit {
   selectedRole: any;
   permissionsList: any;
 appName= environment.appName;
-
+    isCarRental = environment.isCarRental;
   constructor(
     private activateRoute: ActivatedRoute,
     private usersService: UsersService,

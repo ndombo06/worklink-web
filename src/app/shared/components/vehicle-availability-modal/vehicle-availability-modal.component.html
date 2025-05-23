@@ -1,0 +1,33 @@
+<div class="modal-header bg-main text-white">
+  <h5 class="modal-title">
+    {{ readOnly ? 'View' : 'Update' }} Vehicle Availability
+    <span *ngIf="vehicleName" class="vehicle-name">- {{ vehicleName }}</span>
+  </h5>
+  <button
+    type="button"
+    class="close text-white"
+    aria-label="Close"
+    (click)="activeModal.dismiss()"
+  >
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <div class="instructions mb-3" *ngIf="!readOnly">
+    <p>
+      <i class="fa fa-info-circle"></i>
+      Click on dates to mark them as unavailable. Click again to remove the selection.
+    </p>
+    <p>
+      <i class="fa fa-info-circle"></i>
+      Right-click on an unavailable date to remove it from unavailable dates.
+    </p>
+  </div>
+
+  <app-vehicle-availability-calendar
+    [vehicleId]="vehicleId"
+    [readOnly]="readOnly"
+    (availabilityChanged)="onAvailabilityChanged($event)"
+  ></app-vehicle-availability-calendar>
+</div>

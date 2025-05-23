@@ -353,7 +353,7 @@
             <div class="list-group">
               <!-- Handover Action -->
               <button
-                *ngIf="selectedVehicle?.status === 'BOOKED' && userType == 'agency'"
+                *ngIf="selectedVehicle?.status === 'BOOKED' "
                 class="list-group-item list-group-item-action d-flex align-items-center"
                 (click)="viewDetails(selectedVehicle, vehicleHandOver); modal.dismiss()"
               >
@@ -379,7 +379,7 @@
 
               <!-- Complete Action -->
               <button
-                *ngIf="selectedVehicle?.status === 'COMPLETE' && userType == 'agency'"
+                *ngIf="selectedVehicle?.status === 'COMPLETE' "
                 class="list-group-item list-group-item-action d-flex align-items-center"
                 (click)="viewDetails(selectedVehicle, vehicleComplete); modal.dismiss()"
               >

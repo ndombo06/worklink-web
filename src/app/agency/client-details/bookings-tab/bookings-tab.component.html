@@ -8,18 +8,19 @@
         <th>Reg Number</th>
         <th>Days Hired</th>
         <th>Amount</th>
+        <th>Status</th>
         <th>Full Details</th>
       </tr>
     </thead>
     <tbody>
       @if(loading()) {
       <tr>
-        <td colspan="7" class="text-center">Loading hirer bookings...</td>
+        <td colspan="8" class="text-center">Loading hirer bookings...</td>
       </tr>
 
       } @else if (error()) {
       <tr>
-        <td colspan="7" class="text-center">Error loading hirer bookings</td>
+        <td colspan="8" class="text-center">Error loading hirer bookings</td>
       </tr>
       } @else { @for (booking of bookings()?.content; track booking.id) {
       <tr>
@@ -29,6 +30,15 @@
         <td>{{ booking.vehicle.regno }}</td>
         <td>{{ calculateDaysHired(booking) }}</td>
         <td>${{ booking.invoices[0]?.totalAmount.toFixed(2) }}</td>
+        <td>
+          @if (booking.status === 'COMPLETE') {
+            <i class="fa fa-check-circle text-success" title="Completed"></i>
+          } @else if (booking.status === 'CANCELLED') {
+            <i class="fa fa-times-circle text-danger" title="Cancelled"></i>
+          } @else {
+            <span class="text-muted">Pending</span>
+          }
+        </td>
         <td>
           <a
             [routerLink]="[
@@ -45,7 +55,7 @@
       </tr>
       } @empty {
       <tr>
-        <td colspan="7" class="text-center">This hirer has no bookings</td>
+        <td colspan="8" class="text-center">This hirer has no bookings</td>
       </tr>
       } }
     </tbody>

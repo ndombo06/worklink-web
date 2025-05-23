@@ -1,0 +1,102 @@
+<div class="vehicle-availability-calendar">
+  <!-- Loading overlay -->
+  <div class="loading-overlay" *ngIf="isLoading()">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+
+  <div class="calendar-header">
+    <h5 class="month-year">{{ monthName() }} {{ currentYear() }}</h5>
+    <div class="navigation-buttons">
+      <button class="btn btn-sm btn-outline-secondary" (click)="onPreviousMonth()">
+        <i class="fa fa-chevron-left"></i>
+      </button>
+      <button class="btn btn-sm btn-outline-secondary ml-2" (click)="onNextMonth()">
+        <i class="fa fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="calendar-legend">
+    <div class="legend-item">
+      <span class="legend-color available"></span>
+      <span class="legend-text">Available</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color booked"></span>
+      <span class="legend-text">Booked</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color unavailable"></span>
+      <span class="legend-text">Unavailable</span>
+    </div>
+    <div class="legend-item" *ngIf="!readOnly">
+      <span class="legend-color selected"></span>
+      <span class="legend-text">Selected for {{ markAsAvailable() ? 'Available' : 'Unavailable' }}</span>
+    </div>
+  </div>
+
+  <div class="calendar-grid">
+    <!-- Weekday headers -->
+    <div class="weekday-header">Mon</div>
+    <div class="weekday-header">Tue</div>
+    <div class="weekday-header">Wed</div>
+    <div class="weekday-header">Thu</div>
+    <div class="weekday-header">Fri</div>
+    <div class="weekday-header">Sat</div>
+    <div class="weekday-header">Sun</div>
+
+    <!-- Calendar days -->
+    <ng-container *ngFor="let day of calendarDays()">
+      <div
+        class="calendar-day"
+        [class.other-month]="!day.isCurrentMonth"
+        [class.today]="day.isToday"
+        [class.booked]="isDateBooked(day)"
+        [class.unavailable]="isDateUnavailable(day)"
+        [class.selected]="isDateSelected(day)"
+        (click)="toggleDateSelection(day)"
+        (contextmenu)="removeUnavailableDate(day); $event.preventDefault()"
+        [title]="getDateTitle(day)"
+      >
+        {{ day.number }}
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="calendar-actions" *ngIf="!readOnly">
+    <div class="availability-toggle mb-3">
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="availabilityOption" id="markUnavailable"
+               [checked]="!markAsAvailable()" (change)="markAsAvailable.set(false)">
+        <label class="form-check-label" for="markUnavailable">
+          Mark selected dates as <strong>unavailable</strong>
+        </label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="availabilityOption" id="markAvailable"
+               [checked]="markAsAvailable()" (change)="markAsAvailable.set(true)">
+        <label class="form-check-label" for="markAvailable">
+          Mark selected dates as <strong>available</strong>
+        </label>
+      </div>
+    </div>
+
+    <button
+      class="btn btn-primary"
+      [disabled]="selectedDates().length === 0 || isLoading()"
+      (click)="saveChanges()"
+    >
+      <i class="fa fa-save"></i> Save Changes
+    </button>
+
+    <button
+      class="btn btn-danger ml-2"
+      [disabled]="isLoading() || unavailableDates().length === 0"
+      (click)="clearAllUnavailableDates()"
+    >
+      <i class="fa fa-trash"></i> Clear All Unavailable Dates
+    </button>
+  </div>
+</div>

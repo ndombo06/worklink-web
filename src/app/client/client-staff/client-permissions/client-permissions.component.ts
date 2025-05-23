@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-client-permissions',
@@ -8,6 +9,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
     standalone: false
 })
 export class ClientPermissionsComponent implements OnInit {
+      isCarRental = environment.isCarRental;
 
   constructor(
     private modalService: NgbModal

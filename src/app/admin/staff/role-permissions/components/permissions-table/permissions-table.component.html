@@ -6,7 +6,7 @@
   </div>
   PERMISSIONS
   <div class="row my-3">
-    <div class="col-md-4">
+    <div *ngIf="!isCarRental" class="col-md-4">
         <table style="width:100%" align="left" >
         <tr>
             <th>Shifts</th>
@@ -98,7 +98,7 @@
         </tr-->
         </table>
     </div>
-    <div class="col-md-4">
+    <div *ngIf="!isCarRental" class="col-md-4">
         <table style="width:100%" align="left">
             <tr>
             <th>Rates & Code</th>
@@ -243,7 +243,7 @@
   <hr class="bg-black mt-0">
 
   <div class="row my-3">
-    <div class="col-md-4">
+    <div *ngIf="!isCarRental" class="col-md-4">
         <table style="width:100%" align="left">
             <tr>
             <th>Flexi-Workers</th>
@@ -331,7 +331,7 @@
 
   <hr class="bg-black mt-0">
   <div class="row my-3">
-    <div class="col-md-4">
+    <div *ngIf="!isCarRental" class="col-md-4">
       <table style="width:100%" align="left">
           <tr>
           <th>Trainings</th>
@@ -367,7 +367,7 @@
       </tr>
       </table>
     </div>
-    <div class="col-md-4">
+    <div *ngIf="!isCarRental" class="col-md-4">
       <table style="width:100%" align="left">
           <tr>
           <th>Payroll</th>

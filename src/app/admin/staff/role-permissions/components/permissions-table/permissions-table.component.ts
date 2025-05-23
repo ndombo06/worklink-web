@@ -18,7 +18,7 @@ export class PermissionsTable implements OnInit {
   Agenciess: any;
   clients: any;
   invoiceItems: any;
-
+    isCarRental = environment.isCarRental;
   clientFilter: string = "";
   startFilter: string ;
   endFilter: string  ;

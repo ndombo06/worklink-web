@@ -166,6 +166,8 @@ export class VehicleInventoryTabComponent implements OnChanges {
       'High Visibility Vest',
       'Fire Extinguisher',
       'Spanners',
+      'Spare Wheel',
+      'Mats',
       'Jumpers',
       'Warning Triangle',
       'Jack',

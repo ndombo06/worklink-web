@@ -97,7 +97,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
         sortBy: this.sortBy(),
         directionAsc: this.directionAsc()
     }));
-
+ 
     // Create resource for vehicle booking status
     bookingsResource = resource({
         request: this.resourceParams,
@@ -140,7 +140,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
     }
 
     ngOnChanges(_changes: SimpleChanges): void {
-        this.vehicles = [];
+        this.page = null;
         this.refreshResource();
     }
 

@@ -14,7 +14,7 @@
                     (ngModelChange)="searchQuery.set($event)"
                 />
             </div>
-            <div class="col-md-3" *ngIf="true">
+            <!-- <div class="col-md-3" *ngIf="true">
                 <select
                     class="form-control"
                     [ngModel]="agencyTypeFilter()"
@@ -25,8 +25,8 @@
                     <option value="TRAINER">Trainer</option>
                     <option value="TRANSPORTER">Transporter</option>
                 </select>
-            </div>
-            <div class="col-md-4 mt-3">
+            </div> -->
+            <div class="col-md-4">
                 <button class="btn btn-primary" (click)="applyFilter()">
                     <i class="fa fa-search"></i> Search
                 </button>
@@ -43,6 +43,10 @@
             <table class="table table-striped mb-0 styled-table text-left">
                 <thead>
                     <tr class="text-left">
+                        <th (click)="sort('id')" class="pointer">
+                            Date Joined
+                            <app-sort-icon [sortBy]="sortBy()" column="id" [directionAsc]="directionAsc()"></app-sort-icon>
+                        </th>
                         <th (click)="sort('name')" class="pointer">
                             Provider Name
                             <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
@@ -62,6 +66,7 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let a of agencies()">
+                        <td>{{ a.createdDate  | date:'dd/MM/yyy' }}</td>
                         <td>{{ a.name }}</td>
                         <td>{{ a.totalVehicles }}</td>
                         <td>{{ a.telephone }}</td>
