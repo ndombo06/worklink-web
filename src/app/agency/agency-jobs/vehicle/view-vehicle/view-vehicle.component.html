@@ -141,7 +141,6 @@
               'bg-custom-danger': selectedTab == 'rates',
               'bg-custom-unselected': selectedTab != 'rates'
             }"
-            style="border-top-left-radius: 5px"
           >
             Rates
           </div>
@@ -154,6 +153,16 @@
             }"
           >
             Photos
+          </div>
+          <div
+            class="col-4 col-md-2 pointer"
+            (click)="selectTab('reports')"
+            [ngClass]="{
+              'bg-custom-danger': selectedTab == 'reports',
+              'bg-custom-unselected': selectedTab != 'reports'
+            }"
+          >
+            Reports
           </div>
         </div>
 
@@ -203,6 +212,13 @@
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"
           ></app-photos-tab>
+
+          <app-vehicle-reports-tab
+            *ngIf="selectedTab == 'reports'"
+            [job]="vehicle"
+            [tabindex]="selectedTab"
+            (tabindexO)="updateTab($event)"
+          ></app-vehicle-reports-tab>
         </div>
         <br />
       </div>
