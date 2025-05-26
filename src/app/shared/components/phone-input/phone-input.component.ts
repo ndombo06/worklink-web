@@ -91,33 +91,34 @@ export class PhoneInputComponent implements OnInit {
 
     private validateAndFormatPhoneNumber(phoneNumber: string, country: Country | null): void {
         if (!phoneNumber || !country) {
-            this.validationState.set({ 
-                isValid: false, 
+            this.validationState.set({
+                isValid: false,
                 formattedInput: phoneNumber || '',
-                errorMessage: undefined 
+                errorMessage: undefined
             });
             this.validPhoneNumber.emit(null);
             return;
         }
 
         try {
-            // Format as user types
+            // Format as user types - this will include country code when complete
             const asYouType = new AsYouType(country.isoCode);
             const formattedInput = asYouType.input(phoneNumber);
 
             // Parse and validate the complete number
             const parsedNumber = parsePhoneNumberFromString(phoneNumber, country.isoCode);
-            
+
             if (parsedNumber && parsedNumber.isValid()) {
+                // Use the international format for display (includes country code)
                 this.validationState.set({
                     isValid: true,
-                    formattedInput: formattedInput,
+                    formattedInput: parsedNumber.formatInternational(),
                     errorMessage: undefined
                 });
-                // Emit the international format for form handling
+                // Emit the E.164 format for form handling (e.g., +263772111222)
                 this.validPhoneNumber.emit(parsedNumber.format('E.164'));
             } else {
-                // Still show formatted input even if not valid yet
+                // For incomplete numbers, still show the AsYouType formatting
                 this.validationState.set({
                     isValid: false,
                     formattedInput: formattedInput,
@@ -155,18 +156,18 @@ export class PhoneInputComponent implements OnInit {
         const input = event.target as HTMLInputElement;
         const term = input.value.toLowerCase();
         this.searchTerm.set(term);
-        
+
         if (!term) {
             this.filteredCountries.set(this.countries);
             return;
         }
 
-        const filtered = this.countries.filter(country => 
+        const filtered = this.countries.filter(country =>
             country.name.toLowerCase().includes(term) ||
             country.isoCode.toLowerCase().includes(term) ||
             country.dialCode.toString().includes(term)
         );
-        
+
         this.filteredCountries.set(filtered);
     }
 
