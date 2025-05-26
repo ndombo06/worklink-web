@@ -76,3 +76,47 @@
   border-color: #80bdff;
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
 }
+
+/* Validation styling */
+.phone-number-input.is-valid {
+  border-color: #28a745;
+}
+
+.phone-number-input.is-valid:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.phone-number-input.is-invalid {
+  border-color: #dc3545;
+}
+
+.phone-number-input.is-invalid:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.valid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #28a745;
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #dc3545;
+}
+
+/* Ensure feedback appears below the input group */
+.phone-input-dropdown .valid-feedback,
+.phone-input-dropdown .invalid-feedback {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+}

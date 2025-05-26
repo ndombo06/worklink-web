@@ -43,9 +43,22 @@
   <input
     type="tel"
     class="form-control phone-number-input"
+    [class.is-valid]="isValidPhoneNumber() && phoneNumber().length > 0"
+    [class.is-invalid]="validationError() && phoneNumber().length > 0"
     aria-label="Phone number input"
     placeholder="Phone number"
-    [value]="phoneNumber()"
-    (input)="phoneNumber.set($any($event.target).value)"
+    [value]="formattedPhoneNumber()"
+    (input)="onPhoneNumberInput($event)"
+    autocomplete="tel"
   />
+  @if (isValidPhoneNumber() && phoneNumber().length > 0) {
+    <div class="valid-feedback">
+      Valid phone number
+    </div>
+  }
+  @if (validationError() && phoneNumber().length > 0) {
+    <div class="invalid-feedback">
+      {{ validationError() }}
+    </div>
+  }
 </div>
