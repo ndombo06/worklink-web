@@ -77,9 +77,8 @@ export class PhoneInputComponent implements OnInit {
 
     selectCountry(country: Country): void {
         this.selectedCountry.set(country);
+        this.phoneNumber.set(''); // Clear phone number when country changes
         this.closeDropdown();
-        // Re-validate with new country
-        this.validateAndFormatPhoneNumber(this.phoneNumber(), country);
     }
 
     onPhoneNumberInput(event: Event): void {
