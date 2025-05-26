@@ -1,6 +1,6 @@
-import { Component, input, OnInit, signal, ViewChild, ElementRef, HostListener, output, computed, effect } from '@angular/core';
+import { Component, input, OnInit, signal, ViewChild, ElementRef, HostListener, output, computed, effect, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getCountryCallingCode, getCountries, type CountryCode, CountryCallingCode, parsePhoneNumberFromString, isValidPhoneNumber, formatIncompletePhoneNumber, AsYouType } from 'libphonenumber-js';
 import { COUNTRY_NAMES } from './data';
 
@@ -23,8 +23,15 @@ type ValidationState = {
     imports: [CommonModule, FormsModule],
     templateUrl: './phone-input.component.html',
     styleUrls: ['./phone-input.component.css'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PhoneInputComponent),
+            multi: true
+        }
+    ]
 })
-export class PhoneInputComponent implements OnInit {
+export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
 
     // Data
@@ -47,6 +54,11 @@ export class PhoneInputComponent implements OnInit {
     validPhoneNumber = output<string | null>();
     validationStateChange = output<ValidationState>();
 
+    // ControlValueAccessor implementation
+    private onChange = (value: string | null) => { };
+    private onTouched = () => { };
+    isDisabled = signal<boolean>(false); // Made public
+
     constructor() {
         // Watch for changes in phone number or selected country and validate
         effect(() => {
@@ -58,6 +70,14 @@ export class PhoneInputComponent implements OnInit {
         // Emit validation state changes
         effect(() => {
             this.validationStateChange.emit(this.validationState());
+        });
+
+        // Notify form control of value changes
+        effect(() => {
+            const validationState = this.validationState();
+            const validPhone = validationState.isValid ?
+                validationState.formattedInput : null;
+            this.onChange(validPhone);
         });
     }
 
@@ -79,60 +99,58 @@ export class PhoneInputComponent implements OnInit {
         this.selectedCountry.set(country);
         this.phoneNumber.set(''); // Clear phone number when country changes
         this.closeDropdown();
+        this.onTouched(); // Mark as touched when country changes
     }
 
     onPhoneNumberInput(event: Event): void {
+        if (this.isDisabled()) return;
+
         const input = event.target as HTMLInputElement;
         const value = input.value;
         this.phoneNumber.set(value);
         this.phoneNumberChange.emit(value);
+        this.onTouched(); // Mark as touched on input
     }
 
-    private validateAndFormatPhoneNumber(phoneNumber: string, country: Country | null): void {
-        if (!phoneNumber || !country) {
-            this.validationState.set({
-                isValid: false,
-                formattedInput: phoneNumber || '',
-                errorMessage: undefined
-            });
-            this.validPhoneNumber.emit(null);
-            return;
-        }
+    onInputBlur(): void {
+        this.onTouched();
+    }
 
-        try {
-            // Format as user types - this will include country code when complete
-            const asYouType = new AsYouType(country.isoCode);
-            const formattedInput = asYouType.input(phoneNumber);
-
-            // Parse and validate the complete number
-            const parsedNumber = parsePhoneNumberFromString(phoneNumber, country.isoCode);
-
-            if (parsedNumber && parsedNumber.isValid()) {
-                // Use the international format for display (includes country code)
-                this.validationState.set({
-                    isValid: true,
-                    formattedInput: parsedNumber.formatInternational(),
-                    errorMessage: undefined
-                });
-                // Emit the E.164 format for form handling (e.g., +263772111222)
-                this.validPhoneNumber.emit(parsedNumber.format('E.164'));
-            } else {
-                // For incomplete numbers, still show the AsYouType formatting
-                this.validationState.set({
-                    isValid: false,
-                    formattedInput: formattedInput,
-                    errorMessage: phoneNumber.length > 3 ? 'Invalid phone number format' : undefined
-                });
-                this.validPhoneNumber.emit(null);
+    // ControlValueAccessor methods
+    writeValue(value: string | null): void {
+        if (value) {
+            // Parse the incoming value and set country/phone accordingly
+            try {
+                const parsedNumber = parsePhoneNumberFromString(value);
+                if (parsedNumber) {
+                    // Find and set the country
+                    const country = this.countries.find(c => c.isoCode === parsedNumber.country);
+                    if (country) {
+                        this.selectedCountry.set(country);
+                    }
+                    // Set the national number (without country code)
+                    this.phoneNumber.set(parsedNumber.nationalNumber);
+                } else {
+                    this.phoneNumber.set(value);
+                }
+            } catch {
+                this.phoneNumber.set(value);
             }
-        } catch (error) {
-            this.validationState.set({
-                isValid: false,
-                formattedInput: phoneNumber,
-                errorMessage: 'Invalid phone number'
-            });
-            this.validPhoneNumber.emit(null);
+        } else {
+            this.phoneNumber.set('');
         }
+    }
+
+    registerOnChange(fn: (value: string | null) => void): void {
+        this.onChange = fn;
+    }
+
+    registerOnTouched(fn: () => void): void {
+        this.onTouched = fn;
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+        this.isDisabled.set(isDisabled);
     }
 
     toggleDropdown(): void {
@@ -225,5 +243,52 @@ export class PhoneInputComponent implements OnInit {
             })
             .filter((c): c is Country => c !== null)
             .sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    private validateAndFormatPhoneNumber(phoneNumber: string, country: Country | null): void {
+        if (!phoneNumber || !country) {
+            this.validationState.set({
+                isValid: false,
+                formattedInput: phoneNumber || '',
+                errorMessage: undefined
+            });
+            this.validPhoneNumber.emit(null);
+            return;
+        }
+
+        try {
+            // Format as user types - this will include country code when complete
+            const asYouType = new AsYouType(country.isoCode);
+            const formattedInput = asYouType.input(phoneNumber);
+
+            // Parse and validate the complete number
+            const parsedNumber = parsePhoneNumberFromString(phoneNumber, country.isoCode);
+
+            if (parsedNumber && parsedNumber.isValid()) {
+                // Use the international format for display (includes country code)
+                this.validationState.set({
+                    isValid: true,
+                    formattedInput: parsedNumber.formatInternational(),
+                    errorMessage: undefined
+                });
+                // Emit the E.164 format for form handling (e.g., +263772111222)
+                this.validPhoneNumber.emit(parsedNumber.format('E.164'));
+            } else {
+                // For incomplete numbers, still show the AsYouType formatting
+                this.validationState.set({
+                    isValid: false,
+                    formattedInput: formattedInput,
+                    errorMessage: phoneNumber.length > 3 ? 'Invalid phone number format' : undefined
+                });
+                this.validPhoneNumber.emit(null);
+            }
+        } catch (error) {
+            this.validationState.set({
+                isValid: false,
+                formattedInput: phoneNumber,
+                errorMessage: 'Invalid phone number'
+            });
+            this.validPhoneNumber.emit(null);
+        }
     }
 }

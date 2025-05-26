@@ -49,7 +49,31 @@
 
                     <div class="mt-4">
                       <!-- <input type="text" class="form-control" formControlName="phoneNumber" placeholder="Enter Phone Number"> -->
-                      <phone-input />
+                      <phone-input
+                        formControlName="phoneNumber"
+                        [defaultCountry]="'ZW'"
+                        (validationStateChange)="
+                          onPhoneValidationChange($event)
+                        "
+                      />
+                      <div
+                        class="invalid-feedback d-block"
+                        *ngIf="
+                          bankForm.get('phoneNumber')?.touched &&
+                          bankForm.get('phoneNumber')?.errors?.['required']
+                        "
+                      >
+                        Phone number is required
+                      </div>
+                      <div
+                        class="invalid-feedback d-block"
+                        *ngIf="
+                          phoneValidationError &&
+                          bankForm.get('phoneNumber')?.touched
+                        "
+                      >
+                        {{ phoneValidationError }}
+                      </div>
                     </div>
                   </div>
                 </form>

@@ -5,6 +5,7 @@
       type="button"
       (click)="toggleDropdown()"
       [attr.aria-expanded]="isDropdownOpen()"
+      [disabled]="isDisabled()"
     >
       <span class="mr-2">{{ selectedCountry()?.flag }}</span>
       <span>+{{ selectedCountry()?.dialCode }}</span>
@@ -49,10 +50,12 @@
     [class.is-invalid]="
       validationState().errorMessage && phoneNumber().length > 0
     "
+    [disabled]="isDisabled()"
     aria-label="Phone number input"
     placeholder="Phone number"
     [value]="formattedPhoneNumber()"
     (input)="onPhoneNumberInput($event)"
+    (blur)="onInputBlur()"
     autocomplete="tel"
   />
 </div>
