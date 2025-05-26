@@ -12,19 +12,22 @@ import { PipesModule } from 'src/app/shared/pipes.module';
 import { TrainingSettingsComponent } from './training-settings/training-settings.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
 
 
 @NgModule({
-  declarations: [LandingComponent, ConfigAccountComponent, TrainingSettingsComponent,
-    HmrcSettingsComponent, PrivacyPolicyComponent, VatComponent],
-  imports: [
-    CommonModule,
-    SettingsRoutingModule,
-    MatSlideToggleModule,
-    MatInputModule,
-    ReactiveFormsModule,
-    FormsModule,
-    PipesModule
-  ]
+    declarations: [LandingComponent, ConfigAccountComponent, TrainingSettingsComponent,
+        HmrcSettingsComponent, PrivacyPolicyComponent, VatComponent],
+    imports: [
+        CommonModule,
+        SettingsRoutingModule,
+        MatSlideToggleModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        FormsModule,
+        PipesModule,
+        PhoneInputComponent
+    ]
 })
 export class SettingsModule { }

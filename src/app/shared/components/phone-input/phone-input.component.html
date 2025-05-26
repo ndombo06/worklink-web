@@ -1,0 +1,51 @@
+<div class="input-group mb-3 phone-input-dropdown">
+  <div class="input-group-prepend">
+    <button
+      class="btn btn-outline-secondary dropdown-toggle countries-dropdown-toggle rounded-left"
+      type="button"
+      (click)="toggleDropdown()"
+      [attr.aria-expanded]="isDropdownOpen()"
+    >
+      <span class="mr-2">{{ selectedCountry()?.flag }}</span>
+      <span>+{{ selectedCountry()?.dialCode }}</span>
+    </button>
+    <div class="dropdown-menu countries-dropdown-menu w-100" [class.show]="isDropdownOpen()">
+      <div class="search-container">
+        <input
+          #searchInput
+          type="text"
+          class="form-control form-control-sm"
+          placeholder="Search countries..."
+          [value]="searchTerm()"
+          (input)="onSearchChange($event)"
+          (click)="$event.stopPropagation()"
+        />
+      </div>
+      <div role="separator" class="dropdown-divider"></div>
+      <div class="dropdown-items-container">
+        @if (filteredCountries().length === 0) {
+          <div class="dropdown-item-text text-muted">No countries found</div>
+        }
+        @for (country of filteredCountries(); track country.isoCode) {
+          <button
+            type="button"
+            class="dropdown-item country-item"
+            (click)="selectCountry(country)"
+          >
+            <span class="mr-2">{{ country.flag }}</span>
+            <span class="country-name">{{ country.name }}</span>
+            <span class="ml-auto text-muted">+{{ country.dialCode }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+  <input
+    type="tel"
+    class="form-control phone-number-input"
+    aria-label="Phone number input"
+    placeholder="Phone number"
+    [value]="phoneNumber()"
+    (input)="phoneNumber.set($any($event.target).value)"
+  />
+</div>
