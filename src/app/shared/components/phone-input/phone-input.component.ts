@@ -40,13 +40,12 @@ export class PhoneInputComponent implements OnInit {
 
     // Computed signals
     formattedPhoneNumber = computed(() => this.validationState().formattedInput);
-    isValidPhoneNumber = computed(() => this.validationState().isValid);
-    validationError = computed(() => this.validationState().errorMessage);
 
     // Inputs and Outputs
     defaultCountry = input<CountryCode>("ZW");
     phoneNumberChange = output<string>();
     validPhoneNumber = output<string | null>();
+    validationStateChange = output<ValidationState>();
 
     constructor() {
         // Watch for changes in phone number or selected country and validate
@@ -54,6 +53,11 @@ export class PhoneInputComponent implements OnInit {
             const phone = this.phoneNumber();
             const country = this.selectedCountry();
             this.validateAndFormatPhoneNumber(phone, country);
+        });
+
+        // Emit validation state changes
+        effect(() => {
+            this.validationStateChange.emit(this.validationState());
         });
     }
 
@@ -89,7 +93,7 @@ export class PhoneInputComponent implements OnInit {
         if (!phoneNumber || !country) {
             this.validationState.set({ 
                 isValid: false, 
-                formattedInput: phoneNumber,
+                formattedInput: phoneNumber || '',
                 errorMessage: undefined 
             });
             this.validPhoneNumber.emit(null);

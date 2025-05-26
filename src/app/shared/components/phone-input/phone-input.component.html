@@ -9,7 +9,10 @@
       <span class="mr-2">{{ selectedCountry()?.flag }}</span>
       <span>+{{ selectedCountry()?.dialCode }}</span>
     </button>
-    <div class="dropdown-menu countries-dropdown-menu w-100" [class.show]="isDropdownOpen()">
+    <div
+      class="dropdown-menu countries-dropdown-menu w-100"
+      [class.show]="isDropdownOpen()"
+    >
       <div class="search-container">
         <input
           #searchInput
@@ -24,18 +27,17 @@
       <div role="separator" class="dropdown-divider"></div>
       <div class="dropdown-items-container">
         @if (filteredCountries().length === 0) {
-          <div class="dropdown-item-text text-muted">No countries found</div>
-        }
-        @for (country of filteredCountries(); track country.isoCode) {
-          <button
-            type="button"
-            class="dropdown-item country-item"
-            (click)="selectCountry(country)"
-          >
-            <span class="mr-2">{{ country.flag }}</span>
-            <span class="country-name">{{ country.name }}</span>
-            <span class="ml-auto text-muted">+{{ country.dialCode }}</span>
-          </button>
+        <div class="dropdown-item-text text-muted">No countries found</div>
+        } @for (country of filteredCountries(); track country.isoCode) {
+        <button
+          type="button"
+          class="dropdown-item country-item"
+          (click)="selectCountry(country)"
+        >
+          <span class="mr-2">{{ country.flag }}</span>
+          <span class="country-name">{{ country.name }}</span>
+          <span class="ml-auto text-muted">+{{ country.dialCode }}</span>
+        </button>
         }
       </div>
     </div>
@@ -43,22 +45,14 @@
   <input
     type="tel"
     class="form-control phone-number-input"
-    [class.is-valid]="isValidPhoneNumber() && phoneNumber().length > 0"
-    [class.is-invalid]="validationError() && phoneNumber().length > 0"
+    [class.is-valid]="validationState().isValid && phoneNumber().length > 0"
+    [class.is-invalid]="
+      validationState().errorMessage && phoneNumber().length > 0
+    "
     aria-label="Phone number input"
     placeholder="Phone number"
     [value]="formattedPhoneNumber()"
     (input)="onPhoneNumberInput($event)"
     autocomplete="tel"
   />
-  @if (isValidPhoneNumber() && phoneNumber().length > 0) {
-    <div class="valid-feedback">
-      Valid phone number
-    </div>
-  }
-  @if (validationError() && phoneNumber().length > 0) {
-    <div class="invalid-feedback">
-      {{ validationError() }}
-    </div>
-  }
 </div>
