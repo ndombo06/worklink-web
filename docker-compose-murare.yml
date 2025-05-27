@@ -1,0 +1,12 @@
+version: "3.3"
+services:
+
+  murare-admin-frontend:
+      build:
+        context: .
+        dockerfile: DockerfileMurare
+      image: tinashemk/myrepository:karlink-admin-frontend
+      container_name: murare-admin-frontend
+      ports:
+        - 4200:80
+
