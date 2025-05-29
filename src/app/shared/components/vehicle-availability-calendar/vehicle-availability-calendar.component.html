@@ -51,9 +51,12 @@
         [class.today]="day.isToday"
         [class.booked]="isDateBooked(day)"
         [class.unavailable]="isDateUnavailable(day)"
-        (click)="toggleDateSelection(day)"
-        (contextmenu)="removeUnavailableDate(day); $event.preventDefault()"
+        [class.past]="isPastDate(day)"
+        (click)="!isPastDate(day) && toggleDateSelection(day)"
+        (contextmenu)="!isPastDate(day) && removeUnavailableDate(day); $event.preventDefault()"
         [title]="isDateUnavailable(day) ? 'Click to mark as available' : 'Click to mark as unavailable'"
+        [style.pointerEvents]="isPastDate(day) ? 'none' : 'auto'"
+        [style.opacity]="isPastDate(day) ? 0.5 : 1"
         style="position: relative;"
       >
         {{ day.number }}

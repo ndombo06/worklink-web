@@ -109,6 +109,17 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
     return this.updatingDates().has(formattedDate);
   }
 
+  // Helper to check if a date is in the past
+  isPastDate(day: any): boolean {
+    if (!day.isCurrentMonth) return false;
+    const today = new Date();
+    const date = new Date(this.currentYear(), this.currentMonth(), day.number);
+    // Remove time part for comparison
+    today.setHours(0, 0, 0, 0);
+    date.setHours(0, 0, 0, 0);
+    return date < today;
+  }
+
   clearAllUnavailableDates(): void {
     if (!this.vehicleId) {
       this.toastr.error('Vehicle ID is required');
