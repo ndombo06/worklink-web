@@ -60,3 +60,29 @@
     </div>
   </div>
 </ng-template>
+
+<!-- Image cropper modal for cropping selected images before upload -->
+<ng-template #cropperModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Crop Image</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <image-cropper
+      [imageChangedEvent]="imageChangedEvent"
+      [maintainAspectRatio]="true"
+      [aspectRatio]="1"
+      format="png"
+      (imageCropped)="imageCropped($event)"
+      [resizeToWidth]="800"
+      [resizeToHeight]="800"
+      [roundCropper]="false"
+    ></image-cropper>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="skipCrop()">Skip Cropping</button>
+    <button type="button" class="btn btn-primary" (click)="cropDone()">Done</button>
+  </div>
+</ng-template>

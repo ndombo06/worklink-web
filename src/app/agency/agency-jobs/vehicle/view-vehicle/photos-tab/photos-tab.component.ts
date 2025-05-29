@@ -1,5 +1,5 @@
 import { HttpResponse } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,6 +13,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import imageCompression from 'browser-image-compression';
 import { NgxImageCompressService } from 'ngx-image-compress';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
 
 @Component({
   selector: 'app-photos-tab',
@@ -26,6 +27,8 @@ export class PhotosTabComponent implements OnChanges {
   @Input() tabindex: string = '';
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
+
+  @ViewChild('cropperModal', { static: false }) cropperModal: any;
 
   page = 1;
   pageSize = 20;
@@ -46,6 +49,11 @@ export class PhotosTabComponent implements OnChanges {
   uploadProgress: number = 0;
   totalUploads: number = 0;
   currentUpload: number = 0;
+  imageChangedEvent: any = '';
+  croppedImage: any = '';
+  filesToCrop: File[] = [];
+  currentCropIndex: number = 0;
+  cropperModalRef: any;
 
   constructor(
     private toast: ToastrService,
@@ -129,12 +137,56 @@ export class PhotosTabComponent implements OnChanges {
         this.toast.error('You can only upload a maximum of 9 images.');
         return;
       }
-
-      this.selectedFiles = Array.from(input.files);
-      this.totalUploads = this.selectedFiles.length;
-      this.currentUpload = 0;
-      this.uploadProgress = 0;
+      this.filesToCrop = Array.from(input.files);
+      this.selectedFiles = [];
+      this.currentCropIndex = 0;
+      this.startCropping();
     }
+  }
+
+  startCropping() {
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      const file = this.filesToCrop[this.currentCropIndex];
+      this.imageChangedEvent = { target: { files: [file] } };
+      this.cropperModalRef = this.modalService.open(this.cropperModal, { centered: true, size: 'lg' });
+    }
+  }
+
+  imageCropped(event: ImageCroppedEvent) {
+    this.croppedImage = event.base64;
+  }
+
+  cropDone() {
+    if (this.croppedImage) {
+      const croppedFile = this.base64ToFile(this.croppedImage, this.filesToCrop[this.currentCropIndex].name);
+      this.selectedFiles.push(croppedFile);
+    }
+    this.currentCropIndex++;
+    this.cropperModalRef.close();
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      this.startCropping();
+    }
+  }
+
+  skipCrop() {
+    this.selectedFiles.push(this.filesToCrop[this.currentCropIndex]);
+    this.currentCropIndex++;
+    this.cropperModalRef.close();
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      this.startCropping();
+    }
+  }
+
+  base64ToFile(base64: string, filename: string): File {
+    const arr = base64.split(',');
+    const mime = arr[0].match(/:(.*?);/)![1];
+    const bstr = atob(arr[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) {
+      u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new File([u8arr], filename, { type: mime });
   }
 
   async compressAndUploadFile() {
