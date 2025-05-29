@@ -1,4 +1,4 @@
-<div class="input-group mb-3 phone-input-dropdown">
+<div class="input-group phone-input-dropdown">
   <div class="input-group-prepend">
     <button
       class="btn btn-outline-secondary dropdown-toggle countries-dropdown-toggle rounded-left"
@@ -46,10 +46,8 @@
   <input
     type="tel"
     class="form-control phone-number-input"
-    [class.is-valid]="validationState().isValid && phoneNumber().length > 0"
-    [class.is-invalid]="
-      validationState().errorMessage && phoneNumber().length > 0
-    "
+    [class.is-valid]="!isDisabled() && validationState().isValid && phoneNumber().length > 0"
+    [class.is-invalid]="!isDisabled() && validationState().errorMessage && phoneNumber().length > 0"
     [disabled]="isDisabled()"
     aria-label="Phone number input"
     placeholder="Phone number"
