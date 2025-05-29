@@ -25,6 +25,7 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
   // Remove selectedDates and markAsAvailable for batch operations
   // Add a Set to track dates being updated
   updatingDates = signal<Set<string>>(new Set());
+  pendingToggleRequests = 0; // Track ongoing toggle requests
 
   // Calendar data
   calendarDays = computed(() => this.generateCalendarDays());
@@ -74,12 +75,12 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
       return;
     }
 
-    // Use UTC to avoid timezone issues
     const selectedDate = new Date(Date.UTC(this.currentYear(), this.currentMonth(), day.number));
     const formattedDate = selectedDate.toISOString().split('T')[0];
     const isUnavailable = this.isDateUnavailable(day);
 
     this.updatingDates.update(set => { set.add(formattedDate); return new Set(set); });
+    this.pendingToggleRequests++;
 
     const apiCall = isUnavailable
       ? this.vehicleAvailabilityService.updateVehicleAvailability(this.vehicleId, [formattedDate], true)
@@ -90,12 +91,19 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
         this.toastr.success(
           isUnavailable ? 'Date marked as available' : 'Date marked as unavailable'
         );
-        this.loadVehicleAvailability();
         this.updatingDates.update(set => { set.delete(formattedDate); return new Set(set); });
+        this.pendingToggleRequests--;
+        if (this.pendingToggleRequests === 0) {
+          this.loadVehicleAvailability();
+        }
       },
       error: (error) => {
         this.toastr.error(error.error?.message || 'Failed to update date');
         this.updatingDates.update(set => { set.delete(formattedDate); return new Set(set); });
+        this.pendingToggleRequests--;
+        if (this.pendingToggleRequests === 0) {
+          this.loadVehicleAvailability();
+        }
       }
     });
   }
