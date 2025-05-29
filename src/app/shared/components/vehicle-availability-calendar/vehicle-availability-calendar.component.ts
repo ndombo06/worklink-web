@@ -19,11 +19,12 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
   // Calendar state
   currentMonth = signal(new Date().getMonth());
   currentYear = signal(new Date().getFullYear());
-  selectedDates = signal<Date[]>([]);
   bookedDates = signal<Date[]>([]);
   unavailableDates = signal<Date[]>([]);
   isLoading = signal(false);
-  markAsAvailable = signal(false); // Default to marking dates as unavailable
+  // Remove selectedDates and markAsAvailable for batch operations
+  // Add a Set to track dates being updated
+  updatingDates = signal<Set<string>>(new Set());
 
   // Calendar data
   calendarDays = computed(() => this.generateCalendarDays());
@@ -67,37 +68,45 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
       });
   }
 
-  saveChanges(): void {
-    if (!this.vehicleId) {
-      this.toastr.error('Vehicle ID is required');
+  // Update toggleDateSelection for instant API call
+  toggleDateSelection(day: any): void {
+    if (this.readOnly || !day.isCurrentMonth || day.isBooked) {
       return;
     }
 
-    this.isLoading.set(true);
+    // Use day.number as the 1-based day of the month
+    const selectedDate = new Date(this.currentYear(), this.currentMonth(), day.number);
+    const formattedDate = selectedDate.toISOString().split('T')[0];
+    const isUnavailable = this.isDateUnavailable(day);
 
-    // Format dates as ISO strings for the API (YYYY-MM-DD)
-    const formattedDates = this.selectedDates().map(date => date.toISOString().split('T')[0]);
-    const isAvailable = this.markAsAvailable();
+    this.updatingDates.update(set => { set.add(formattedDate); return new Set(set); });
 
-    // Success message based on availability status
-    const successMessage = isAvailable
-      ? 'Vehicle availability dates marked as available successfully'
-      : 'Vehicle availability dates marked as unavailable successfully';
+    const apiCall = isUnavailable
+      ? this.vehicleAvailabilityService.updateVehicleAvailability(this.vehicleId, [formattedDate], true)
+      : this.vehicleAvailabilityService.updateVehicleAvailability(this.vehicleId, [formattedDate], false);
 
-    this.vehicleAvailabilityService.updateVehicleAvailability(this.vehicleId, formattedDates, isAvailable)
-      .subscribe({
-        next: (response) => {
-          this.toastr.success(  successMessage);
-          this.loadVehicleAvailability();  
-          this.selectedDates.set([]);
-          this.isLoading.set(false);
-        },
-        error: (error) => {
-          console.error('Error updating vehicle availability', error);
-          this.toastr.error(error.error?.message || 'Failed to update vehicle availability');
-          this.isLoading.set(false);
-        }
-      });
+    apiCall.subscribe({
+      next: (response) => {
+        this.toastr.success(
+          isUnavailable ? 'Date marked as available' : 'Date marked as unavailable'
+        );
+        this.loadVehicleAvailability();
+        this.updatingDates.update(set => { set.delete(formattedDate); return new Set(set); });
+      },
+      error: (error) => {
+        this.toastr.error(error.error?.message || 'Failed to update date');
+        this.updatingDates.update(set => { set.delete(formattedDate); return new Set(set); });
+      }
+    });
+  }
+
+  // Helper to check if a date is being updated
+  isDateUpdating(day: any): boolean {
+    // Use day.number, currentMonth, and currentYear to uniquely identify the date
+    if (!day.isCurrentMonth) return false;
+    const selectedDate = new Date(this.currentYear(), this.currentMonth(), day.number);
+    const formattedDate = selectedDate.toISOString().split('T')[0];
+    return this.updatingDates().has(formattedDate);
   }
 
   clearAllUnavailableDates(): void {
@@ -144,33 +153,6 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
     }
   }
 
-  toggleDateSelection(day: any): void {
-    if (this.readOnly || !day.isCurrentMonth || day.isBooked) {
-      return; // Don't allow selection in read-only mode or for days from other months or booked days
-    }
-
-    const selectedDate = new Date(this.currentYear(), this.currentMonth(), day.number+1);
-    const index = this.selectedDates().findIndex(date =>
-      date.getDate() === selectedDate.getDate() &&
-      date.getMonth() === selectedDate.getMonth() &&
-      date.getFullYear() === selectedDate.getFullYear()
-    );
-
-    if (index === -1) {
-      // Add date to selection
-      this.selectedDates.update(dates => [...dates, selectedDate]);
-
-      // Show toast notification about what will happen with this date
-      const actionMessage = this.markAsAvailable()
-        ? 'Date will be marked as available'
-        : 'Date will be marked as unavailable';
-      this.toastr.info(actionMessage, 'Selection Added');
-    } else {
-      // Remove date from selection
-      this.selectedDates.update(dates => dates.filter((_, i) => i !== index));
-    }
-  }
-
   removeUnavailableDate(day: any): void {
     if (this.readOnly || !day.isCurrentMonth || !this.isDateUnavailable(day)) {
       return; // Don't allow removal in read-only mode or for days that aren't unavailable
@@ -198,16 +180,6 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
     }
   }
 
-  isDateSelected(day: any): boolean {
-    if (!day.isCurrentMonth) return false;
-
-    return this.selectedDates().some(date =>
-      date.getDate() === day.number+1 &&
-      date.getMonth() === this.currentMonth() &&
-      date.getFullYear() === this.currentYear()
-    );
-  }
-
   isDateUnavailable(day: any): boolean {
     if (!day.isCurrentMonth) return false;
 
@@ -226,29 +198,6 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
       date.getMonth() === this.currentMonth() &&
       date.getFullYear() === this.currentYear()
     );
-  }
-
-  getDateTitle(day: any): string {
-    if (!day.isCurrentMonth) return '';
-    if (this.readOnly) return '';
-
-    if (this.isDateBooked(day)) {
-      return 'Booked - cannot be modified';
-    }
-
-    if (this.isDateUnavailable(day)) {
-      return 'Right-click to remove from unavailable dates';
-    }
-
-    if (this.isDateSelected(day)) {
-      return this.markAsAvailable()
-        ? 'Selected to be marked as available'
-        : 'Selected to be marked as unavailable';
-    }
-
-    return this.markAsAvailable()
-      ? 'Click to select for marking as available'
-      : 'Click to select for marking as unavailable';
   }
 
   generateCalendarDays() {

@@ -31,10 +31,6 @@
       <span class="legend-color unavailable"></span>
       <span class="legend-text">Unavailable</span>
     </div>
-    <div class="legend-item" *ngIf="!readOnly">
-      <span class="legend-color selected"></span>
-      <span class="legend-text">Selected for {{ markAsAvailable() ? 'Available' : 'Unavailable' }}</span>
-    </div>
   </div>
 
   <div class="calendar-grid">
@@ -55,44 +51,20 @@
         [class.today]="day.isToday"
         [class.booked]="isDateBooked(day)"
         [class.unavailable]="isDateUnavailable(day)"
-        [class.selected]="isDateSelected(day)"
         (click)="toggleDateSelection(day)"
         (contextmenu)="removeUnavailableDate(day); $event.preventDefault()"
-        [title]="getDateTitle(day)"
+        [title]="isDateUnavailable(day) ? 'Click to mark as available' : 'Click to mark as unavailable'"
+        style="position: relative;"
       >
         {{ day.number }}
+        <span *ngIf="isDateUpdating(day)" class="spinner-border spinner-border-sm text-primary" style="position: absolute; top: 2px; right: 2px; width: 1em; height: 1em;"></span>
       </div>
     </ng-container>
   </div>
 
   <div class="calendar-actions" *ngIf="!readOnly">
-    <div class="availability-toggle mb-3">
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="availabilityOption" id="markUnavailable"
-               [checked]="!markAsAvailable()" (change)="markAsAvailable.set(false)">
-        <label class="form-check-label" for="markUnavailable">
-          Mark selected dates as <strong>unavailable</strong>
-        </label>
-      </div>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="availabilityOption" id="markAvailable"
-               [checked]="markAsAvailable()" (change)="markAsAvailable.set(true)">
-        <label class="form-check-label" for="markAvailable">
-          Mark selected dates as <strong>available</strong>
-        </label>
-      </div>
-    </div>
-
     <button
-      class="btn btn-primary"
-      [disabled]="selectedDates().length === 0 || isLoading()"
-      (click)="saveChanges()"
-    >
-      <i class="fa fa-save"></i> Save Changes
-    </button>
-
-    <button
-      class="btn btn-danger ml-2"
+      class="btn btn-danger"
       [disabled]="isLoading() || unavailableDates().length === 0"
       (click)="clearAllUnavailableDates()"
     >
