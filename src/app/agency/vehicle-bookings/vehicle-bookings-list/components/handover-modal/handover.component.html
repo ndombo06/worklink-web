@@ -20,14 +20,26 @@
       <div id="formContent" class="container mt-4">
         <!-- Payment Validation Section -->
         <div class="card mb-4" *ngIf="!paymentValidated()">
-          <div class="card-header ">
+          <div class="card-header">
             <h5 class="mb-0">Payment Validation</h5>
           </div>
           <div class="card-body">
-            <div class="alert" [ngClass]="{'alert-info': !isBookingFullyPaid(), 'alert-success': isBookingFullyPaid()}">
+            <div
+              class="alert"
+              [ngClass]="{
+                'alert-info': !isBookingFullyPaid(),
+                'alert-success': isBookingFullyPaid()
+              }"
+            >
               <i class="fas fa fa-check-circle mr-2"></i>
-              <span *ngIf="isBookingFullyPaid()">This booking is already fully paid. You can skip payment capture.</span>
-              <span *ngIf="!isBookingFullyPaid()">Please verify all payments and deposits before proceeding with the vehicle handover.</span>
+              <span *ngIf="isBookingFullyPaid()"
+                >This booking is already fully paid. You can skip payment
+                capture.</span
+              >
+              <span *ngIf="!isBookingFullyPaid()"
+                >Please verify all payments and deposits before proceeding with
+                the vehicle handover.</span
+              >
             </div>
 
             <!-- Invoice Details -->
@@ -56,7 +68,7 @@
             </div>
 
             <!-- Payment Confirmation -->
-            <div class="mb-4" >
+            <div class="mb-4">
               <h6 class="text-core-blue mb-3">Payment Confirmation</h6>
               <div [class.disabled]="isBookingFullyPaid()" class="form-group">
                 <label for="amountPaid">Amount Paid Today</label>
@@ -75,27 +87,59 @@
                     [disabled]="isBookingFullyPaid()"
                   />
                 </div>
-                <div *ngIf="vehicleBookingForm.get('amountPaid')?.invalid && vehicleBookingForm.get('amountPaid')?.touched" class="text-danger mt-1">
-                  <small *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['required']">Amount paid is required</small>
-                  <small *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['min']">Amount must be greater than or equal to 0</small>
+                <div
+                  *ngIf="
+                    vehicleBookingForm.get('amountPaid')?.invalid &&
+                    vehicleBookingForm.get('amountPaid')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['required']"
+                    >Amount paid is required</small
+                  >
+                  <small
+                    *ngIf="vehicleBookingForm.get('amountPaid')?.errors?.['min']"
+                    >Amount must be greater than or equal to 0</small
+                  >
                 </div>
               </div>
 
-              <div [class.disabled]="isBookingFullyPaid()" class="form-group mt-3">
+              <div
+                [class.disabled]="isBookingFullyPaid()"
+                class="form-group mt-3"
+              >
                 <label for="paymentMethod">Payment Method</label>
-                <select id="paymentMethod" formControlName="paymentMethod" class="form-control" [disabled]="isBookingFullyPaid()">
+                <select
+                  id="paymentMethod"
+                  formControlName="paymentMethod"
+                  class="form-control"
+                  [disabled]="isBookingFullyPaid()"
+                >
                   <option value="">Select payment method</option>
                   <option value="CASH">Cash</option>
                   <option value="CARD">Card</option>
                   <option value="BANK_TRANSFER">Bank Transfer</option>
                   <option value="MOBILE_MONEY">Mobile Money</option>
                 </select>
-                <div *ngIf="vehicleBookingForm.get('paymentMethod')?.invalid && vehicleBookingForm.get('paymentMethod')?.touched" class="text-danger mt-1">
-                  <small *ngIf="vehicleBookingForm.get('paymentMethod')?.errors?.['required']">Payment method is required</small>
+                <div
+                  *ngIf="
+                    vehicleBookingForm.get('paymentMethod')?.invalid &&
+                    vehicleBookingForm.get('paymentMethod')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="vehicleBookingForm.get('paymentMethod')?.errors?.['required']"
+                    >Payment method is required</small
+                  >
                 </div>
               </div>
 
-              <div [class.disabled]="isBookingFullyPaid()" class="form-group mt-3">
+              <div
+                [class.disabled]="isBookingFullyPaid()"
+                class="form-group mt-3"
+              >
                 <label for="paymentReference">Payment Reference</label>
                 <input
                   type="text"
@@ -113,7 +157,8 @@
               <h6 class="text-core-blue mb-3">Deposit Confirmation</h6>
               <div class="alert alert-warning">
                 <i class="fas fa-exclamation-triangle mr-2"></i>
-                Required deposit amount: <strong>{{ log?.vehicle?.depositAmt | currency }}</strong>
+                Required deposit amount:
+                <strong>{{ log?.vehicle?.depositAmt | currency }}</strong>
               </div>
 
               <div class="form-group">
@@ -133,26 +178,53 @@
                     [disabled]="isBookingFullyPaid()"
                   />
                 </div>
-                <div *ngIf="vehicleBookingForm.get('depositPaid')?.invalid && vehicleBookingForm.get('depositPaid')?.touched" class="text-danger mt-1">
-                  <small *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['required']">Deposit amount is required</small>
-                  <small *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['min']">Amount must be greater than or equal to 0</small>
+                <div
+                  *ngIf="
+                    vehicleBookingForm.get('depositPaid')?.invalid &&
+                    vehicleBookingForm.get('depositPaid')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['required']"
+                    >Deposit amount is required</small
+                  >
+                  <small
+                    *ngIf="vehicleBookingForm.get('depositPaid')?.errors?.['min']"
+                    >Amount must be greater than or equal to 0</small
+                  >
                 </div>
                 <small class="text-muted mt-1">
-                  This deposit is returnable when the vehicle is returned in good condition.
+                  This deposit is returnable when the vehicle is returned in
+                  good condition.
                 </small>
               </div>
 
               <div class="form-group mt-3">
                 <label for="depositMethod">Deposit Payment Method</label>
-                <select id="depositMethod" formControlName="depositMethod" class="form-control" [disabled]="isBookingFullyPaid()">
+                <select
+                  id="depositMethod"
+                  formControlName="depositMethod"
+                  class="form-control"
+                  [disabled]="isBookingFullyPaid()"
+                >
                   <option value="">Select payment method</option>
                   <option value="CASH">Cash</option>
                   <option value="CARD">Card</option>
                   <option value="BANK_TRANSFER">Bank Transfer</option>
                   <option value="MOBILE_MONEY">Mobile Money</option>
                 </select>
-                <div *ngIf="vehicleBookingForm.get('depositMethod')?.invalid && vehicleBookingForm.get('depositMethod')?.touched" class="text-danger mt-1">
-                  <small *ngIf="vehicleBookingForm.get('depositMethod')?.errors?.['required']">Deposit method is required</small>
+                <div
+                  *ngIf="
+                    vehicleBookingForm.get('depositMethod')?.invalid &&
+                    vehicleBookingForm.get('depositMethod')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="vehicleBookingForm.get('depositMethod')?.errors?.['required']"
+                    >Deposit method is required</small
+                  >
                 </div>
               </div>
 
@@ -171,16 +243,14 @@
 
             <!-- Validation Button -->
             <div class="text-center mt-4">
-
-                            <button
+              <button
                 type="button"
                 class="btn btn-danger btn-lg px-5"
-                (click)="skipPaymentsCapture()" 
+                (click)="skipPaymentsCapture()"
               >
                 <i class="fas fa-times-circle mr-2"></i>
                 Skip Payments Capture
               </button>
-
 
               <button
                 type="button"
@@ -189,9 +259,12 @@
                 [disabled]="!isPaymentFormValid() || isValidatingPayment()"
               >
                 <i class="fas fa-check-circle mr-2"></i>
-                {{ isValidatingPayment() ? 'Validating...' : 'Validate Payments & Continue' }}
+                {{
+                  isValidatingPayment()
+                    ? "Validating..."
+                    : "Validate Payments & Continue"
+                }}
               </button>
-
             </div>
           </div>
         </div>
@@ -204,676 +277,698 @@
               <h4 class="fw-bold">Vehicle Condition Report Form - OUT</h4>
             </div>
 
-          <div class="col-2">
-            <div class="d-flex mx-auto align-items-center">
-              <img
-                src="../../../../../../assets/images/Vector.png"
-                alt="Logo"
-                class="img-fluid logo"
-              />
+            <div class="col-2">
+              <div class="d-flex mx-auto align-items-center">
+                <img
+                  src="../../../../../../assets/images/Vector.png"
+                  alt="Logo"
+                  class="img-fluid logo"
+                />
+              </div>
+            </div>
+            <div class="col">
+              <div class="d-flex align-items-center mr-4">
+                <img
+                  src="../../../../../../assets/images/Group 797.png"
+                  alt="No Smoking"
+                  class="img-fluid restriction-icon"
+                />
+              </div>
+              <p class="mb-0 ms-2">No smoking in car</p>
+            </div>
+
+            <div class="col">
+              <div class="d-flex align-items-center">
+                <img
+                  src="../../../../../../assets/images/Group 795.png"
+                  alt="No Animals"
+                  class="img-fluid restriction-icon"
+                />
+              </div>
+              <p class="mb-0 ms-2">No animals in car</p>
             </div>
           </div>
-          <div class="col">
-            <div class="d-flex align-items-center mr-4">
-              <img
-                src="../../../../../../assets/images/Group 797.png"
-                alt="No Smoking"
-                class="img-fluid restriction-icon"
-              />
-            </div>
-            <p class="mb-0 ms-2">No smoking in car</p>
-          </div>
 
-          <div class="col">
-            <div class="d-flex align-items-center">
-              <img
-                src="../../../../../../assets/images/Group 795.png"
-                alt="No Animals"
-                class="img-fluid restriction-icon"
-              />
-            </div>
-            <p class="mb-0 ms-2">No animals in car</p>
-          </div>
-        </div>
+          <hr />
 
-        <hr />
+          <div class="container mt-4">
+            <!-- Customer and Vehicle Information Card -->
+            <div class="card bg-light p-3 mb-3">
+              <!-- Details Row -->
+              <div class="row">
+                <!-- Booking Details Column -->
+                <div class="col-md-4">
+                  <h5 class="text-core-blue mb-3">Booking Details</h5>
+                  <div class="mb-2">
+                    <i class="fas fa-hashtag text-muted"></i>
+                    <span class="ms-2">{{ log.id }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <i class="fas fa-calendar-alt text-muted"></i>
+                    <span class="ms-2">{{
+                      log.start | date : "d MMMM y hh:mm a"
+                    }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <i class="fas fa-calendar-check text-muted"></i>
+                    <span class="ms-2">{{
+                      log.end | date : "d MMMM y hh:mm a"
+                    }}</span>
+                  </div>
 
-        <div class="container mt-4">
-          <!-- Customer and Vehicle Information Card -->
-          <div class="card bg-light p-3 mb-3">
-            <!-- Details Row -->
-            <div class="row">
-              <!-- Booking Details Column -->
-              <div class="col-md-4">
-                <h5 class="text-core-blue mb-3">Booking Details</h5>
-                <div class="mb-2">
-                  <i class="fas fa-hashtag text-muted"></i>
-                  <span class="ms-2">{{ log.id }}</span>
-                </div>
-                <div class="mb-2">
-                  <i class="fas fa-calendar-alt text-muted"></i>
-                  <span class="ms-2">{{
-                    log.start | date : "d MMMM y hh:mm a"
-                  }}</span>
-                </div>
-                <div class="mb-2">
-                  <i class="fas fa-calendar-check text-muted"></i>
-                  <span class="ms-2">{{
-                    log.end | date : "d MMMM y hh:mm a"
-                  }}</span>
-                </div>
-
-                <!-- Promotion Information -->
-                <div *ngIf="log.promotion != null" class="promotion-section">
-                  <h6 class="promotion-title">
-                    <i class="fas fa-tag"></i>Promotion Applied
-                  </h6>
-                  <div class="promotion-item">
-                    <strong>{{ log.promotion.title || "Discount" }}</strong>
-                    <div class="promotion-description">
-                      {{
-                        log.promotion.description ||
-                          "Special offer applied to this booking"
-                      }}
+                  <!-- Promotion Information -->
+                  <div *ngIf="log.promotion != null" class="promotion-section">
+                    <h6 class="promotion-title">
+                      <i class="fas fa-tag"></i>Promotion Applied
+                    </h6>
+                    <div class="promotion-item">
+                      <strong>{{ log.promotion.title || "Discount" }}</strong>
+                      <div class="promotion-description">
+                        {{
+                          log.promotion.description ||
+                            "Special offer applied to this booking"
+                        }}
+                      </div>
+                      <div>
+                        <span
+                          *ngIf="
+                            log.promotion.promotionType === 'DISCOUNT' ||
+                            !log.promotion.promotionType
+                          "
+                          class="promotion-badge bg-success text-white"
+                          >{{ log.promotion.discount }}% Off</span
+                        >
+                        <span
+                          *ngIf="
+                            log.promotion.promotionType === 'EXTRA_MILEAGE'
+                          "
+                          class="promotion-badge bg-info text-white"
+                          >+{{ log.promotion.extraMileage }} km</span
+                        >
+                        <span
+                          *ngIf="log.promotion.promotionType === 'EXTRA_DAYS'"
+                          class="promotion-badge bg-warning text-dark"
+                          >+{{ log.promotion.extraDays }} free days</span
+                        >
+                      </div>
                     </div>
-                    <div>
-                      <span
-                        *ngIf="
-                          log.promotion.promotionType === 'DISCOUNT' ||
-                          !log.promotion.promotionType
-                        "
-                        class="promotion-badge bg-success text-white"
-                        >{{ log.promotion.discount }}% Off</span
-                      >
-                      <span
-                        *ngIf="log.promotion.promotionType === 'EXTRA_MILEAGE'"
-                        class="promotion-badge bg-info text-white"
-                        >+{{ log.promotion.extraMileage }} km</span
-                      >
-                      <span
-                        *ngIf="log.promotion.promotionType === 'EXTRA_DAYS'"
-                        class="promotion-badge bg-warning text-dark"
-                        >+{{ log.promotion.extraDays }} free days</span
-                      >
-                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm"
+                      (click)="openModal(editModal)"
+                    >
+                      Edit Booking
+                    </button>
                   </div>
                 </div>
 
-                <div class="mt-3">
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-sm"
-                    (click)="openModal(editModal)"
-                  >
-                    Edit Booking
-                  </button>
+                <!-- Vehicle Details Column -->
+                <div class="col-md-3">
+                  <h5 class="text-core-blue mb-3">Vehicle Details</h5>
+                  <div class="mb-2">
+                    <i class="fas fa-car text-muted"></i>
+                    <span class="ms-2"
+                      >{{ log.vehicle?.name }} {{ log.vehicle?.model }}</span
+                    >
+                  </div>
+                  <div class="mb-2">
+                    <i class="fas fa-hashtag text-muted"></i>
+                    <span class="ms-2">{{ log.vehicle?.regno }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <i class="fas fa-tachometer-alt text-muted"></i>
+                    <span class="ms-2">{{ log.vehicle?.mileage }}KM</span>
+                  </div>
+                </div>
+
+                <!-- Hirer Details Column -->
+                <div class="col-md-5">
+                  <h5 class="text-core-blue mb-3">Hirer Details</h5>
+
+                  <!-- Primary Contact Information -->
+                  <div class="mb-3">
+                    <h5 class="mb-2">
+                      {{ log.client?.name || "Name not provided" }}
+                    </h5>
+                    <div class="mb-2">
+                      <i class="fas fa-envelope text-muted"></i>
+                      <span class="ms-2">{{
+                        log.client?.email || "Email not provided"
+                      }}</span>
+                    </div>
+                    <div class="mb-2">
+                      <i class="fas fa-phone text-muted"></i>
+                      <span class="ms-2">{{
+                        log.client?.telephone || "Phone number not provided"
+                      }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Additional Details Grid -->
+                  <div class="row mb-3">
+                    <div class="col-6">
+                      <div class="mb-2">
+                        <i class="fas fa-star text-warning"></i>
+                        <span class="ms-2">{{
+                          log.client?.rating
+                            ? log.client.rating.toFixed(1) + " stars"
+                            : "Not rated yet"
+                        }}</span>
+                      </div>
+                      <div class="mb-2">
+                        <i
+                          class="fas fa-check-circle"
+                          [ngClass]="
+                            log.client?.verified ? 'text-primary' : 'text-muted'
+                          "
+                        ></i>
+                        <span class="ms-2">{{
+                          log.client?.verified
+                            ? "Verified Hirer"
+                            : "Unverified Hirer"
+                        }}</span>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="mb-2">
+                        <i class="fas fa-id-card text-muted"></i>
+                        <span class="ms-2">{{
+                          getDocumentByType("DRIVER")
+                            ? "License uploaded"
+                            : "License not uploaded"
+                        }}</span>
+                      </div>
+                      <div class="mb-2">
+                        <i class="fas fa-map-marker-alt text-muted"></i>
+                        <span class="ms-2">{{
+                          formatAddress(log.client?.address) ||
+                            "Address not provided"
+                        }}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Action Button -->
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm"
+                      (click)="viewHirerDetails()"
+                    >
+                      View hirer details
+                    </button>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <!-- Vehicle Details Column -->
-              <div class="col-md-3">
-                <h5 class="text-core-blue mb-3">Vehicle Details</h5>
-                <div class="mb-2">
-                  <i class="fas fa-car text-muted"></i>
-                  <span class="ms-2"
-                    >{{ log.vehicle?.name }} {{ log.vehicle?.model }}</span
-                  >
-                </div>
-                <div class="mb-2">
-                  <i class="fas fa-hashtag text-muted"></i>
-                  <span class="ms-2">{{ log.vehicle?.regno }}</span>
-                </div>
-                <div class="mb-2">
-                  <i class="fas fa-tachometer-alt text-muted"></i>
-                  <span class="ms-2">{{ log.vehicle?.mileage }}KM</span>
-                </div>
-              </div>
-
-              <!-- Hirer Details Column -->
-              <div class="col-md-5">
-                <h5 class="text-core-blue mb-3">Hirer Details</h5>
-
-                <!-- Primary Contact Information -->
-                <div class="mb-3">
-                  <h5 class="mb-2">
-                    {{ log.client?.name || "Name not provided" }}
+            <!-- Check Out Items Card -->
+            <div class="card bg-light p-3 mb-3">
+              <!-- Side Heading -->
+              <div class="row">
+                <div class="col-md-3 text-end pe-3 border-end">
+                  <h5 class="text-core-blue font-weight-bold">
+                    Check out items
                   </h5>
-                  <div class="mb-2">
-                    <i class="fas fa-envelope text-muted"></i>
-                    <span class="ms-2">{{
-                      log.client?.email || "Email not provided"
-                    }}</span>
-                  </div>
-                  <div class="mb-2">
-                    <i class="fas fa-phone text-muted"></i>
-                    <span class="ms-2">{{
-                      log.client?.telephone || "Phone number not provided"
-                    }}</span>
-                  </div>
-                </div>
-
-                <!-- Additional Details Grid -->
-                <div class="row mb-3">
-                  <div class="col-6">
-                    <div class="mb-2">
-                      <i class="fas fa-star text-warning"></i>
-                      <span class="ms-2">{{
-                        log.client?.rating
-                          ? log.client.rating.toFixed(1) + " stars"
-                          : "Not rated yet"
-                      }}</span>
-                    </div>
-                    <div class="mb-2">
-                      <i
-                        class="fas fa-check-circle"
-                        [ngClass]="
-                          log.client?.verified ? 'text-primary' : 'text-muted'
-                        "
-                      ></i>
-                      <span class="ms-2">{{
-                        log.client?.verified
-                          ? "Verified Hirer"
-                          : "Unverified Hirer"
-                      }}</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="mb-2">
-                      <i class="fas fa-id-card text-muted"></i>
-                      <span class="ms-2">{{
-                        getDocumentByType("DRIVER")
-                          ? "License uploaded"
-                          : "License not uploaded"
-                      }}</span>
-                    </div>
-                    <div class="mb-2">
-                      <i class="fas fa-map-marker-alt text-muted"></i>
-                      <span class="ms-2">{{
-                        formatAddress(log.client?.address) ||
-                          "Address not provided"
-                      }}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Action Button -->
-                <div>
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-sm"
-                    (click)="viewHirerDetails()"
-                  >
-                    View hirer details
-                  </button>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Check Out Items Card -->
-          <div class="card bg-light p-3 mb-3">
-            <!-- Side Heading -->
-            <div class="row">
-              <div class="col-md-3 text-end pe-3 border-end">
-                <h5 class="text-core-blue font-weight-bold">Check out items</h5>
-              </div>
-            </div>
-            <div class="inventory-items-grid">
-              <div
-                *ngFor="let inventory of vehicleInventories; let i = index"
-                class="inventory-item"
-              >
-                <input
-                  class="p-0 m-0"
-                  type="checkbox"
-                  [checked]="inventory.selected"
-                  (change)="toggleInventorySelection(i)"
-                />
-                <label class="m-0">{{ inventory.name }}</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div *ngIf="log.status === 'COMPLETE'" class="card-header">
-          <div class="bg-custom-danger text-white p-2">
-            <strong>Handover Information</strong>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <div
-              class="row fuel-container d-flex align-items-center justify-content-between"
-            >
-              <!-- Left Section: Fuel Level Label -->
-              <div class="col-2 fuel-label text-muted">
-                <span>Fuel level Out</span>
-              </div>
-
-              <!-- Middle Section: Slider -->
-              <div class="col-6 slider-container text-center">
-                <p class="slider-text">Move slider</p>
-                <div class="slider-wrapper">
-                  <input
-                    type="range"
-                    min="0"
-                    max="10"
-                    step="1"
-                    id="fractionSlider"
-                    [value]="vehicleBookingForm.get('fuelOut')?.value"
-                    class="fuel-slider"
-                    (input)="updateSliderValueOut($event)"
-                  />
-                  <div class="slider-labels">
-                    <span class="text-danger">0</span>
-                    <span>1</span>
-                    <span>2</span>
-                    <span>3</span>
-                    <span>4</span>
-                    <span>5</span>
-                    <span>6</span>
-                    <span>7</span>
-                    <span>8</span>
-                    <span>9</span>
-                    <span class="text-success">10</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-2 fuel-type text-end">
-                <span>Fuel Type: </span>
-                <strong class="fuel-value">{{ log.vehicle.fuelType }}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-        <br />
-        <br />
-
-        <div class="row">
-          <div class="col">
-            <div
-              class="row fuel-container d-flex align-items-center justify-content-between"
-            >
-              <div class="col-3">
-                <label for="mileageOut" class="form-label fw-light text-muted"
-                  >Mileage out</label
-                >
-                <input
-                  name="mileageOut"
-                  type="number"
-                  formControlName="mileageOut"
-                  class="form-control"
-                  placeholder="Enter mileage"
-                />
+              <div class="inventory-items-grid">
                 <div
-                  *ngIf="
-                    vehicleBookingForm.get('mileageOut')?.invalid &&
-                    hasSubmitted()
-                  "
-                  class="text-danger mt-1 fs-small"
+                  *ngFor="let inventory of vehicleInventories; let i = index"
+                  class="inventory-item"
                 >
-                  <div
-                    *ngIf="
-                      vehicleBookingForm.get('mileageOut')?.hasError('required')
-                    "
-                  >
-                    Mileage out is required
-                  </div>
-                  <div
-                    *ngIf="
-                      vehicleBookingForm.get('mileageOut')?.hasError('min')
-                    "
-                  >
-                    Mileage out must be greater than the current vehicle mileage
-                    ({{ log.vehicle?.mileage }}KM)
-                  </div>
+                  <input
+                    class="p-0 m-0"
+                    type="checkbox"
+                    [checked]="inventory.selected"
+                    (change)="toggleInventorySelection(i)"
+                  />
+                  <label class="m-0">{{ inventory.name }}</label>
                 </div>
-              </div>
-              <div class="col d-flex align-items-center">
-                <span class="text-muted ms-2">
-                  &#9432; The hirer is responsible for all fuel used once
-                  leaving our branch<br>
-                  The return mileage limit is <strong>{{ (getTotalMileageAllowance() * calculateDaysHired()) + vehicleBookingForm.value.mileageOut }}km</strong>
-                </span>
               </div>
             </div>
           </div>
-          <!-- Mileage Input Section -->
-          <br />
 
-          <br />
-
-          <div #imageContainer class="image-container">
-            <img
-              src="../../../../../../assets/images/vehicle damage mapping.jpg"
-              alt="Vehicle Damage Map"
-              (click)="handleImageClick($event)"
-            />
-
-            <!-- Comment Markers -->
-            <div
-              *ngFor="let comment of comments"
-              class="comment-marker"
-              [style.left.px]="comment.x"
-              [style.top.px]="comment.y"
-              (click)="selectComment(comment, $event)"
-            >
-              {{ comments.indexOf(comment) + 1 }}
+          <div *ngIf="log.status === 'COMPLETE'" class="card-header">
+            <div class="bg-custom-danger text-white p-2">
+              <strong>Handover Information</strong>
             </div>
+          </div>
 
-            <!-- New Comment Input -->
-            <div
-              *ngIf="newCommentPosition"
-              class="comment-input"
-              [style.left.px]="newCommentPosition.x + 20"
-              [style.top.px]="newCommentPosition.y"
-            >
-              <textarea
-                formControlName="newCommentText"
-                class="form-control"
-                placeholder="Add your comment..."
-                rows="3"
-                [(ngModel)]="newCommentText"
-              ></textarea>
-
-              <button class="btn btn-primary btn-sm" (click)="addComment()">
-                Add
-              </button>
-              <button
-                class="btn btn-secondary btn-sm"
-                (click)="cancelNewComment()"
+          <div class="row">
+            <div class="col">
+              <div
+                class="row fuel-container d-flex align-items-center justify-content-between"
               >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+                <!-- Left Section: Fuel Level Label -->
+                <div class="col-2 fuel-label text-muted">
+                  <span>Fuel level Out</span>
+                </div>
 
-        <div class="row">
-          <div class="col">
-            <div
-              class="row fuel-container d-flex align-items-center justify-content-between"
-            >
-              <strong>
-                In keeping with the industry standards, short term vehicle
-                rental does not have a margin of fair wear and tear for damage.
-                Therefore, any change to the condition of the vehicle during the
-                rental is the responsibility of the customer.
-              </strong>
-            </div>
-          </div>
-        </div>
+                <!-- Middle Section: Slider -->
+                <div class="col-6 slider-container text-center">
+                  <p class="slider-text">Move slider</p>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      step="1"
+                      id="fractionSlider"
+                      [value]="vehicleBookingForm.get('fuelOut')?.value"
+                      class="fuel-slider"
+                      (input)="updateSliderValueOut($event)"
+                    />
+                    <div class="slider-labels">
+                      <span class="text-danger">0</span>
+                      <span>1</span>
+                      <span>2</span>
+                      <span>3</span>
+                      <span>4</span>
+                      <span>5</span>
+                      <span>6</span>
+                      <span>7</span>
+                      <span>8</span>
+                      <span>9</span>
+                      <span class="text-success">10</span>
+                    </div>
+                  </div>
+                </div>
 
-        <div class="container mt-4">
-          <!-- Vehicle Handover Agreement Section -->
-          <div class="row" *ngIf="log.status === 'BOOKED'">
-            <div class="col-6">
-              <div class="card-header">
-                <div class="bg-custom-danger text-white p-2">
-                  <strong>Vehicle Handover Agreement</strong>
+                <div class="col-2 fuel-type text-end">
+                  <span>Fuel Type: </span>
+                  <strong class="fuel-value">{{ log.vehicle.fuelType }}</strong>
                 </div>
               </div>
-              <div class="card-body">
-                <p class="text-muted">
-                  By signing this document, you agree to the terms and
-                  conditions of car rental via KarLink. It is your
-                  responsibility to inspect the vehicle and to take photographs
-                  to show any change of condition, or anything you are unsure
-                  of. You should take as long as you wish to complete your
-                  inspection of both the exterior (including wheels and tyres)
-                  and interior of the vehicle. You should ensure you are
-                  satisfied with the condition of the vehicle before you drive
-                  away from the location in line with the damage thresholds Any
-                  discrepancies must be emailed immediately to:
-                  <a href="mailto:support@karlink.uk" class="text-primary"
-                    >support&#64;karlink.uk.</a
+            </div>
+          </div>
+          <br />
+          <br />
+
+          <div class="row">
+            <div class="col">
+              <div
+                class="row fuel-container d-flex align-items-center justify-content-between"
+              >
+                <div class="col-3">
+                  <label for="mileageOut" class="form-label fw-light text-muted"
+                    >Mileage out</label
+                  >
+                  <input
+                    name="mileageOut"
+                    type="number"
+                    formControlName="mileageOut"
+                    class="form-control"
+                    placeholder="Enter mileage"
+                  />
+                  <div
+                    *ngIf="
+                      vehicleBookingForm.get('mileageOut')?.invalid &&
+                      hasSubmitted()
+                    "
+                    class="text-danger mt-1 fs-small"
+                  >
+                    <div
+                      *ngIf="
+                        vehicleBookingForm
+                          .get('mileageOut')
+                          ?.hasError('required')
+                      "
+                    >
+                      Mileage out is required
+                    </div>
+                    <div
+                      *ngIf="
+                        vehicleBookingForm.get('mileageOut')?.hasError('min')
+                      "
+                    >
+                      Mileage out must be greater than the current vehicle
+                      mileage ({{ log.vehicle?.mileage }}KM)
+                    </div>
+                  </div>
+                </div>
+                <div class="col d-flex align-items-center">
+                  <span class="text-muted ms-2">
+                    &#9432; The hirer is responsible for all fuel used once
+                    leaving our branch<br />
+                    @let limit = getReturnMileageLimit();
+                    @if(limit === 0) {
+                        There is no return mileage limit
+                    } @else {
+                        The return mileage limit is
+                    <strong>{{ getReturnMileageLimit() }}km</strong>
+                    }
+                  </span>
+                </div>
+              </div>
+            </div>
+            <!-- Mileage Input Section -->
+            <br />
+
+            <br />
+
+            <div #imageContainer class="image-container">
+              <img
+                src="../../../../../../assets/images/vehicle damage mapping.jpg"
+                alt="Vehicle Damage Map"
+                (click)="handleImageClick($event)"
+              />
+
+              <!-- Comment Markers -->
+              <div
+                *ngFor="let comment of comments"
+                class="comment-marker"
+                [style.left.px]="comment.x"
+                [style.top.px]="comment.y"
+                (click)="selectComment(comment, $event)"
+              >
+                {{ comments.indexOf(comment) + 1 }}
+              </div>
+
+              <!-- New Comment Input -->
+              <div
+                *ngIf="newCommentPosition"
+                class="comment-input"
+                [style.left.px]="newCommentPosition.x + 20"
+                [style.top.px]="newCommentPosition.y"
+              >
+                <textarea
+                  formControlName="newCommentText"
+                  class="form-control"
+                  placeholder="Add your comment..."
+                  rows="3"
+                  [(ngModel)]="newCommentText"
+                ></textarea>
+
+                <button class="btn btn-primary btn-sm" (click)="addComment()">
+                  Add
+                </button>
+                <button
+                  class="btn btn-secondary btn-sm"
+                  (click)="cancelNewComment()"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <div
+                class="row fuel-container d-flex align-items-center justify-content-between"
+              >
+                <strong>
+                  In keeping with the industry standards, short term vehicle
+                  rental does not have a margin of fair wear and tear for
+                  damage. Therefore, any change to the condition of the vehicle
+                  during the rental is the responsibility of the customer.
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="container mt-4">
+            <!-- Vehicle Handover Agreement Section -->
+            <div class="row" *ngIf="log.status === 'BOOKED'">
+              <div class="col-6">
+                <div class="card-header">
+                  <div class="bg-custom-danger text-white p-2">
+                    <strong>Vehicle Handover Agreement</strong>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="text-muted">
+                    By signing this document, you agree to the terms and
+                    conditions of car rental via KarLink. It is your
+                    responsibility to inspect the vehicle and to take
+                    photographs to show any change of condition, or anything you
+                    are unsure of. You should take as long as you wish to
+                    complete your inspection of both the exterior (including
+                    wheels and tyres) and interior of the vehicle. You should
+                    ensure you are satisfied with the condition of the vehicle
+                    before you drive away from the location in line with the
+                    damage thresholds Any discrepancies must be emailed
+                    immediately to:
+                    <a href="mailto:support@karlink.uk" class="text-primary"
+                      >support&#64;karlink.uk.</a
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="table-responsive mt-2">
+                  <table class="table table-bordered">
+                    <thead class="bg-custom-danger text-white p-2">
+                      <tr class="card-header">
+                        <th style="width: 10%">Area</th>
+                        <!-- Reduce width -->
+                        <th style="width: 65%">Description</th>
+                        <!-- Increase width -->
+                        <th style="width: 20%">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="!damageInfoOut.controls.length">
+                        <td colspan="3" class="text-center text-muted">
+                          No damage information recorded.
+                        </td>
+                      </tr>
+                      <tr
+                        *ngFor="
+                          let comment of damageInfoOut.controls;
+                          let i = index
+                        "
+                        [formGroup]="comment"
+                      >
+                        <td>
+                          <strong>{{ i + 1 }}</strong>
+                        </td>
+                        <td>
+                          <strong class="mb-1 d-block text-wrap">{{
+                            comment.value.description
+                          }}</strong>
+                        </td>
+                        <td class="text-center">
+                          <button
+                            type="button"
+                            class="btn btn-danger btn-sm"
+                            (click)="removeDamage(i)"
+                          >
+                            Remove
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature Section -->
+            <div class="card p-3 mb-4">
+              <div
+                class="d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
+              >
+                <!-- Signature Section -->
+                <div class="row w-100">
+                  <div class="col-12 d-flex justify-content-center">
+                    <div
+                      class="border border-dark rounded p-3 d-flex flex-column align-items-center justify-content-center"
+                      style="
+                        cursor: pointer;
+                        width: 300px;
+                        height: 150px;
+                        overflow: hidden;
+                      "
+                      (click)="openSignatureModal(signatureModal)"
+                    >
+                      <img
+                        *ngIf="savedSignature"
+                        [src]="savedSignature"
+                        alt="Signature Preview"
+                        class="img-fluid"
+                        style="max-width: 100%; max-height: 100%"
+                      />
+                      <p
+                        *ngIf="!savedSignature"
+                        class="text-muted text-center m-0"
+                      >
+                        Tap to sign
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hirer Name and Date Section -->
+                <div class="row w-100 mt-2">
+                  <div class="col-12 d-flex justify-content-center">
+                    <div class="w-100" style="max-width: 300px">
+                      <!-- Ensures the input aligns with the signature box width -->
+                      <div class="d-flex flex-column">
+                        <div
+                          class="text-danger mt-0 fs-small"
+                          *ngIf="
+                            vehicleBookingForm.get('signatureOut')?.invalid &&
+                            hasSubmitted()
+                          "
+                        >
+                          <div
+                            *ngIf="
+                              vehicleBookingForm
+                                .get('signatureOut')
+                                ?.hasError('required')
+                            "
+                          >
+                            Signature out is required
+                          </div>
+                        </div>
+                        <span> {{ log.firstname }} {{ log.surname }}</span>
+                        <span>{{ today | date }}</span>
+                        <!-- Date appears next to input -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <br />
+              <br />
+              <div
+                class="row d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
+              >
+                <p class="p-3">
+                  Vehicle Provider agrees that the above report is a true record
+                  of the received condition and has understood
+                  <a href="#" class="text-primary"
+                    >the vehicle handover agreement terms.</a
+                  >
+                  Vehicle hirer agrees that the above report is a true record of
+                  the received condition and has understood
+                  <a href="#" class="text-primary"
+                    >the vehicle handover agreement terms.</a
                   >
                 </p>
-              </div>
-            </div>
 
-            <div class="col-6">
-              <div class="table-responsive mt-2">
-                <table class="table table-bordered">
-                  <thead class="bg-custom-danger text-white p-2">
-                    <tr class="card-header">
-                      <th style="width: 10%">Area</th>
-                      <!-- Reduce width -->
-                      <th style="width: 65%">Description</th>
-                      <!-- Increase width -->
-                      <th style="width: 20%">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngIf="!damageInfoOut.controls.length">
-                      <td colspan="3" class="text-center text-muted">
-                        No damage information recorded.
-                      </td>
-                    </tr>
-                    <tr
-                      *ngFor="
-                        let comment of damageInfoOut.controls;
-                        let i = index
-                      "
-                      [formGroup]="comment"
-                    >
-                      <td>
-                        <strong>{{ i + 1 }}</strong>
-                      </td>
-                      <td>
-                        <strong class="mb-1 d-block text-wrap">{{
-                          comment.value.description
-                        }}</strong>
-                      </td>
-                      <td class="text-center">
-                        <button
-                          type="button"
-                          class="btn btn-danger btn-sm"
-                          (click)="removeDamage(i)"
+                <div class="p-3 w-100">
+                  <div class="alert alert-info ms-3 d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <p class="m-0">
+                      <span *ngIf="getTotalMileageAllowance() === 0">
+                        The daily mileage limit for this vehicle is
+                        <strong>Unlimited</strong>.
+                      </span>
+                      <span *ngIf="getTotalMileageAllowance() !== 0">
+                        The daily mileage limit for this vehicle is
+                        <strong>{{ getTotalMileageAllowance() }} KM/day</strong>
+                        <span
+                          *ngIf="
+                            log.promotion?.promotionType === 'EXTRA_MILEAGE'
+                          "
+                          class="text-success"
                         >
-                          Remove
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Signature Section -->
-          <div class="card p-3 mb-4">
-            <div
-              class="d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
-            >
-              <!-- Signature Section -->
-              <div class="row w-100">
-                <div class="col-12 d-flex justify-content-center">
-                  <div
-                    class="border border-dark rounded p-3 d-flex flex-column align-items-center justify-content-center"
-                    style="
-                      cursor: pointer;
-                      width: 300px;
-                      height: 150px;
-                      overflow: hidden;
-                    "
-                    (click)="openSignatureModal(signatureModal)"
-                  >
-                    <img
-                      *ngIf="savedSignature"
-                      [src]="savedSignature"
-                      alt="Signature Preview"
-                      class="img-fluid"
-                      style="max-width: 100%; max-height: 100%"
-                    />
-                    <p
-                      *ngIf="!savedSignature"
-                      class="text-muted text-center m-0"
-                    >
-                      Tap to sign
+                          (includes {{ log.promotion.extraMileage }} KM/day
+                          bonus from promotion) </span
+                        >. An excess mileage rate of
+                        <strong
+                          >${{
+                            log.vehicle.excessMileageRate.toFixed(2)
+                          }}/KM</strong
+                        >
+                        applies if this limit is exceeded.
+                      </span>
                     </p>
                   </div>
                 </div>
               </div>
 
-              <!-- Hirer Name and Date Section -->
-              <div class="row w-100 mt-2">
-                <div class="col-12 d-flex justify-content-center">
-                  <div class="w-100" style="max-width: 300px">
-                    <!-- Ensures the input aligns with the signature box width -->
-                    <div class="d-flex flex-column">
-                      <div
-                        class="text-danger mt-0 fs-small"
-                        *ngIf="
-                          vehicleBookingForm.get('signatureOut')?.invalid &&
-                          hasSubmitted()
-                        "
-                      >
-                        <div
-                          *ngIf="
-                            vehicleBookingForm
-                              .get('signatureOut')
-                              ?.hasError('required')
-                          "
-                        >
-                          Signature out is required
-                        </div>
-                      </div>
-                      <span> {{ log.firstname }} {{ log.surname }}</span>
-                      <span>{{ today | date }}</span>
-                      <!-- Date appears next to input -->
-                    </div>
+              <!-- Add the warning alert here -->
+              <div class="col-12 mb-3 p-0" *ngIf="!getDocumentByType('DRIVER')">
+                <div
+                  class="alert alert-warning d-flex align-items-center justify-content-between"
+                  role="alert"
+                >
+                  <div>
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Client's driving license has not been uploaded. This
+                    document is required for vehicle handover.
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-warning btn-sm"
+                    (click)="viewHirerDetails()"
+                  >
+                    Upload Documents
+                  </button>
+                </div>
+              </div>
+
+              <div class="card mt-2">
+                <div class="card-body text-center">
+                  <div class="d-flex justify-content-center align-items-center">
+                    <input
+                      type="checkbox"
+                      class="m-0"
+                      id="acknowledgeTerms"
+                      name="acknowledgeTerms"
+                      formControlName="acknowledgeTerms"
+                    />
+                    <label for="acknowledgeTerms" class="m-0 pl-1">
+                      By dispatching, I acknowledge that the customer has signed
+                      and agreed to the terms and conditions
+                    </label>
                   </div>
                 </div>
               </div>
             </div>
-            <br />
-            <br />
-            <div
-              class="row d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
-            >
-              <p class="p-3">
-                Vehicle Provider agrees that the above report is a true record
-                of the received condition and has understood
-                <a href="#" class="text-primary"
-                  >the vehicle handover agreement terms.</a
-                >
-                Vehicle hirer agrees that the above report is a true record of
-                the received condition and has understood
-                <a href="#" class="text-primary"
-                  >the vehicle handover agreement terms.</a
-                >
-              </p>
-
-              <div class="p-3 w-100">
-                <div class="alert alert-info ms-3 d-flex align-items-center">
-                  <i class="fas fa-exclamation-triangle mr-2"></i>
-                  <p class="m-0">
-                    <span *ngIf="getTotalMileageAllowance() === 0">
-                      The daily mileage limit for this vehicle is
-                      <strong>Unlimited</strong>.
-                    </span>
-                    <span *ngIf="getTotalMileageAllowance() !== 0">
-                      The daily mileage limit for this vehicle is
-                      <strong>{{ getTotalMileageAllowance() }} KM/day</strong>
-                      <span
-                        *ngIf="log.promotion?.promotionType === 'EXTRA_MILEAGE'"
-                        class="text-success"
-                      >
-                        (includes {{ log.promotion.extraMileage }} KM/day bonus
-                        from promotion) </span
-                      >. An excess mileage rate of
-                      <strong
-                        >${{
-                          log.vehicle.excessMileageRate.toFixed(2)
-                        }}/KM</strong
-                      >
-                      applies if this limit is exceeded.
-                    </span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Add the warning alert here -->
-            <div class="col-12 mb-3 p-0" *ngIf="!getDocumentByType('DRIVER')">
-              <div
-                class="alert alert-warning d-flex align-items-center justify-content-between"
-                role="alert"
-              >
-                <div>
-                  <i class="fas fa-exclamation-triangle me-2"></i>
-                  Client's driving license has not been uploaded. This document
-                  is required for vehicle handover.
-                </div>
-                <button
-                  type="button"
-                  class="btn btn-warning btn-sm"
-                  (click)="viewHirerDetails()"
-                >
-                  Upload Documents
-                </button>
-              </div>
-            </div>
-
-            <div class="card mt-2">
-              <div class="card-body text-center">
-                <div class="d-flex justify-content-center align-items-center">
-                  <input
-                    type="checkbox"
-                    class="m-0"
-                    id="acknowledgeTerms"
-                    name="acknowledgeTerms"
-                    formControlName="acknowledgeTerms"
-                  />
-                  <label for="acknowledgeTerms" class="m-0 pl-1">
-                    By dispatching, I acknowledge that the customer has signed
-                    and agreed to the terms and conditions
-                  </label>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <!-- Trigger Button -->
-        <div *ngIf="log.status === 'BOOKED'">
-          <div class="text-center mb-2">
-            <button
-              type="submit"
-              class="btn btn-primary btn-lg px-5 mx-1 py-2"
-              [disabled]="
-                !vehicleBookingForm.get('acknowledgeTerms')?.value ||
-                isSubmitting()
-              "
-            >
-              @if (isSubmitting()) {
-              <span
-                class="spinner-border spinner-border-sm me-2"
-                role="status"
-                aria-hidden="true"
-              ></span>
-              Submitting... } @else { Dispatch }
-            </button>
+          <!-- Trigger Button -->
+          <div *ngIf="log.status === 'BOOKED'">
+            <div class="text-center mb-2">
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg px-5 mx-1 py-2"
+                [disabled]="
+                  !vehicleBookingForm.get('acknowledgeTerms')?.value ||
+                  isSubmitting()
+                "
+              >
+                @if (isSubmitting()) {
+                <span
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+                Submitting... } @else { Dispatch }
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </form>
 
     <div class="container mt-5">
       <div class="card">
         <div class="card-header">
-          <div class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
-               style="cursor: pointer;"
-               (click)="hirerInfoCollapsed = !hirerInfoCollapsed">
+          <div
+            class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
+            style="cursor: pointer"
+            (click)="hirerInfoCollapsed = !hirerInfoCollapsed"
+          >
             <strong>Important Hirer Information - Please Read Carefully</strong>
-            <i class="fas" [ngClass]="hirerInfoCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            <i
+              class="fas"
+              [ngClass]="
+                hirerInfoCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'
+              "
+            ></i>
           </div>
         </div>
-        <div class="card-body" [ngClass]="{'d-none': hirerInfoCollapsed}">
+        <div class="card-body" [ngClass]="{ 'd-none': hirerInfoCollapsed }">
           <div class="mb-4">
             <h6 class="text-core-blue mb-3">During your hire</h6>
 
@@ -1053,15 +1148,20 @@
           </div>
         </div>
         <div class="card-header">
-          <div class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
-               style="cursor: pointer;"
-               (click)="termsCollapsed = !termsCollapsed">
+          <div
+            class="bg-custom-danger text-white p-2 d-flex justify-content-between align-items-center"
+            style="cursor: pointer"
+            (click)="termsCollapsed = !termsCollapsed"
+          >
             <strong>Hire Terms and conditions</strong>
-            <i class="fas" [ngClass]="termsCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            <i
+              class="fas"
+              [ngClass]="termsCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"
+            ></i>
           </div>
         </div>
 
-        <div class="card-body" [ngClass]="{'d-none': termsCollapsed}">
+        <div class="card-body" [ngClass]="{ 'd-none': termsCollapsed }">
           <div class="mb-4">
             <p>
               When you sign the rental agreement you accept the conditions
