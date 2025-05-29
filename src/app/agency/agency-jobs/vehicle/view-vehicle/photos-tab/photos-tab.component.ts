@@ -136,6 +136,7 @@ export class PhotosTabComponent implements OnChanges {
       this.uploadProgress = 0;
     }
   }
+
   async compressAndUploadFile() {
     if (this.selectedFiles.length === 0) {
       this.toast.warning('No files selected.');
@@ -183,18 +184,15 @@ export class PhotosTabComponent implements OnChanges {
       }
     }
 
-    // Second step: Link all uploaded images to the vehicle
+    // Second step: Link all uploaded images to the vehicle in a single request
     if (uploadedUrls.length > 0) {
       try {
-        const uploadPromises = uploadedUrls.map(url => {
-          const vehicleImageForm = this.fb.group({
-            url: [url],
-            vehicleId: [this.job.id]
-          });
-          return this.transporService.uploadVehicleImage(vehicleImageForm.value).toPromise();
+        const vehicleImageForm = this.fb.group({
+          urls: [uploadedUrls],
+          vehicleId: [this.job.id]
         });
-
-        await Promise.all(uploadPromises);
+        
+        await this.transporService.uploadVehicleImage(vehicleImageForm.value).toPromise();
         this.toast.info("Successfully uploaded and linked all images.");
         this.selectedFiles = [];
         this.uploadProgress = 0;
