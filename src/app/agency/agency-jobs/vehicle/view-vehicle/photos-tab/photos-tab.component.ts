@@ -136,45 +136,74 @@ export class PhotosTabComponent implements OnChanges {
       this.uploadProgress = 0;
     }
   }
-
   async compressAndUploadFile() {
     if (this.selectedFiles.length === 0) {
       this.toast.warning('No files selected.');
       return;
     }
 
+    const uploadedUrls: string[] = [];
+
+    // First step: Upload all images and collect their URLs
     for (const file of this.selectedFiles) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        const image = e.target.result;
-        this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-          const blob = this.dataURItoBlob(compressedImage);
-          const compressedFile = this.blobToFile(blob, file.name);
+      try {
+        const imageUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = async (e: any) => {
+            try {
+              const image = e.target.result;
+              const compressedImage = await this.imageCompress.compressFile(image, -1, 50, 50);
+              const blob = this.dataURItoBlob(compressedImage);
+              const compressedFile = this.blobToFile(blob, file.name);
 
-          const formData = new FormData();
-          formData.append('file', compressedFile);
+              const formData = new FormData();
+              formData.append('file', compressedFile);
 
-          this.transporService.uploadImage(formData).subscribe(data => {
-            const bankForm = this.fb.group({
-              url: [data.fileUrl],
-              vehicleId: [this.job.id]
-            });
-            this.transporService.uploadVehicleImage(bankForm.value).subscribe(() => {
-              this.currentUpload++;
-              this.uploadProgress = (this.currentUpload / this.totalUploads) * 100;
-              
-              if (this.currentUpload === this.totalUploads) {
-                this.toast.info("Successfully uploaded all images.");
-                this.selectedFiles = [];
-                this.uploadProgress = 0;
-                this.modalService.dismissAll();
-                this.tabindexO.emit(this.tabindex);
-              }
-            });
-          });
+              this.transporService.uploadImage(formData).subscribe({
+                next: (data) => {
+                  this.currentUpload++;
+                  this.uploadProgress = (this.currentUpload / this.totalUploads) * 100;
+                  resolve(data.fileUrl);
+                },
+                error: (error) => reject(error)
+              });
+            } catch (error) {
+              reject(error);
+            }
+          };
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
         });
-      };
-      reader.readAsDataURL(file);
+
+        uploadedUrls.push(imageUrl);
+      } catch (error) {
+        console.error('Error uploading image:', error);
+        this.toast.error('Error uploading image');
+        return;
+      }
+    }
+
+    // Second step: Link all uploaded images to the vehicle
+    if (uploadedUrls.length > 0) {
+      try {
+        const uploadPromises = uploadedUrls.map(url => {
+          const vehicleImageForm = this.fb.group({
+            url: [url],
+            vehicleId: [this.job.id]
+          });
+          return this.transporService.uploadVehicleImage(vehicleImageForm.value).toPromise();
+        });
+
+        await Promise.all(uploadPromises);
+        this.toast.info("Successfully uploaded and linked all images.");
+        this.selectedFiles = [];
+        this.uploadProgress = 0;
+        this.modalService.dismissAll();
+        this.tabindexO.emit(this.tabindex);
+      } catch (error) {
+        console.error('Error linking images to vehicle:', error);
+        this.toast.error('Error linking images to vehicle');
+      }
     }
   }
 
