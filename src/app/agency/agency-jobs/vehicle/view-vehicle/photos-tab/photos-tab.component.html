@@ -10,12 +10,21 @@
         <span (click)="openModal(viewImageModal, p)" data-lightbox="photos">
           <img class="img-fluid zoom-box" [src]="p.url">
         </span>
-      </div>
-      <div *ngIf="userType == 'agency' && job?.photos?.length < 9" class="col-md-4">
+      </div>      <div *ngIf="userType == 'agency' && job?.photos?.length < 9" class="col-md-4">
         <div class="profile-picture">
-          <input type="file" (change)="onFileChange($event)" multiple />
-          <!-- <img [src]="imgResult" *ngIf="imgResult" style="width: 150px;" /> -->
-          <button class="mt-2" (click)="compressAndUploadFile()">Upload Selected Image</button>
+          <input type="file" (change)="onFileChange($event)" multiple accept="image/*" />
+          <div *ngIf="selectedFiles.length > 0" class="mt-2">
+            <p>Selected {{selectedFiles.length}} file(s)</p>
+            <div *ngIf="uploadProgress > 0" class="progress">
+              <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress" 
+                   [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
+                {{uploadProgress}}%
+              </div>
+            </div>
+            <button class="btn btn-primary mt-2" (click)="compressAndUploadFile()">
+              Upload Selected Images
+            </button>
+          </div>
         </div>
       </div>
     </div>

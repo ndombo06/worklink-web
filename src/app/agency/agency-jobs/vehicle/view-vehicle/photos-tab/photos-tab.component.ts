@@ -42,6 +42,10 @@ export class PhotosTabComponent implements OnChanges {
   selectedImage: any;
   selectedFile!: File;
   imgResult: string = '';
+  selectedFiles: File[] = [];
+  uploadProgress: number = 0;
+  totalUploads: number = 0;
+  currentUpload: number = 0;
 
   constructor(
     private toast: ToastrService,
@@ -119,37 +123,36 @@ export class PhotosTabComponent implements OnChanges {
 
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      this.selectedFile = input.files[0];
+    if (input.files && input.files.length > 0) {
+      // Check total number of files that would be uploaded
+      if (this.job?.photos?.length + input.files.length > 9) {
+        this.toast.error('You can only upload a maximum of 9 images.');
+        return;
+      }
 
-
-      // const reader = new FileReader();
-      // reader.onload = (e: any) => {
-      //   const image = e.target.result;
-      //   this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-      //     this.imgResult = compressedImage;
-      //     this.tabindexO.emit(this.tabindex);
-      //   });
-      // };
+      this.selectedFiles = Array.from(input.files);
+      this.totalUploads = this.selectedFiles.length;
+      this.currentUpload = 0;
+      this.uploadProgress = 0;
     }
-
-
-
   }
 
-  compressAndUploadFile() {
-    if (this.selectedFile) {
+  async compressAndUploadFile() {
+    if (this.selectedFiles.length === 0) {
+      this.toast.warning('No files selected.');
+      return;
+    }
+
+    for (const file of this.selectedFiles) {
       const reader = new FileReader();
       reader.onload = (e: any) => {
         const image = e.target.result;
         this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-          this.imgResult = compressedImage;
           const blob = this.dataURItoBlob(compressedImage);
-          const file = this.blobToFile(blob, this.selectedFile.name);
-          this.pics.push(file);
+          const compressedFile = this.blobToFile(blob, file.name);
 
           const formData = new FormData();
-          formData.append('file', file);
+          formData.append('file', compressedFile);
 
           this.transporService.uploadImage(formData).subscribe(data => {
             const bankForm = this.fb.group({
@@ -157,16 +160,21 @@ export class PhotosTabComponent implements OnChanges {
               vehicleId: [this.job.id]
             });
             this.transporService.uploadVehicleImage(bankForm.value).subscribe(() => {
-              this.toast.info("Successfully uploaded.");
-              this.modalService.dismissAll();
-              this.tabindexO.emit(this.tabindex);
+              this.currentUpload++;
+              this.uploadProgress = (this.currentUpload / this.totalUploads) * 100;
+              
+              if (this.currentUpload === this.totalUploads) {
+                this.toast.info("Successfully uploaded all images.");
+                this.selectedFiles = [];
+                this.uploadProgress = 0;
+                this.modalService.dismissAll();
+                this.tabindexO.emit(this.tabindex);
+              }
             });
           });
         });
       };
-      reader.readAsDataURL(this.selectedFile);
-    } else {
-      this.toast.warning('No file selected.');
+      reader.readAsDataURL(file);
     }
   }
 
