@@ -25,7 +25,7 @@
           </div>
           <div class="card-body">
             <div class="alert" [ngClass]="{'alert-info': !isBookingFullyPaid(), 'alert-success': isBookingFullyPaid()}">
-              <i class="fas" [ngClass]="{'fa fa-check-circle': !isBookingFullyPaid(), 'fa fa-check-circle': isBookingFullyPaid()}" class="mr-2"></i>
+              <i class="fas fa fa-check-circle mr-2"></i>
               <span *ngIf="isBookingFullyPaid()">This booking is already fully paid. You can skip payment capture.</span>
               <span *ngIf="!isBookingFullyPaid()">Please verify all payments and deposits before proceeding with the vehicle handover.</span>
             </div>
