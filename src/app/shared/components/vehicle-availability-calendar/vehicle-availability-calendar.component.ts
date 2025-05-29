@@ -74,8 +74,8 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
       return;
     }
 
-    // Use day.number as the 1-based day of the month
-    const selectedDate = new Date(this.currentYear(), this.currentMonth(), day.number);
+    // Use UTC to avoid timezone issues
+    const selectedDate = new Date(Date.UTC(this.currentYear(), this.currentMonth(), day.number));
     const formattedDate = selectedDate.toISOString().split('T')[0];
     const isUnavailable = this.isDateUnavailable(day);
 
@@ -102,9 +102,9 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
 
   // Helper to check if a date is being updated
   isDateUpdating(day: any): boolean {
-    // Use day.number, currentMonth, and currentYear to uniquely identify the date
     if (!day.isCurrentMonth) return false;
-    const selectedDate = new Date(this.currentYear(), this.currentMonth(), day.number);
+    // Use UTC to avoid timezone issues
+    const selectedDate = new Date(Date.UTC(this.currentYear(), this.currentMonth(), day.number));
     const formattedDate = selectedDate.toISOString().split('T')[0];
     return this.updatingDates().has(formattedDate);
   }
@@ -159,7 +159,8 @@ export class VehicleAvailabilityCalendarComponent implements OnInit {
     }
 
     if (confirm('Remove this date from unavailable dates?')) {
-      const dateToRemove = new Date(this.currentYear(), this.currentMonth(), day.number);
+      // Use UTC to avoid timezone issues
+      const dateToRemove = new Date(Date.UTC(this.currentYear(), this.currentMonth(), day.number));
       const formattedDate = dateToRemove.toISOString().split('T')[0];
 
       this.isLoading.set(true);
