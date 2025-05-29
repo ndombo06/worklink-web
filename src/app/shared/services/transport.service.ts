@@ -164,8 +164,9 @@ export class TransportService {
 
 
   uploadVehicleImage(form): Observable<any> {
-    return this.http.post(`${this.base_url}/vehicle/addons/photo/${form.vehicleId}`,form);
-}
+    return this.http.post(`${this.base_url}/vehicle/addons/photo/${form.vehicleId}`, form);
+  }
+
 
 
   saveDocument(file: File, form ): Observable<any> {

@@ -1,0 +1,15 @@
+export const environment = {
+  production: true,
+  API_url: 'https://api.mykarlink.com',
+  baseUrl: 'https://mykarlink.com',
+  coreService: '/karlink-service',
+  isCarRental: true,
+  currency: '$',
+  appName: 'Murare',
+  companyName : "Murare",
+  primarycustom: '#005e91',
+  dangercustom: '#ffcb01',
+  dangerAccentCustom: '#FFCC0141',
+  primarymaincustom: '#609c42',
+  primaryaccentcustom: '#005E9142',
+};

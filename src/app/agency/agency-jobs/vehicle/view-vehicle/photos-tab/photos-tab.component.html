@@ -10,12 +10,21 @@
         <span (click)="openModal(viewImageModal, p)" data-lightbox="photos">
           <img class="img-fluid zoom-box" [src]="p.url">
         </span>
-      </div>
-      <div *ngIf="userType == 'agency' && job?.photos?.length < 9" class="col-md-4">
+      </div>      <div *ngIf="userType == 'agency' && job?.photos?.length < 9" class="col-md-4">
         <div class="profile-picture">
-          <input type="file" (change)="onFileChange($event)" multiple />
-          <!-- <img [src]="imgResult" *ngIf="imgResult" style="width: 150px;" /> -->
-          <button class="mt-2" (click)="compressAndUploadFile()">Upload Selected Image</button>
+          <input type="file" (change)="onFileChange($event)" multiple accept="image/*" />
+          <div *ngIf="selectedFiles.length > 0" class="mt-2">
+            <p>Selected {{selectedFiles.length}} file(s)</p>
+            <div *ngIf="uploadProgress > 0" class="progress">
+              <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress" 
+                   [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
+                
+              </div>
+            </div>
+            <button class="btn btn-primary mt-2" (click)="compressAndUploadFile()">
+              Upload Selected Images
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -50,4 +59,34 @@
       </div>
     </div>
   </div>
+</ng-template>
+
+<!-- Image cropper modal for cropping selected images before upload -->
+<ng-template #cropperModal let-modal>
+  <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Crop Images</h5>
+      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </span>
+  </div>
+  <div class="modal-body p-0" style="max-width: 90vw; max-height: 80vh; overflow: auto; display: flex; justify-content: center; align-items: center;">
+    <div style="max-width: 600px; width: 100%; max-height: 70vh; overflow: auto;">
+      <image-cropper
+        [imageChangedEvent]="imageChangedEvent"
+        [maintainAspectRatio]="true"
+        [aspectRatio]="1"
+        format="png"
+        (imageCropped)="imageCropped($event)"
+        [resizeToWidth]="800"
+        [resizeToHeight]="800"
+        [roundCropper]="false"
+        style="max-width: 100%; max-height: 60vh; display: block; margin: 0 auto;"
+      ></image-cropper>
+      
+      <div class="text-center p-2">
+        <button type="button" class="btn btn-primary" (click)="cropDone()">Done</button>
+      </div>
+
+    </div>
+  </div> 
 </ng-template>

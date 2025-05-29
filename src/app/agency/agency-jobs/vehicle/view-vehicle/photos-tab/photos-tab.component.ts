@@ -1,5 +1,5 @@
 import { HttpResponse } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,6 +13,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import imageCompression from 'browser-image-compression';
 import { NgxImageCompressService } from 'ngx-image-compress';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
 
 @Component({
   selector: 'app-photos-tab',
@@ -26,6 +27,8 @@ export class PhotosTabComponent implements OnChanges {
   @Input() tabindex: string = '';
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
+
+  @ViewChild('cropperModal', { static: false }) cropperModal: any;
 
   page = 1;
   pageSize = 20;
@@ -42,6 +45,15 @@ export class PhotosTabComponent implements OnChanges {
   selectedImage: any;
   selectedFile!: File;
   imgResult: string = '';
+  selectedFiles: File[] = [];
+  uploadProgress: number = 0;
+  totalUploads: number = 0;
+  currentUpload: number = 0;
+  imageChangedEvent: any = '';
+  croppedImage: any = '';
+  filesToCrop: File[] = [];
+  currentCropIndex: number = 0;
+  cropperModalRef: any;
 
   constructor(
     private toast: ToastrService,
@@ -119,54 +131,129 @@ export class PhotosTabComponent implements OnChanges {
 
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      this.selectedFile = input.files[0];
-
-
-      // const reader = new FileReader();
-      // reader.onload = (e: any) => {
-      //   const image = e.target.result;
-      //   this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-      //     this.imgResult = compressedImage;
-      //     this.tabindexO.emit(this.tabindex);
-      //   });
-      // };
+    if (input.files && input.files.length > 0) {
+      // Check total number of files that would be uploaded
+      if (this.job?.photos?.length + input.files.length > 9) {
+        this.toast.error('You can only upload a maximum of 9 images.');
+        return;
+      }
+      this.filesToCrop = Array.from(input.files);
+      this.selectedFiles = [];
+      this.currentCropIndex = 0;
+      this.startCropping();
     }
-
-
-
   }
 
-  compressAndUploadFile() {
-    if (this.selectedFile) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        const image = e.target.result;
-        this.imageCompress.compressFile(image, -1, 50, 50).then((compressedImage: string) => {
-          this.imgResult = compressedImage;
-          const blob = this.dataURItoBlob(compressedImage);
-          const file = this.blobToFile(blob, this.selectedFile.name);
-          this.pics.push(file);
+  startCropping() {
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      const file = this.filesToCrop[this.currentCropIndex];
+      this.imageChangedEvent = { target: { files: [file] } };
+      this.cropperModalRef = this.modalService.open(this.cropperModal, { centered: true, size: 'lg' });
+    }
+  }
 
-          const formData = new FormData();
-          formData.append('file', file);
+  imageCropped(event: ImageCroppedEvent) {
+    this.croppedImage = event.base64;
+  }
 
-          this.transporService.uploadImage(formData).subscribe(data => {
-            const bankForm = this.fb.group({
-              url: [data.fileUrl],
-              vehicleId: [this.job.id]
-            });
-            this.transporService.uploadVehicleImage(bankForm.value).subscribe(() => {
-              this.toast.info("Successfully uploaded.");
-              this.modalService.dismissAll();
-              this.tabindexO.emit(this.tabindex);
-            });
-          });
+  cropDone() {
+    if (this.croppedImage) {
+      const croppedFile = this.base64ToFile(this.croppedImage, this.filesToCrop[this.currentCropIndex].name);
+      this.selectedFiles.push(croppedFile);
+    }
+    this.currentCropIndex++;
+    this.cropperModalRef.close();
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      this.startCropping();
+    }
+  }
+
+  skipCrop() {
+    this.selectedFiles.push(this.filesToCrop[this.currentCropIndex]);
+    this.currentCropIndex++;
+    this.cropperModalRef.close();
+    if (this.currentCropIndex < this.filesToCrop.length) {
+      this.startCropping();
+    }
+  }
+
+  base64ToFile(base64: string, filename: string): File {
+    const arr = base64.split(',');
+    const mime = arr[0].match(/:(.*?);/)![1];
+    const bstr = atob(arr[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) {
+      u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new File([u8arr], filename, { type: mime });
+  }
+
+  async compressAndUploadFile() {
+    if (this.selectedFiles.length === 0) {
+      this.toast.warning('No files selected.');
+      return;
+    }
+
+    const uploadedUrls: string[] = [];
+
+    // First step: Upload all images and collect their URLs
+    for (const file of this.selectedFiles) {
+      try {
+        const imageUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = async (e: any) => {
+            try {
+              const image = e.target.result;
+              const compressedImage = await this.imageCompress.compressFile(image, -1, 50, 50);
+              const blob = this.dataURItoBlob(compressedImage);
+              const compressedFile = this.blobToFile(blob, file.name);
+
+              const formData = new FormData();
+              formData.append('file', compressedFile);
+
+              this.transporService.uploadImage(formData).subscribe({
+                next: (data) => {
+                  this.currentUpload++;
+                  this.uploadProgress = (this.currentUpload / this.totalUploads) * 100;
+                  resolve(data.fileUrl);
+                },
+                error: (error) => reject(error)
+              });
+            } catch (error) {
+              reject(error);
+            }
+          };
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
         });
-      };
-      reader.readAsDataURL(this.selectedFile);
-    } else {
-      this.toast.warning('No file selected.');
+
+        uploadedUrls.push(imageUrl);
+      } catch (error) {
+        console.error('Error uploading image:', error);
+        this.toast.error('Error uploading image');
+        return;
+      }
+    }
+
+    // Second step: Link all uploaded images to the vehicle in a single request
+    if (uploadedUrls.length > 0) {
+      try {
+        const vehicleImageForm = this.fb.group({
+          urls: [uploadedUrls],
+          vehicleId: [this.job.id]
+        });
+        
+        await this.transporService.uploadVehicleImage(vehicleImageForm.value).toPromise();
+        this.toast.info("Successfully uploaded all images.");
+        this.selectedFiles = [];
+        this.uploadProgress = 0;
+        this.modalService.dismissAll();
+        this.tabindexO.emit(this.tabindex);
+      } catch (error) {
+        console.error('Error linking images to vehicle:', error);
+        this.toast.error('Error linking images to vehicle');
+      }
     }
   }
 

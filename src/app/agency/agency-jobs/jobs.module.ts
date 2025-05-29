@@ -39,6 +39,7 @@ import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.compon
 import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-selector.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 @NgModule({
   declarations: [
@@ -81,6 +82,8 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
     NgSelectModule,
     NgbModule, // Import NgbModule
     SharedComponentsModule, // Import SharedComponentsModule for SortIconComponent
+    ImageCropperModule,
+    // SharedModule
   ],
   exports: [
     TransportInfoModalComponent,
