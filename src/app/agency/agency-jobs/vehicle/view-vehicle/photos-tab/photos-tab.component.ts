@@ -245,7 +245,7 @@ export class PhotosTabComponent implements OnChanges {
         });
         
         await this.transporService.uploadVehicleImage(vehicleImageForm.value).toPromise();
-        this.toast.info("Successfully uploaded all images.");
+        this.toast.info("Successfully uploaded and linked all images.");
         this.selectedFiles = [];
         this.uploadProgress = 0;
         this.modalService.dismissAll();
