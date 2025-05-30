@@ -18,7 +18,7 @@
             <div *ngIf="uploadProgress > 0" class="progress">
               <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress" 
                    [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
-                {{uploadProgress}}%
+                {{uploadProgress | number:'1.0-0'}}%
               </div>
             </div>
             <button class="btn btn-primary mt-2" (click)="compressAndUploadFile()">
