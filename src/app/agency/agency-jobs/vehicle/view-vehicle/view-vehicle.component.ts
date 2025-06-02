@@ -86,6 +86,7 @@ export class ViewVehicleComponent implements OnInit {
         contactPhone: [''],
         contactAddress: [''],
         depositAmt: [''],
+        minHireDays: [''],
         maxDailyMileage: [''],
         excessMileageRate: [''],
         mileageRate: [''],

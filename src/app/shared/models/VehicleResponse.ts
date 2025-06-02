@@ -9,6 +9,7 @@ export class Vehicle {
     engineNumber: string;
     airConditioning: boolean;
     depositAmt: number;
+    minHireDays: number;
     engineSize: string;
     trackerId: string;
     contactPerson: string;
