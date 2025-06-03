@@ -2,7 +2,14 @@ import { Component, input, OnInit, signal, ViewChild, ElementRef, HostListener, 
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getCountryCallingCode, getCountries, type CountryCode, CountryCallingCode, parsePhoneNumberFromString, isValidPhoneNumber, formatIncompletePhoneNumber, AsYouType } from 'libphonenumber-js';
-import { COUNTRY_NAMES } from '../../util/country-names';
+import {
+    COUNTRY_NAMES,
+    detectCountryFromTimezone,
+    detectCountryFromLanguage,
+    detectCountryFromIP,
+    detectCountryFromIPFallback,
+    Country as CountryType
+} from '../../util/country-utils';
 
 type Country = {
     name: string;
@@ -44,6 +51,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     filteredCountries = signal<Country[]>([]);
     isDropdownOpen = signal<boolean>(false);
     validationState = signal<ValidationState>({ isValid: false, formattedInput: '' });
+    isDetectingCountry = signal<boolean>(false);
 
     // Computed signals
     formattedPhoneNumber = computed(() => this.validationState().formattedInput);
@@ -51,6 +59,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     // Inputs and Outputs
     defaultCountry = input<CountryCode>("ZW");
     placeholder = input<string>('Enter phone number');
+    autoDetectCountry = input<boolean>(true);
     phoneNumberChange = output<string>();
     validPhoneNumber = output<string | null>();
     validationStateChange = output<ValidationState>();
@@ -82,17 +91,61 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
         });
     }
 
-    ngOnInit(): void {
+    async ngOnInit(): Promise<void> {
         this.countries = this.getCountriesList();
         this.filteredCountries.set(this.countries);
 
-        // Set default country
+        if (this.autoDetectCountry()) {
+            this.isDetectingCountry.set(true);
+            const detectedCountry = await this.detectUserCountry();
+            this.isDetectingCountry.set(false);
+
+            if (detectedCountry) {
+                const country = this.countries.find(c => c.isoCode === detectedCountry);
+                if (country) {
+                    this.selectedCountry.set(country);
+                    return;
+                }
+            }
+        }
+
+        // Fallback to default country if detection fails or is disabled
         const defaultCountry = this.countries.find(
             (country) => country.isoCode === this.defaultCountry()
         );
 
         if (defaultCountry) {
             this.selectedCountry.set(defaultCountry);
+        }
+    }
+
+    /**
+     * Detect user's country using multiple methods in order of reliability
+     */
+    async detectUserCountry(): Promise<CountryCode | null> {
+        try {
+            // Try IP-based detection first (most accurate)
+            let countryCode = await detectCountryFromIP();
+
+            // If IP detection failed, try fallback IP service
+            if (!countryCode) {
+                countryCode = await detectCountryFromIPFallback();
+            }
+
+            // If IP detection failed, try timezone-based detection
+            if (!countryCode) {
+                countryCode = detectCountryFromTimezone();
+            }
+
+            // If timezone detection failed, try language-based detection
+            if (!countryCode) {
+                countryCode = detectCountryFromLanguage();
+            }
+
+            return countryCode;
+        } catch (error) {
+            console.warn('Country detection failed:', error);
+            return null;
         }
     }
 
