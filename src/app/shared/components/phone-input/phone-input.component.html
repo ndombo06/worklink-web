@@ -5,13 +5,16 @@
       type="button"
       (click)="toggleDropdown()"
       [attr.aria-expanded]="isDropdownOpen()"
-      [disabled]="isDisabled() || isDetectingCountry()"
+      [disabled]="isDisabled() || (isDetectingCountry() && !selectedCountry())"
     >
-      @if (isDetectingCountry()) {
+      @if (isDetectingCountry() && !selectedCountry()) {
         <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
       } @else {
         <span class="mr-2">{{ selectedCountry()?.flag }}</span>
         <span>+{{ selectedCountry()?.dialCode }}</span>
+        @if (isDetectingCountry()) {
+          <span class="refining-detection-indicator ml-1" title="Refining country detection..."></span>
+        }
       }
     </button>
     <div

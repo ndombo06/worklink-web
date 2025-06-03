@@ -97,56 +97,87 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
 
         if (this.autoDetectCountry()) {
             this.isDetectingCountry.set(true);
-            const detectedCountry = await this.detectUserCountry();
-            this.isDetectingCountry.set(false);
 
-            if (detectedCountry) {
-                const country = this.countries.find(c => c.isoCode === detectedCountry);
+            // Phase 1: Fast detection (synchronous)
+            const fastDetectedCountry = this.detectCountryFast();
+            if (fastDetectedCountry) {
+                const country = this.countries.find(c => c.isoCode === fastDetectedCountry);
                 if (country) {
                     this.selectedCountry.set(country);
-                    return;
+                    this.isDetectingCountry.set(false);
                 }
             }
-        }
 
-        // Fallback to default country if detection fails or is disabled
-        const defaultCountry = this.countries.find(
-            (country) => country.isoCode === this.defaultCountry()
-        );
+            // Phase 2: Accurate detection (asynchronous)
+            this.detectCountryAccurate().then(accurateCountry => {
+                // Only update if accurate detection succeeded and differs from fast detection
+                if (accurateCountry && accurateCountry !== fastDetectedCountry) {
+                    const country = this.countries.find(c => c.isoCode === accurateCountry);
+                    if (country) {
+                        this.selectedCountry.set(country);
+                    }
+                }
+                this.isDetectingCountry.set(false);
+            }).catch(error => {
+                console.warn('Accurate country detection failed:', error);
+                this.isDetectingCountry.set(false);
+            });
+        } else {
+            // Set default country if auto-detection is disabled
+            const defaultCountry = this.countries.find(
+                (country) => country.isoCode === this.defaultCountry()
+            );
 
-        if (defaultCountry) {
-            this.selectedCountry.set(defaultCountry);
+            if (defaultCountry) {
+                this.selectedCountry.set(defaultCountry);
+            }
         }
     }
 
     /**
-     * Detect user's country using multiple methods in order of reliability
+     * Fast country detection using browser properties (synchronous)
      */
-    async detectUserCountry(): Promise<CountryCode | null> {
+    detectCountryFast(): CountryCode | null {
+        // Try timezone-based detection first
+        let countryCode = detectCountryFromTimezone();
+
+        // If timezone detection failed, try language-based detection
+        if (!countryCode) {
+            countryCode = detectCountryFromLanguage();
+        }
+
+        return countryCode;
+    }
+
+    /**
+     * Accurate country detection using IP-based services (asynchronous)
+     */
+    async detectCountryAccurate(): Promise<CountryCode | null> {
         try {
-            // Try IP-based detection first (most accurate)
+            // Try primary IP detection service
             let countryCode = await detectCountryFromIP();
 
-            // If IP detection failed, try fallback IP service
+            // If primary service failed, try fallback service
             if (!countryCode) {
                 countryCode = await detectCountryFromIPFallback();
             }
 
-            // If IP detection failed, try timezone-based detection
-            if (!countryCode) {
-                countryCode = detectCountryFromTimezone();
-            }
-
-            // If timezone detection failed, try language-based detection
-            if (!countryCode) {
-                countryCode = detectCountryFromLanguage();
-            }
-
             return countryCode;
         } catch (error) {
-            console.warn('Country detection failed:', error);
+            console.warn('IP-based country detection failed:', error);
             return null;
         }
+    }
+
+    /**
+     * Legacy method that combines all detection approaches
+     * Kept for backward compatibility
+     */
+    async detectUserCountry(): Promise<CountryCode | null> {
+        const fastCountry = this.detectCountryFast();
+        if (fastCountry) return fastCountry;
+
+        return await this.detectCountryAccurate();
     }
 
     selectCountry(country: Country): void {
