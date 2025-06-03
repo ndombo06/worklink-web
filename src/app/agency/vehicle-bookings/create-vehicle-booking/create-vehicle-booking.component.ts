@@ -28,6 +28,12 @@ export class CreateVehicleBookingComponent implements OnInit {
         acceptTerms: [false]
     });
 
+    onPhoneValidationChange(validationState: any): void {
+        this.phoneValidationError.set(validationState.errorMessage || null);
+    }
+
+    phoneValidationError = signal<string | null>(null);
+
 
     refreshBookings = input<Function>();
     selectedVehicle: Vehicle;
@@ -180,12 +186,12 @@ export class CreateVehicleBookingComponent implements OnInit {
         this.validateInput();
     }
 
-        // Helper method to check if two dates are on the same day
-        private isSameDay(date1: Date, date2: Date): boolean {
-            return date1.getFullYear() === date2.getFullYear() &&
-                date1.getMonth() === date2.getMonth() &&
-                date1.getDate() === date2.getDate();
-        }
+    // Helper method to check if two dates are on the same day
+    private isSameDay(date1: Date, date2: Date): boolean {
+        return date1.getFullYear() === date2.getFullYear() &&
+            date1.getMonth() === date2.getMonth() &&
+            date1.getDate() === date2.getDate();
+    }
 
     validateDropoffTime(): void {
         const pickupTime = new Date(this.addForm.get('pickupTime')?.value);

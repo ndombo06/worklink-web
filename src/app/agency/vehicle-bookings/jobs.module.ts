@@ -23,9 +23,10 @@ import { VehicleCompletedComponent } from './vehicle-bookings-list/components/ve
 import { VehicleHandOverComponent } from './vehicle-bookings-list/components/vehicle-handover-form/vehicle-handover-form.component';
 import { VehicleReturnComponent } from './vehicle-bookings-list/components/vehicle-return-form/vehicle-return-form.component';
 import { AgencyJobsModule } from '../agency-jobs/jobs.module';
- import { SortIconComponent } from 'src/app/shared/components/icons/sort-icon.component';
+import { SortIconComponent } from 'src/app/shared/components/icons/sort-icon.component';
 import { VehicleBookingsTableComponent } from './vehicle-bookings-list/components/jobs-table/vehicle-bookings-table.component';
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
+import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
 @NgModule({
     declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
         VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
@@ -36,14 +37,14 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
         NgxPaginationModule,
         ReactiveFormsModule,
         AgencyJobsModule,
-        FormsModule, 
+        FormsModule,
         SharedComponentsModule,
         PipesModule,
         NgSelectModule,
         MatProgressBarModule,
         NgbModule,
         MatSliderModule,      // For Angular Material slider
-
+        PhoneInputComponent
     ],
     exports: [
         TransportInfoModalComponent,

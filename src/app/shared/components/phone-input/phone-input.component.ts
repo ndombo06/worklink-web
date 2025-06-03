@@ -50,6 +50,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
 
     // Inputs and Outputs
     defaultCountry = input<CountryCode>("ZW");
+    placeholder = input<string>('Enter phone number');
     phoneNumberChange = output<string>();
     validPhoneNumber = output<string | null>();
     validationStateChange = output<ValidationState>();
