@@ -2,7 +2,7 @@ import { Component, input, OnInit, signal, ViewChild, ElementRef, HostListener, 
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getCountryCallingCode, getCountries, type CountryCode, CountryCallingCode, parsePhoneNumberFromString, isValidPhoneNumber, formatIncompletePhoneNumber, AsYouType } from 'libphonenumber-js';
-import { COUNTRY_NAMES } from './data';
+import { COUNTRY_NAMES } from '../../util/country-names';
 
 type Country = {
     name: string;

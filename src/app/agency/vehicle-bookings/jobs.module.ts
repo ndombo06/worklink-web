@@ -27,6 +27,7 @@ import { SortIconComponent } from 'src/app/shared/components/icons/sort-icon.com
 import { VehicleBookingsTableComponent } from './vehicle-bookings-list/components/jobs-table/vehicle-bookings-table.component';
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
+import { CountrySelectorComponent } from 'src/app/shared/components/country-selector/country-selector.component';
 @NgModule({
     declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
         VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
@@ -44,7 +45,8 @@ import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone
         MatProgressBarModule,
         NgbModule,
         MatSliderModule,      // For Angular Material slider
-        PhoneInputComponent
+        PhoneInputComponent,
+        CountrySelectorComponent
     ],
     exports: [
         TransportInfoModalComponent,

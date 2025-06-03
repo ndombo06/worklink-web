@@ -614,11 +614,9 @@
                   <span class="text-muted ms-2">
                     &#9432; The hirer is responsible for all fuel used once
                     leaving our branch<br />
-                    @let limit = getReturnMileageLimit();
-                    @if(limit === 0) {
-                        There is no return mileage limit
-                    } @else {
-                        The return mileage limit is
+                    @let limit = getReturnMileageLimit(); @if(limit === 0) {
+                    There is no return mileage limit } @else { The return
+                    mileage limit is
                     <strong>{{ getReturnMileageLimit() }}km</strong>
                     }
                   </span>
@@ -1847,16 +1845,15 @@
 
       <div class="mb-3">
         <label for="county" class="form-label">Country*</label>
-        <input
-          type="text"
-          class="form-control"
+        <!-- Use the country-selector component as a form control -->
+        <country-selector
           id="county"
           formControlName="county"
           [class.is-invalid]="
             addressForm.get('county')?.invalid &&
             addressForm.get('county')?.touched
           "
-        />
+        ></country-selector>
         <div
           class="invalid-feedback"
           *ngIf="addressForm.get('county')?.errors?.['required']"
