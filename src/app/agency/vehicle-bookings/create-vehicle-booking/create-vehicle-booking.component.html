@@ -53,12 +53,20 @@
                 <!-- Phone Number -->
                 <div class="col-6 mb-3">
                   <label class="form-label mb-1">Customer Phone Number</label>
-                  <input
-                    type="tel"
+                  <phone-input
                     formControlName="phone"
-                    class="form-control form-control-sm half-width-input"
-                    placeholder="Enter customer phone number"
+                    [defaultCountry]="'ZW'"
+                    (validationStateChange)="onPhoneValidationChange($event)"
                   />
+                  <!-- <div
+                    class="invalid-feedback d-block"
+                    *ngIf="
+                          addForm.get('phoneNumber')?.touched &&
+                          addForm.get('phoneNumber')?.errors?.['required']
+                        "
+                  >
+                    Phone number is required
+                  </div> -->
                 </div>
                 <!-- Pickup Time -->
                 <div class="col-6 mb-3">

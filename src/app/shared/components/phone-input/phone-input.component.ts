@@ -2,7 +2,14 @@ import { Component, input, OnInit, signal, ViewChild, ElementRef, HostListener, 
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getCountryCallingCode, getCountries, type CountryCode, CountryCallingCode, parsePhoneNumberFromString, isValidPhoneNumber, formatIncompletePhoneNumber, AsYouType } from 'libphonenumber-js';
-import { COUNTRY_NAMES } from './data';
+import {
+    COUNTRY_NAMES,
+    detectCountryFromTimezone,
+    detectCountryFromLanguage,
+    detectCountryFromIP,
+    detectCountryFromIPFallback,
+    Country as CountryType
+} from '../../util/country-utils';
 
 type Country = {
     name: string;
@@ -44,12 +51,15 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     filteredCountries = signal<Country[]>([]);
     isDropdownOpen = signal<boolean>(false);
     validationState = signal<ValidationState>({ isValid: false, formattedInput: '' });
+    isDetectingCountry = signal<boolean>(false);
 
     // Computed signals
     formattedPhoneNumber = computed(() => this.validationState().formattedInput);
 
     // Inputs and Outputs
     defaultCountry = input<CountryCode>("ZW");
+    placeholder = input<string>('Enter phone number');
+    autoDetectCountry = input<boolean>(true);
     phoneNumberChange = output<string>();
     validPhoneNumber = output<string | null>();
     validationStateChange = output<ValidationState>();
@@ -81,18 +91,93 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
         });
     }
 
-    ngOnInit(): void {
+    async ngOnInit(): Promise<void> {
         this.countries = this.getCountriesList();
         this.filteredCountries.set(this.countries);
 
-        // Set default country
-        const defaultCountry = this.countries.find(
-            (country) => country.isoCode === this.defaultCountry()
-        );
+        if (this.autoDetectCountry()) {
+            this.isDetectingCountry.set(true);
 
-        if (defaultCountry) {
-            this.selectedCountry.set(defaultCountry);
+            // Phase 1: Fast detection (synchronous)
+            const fastDetectedCountry = this.detectCountryFast();
+            if (fastDetectedCountry) {
+                const country = this.countries.find(c => c.isoCode === fastDetectedCountry);
+                if (country) {
+                    this.selectedCountry.set(country);
+                    this.isDetectingCountry.set(false);
+                }
+            }
+
+            // Phase 2: Accurate detection (asynchronous)
+            this.detectCountryAccurate().then(accurateCountry => {
+                // Only update if accurate detection succeeded and differs from fast detection
+                if (accurateCountry && accurateCountry !== fastDetectedCountry) {
+                    const country = this.countries.find(c => c.isoCode === accurateCountry);
+                    if (country) {
+                        this.selectedCountry.set(country);
+                    }
+                }
+                this.isDetectingCountry.set(false);
+            }).catch(error => {
+                console.warn('Accurate country detection failed:', error);
+                this.isDetectingCountry.set(false);
+            });
+        } else {
+            // Set default country if auto-detection is disabled
+            const defaultCountry = this.countries.find(
+                (country) => country.isoCode === this.defaultCountry()
+            );
+
+            if (defaultCountry) {
+                this.selectedCountry.set(defaultCountry);
+            }
         }
+    }
+
+    /**
+     * Fast country detection using browser properties (synchronous)
+     */
+    detectCountryFast(): CountryCode | null {
+        // Try timezone-based detection first
+        let countryCode = detectCountryFromTimezone();
+
+        // If timezone detection failed, try language-based detection
+        if (!countryCode) {
+            countryCode = detectCountryFromLanguage();
+        }
+
+        return countryCode;
+    }
+
+    /**
+     * Accurate country detection using IP-based services (asynchronous)
+     */
+    async detectCountryAccurate(): Promise<CountryCode | null> {
+        try {
+            // Try primary IP detection service
+            let countryCode = await detectCountryFromIP();
+
+            // If primary service failed, try fallback service
+            if (!countryCode) {
+                countryCode = await detectCountryFromIPFallback();
+            }
+
+            return countryCode;
+        } catch (error) {
+            console.warn('IP-based country detection failed:', error);
+            return null;
+        }
+    }
+
+    /**
+     * Legacy method that combines all detection approaches
+     * Kept for backward compatibility
+     */
+    async detectUserCountry(): Promise<CountryCode | null> {
+        const fastCountry = this.detectCountryFast();
+        if (fastCountry) return fastCountry;
+
+        return await this.detectCountryAccurate();
     }
 
     selectCountry(country: Country): void {

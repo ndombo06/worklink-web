@@ -354,6 +354,12 @@
         <!-- Available Actions -->
         <div class="row">
           <div class="col-12">
+            <!-- Cancellation Reason (only shown for cancelled bookings) -->
+            <div *ngIf="selectedVehicle?.status === 'CANCELLED' && selectedVehicle?.cancelReason" class="alert alert-info mb-3">
+              <h6 class="font-weight-bold mb-2">Cancellation Reason:</h6>
+              <p class="mb-0">{{ selectedVehicle.cancelReason }}</p>
+            </div>
+
             <h6 class="mb-3">Available Actions:</h6>
             <div class="list-group">
               <!-- Handover Action -->
