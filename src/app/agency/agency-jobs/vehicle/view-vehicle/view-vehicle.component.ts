@@ -194,9 +194,12 @@ export class ViewVehicleComponent implements OnInit {
   }
 
   selectTab(arg0: string) {
+           this.vehicleForm.disable(); 
+
     this.selectedTab = arg0;
   }
   updateTab($event) {
+           this.vehicleForm.disable(); 
     if ($event != null) this.selectedTab = $event;
     this.getVehicle();
   }
