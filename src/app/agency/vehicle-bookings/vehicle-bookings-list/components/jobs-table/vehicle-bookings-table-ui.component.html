@@ -20,7 +20,7 @@
       </th>
       <!-- <th *ngIf="userType == 'admin'"  >
         Payment Type
-      </th> --> 
+      </th> -->
       <th *ngIf="userType == 'admin'" (click)="sort('vehicle.agency.name')">
         Provider
         <app-sort-icon [sortBy]="sortBy" column="vehicle.agency.name" [directionAsc]="directionAsc"></app-sort-icon>
@@ -251,7 +251,7 @@
                 *ngFor="let type of emailTypes"
                 class="list-group-item list-group-item-action"
                 (click)="prepareResendEmail(selectedVehicle, type.value)"
-                [ngStyle]="{'display': (userType !== 'admin' && (type.value === 'AGENCY_BOOKING_RECEIVED' || type.value === 'BOOKING_PAYMENT_FAILED')) ? 'none' : 'block'}"
+                [ngStyle]="{'display': shouldShowEmailType(type.value) ? 'block' : 'none'}"
               >
                 {{ type.label }}
               </button>

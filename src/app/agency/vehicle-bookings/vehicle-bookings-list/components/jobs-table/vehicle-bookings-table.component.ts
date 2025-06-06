@@ -97,7 +97,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
         sortBy: this.sortBy(),
         directionAsc: this.directionAsc()
     }));
- 
+
     // Create resource for vehicle booking status
     bookingsResource = resource({
         request: this.resourceParams,
@@ -281,6 +281,49 @@ export class VehicleBookingsTableComponent implements OnChanges {
         this.selectedEmailType = null;
         this.selectedEmailTypeDisplay = '';
         this.isConfirmingEmail = false;
+    }
+
+    /**
+     * Determine if an email type should be shown based on user type and booking status
+     * @param emailType The email type to check
+     * @returns true if the email type should be shown
+     */
+    shouldShowEmailType(emailType: string): boolean {
+        // Admin users can see all email types
+        if (this.userType === 'admin') {
+            return true;
+        }
+
+        // Hide certain admin-only email types for non-admin users
+        if (emailType === 'AGENCY_BOOKING_RECEIVED' || emailType === 'BOOKING_PAYMENT_FAILED') {
+            return false;
+        }
+
+        // Show booking completion email only for completed bookings
+        if (emailType === 'BOOKING_COMPLETED') {
+            return this.selectedVehicle?.status === 'COMPLETE';
+        }
+
+        // Show booking reminder for booked bookings (not yet started)
+        if (emailType === 'BOOKING_REMINDER') {
+            return this.selectedVehicle?.status === 'BOOKED';
+        }
+
+        // Show booking cancellation email only for cancelled bookings
+        if (emailType === 'BOOKING_CANCELLED') {
+            return this.selectedVehicle?.status === 'CANCELLED';
+        }
+
+        // Show booking paid email only for paid/booked bookings
+        if (emailType === 'BOOKING_PAID') {
+            return this.selectedVehicle?.status === 'BOOKED' ||
+                   this.selectedVehicle?.status === 'AUTHORIZED' ||
+                   this.selectedVehicle?.status === 'WAITINGAUTH' ||
+                   this.selectedVehicle?.status === 'COMPLETE';
+        }
+
+        // Show other email types by default
+        return true;
     }
 
     /**
