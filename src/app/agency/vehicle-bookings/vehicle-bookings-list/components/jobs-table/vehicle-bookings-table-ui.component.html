@@ -18,9 +18,9 @@
         Reg Number
         <app-sort-icon [sortBy]="sortBy" column="vehicle.regno" [directionAsc]="directionAsc"></app-sort-icon>
       </th>
-      <th *ngIf="userType == 'admin'"  >
+      <!-- <th *ngIf="userType == 'admin'"  >
         Payment Type
-      </th>
+      </th> --> 
       <th *ngIf="userType == 'admin'" (click)="sort('vehicle.agency.name')">
         Provider
         <app-sort-icon [sortBy]="sortBy" column="vehicle.agency.name" [directionAsc]="directionAsc"></app-sort-icon>
@@ -42,12 +42,23 @@
           <span *ngIf="!booking?.byAgency" class="badge badge-warning ml-1" title="Created by Hirer">
             <i class="fas fa-user-shield"></i>
           </span>
+
+
+          <span *ngIf="booking?.invoices?.[0]?.payments?.[0]?.paymentType as paymentType" class="badge badge-main ml-1">
+            <ng-container  [ngSwitch]="paymentType">
+              <i *ngSwitchCase="'PAYNOW'" class="fab fa-cc-stripe text-primary" title="Stripe Payment"></i>
+              <i *ngSwitchCase="'PAYNOW'" class="fas fa-mobile-alt text-success" title="PayNow Payment"></i>
+              <i *ngSwitchCase="'CASH'" class="fas fa-money-bill-wave text-warning" title="Cash Payment"></i>
+              <i *ngSwitchDefault class="fas fa-question-circle text-muted" title="Unknown Payment Type"></i>
+            </ng-container>
+          </span>
         </small>
+
       </td>
       <td>{{ booking?.start ? (booking?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
       <td>{{ booking?.vehicle.name + " " + booking?.vehicle.model }}</td>
       <td>{{ booking?.vehicle.regno }}</td>
-      <td *ngIf="userType == 'admin'" >{{ booking?.invoices[0]?.payments[0]?.paymentType }}</td>
+      <!-- <td *ngIf="userType == 'admin'" >{{ booking?.invoices[0]?.payments[0]?.paymentType }}</td> -->
       <td *ngIf="userType == 'admin'">{{ booking?.vehicle.agency.name }}</td>
       <td>{{ daysHired(booking) }}</td>
       <td>
