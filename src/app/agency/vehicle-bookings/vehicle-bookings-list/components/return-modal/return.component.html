@@ -572,24 +572,39 @@
           <!-- Signature Section -->
           <div class="card p-3 mb-4">
             <div class="row align-items-stretch">
-              <!-- Signature Out -->
+              <!-- Customer Signature -->
               <div class="col-5 d-flex flex-column">
-                <h6>Signature Out</h6>
-                <div class="border border-dark rounded p-3 flex-grow-1" style="height: 150px">
+                <h6>Customer Signature</h6>
+                <div
+                  class="border border-dark rounded p-3 flex-grow-1"
+                  style="cursor: pointer; height: 150px"
+                  (click)="openCustomerSignatureModal(customerSignatureModal)"
+                >
                   <img
-                    *ngIf="log.signatureOut"
-                    [src]="log.signatureOut"
-                    alt="Signature Out"
+                    *ngIf="savedCustomerSignature"
+                    [src]="savedCustomerSignature"
+                    alt="Customer Signature"
                     class="img-fluid h-100"
                     style="object-fit: contain"
                   />
-                  <p *ngIf="!log.signatureOut" class="text-muted">No signature available</p>
+                  <p *ngIf="!savedCustomerSignature" class="text-muted">Tap to sign</p>
                 </div>
 
+                <!-- Validation error for signatureOut -->
+                <div
+                  class="text-danger mt-1 fs-small"
+                  *ngIf="returnForm.get('signatureOut')?.invalid && hasSubmitted()"
+                >
+                  <div *ngIf="returnForm.get('signatureOut')?.hasError('required')">
+                    Customer signature is required
+                  </div>
+                </div>
+
+                <!-- Customer Name & Date Section -->
                 <div class="row w-100 mt-2 px-3">
                   <div class="d-flex flex-column">
                     <span>{{ log.firstname }} {{ log.surname }}</span>
-                    <span>{{ log.signatureOutDate | date }}</span>
+                    <span>{{ today | date }}</span>
                   </div>
                 </div>
               </div>
@@ -601,9 +616,9 @@
                 </svg>
               </div>
 
-              <!-- Signature In -->
+              <!-- Representative Signature -->
               <div class="col-5 d-flex flex-column">
-                <h6>Signature In</h6>
+                <h6>Representative Signature</h6>
                 <div
                   class="border border-dark rounded p-3 flex-grow-1"
                   style="cursor: pointer; height: 150px"
@@ -612,7 +627,7 @@
                   <img
                     *ngIf="savedSignature"
                     [src]="savedSignature"
-                    alt="Signature Preview"
+                    alt="Representative Signature"
                     class="img-fluid h-100"
                     style="object-fit: contain"
                   />
@@ -625,11 +640,11 @@
                   *ngIf="returnForm.get('signatureIn')?.invalid && hasSubmitted()"
                 >
                   <div *ngIf="returnForm.get('signatureIn')?.hasError('required')">
-                    Signature In is required
+                    Representative signature is required
                   </div>
                 </div>
 
-                <!-- Hirer Name & Date Section -->
+                <!-- Representative Name & Date Section -->
                 <div class="row w-100 mt-2">
                   <div class="d-flex flex-column px-3 w-100">
                     <input
@@ -1166,7 +1181,7 @@
   >
     <div class="modal-content signature-modal-content">
       <div class="modal-header bg-main text-white">
-        <h5 id="signatureModalTitle" class="modal-title text-center w-100">Customer Signature</h5>
+        <h5 id="signatureModalTitle" class="modal-title text-center w-100">Representative Signature</h5>
         <span
           class="close text-white shadow-none"
           aria-label="Close"
@@ -1182,6 +1197,37 @@
       <div class="modal-footer bg-white">
         <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
         <button type="button" class="btn btn-primary" (click)="saveSignature(modal)">Save</button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #customerSignatureModal let-modal>
+  <div
+    class="modal-dialog signature-modal-dialog"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="customerSignatureModalTitle"
+    aria-hidden="false"
+  >
+    <div class="modal-content signature-modal-content">
+      <div class="modal-header bg-main text-white">
+        <h5 id="customerSignatureModalTitle" class="modal-title text-center w-100">Customer Signature</h5>
+        <span
+          class="close text-white shadow-none"
+          aria-label="Close"
+          (click)="modal.dismiss('Cross click')"
+        >
+          <span aria-hidden="true">&times;</span>
+        </span>
+      </div>
+      <div class="modal-body">
+        <!-- Canvas for signature -->
+        <canvas #signatureCanvas class="signature-canvas" width="500" height="200"></canvas>
+      </div>
+      <div class="modal-footer bg-white">
+        <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
+        <button type="button" class="btn btn-primary" (click)="saveCustomerSignature(modal)">Save</button>
       </div>
     </div>
   </div>
