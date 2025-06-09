@@ -35,24 +35,41 @@
         <div class="row">
           <div class="col-6 p-2">
             <div class="h-100 m-1 p-2">
-              <p class="m-0 p-0">{{ payee?.name }}</p>
-              <p class="m-0 p-0">{{ payee?.address?.firstLine }}</p>
-              <p class="m-0 p-0">{{ payee?.address?.town }}</p>
-              <p class="m-0 p-0">{{ payee?.address?.postcode }}</p>
+              <p class="m-0 p-0">{{ data.agency?.name || payee?.name }}</p>
+              <p class="m-0 p-0">{{ data.agency?.email || payee?.email }}</p>
+              <p class="m-0 p-0">
+                {{ data.agency?.telephone || payee?.telephone }}
+              </p>
+              @if(data.agency?.address?.firstLine || payee?.address?.firstLine)
+              {
+              <p class="m-0 p-0">
+                {{
+                  data.agency?.address?.firstLine || payee?.address?.firstLine
+                }}
+              </p>
+              } @if(data.agency?.address?.town || payee?.address?.town) {
+              <p class="m-0 p-0">
+                {{ data.agency?.address?.town || payee?.address?.town }}
+              </p>
+              } @if(data.agency?.address?.postcode || payee?.address?.postcode)
+              {
+              <p class="m-0 p-0">
+                {{ data.agency?.address?.postcode || payee?.address?.postcode }}
+              </p>
+              }
             </div>
           </div>
-          <!-- <div class="col-4 p-2" style="align-self: center">
+          @if(data.agency?.logo || payee?.logo) {
+          <div class="col-4 p-2" style="align-self: center">
             <div class="m-1 p-2">
               <img
                 class="logo-sm my-auto"
-                [src]="payee?.logo"
-                alt="worklink logo image"
-                (error)="
-                  $event.target.src = '/assets/images/' + appName + '/logo.svg'
-                "
+                [src]="data.agency?.logo || payee?.logo"
+                alt="car rental logo image"
               />
             </div>
-          </div> -->
+          </div>
+          }
         </div>
       </div>
       <div class="col-lg-6 col-sm-4 mt-2 text-right">

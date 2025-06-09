@@ -174,7 +174,8 @@ export class InvoiceComponent implements OnInit {
                 discount,
                 totalDaysHired,
                 amountDue
-            }
+            },
+            agency: vehicle.agency || booking.agency
         }
     }
 
