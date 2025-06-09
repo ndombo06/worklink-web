@@ -123,10 +123,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
             fuelIn: [0, [Validators.required, Validators.min(0)]],
             id: [null, Validators.required],
             mileageIn: ["", [Validators.required, Validators.min(0)]],
-            signatureIn: [null, Validators.required],
-            signatureInName: ["", Validators.required], // Representative Name field
-            signatureOut: [null, Validators.required], // Customer signature for check-in
-            signatureOutName: [""], // Customer Name field (auto-populated)
+            signatureInCarRental: [null, Validators.required], // Car rental representative signature
+            signatureInCarRentalName: ["", Validators.required], // Car rental representative name
+            signatureInHirer: [null, Validators.required], // Customer/hirer signature
+            signatureInHirerName: [""], // Customer/hirer name (auto-populated)
             damageInfoIn: this.fb.array([]),
             damageImageIn: [""],
             items: this.fb.array([]), // FormArray for checkout items
@@ -220,26 +220,26 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 id: this.log.id,
                 fuelIn: this.log.fuelIn || this.returnForm.value.fuelIn,
                 mileageIn: this.log.mileageIn || this.returnForm.value.mileageIn,
-                signatureIn: this.log.signatureIn || this.returnForm.value.signatureIn,
-                signatureInName: this.log.signatureInName || this.returnForm.value.signatureInName,
-                signatureOutName: `${this.log.firstname} ${this.log.surname}`,
+                signatureInCarRental: this.log.signatureInCarRental || this.returnForm.value.signatureInCarRental,
+                signatureInCarRentalName: this.log.signatureInCarRentalName || this.returnForm.value.signatureInCarRentalName,
+                signatureInHirerName: `${this.log.firstname} ${this.log.surname}`,
                 damageImageIn: this.log.damageImageIn || this.returnForm.value.damageImageIn,
             });
 
-            // Only set signatureOut if we don't already have a newly captured one
+            // Only set signatureInHirer if we don't already have a newly captured one
             if (!this.savedCustomerSignature) {
                 this.returnForm.patchValue({
-                    signatureOut: this.log.signatureOut || this.returnForm.value.signatureOut,
+                    signatureInHirer: this.log.signatureInHirer || this.returnForm.value.signatureInHirer,
                 });
                 // Update the display property if there's an existing signature
-                if (this.log.signatureOut) {
-                    this.savedCustomerSignature = this.log.signatureOut;
+                if (this.log.signatureInHirer) {
+                    this.savedCustomerSignature = this.log.signatureInHirer;
                 }
             }
 
             // Update the representative signature display if there's an existing one
-            if (this.log.signatureIn && !this.savedSignature) {
-                this.savedSignature = this.log.signatureIn;
+            if (this.log.signatureInCarRental && !this.savedSignature) {
+                this.savedSignature = this.log.signatureInCarRental;
             }
 
             // Preserve comments or damage info
@@ -931,7 +931,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 next: (response) => {
                     if (response && response.fileUrl) {
                         this.savedSignature = response.fileUrl; // Update savedSignature with the uploaded file URL
-                        this.returnForm.get("signatureIn")?.setValue(response.fileUrl);
+                        this.returnForm.get("signatureInCarRental")?.setValue(response.fileUrl);
                         console.log("Representative signature URL saved:", response.fileUrl);
                     } else {
                         console.error("API response does not contain fileUrl:", response);
@@ -971,7 +971,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 next: (response) => {
                     if (response && response.fileUrl) {
                         this.savedCustomerSignature = response.fileUrl; // Update savedCustomerSignature with the uploaded file URL
-                        this.returnForm.get("signatureOut")?.setValue(response.fileUrl);
+                        this.returnForm.get("signatureInHirer")?.setValue(response.fileUrl);
                         console.log("Customer signature URL saved:", response.fileUrl);
                     } else {
                         console.error("API response does not contain fileUrl:", response);
@@ -1087,14 +1087,14 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 type: item.type,
             }));
 
-            const { fuelIn, id, mileageIn, signatureIn, signatureInName, signatureOut, signatureOutName } = this.returnForm.value;
+            const { fuelIn, id, mileageIn, signatureInCarRental, signatureInCarRentalName, signatureInHirer, signatureInHirerName } = this.returnForm.value;
 
             // Debug log to check signature values
             console.log("Form values before submission:", {
-                signatureOut,
-                signatureOutName,
-                signatureIn,
-                signatureInName,
+                signatureInHirer,
+                signatureInHirerName,
+                signatureInCarRental,
+                signatureInCarRentalName,
                 savedCustomerSignature: this.savedCustomerSignature,
                 savedSignature: this.savedSignature
             });
@@ -1111,10 +1111,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
                 id,
                 damageImageIn: uploadedImageUrl,
                 mileageIn,
-                signatureIn,
-                signatureInName,
-                signatureOut,
-                signatureOutName,
+                signatureInCarRental,
+                signatureInCarRentalName,
+                signatureInHirer,
+                signatureInHirerName,
                 checkoutItems: selectedItems,
                 damageInfoIn: damageInfoData,
                 extraCharges: extraData,
