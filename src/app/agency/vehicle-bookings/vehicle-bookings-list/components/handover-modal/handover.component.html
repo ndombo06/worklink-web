@@ -769,71 +769,130 @@
 
             <!-- Signature Section -->
             <div class="card p-3 mb-4">
-              <div
-                class="d-flex flex-column align-items-center justify-content-center mt-4 gap-3"
-              >
-               <div class="row w-100 mt-2">
-                  <div class="col-12 d-flex justify-content-center">
-                    <div class="w-100" style="max-width: 300px">Customer Signature</div>
-                </div>
-            </div>
-                <!-- Signature Section -->
-                <div class="row w-100 mt-1">
-                  <div class="col-12 d-flex justify-content-center">
+              <div class="row align-items-stretch">
+                <!-- Customer Signature -->
+                <div class="col-5 d-flex flex-column">
+                  <h6>Customer Signature</h6>
+                  <div
+                    class="border border-dark rounded p-3 flex-grow-1"
+                    style="cursor: pointer; height: 150px"
+                    (click)="openCustomerSignatureModal(customerSignatureModal)"
+                  >
+                    <img
+                      *ngIf="savedCustomerSignature"
+                      [src]="savedCustomerSignature"
+                      alt="Customer Signature"
+                      class="img-fluid h-100"
+                      style="object-fit: contain"
+                    />
+                    <p *ngIf="!savedCustomerSignature" class="text-muted">
+                      Tap to sign
+                    </p>
+                  </div>
+
+                  <!-- Validation error for signatureOutHirer -->
+                  <div
+                    class="text-danger mt-1 fs-small"
+                    *ngIf="
+                      vehicleBookingForm.get('signatureOutHirer')?.invalid &&
+                      hasSubmitted()
+                    "
+                  >
                     <div
-                      class="border border-dark rounded p-3 d-flex flex-column align-items-center justify-content-center"
-                      style="
-                        cursor: pointer;
-                        width: 300px;
-                        height: 150px;
-                        overflow: hidden;
+                      *ngIf="
+                        vehicleBookingForm
+                          .get('signatureOutHirer')
+                          ?.hasError('required')
                       "
-                      (click)="openSignatureModal(signatureModal)"
                     >
-                      <img
-                        *ngIf="savedSignature"
-                        [src]="savedSignature"
-                        alt="Signature Preview"
-                        class="img-fluid"
-                        style="max-width: 100%; max-height: 100%"
-                      />
-                      <p
-                        *ngIf="!savedSignature"
-                        class="text-muted text-center m-0"
-                      >
-                        Tap to sign
-                      </p>
+                      Customer signature is required
+                    </div>
+                  </div>
+
+                  <!-- Customer Name & Date Section -->
+                  <div class="row w-100 mt-2 px-3">
+                    <div class="d-flex flex-column">
+                      <span>{{ log.firstname }} {{ log.surname }}</span>
+                      <span>{{ today | date }}</span>
                     </div>
                   </div>
                 </div>
 
-                <!-- Hirer Name and Date Section -->
-                <div class="row w-100 mt-2">
-                  <div class="col-12 d-flex justify-content-center">
-                    <div class="w-100" style="max-width: 300px">
-                      <!-- Ensures the input aligns with the signature box width -->
-                      <div class="d-flex flex-column">
+                <!-- Spacer Column -->
+                <div
+                  class="col-2 d-flex align-items-center justify-content-center"
+                >
+                  <div class="text-muted">AND</div>
+                </div>
+
+                <!-- Representative Signature -->
+                <div class="col-5 d-flex flex-column">
+                  <h6>Representative Signature</h6>
+                  <div
+                    class="border border-dark rounded p-3 flex-grow-1"
+                    style="cursor: pointer; height: 150px"
+                    (click)="openSignatureModal(signatureModal)"
+                  >
+                    <img
+                      *ngIf="savedSignature"
+                      [src]="savedSignature"
+                      alt="Representative Signature"
+                      class="img-fluid h-100"
+                      style="object-fit: contain"
+                    />
+                    <p *ngIf="!savedSignature" class="text-muted">
+                      Tap to sign
+                    </p>
+                  </div>
+
+                  <!-- Validation error for signatureOutCarRental -->
+                  <div
+                    class="text-danger mt-1 fs-small"
+                    *ngIf="
+                      vehicleBookingForm.get('signatureOutCarRental')
+                        ?.invalid && hasSubmitted()
+                    "
+                  >
+                    <div
+                      *ngIf="
+                        vehicleBookingForm
+                          .get('signatureOutCarRental')
+                          ?.hasError('required')
+                      "
+                    >
+                      Representative signature is required
+                    </div>
+                  </div>
+
+                  <!-- Representative Name & Date Section -->
+                  <div class="row w-100 mt-2">
+                    <div class="d-flex flex-column px-3 w-100">
+                      <input
+                        id="signatureOutCarRentalName"
+                        formControlName="signatureOutCarRentalName"
+                        class="form-control mb-1"
+                        placeholder="Enter name of representative"
+                        style="flex: 1"
+                      />
+                      <!-- Validation error for signatureOutCarRentalName -->
+                      <div
+                        class="text-danger mt-1 fs-small"
+                        *ngIf="
+                          vehicleBookingForm.get('signatureOutCarRentalName')
+                            ?.invalid && hasSubmitted()
+                        "
+                      >
                         <div
-                          class="text-danger mt-0 fs-small"
                           *ngIf="
-                            vehicleBookingForm.get('signatureOut')?.invalid &&
-                            hasSubmitted()
+                            vehicleBookingForm
+                              .get('signatureOutCarRentalName')
+                              ?.hasError('required')
                           "
                         >
-                          <div
-                            *ngIf="
-                              vehicleBookingForm
-                                .get('signatureOut')
-                                ?.hasError('required')
-                            "
-                          >
-                            Signature out is required
-                          </div>
+                          Representative name is required
                         </div>
-                        <span> {{ log.firstname }} {{ log.surname }}</span>
-                        <span>{{ today | date }}</span>
-                        <!-- Date appears next to input -->
                       </div>
+                      <span>{{ today | date }}</span>
                     </div>
                   </div>
                 </div>
@@ -1516,7 +1575,7 @@
     <div class="modal-content signature-modal-content">
       <div class="modal-header bg-main text-white">
         <h5 id="signatureModalTitle" class="modal-title text-center w-100">
-          Customer Signature
+          Representative Signature
         </h5>
         <span
           type="button"
@@ -1541,6 +1600,53 @@
           type="button"
           class="btn btn-primary"
           (click)="saveSignature(modal)"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #customerSignatureModal let-modal>
+  <div
+    class="modal-dialog signature-modal-dialog"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="customerSignatureModalTitle"
+    aria-hidden="false"
+  >
+    <div class="modal-content signature-modal-content">
+      <div class="modal-header bg-main text-white">
+        <h5
+          id="customerSignatureModalTitle"
+          class="modal-title text-center w-100"
+        >
+          Customer Signature
+        </h5>
+        <span
+          type="button"
+          class="close text-white shadow-none"
+          (click)="modal.dismiss('Cross click')"
+        >
+          <span aria-hidden="true">&times;</span>
+        </span>
+      </div>
+      <div class="modal-body">
+        <!-- Canvas for signature -->
+        <canvas
+          #signatureCanvas
+          class="signature-canvas"
+          width="500"
+          height="200"
+        ></canvas>
+      </div>
+      <div class="modal-footer bg-white">
+        <button class="btn btn-danger" (click)="clearSignature()">Clear</button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="saveCustomerSignature(modal)"
         >
           Save
         </button>
