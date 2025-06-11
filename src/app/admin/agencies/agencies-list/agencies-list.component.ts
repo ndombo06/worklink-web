@@ -43,6 +43,10 @@ export class AgenciesListComponent implements OnInit {
   selectedAgency = signal<any>(null);
   submitted = signal(false);
 
+  // Modal state for activation/deactivation
+  pendingAgencyRef: any = null;
+  pendingAgencyName: string = '';
+
   // Pagination state as signals
   pageNumber = signal(0);
   pageSize = signal(20);
@@ -412,67 +416,80 @@ export class AgenciesListComponent implements OnInit {
     );
   }
 
-  activateAgent(ref, agencyName = 'this agency'){
+  openActivationModal(ref, agencyName = 'this agency', modal){
     if(ref){
-      // Show confirmation dialog with information about user impact
-      const confirmMessage = `Are you sure you want to activate ${agencyName}?\n\n` +
-        `This action will:\n` +
-        `• Activate the agency and make it operational\n` +
-        `• Activate all users associated with this agency\n` +
-        `• Allow all agency users to log in and access the platform\n` +
-        `• Send activation email notifications to all affected users\n\n` +
-        `Continue with activation?`;
-
-      if (confirm(confirmMessage)) {
-        this.agencyService.activateAgency(ref).subscribe(
-          resp => {
-            this.getAgencies();
-            this.toast.success('Agency and all associated users have been activated successfully. Notification emails have been sent.');
-          },
-          err => {
-            if(err.status == 0){
-              this.toast.error('Network Connection Failure');
-            } else if(err.status == 500){
-              this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
-            } else {
-              this.toast.error('Error activating agency: ' + (err.error?.message || 'Unknown error occurred'));
-            }
-          }
-        );
-      }
+      this.pendingAgencyRef = ref;
+      this.pendingAgencyName = agencyName;
+      this.modalService.open(modal, {centered: true});
     }
     else{
       this.toast.warning('Missing Required Info.');
     }
   }
 
-  deactivateAgent(ref, agencyName = 'this agency'){
-    if(ref){
-      // Show confirmation dialog with warning about user impact
-      const confirmMessage = `Are you sure you want to deactivate ${agencyName}?\n\n` +
-        `WARNING: This action will:\n` +
-        `• Deactivate all users associated with this agency\n` +
-        `• Prevent all agency users from logging in\n` +
-        `• Send deactivation email notifications to all affected users\n\n` +
-        `This action cannot be undone easily. Continue?`;
-
-      if (confirm(confirmMessage)) {
-        this.agencyService.deactivateAgency(ref).subscribe(
-          resp => {
-            this.getAgencies();
-            this.toast.success('Agency and all associated users have been deactivated successfully. Notification emails have been sent.');
-          },
-          err => {
-            if(err.status == 0){
-              this.toast.error('Network Connection Failure');
-            } else if(err.status == 500){
-              this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
-            } else {
-              this.toast.error('Error deactivating agency: ' + (err.error?.message || 'Unknown error occurred'));
-            }
+  activateAgent(){
+    if(this.pendingAgencyRef){
+      this.agencyService.activateAgency(this.pendingAgencyRef).subscribe(
+        resp => {
+          this.modalService.dismissAll();
+          this.getAgencies();
+          this.toast.success('Agency and all associated users have been activated successfully. Notification emails have been sent.');
+          this.pendingAgencyRef = null;
+          this.pendingAgencyName = '';
+        },
+        err => {
+          this.modalService.dismissAll();
+          if(err.status == 0){
+            this.toast.error('Network Connection Failure');
+          } else if(err.status == 500){
+            this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
+          } else {
+            this.toast.error('Error activating agency: ' + (err.error?.message || 'Unknown error occurred'));
           }
-        );
-      }
+          this.pendingAgencyRef = null;
+          this.pendingAgencyName = '';
+        }
+      );
+    }
+    else{
+      this.toast.warning('Missing Required Info.');
+    }
+  }
+
+  openDeactivationModal(ref, agencyName = 'this agency', modal){
+    if(ref){
+      this.pendingAgencyRef = ref;
+      this.pendingAgencyName = agencyName;
+      this.modalService.open(modal, {centered: true});
+    }
+    else{
+      this.toast.warning('Missing Required Info.');
+    }
+  }
+
+  deactivateAgent(){
+    if(this.pendingAgencyRef){
+      this.agencyService.deactivateAgency(this.pendingAgencyRef).subscribe(
+        resp => {
+          this.modalService.dismissAll();
+          this.getAgencies();
+          this.toast.success('Agency and all associated users have been deactivated successfully. Notification emails have been sent.');
+          this.pendingAgencyRef = null;
+          this.pendingAgencyName = '';
+        },
+        err => {
+          this.modalService.dismissAll();
+          if(err.status == 0){
+            this.toast.error('Network Connection Failure');
+          } else if(err.status == 500){
+            this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
+          } else {
+            this.toast.error('Error deactivating agency: ' + (err.error?.message || 'Unknown error occurred'));
+          }
+          this.pendingAgencyRef = null;
+          this.pendingAgencyName = '';
+        }
+      );
     }
     else{
       this.toast.warning('Missing Required Info.');

@@ -85,10 +85,10 @@
                             <span class="mr-3 text-success pointer" title="Edit Provider Details" (click)="loadAgency(a.agencyId, edit)">
                                 <i class="fa fa-pencil-alt"></i>
                             </span>
-                            <span class="mr-3 text-danger-custom pointer" title="Deactivate Agency" (click)="deactivateAgent(a.agencyId, a.name)" *ngIf="a.status == 'ACTIVE'">
+                            <span class="mr-3 text-danger-custom pointer" title="Deactivate Agency" (click)="openDeactivationModal(a.agencyId, a.name, deactivateModal)" *ngIf="a.status == 'ACTIVE'">
                                 <i class="fa fa-lock"></i>
                             </span>
-                            <span class="mr-3 text-success pointer" title="Activate Agency" (click)="activateAgent(a.agencyId, a.name)" *ngIf="a.status == 'INACTIVE'">
+                            <span class="mr-3 text-success pointer" title="Activate Agency" (click)="openActivationModal(a.agencyId, a.name, activateModal)" *ngIf="a.status == 'INACTIVE'">
                                 <i class="fa fa-lock-open"></i>
                             </span>
                             <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, a.agencyId)">
@@ -617,6 +617,86 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Activation Confirmation Modal -->
+<ng-template class="modal fade" #activateModal let-modal>
+    <div class="">
+        <div class="modal-header bg-success text-white">
+            <h5 class="modal-title text-center w-100">Activate Agency</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+                <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="bg-modal card-body">
+                <div class="text-center mb-3">
+                    <i class="fa fa-lock-open fa-3x text-success mb-3"></i>
+                    <h4>Activate {{ pendingAgencyName }}?</h4>
+                </div>
+                <div class="alert alert-info">
+                    <h6><strong>This action will:</strong></h6>
+                    <ul class="mb-0">
+                        <li>Activate the agency and make it operational</li>
+                        <li>Activate all users associated with this agency</li>
+                        <li>Allow all agency users to log in and access the platform</li>
+                        <li>Send activation email notifications to all affected users</li>
+                    </ul>
+                </div>
+                <p class="text-center mt-3">Are you sure you want to continue with activation?</p>
+            </div>
+            <div align="right" class="mt-3">
+                <button class="btn btn-secondary btn-sm mr-3" (click)="modal.dismiss()">
+                    Cancel
+                </button>
+                <button class="btn btn-sm btn-success" (click)="activateAgent()">
+                    <i class="fa fa-lock-open mr-1"></i>
+                    Activate Agency
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Deactivation Confirmation Modal -->
+<ng-template class="modal fade" #deactivateModal let-modal>
+    <div class="">
+        <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title text-center w-100">Deactivate Agency</h5>
+            <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
+                <span aria-hidden="true">&times;</span>
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="bg-modal card-body">
+                <div class="text-center mb-3">
+                    <i class="fa fa-lock fa-3x text-danger mb-3"></i>
+                    <h4>Deactivate {{ pendingAgencyName }}?</h4>
+                </div>
+                <div class="alert alert-warning">
+                    <h6><strong>WARNING: This action will:</strong></h6>
+                    <ul class="mb-0">
+                        <li>Deactivate all users associated with this agency</li>
+                        <li>Prevent all agency users from logging in</li>
+                        <li>Send deactivation email notifications to all affected users</li>
+                    </ul>
+                </div>
+                <div class="alert alert-danger">
+                    <strong>Note:</strong> This action cannot be undone easily.
+                </div>
+                <p class="text-center mt-3">Are you sure you want to continue with deactivation?</p>
+            </div>
+            <div align="right" class="mt-3">
+                <button class="btn btn-secondary btn-sm mr-3" (click)="modal.dismiss()">
+                    Cancel
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deactivateAgent()">
+                    <i class="fa fa-lock mr-1"></i>
+                    Deactivate Agency
+                </button>
+            </div>
         </div>
     </div>
 </ng-template>
