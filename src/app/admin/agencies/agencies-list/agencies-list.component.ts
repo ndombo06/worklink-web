@@ -433,14 +433,33 @@ export class AgenciesListComponent implements OnInit {
     }
   }
 
-  deactivateAgent(ref){
+  deactivateAgent(ref, agencyName = 'this agency'){
     if(ref){
-      this.agencyService.deactivateAgency(ref).subscribe(
-        resp => {
-          this.getAgencies();
-          this.toast.success('Agency De-activated Successfully');
-        }
-      );
+      // Show confirmation dialog with warning about user impact
+      const confirmMessage = `Are you sure you want to deactivate ${agencyName}?\n\n` +
+        `WARNING: This action will:\n` +
+        `• Deactivate all users associated with this agency\n` +
+        `• Prevent all agency users from logging in\n` +
+        `• Send deactivation email notifications to all affected users\n\n` +
+        `This action cannot be undone easily. Continue?`;
+
+      if (confirm(confirmMessage)) {
+        this.agencyService.deactivateAgency(ref).subscribe(
+          resp => {
+            this.getAgencies();
+            this.toast.success('Agency and all associated users have been deactivated successfully. Notification emails have been sent.');
+          },
+          err => {
+            if(err.status == 0){
+              this.toast.error('Network Connection Failure');
+            } else if(err.status == 500){
+              this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
+            } else {
+              this.toast.error('Error deactivating agency: ' + (err.error?.message || 'Unknown error occurred'));
+            }
+          }
+        );
+      }
     }
     else{
       this.toast.warning('Missing Required Info.');

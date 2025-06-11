@@ -62,6 +62,8 @@
                             Email
                             <app-sort-icon [sortBy]="sortBy()" column="email" [directionAsc]="directionAsc()"></app-sort-icon>
                         </th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,6 +73,28 @@
                         <td>{{ a.totalVehicles }}</td>
                         <td>{{ a.telephone }}</td>
                         <td>{{ a.email }}</td>
+                        <td>
+                            <span *ngIf="a.status == 'ACTIVE'" title="Active">
+                                <i class="fa fa-square text-success"></i> Active
+                            </span>
+                            <span *ngIf="a.status == 'INACTIVE'" title="Inactive">
+                                <i class="fa fa-square text-danger-custom"></i> Inactive
+                            </span>
+                        </td>
+                        <td>
+                            <span class="mr-3 text-success pointer" title="Edit Provider Details" (click)="loadAgency(a.agencyId, edit)">
+                                <i class="fa fa-pencil-alt"></i>
+                            </span>
+                            <span class="mr-3 text-danger-custom pointer" title="Deactivate Agency" (click)="deactivateAgent(a.agencyId, a.name)" *ngIf="a.status == 'ACTIVE'">
+                                <i class="fa fa-lock"></i>
+                            </span>
+                            <span class="mr-3 text-success pointer" title="Activate Agency" (click)="activateAgent(a.agencyId)" *ngIf="a.status == 'INACTIVE'">
+                                <i class="fa fa-lock-open"></i>
+                            </span>
+                            <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, a.agencyId)">
+                                <i class="fa fa-users-cog"></i>
+                            </span>
+                        </td>
                     </tr>
                 </tbody>
             </table>
