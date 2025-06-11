@@ -33,6 +33,8 @@ export class ClientsListComponent implements OnInit {
 
     // Search filter as signal
     searchQuery = signal('');
+    // Input field value (doesn't trigger search automatically)
+    searchInput = signal('');
 
     // UI state as signals
     allClients = signal<any[]>([]);
@@ -141,13 +143,14 @@ export class ClientsListComponent implements OnInit {
         // Initialize sortBy with a default value
         this.sortBy.set('name');
 
-        // Set up effect to refresh clients when filters change
+        // Set up effect to update URL when any state changes
         effect(() => {
-            // This will run whenever any of the dependencies change
-            console.log('Filters changed, refreshing clients');
-            console.log('Filters:', this.searchQuery());
+            // This will run whenever pagination, sorting, or search query changes
+            // Note: searchQuery is included to update URL when search is applied/cleared
+            console.log('State changed, updating URL');
             console.log('Page:', this.pageNumber());
             console.log('Sort:', this.sortBy(), this.directionAsc());
+            console.log('Search:', this.searchQuery());
 
             // Update URL with current state
             this.updateUrlWithState();
@@ -171,7 +174,10 @@ export class ClientsListComponent implements OnInit {
             if (params['size']) this.pageSize.set(Number(params['size']));
             if (params['sortBy']) this.sortBy.set(params['sortBy']);
             if (params['directionAsc']) this.directionAsc.set(params['directionAsc'] === 'true');
-            if (params['searchQuery']) this.searchQuery.set(params['searchQuery']);
+            if (params['searchQuery']) {
+                this.searchQuery.set(params['searchQuery']);
+                this.searchInput.set(params['searchQuery']); // Also set the input field
+            }
         });
 
         // Load initial data
@@ -189,13 +195,15 @@ export class ClientsListComponent implements OnInit {
         };
 
         // Add filter values if they exist
-        if (this.searchQuery()) queryParams.searchQuery = this.searchQuery();
+        if (this.searchQuery()) {
+            queryParams.searchQuery = this.searchQuery();
+        }
 
         // Update URL without reloading the page
         this.router.navigate([], {
             relativeTo: this.route,
             queryParams: queryParams,
-            queryParamsHandling: 'merge', // Keep existing query params
+            queryParamsHandling: '', // Don't merge - replace all query params to remove empty ones
             replaceUrl: true // Replace the current URL to avoid adding to browser history
         });
     }
@@ -249,12 +257,15 @@ export class ClientsListComponent implements OnInit {
     }
 
     applyFilter(): void {
+        // Copy the input value to the actual search query
+        this.searchQuery.set(this.searchInput());
         this.resetPageNumber();
         this.getClients();
     }
 
     clearFilters(): void {
         this.searchQuery.set('');
+        this.searchInput.set(''); // Also clear the input field
         this.resetPageNumber();
         this.getClients();
     }
