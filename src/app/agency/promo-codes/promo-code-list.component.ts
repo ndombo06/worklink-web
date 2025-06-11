@@ -216,7 +216,7 @@ export class PromoCodeListComponent implements OnInit {
 
             filterType: [this.userType == 'agency' ? 'vehicles' : 'filters'],
             daysHired: [0],
-            discount: ["", [Validators.min(1)]],
+            discount: [""],
             expiryDate: ['', [Validators.required, futureDateValidator]],
             startDate: ['', [Validators.required, futureDateValidator]],
             code: [],
@@ -238,7 +238,7 @@ export class PromoCodeListComponent implements OnInit {
             if (type === 'DISCOUNT') {
                 this.codeForm.get('discount').setValidators([Validators.required, Validators.min(1)]);
             } else if (type === 'EXTRA_MILEAGE') {
-                this.codeForm.get('extraMileage');
+                this.codeForm.get('extraMileage').setValidators([Validators.required]);
             } else if (type === 'EXTRA_DAYS') {
                 this.codeForm.get('extraDays').setValidators([Validators.required, Validators.min(1)]);
             }
@@ -248,6 +248,19 @@ export class PromoCodeListComponent implements OnInit {
             this.codeForm.get('extraMileage').updateValueAndValidity();
             this.codeForm.get('extraDays').updateValueAndValidity();
         })
+
+        // Trigger initial validation based on default promotion type
+        const initialPromotionType = this.codeForm.get('promotionType').value;
+        if (initialPromotionType === 'DISCOUNT') {
+            this.codeForm.get('discount').setValidators([Validators.required, Validators.min(1)]);
+            this.codeForm.get('discount').updateValueAndValidity();
+        } else if (initialPromotionType === 'EXTRA_MILEAGE') {
+            this.codeForm.get('extraMileage').setValidators([Validators.required]);
+            this.codeForm.get('extraMileage').updateValueAndValidity();
+        } else if (initialPromotionType === 'EXTRA_DAYS') {
+            this.codeForm.get('extraDays').setValidators([Validators.required, Validators.min(1)]);
+            this.codeForm.get('extraDays').updateValueAndValidity();
+        }
     }
 
     getLocations() {
@@ -346,120 +359,15 @@ export class PromoCodeListComponent implements OnInit {
 
 
     createCode(form: FormGroup<any>) {
-
-        // Ensure promotion type-specific fields are not null
-        if (form.value.promotionType === 'DISCOUNT' && !form.value.discount) {
-            this.toast.warning('Discount value cannot be empty for Discount promotions.');
-            return;
-        }
-
-        if (form.value.promotionType === 'EXTRA_DAYS' && !form.value.extraDays) {
-            this.toast.warning('Extra Days value cannot be empty for Extra Days promotions.');
-            return;
-        }
-
-        if (form.value.promotionType === 'EXTRA_MILEAGE' && !form.value.extraMileage) {
-            this.toast.warning('Extra Mileage value cannot be empty for Extra Mileage promotions.');
-            return;
-        }
+        // Set form as submitted to show validation errors
+        this.formSubmitted = true;
+        if (form.invalid) return;
 
         if (form.value.extraMileage == "Unlimited") form.patchValue({ extraMileage: null });
 
         form.patchValue({ vehicleFilter: this.vehicleFilterForm.value, });
         if (form.value.code == "") form.patchValue({ code: null });
 
-        // Check for form validity and mark fields as touched to show validation errors
-        if (form.invalid) {
-            // Mark all fields as touched to trigger validation visuals
-            Object.keys(form.controls).forEach(key => {
-                const control = form.get(key);
-                control.markAsTouched();
-
-                // If it's a FormGroup, mark all its controls as touched too
-                if (control instanceof FormGroup) {
-                    Object.keys(control.controls).forEach(nestedKey => {
-                        control.get(nestedKey).markAsTouched();
-                    });
-                }
-            });
-
-            // Show specific missing fields in toast message
-            let missingFields = [];
-
-            if (form.get('title').invalid) {
-                if (form.get('title').hasError('required')) {
-                    missingFields.push('Title');
-                } else if (form.get('title').hasError('maxlength')) {
-                    missingFields.push('Title (maximum 50 characters)');
-                } else {
-                    missingFields.push('Title');
-                }
-            }
-
-            if (form.get('description').invalid) {
-                if (form.get('description').hasError('required')) {
-                    missingFields.push('Description');
-                } else if (form.get('description').hasError('maxlength')) {
-                    missingFields.push('Description (maximum 200 characters)');
-                } else {
-                    missingFields.push('Description');
-                }
-            }
-
-            if (form.get('promotionType').invalid) {
-                missingFields.push('Promotion Type');
-            }
-
-            if (form.get('discount').invalid && form.value.promotionType === 'DISCOUNT') {
-                if (form.get('discount').hasError('required')) {
-                    missingFields.push('Discount Percentage');
-                } else if (form.get('discount').hasError('min')) {
-                    missingFields.push('Discount Percentage (must be at least 1)');
-                } else {
-                    missingFields.push('Discount Percentage');
-                }
-            }
-
-            if (form.get('extraDays').invalid && form.value.promotionType === 'EXTRA_DAYS') {
-                if (form.get('extraDays').hasError('required')) {
-                    missingFields.push('Number of free days');
-                } else if (form.get('extraDays').hasError('min')) {
-                    missingFields.push('Number of free days (must be at least 1)');
-                } else {
-                    missingFields.push('Number of free days');
-                }
-            }
-
-            if (form.get('extraMileage').invalid && form.value.promotionType === 'EXTRA_MILEAGE') {
-                missingFields.push('Additional Mileage');
-            }
-
-            if (form.get('startDate').invalid) {
-                // For editing, only check if the field is empty
-                if (this.isEditMode) {
-                    if (!form.get('startDate').value) {
-                        missingFields.push('Start Date');
-                    }
-                } else {
-                    missingFields.push('Start Date');
-                }
-            }
-
-            if (form.get('expiryDate').invalid) {
-                missingFields.push('Expiry Date');
-            }
-
-            if (form.get('usageLimit').invalid) {
-                missingFields.push('Bookings Limit');
-            }
-
-            const errorMessage = missingFields.length > 0
-                ? `Missing required fields: ${missingFields.join(', ')}`
-                : 'Please fill in all required fields';
-
-            this.toast.warning(errorMessage);
-            return;
-        }
 
         // Convert form dates to ISO format for API submission
         let data = { ...form.value };
@@ -487,6 +395,7 @@ export class PromoCodeListComponent implements OnInit {
                 )
                 .subscribe(() => {
                     this.toast.success("Promotion created");
+                    this.formSubmitted = false; // Reset form submission state
                     this.modalService.dismissAll();
                     this.loadPromoCodes();
                 });
@@ -500,6 +409,7 @@ export class PromoCodeListComponent implements OnInit {
                 )
                 .subscribe(() => {
                     this.toast.success("Promotion updated");
+                    this.formSubmitted = false; // Reset form submission state
                     this.modalService.dismissAll();
                     this.loadPromoCodes();
                 });
@@ -559,6 +469,7 @@ export class PromoCodeListComponent implements OnInit {
         this.initCodeForm();
         this.isEditMode.set(false);
         this.isLoading.set(false);
+        this.formSubmitted = false; // Reset form submission state
 
         this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
         const modalRef = this.modalService.open(modal, { centered: true, size: 'lg' });
@@ -594,6 +505,7 @@ export class PromoCodeListComponent implements OnInit {
         this.initCodeForm();
         this.selectedPromotion.set(code);
         this.isLoading.set(false);
+        this.formSubmitted = false; // Reset form submission state
 
         if (code.vehicleFilter.locationIds?.length == 0) {
             code.vehicleFilter.locationIds = null;

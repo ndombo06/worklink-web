@@ -205,7 +205,6 @@
       <div>
         <div class="modal-body">
           <form
-            *ngIf="!formSubmitted"
             (keydown.enter)="$event.preventDefault()"
             [formGroup]="codeForm"
             (ngSubmit)="createCode(codeForm)"
@@ -218,6 +217,17 @@
                     <div class="row">
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1"
+                          >Promo Code (Leave Blank if not required)</label
+                        >
+                        <input
+                          type="text"
+                          formControlName="code"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter the code that customers will use"
+                        />
+                      </div>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1"
                           >Title <span class="text-danger">*</span>
                           <small>(Max 50 characters)</small></label
                         >
@@ -226,8 +236,7 @@
                           formControlName="title"
                           [ngClass]="{
                             'is-invalid':
-                              codeForm.get('title').invalid &&
-                              codeForm.get('title').touched
+                              codeForm.get('title').invalid && formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion title"
@@ -238,10 +247,7 @@
                           characters
                         </small>
                         <div
-                          *ngIf="
-                            codeForm.get('title').invalid &&
-                            codeForm.get('title').touched
-                          "
+                          *ngIf="codeForm.get('title').invalid && formSubmitted"
                           class="invalid-feedback"
                         >
                           <span
@@ -265,7 +271,7 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('description').invalid &&
-                              codeForm.get('description').touched
+                              formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion description"
@@ -279,8 +285,7 @@
                         </small>
                         <div
                           *ngIf="
-                            codeForm.get('description').invalid &&
-                            codeForm.get('description').touched
+                            codeForm.get('description').invalid && formSubmitted
                           "
                           class="invalid-feedback"
                         >
@@ -298,6 +303,7 @@
                           >
                         </div>
                       </div>
+                      <div class="col-6 mb-3"></div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1"
                           >Promo Start Date
@@ -309,16 +315,14 @@
                           [min]="!isEditMode ? minDate : null"
                           [ngClass]="{
                             'is-invalid':
-                              codeForm.get('startDate').invalid &&
-                              codeForm.get('startDate').touched
+                              codeForm.get('startDate').invalid && formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter start date of the code"
                         />
                         <div
                           *ngIf="
-                            codeForm.get('startDate').invalid &&
-                            codeForm.get('startDate').touched
+                            codeForm.get('startDate').invalid && formSubmitted
                           "
                           class="invalid-feedback"
                         >
@@ -349,15 +353,14 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('expiryDate').invalid &&
-                              codeForm.get('expiryDate').touched
+                              formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter expiry date of the code"
                         />
                         <div
                           *ngIf="
-                            codeForm.get('expiryDate').invalid &&
-                            codeForm.get('expiryDate').touched
+                            codeForm.get('expiryDate').invalid && formSubmitted
                           "
                           class="invalid-feedback"
                         >
@@ -394,15 +397,14 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('usageLimit').invalid &&
-                              codeForm.get('usageLimit').touched
+                              formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter maximum number of bookings on this promotion"
                         />
                         <div
                           *ngIf="
-                            codeForm.get('usageLimit').invalid &&
-                            codeForm.get('usageLimit').touched
+                            codeForm.get('usageLimit').invalid && formSubmitted
                           "
                           class="invalid-feedback"
                         >
@@ -420,17 +422,6 @@
                           formControlName="daysHired"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter minimum number of days hired to award promo"
-                        />
-                      </div>
-                      <div class="col-6 mb-3">
-                        <label class="form-label mb-1"
-                          >Promo Code (Leave Blank if not required)</label
-                        >
-                        <input
-                          type="text"
-                          formControlName="code"
-                          class="form-control form-control-sm half-width-input"
-                          placeholder="Enter the code that customers will use"
                         />
                       </div>
 
@@ -451,7 +442,7 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('promotionType').invalid &&
-                              codeForm.get('promotionType').touched
+                              formSubmitted
                           }"
                           class="form-control form-control-sm half-width-input"
                           [hidden]="userType == 'admin'"
@@ -469,7 +460,7 @@
                         <div
                           *ngIf="
                             codeForm.get('promotionType').invalid &&
-                            codeForm.get('promotionType').touched
+                            formSubmitted
                           "
                           class="invalid-feedback"
                         >
@@ -490,7 +481,7 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('discount').invalid &&
-                              codeForm.get('discount').touched &&
+                              formSubmitted &&
                               codeForm.value.promotionType == 'DISCOUNT'
                           }"
                           class="form-control form-control-sm half-width-input"
@@ -499,7 +490,7 @@
                         <div
                           *ngIf="
                             codeForm.get('discount').invalid &&
-                            codeForm.get('discount').touched &&
+                            formSubmitted &&
                             codeForm.value.promotionType == 'DISCOUNT'
                           "
                           class="invalid-feedback"
@@ -524,7 +515,7 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('extraMileage').invalid &&
-                              codeForm.get('extraMileage').touched &&
+                              formSubmitted &&
                               codeForm.value.promotionType == 'EXTRA_MILEAGE'
                           }"
                           class="form-control form-control-sm half-width-input"
@@ -539,7 +530,7 @@
                         <div
                           *ngIf="
                             codeForm.get('extraMileage').invalid &&
-                            codeForm.get('extraMileage').touched &&
+                            formSubmitted &&
                             codeForm.value.promotionType == 'EXTRA_MILEAGE'
                           "
                           class="invalid-feedback"
@@ -559,7 +550,7 @@
                           [ngClass]="{
                             'is-invalid':
                               codeForm.get('extraDays').invalid &&
-                              codeForm.get('extraDays').touched &&
+                              formSubmitted &&
                               codeForm.value.promotionType == 'EXTRA_DAYS'
                           }"
                           class="form-control form-control-sm half-width-input"
@@ -568,7 +559,7 @@
                         <div
                           *ngIf="
                             codeForm.get('extraDays').invalid &&
-                            codeForm.get('extraDays').touched &&
+                            formSubmitted &&
                             codeForm.value.promotionType == 'EXTRA_DAYS'
                           "
                           class="invalid-feedback"
