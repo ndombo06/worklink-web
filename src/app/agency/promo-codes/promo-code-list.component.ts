@@ -100,6 +100,8 @@ export class PromoCodeListComponent implements OnInit {
         direction: false
     };
 
+    
+
     // Resource for promotions
     promotionsResource = resource<Page<PromoCode>, typeof this.resourceParamsType>({
         request: () => ({
@@ -121,7 +123,10 @@ export class PromoCodeListComponent implements OnInit {
                 request.sort,
                 request.direction
             ));
+
+            
         }
+        
     });
 
     // Computed property for promotions list
@@ -455,7 +460,7 @@ export class PromoCodeListComponent implements OnInit {
 
             const errorMessage = missingFields.length > 0
                 ? `Missing required fields: ${missingFields.join(', ')}`
-                : 'Please fill in all required fields';
+                : 'The number of booked days required to qualify for the promotion must be greater than zero.';
 
             this.toast.warning(errorMessage);
             return;
