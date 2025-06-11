@@ -1,5 +1,5 @@
 import { catchError, Observable, throwError } from 'rxjs';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Injectable } from '@angular/core';
 
@@ -22,8 +22,22 @@ export class ClientService {
         }
     }
 
-    getPaginatedClients(page, size): Observable<any> {
-        return this.http.get(`${this.base_url}/clients/${page}/${size}`);
+    getPaginatedClients(page, size, searchQuery?: string, sort?: string, direction?: boolean): Observable<any> {
+        // Build query parameters
+        let params = new HttpParams()
+            .set('page', page.toString())
+            .set('size', size.toString());
+
+        // Add optional filters
+        if (searchQuery) params = params.set('searchQuery', searchQuery);
+
+        // Add sorting parameters if provided
+        if (sort) {
+            params = params.set('sort', sort);
+            params = params.set('direction', direction ? 'ASC' : 'DESC');
+        }
+
+        return this.http.get(`${this.base_url}/clients/${page}/${size}`, { params });
     }
 
     searchAgencyClients(agencyId, searchCriteria, page, size): Observable<any> {

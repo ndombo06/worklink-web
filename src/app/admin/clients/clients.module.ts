@@ -8,6 +8,7 @@ import { ClientUsersComponent } from './client-users/client-users.component';
 import { ClientsServicesComponent } from './clients-services/clients-services.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PipesModule } from 'src/app/shared/pipes.module';
+import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 
 
 @NgModule({
@@ -18,7 +19,8 @@ import { PipesModule } from 'src/app/shared/pipes.module';
     ReactiveFormsModule,
     NgxPaginationModule,
     FormsModule,
-    PipesModule
+    PipesModule,
+    SharedComponentsModule
   ]
 })
 export class ClientsModule { }

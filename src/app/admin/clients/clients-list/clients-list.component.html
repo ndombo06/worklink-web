@@ -4,27 +4,28 @@
       <!-- Heading row -->
       <div class="row mb-4">
         <div class="col-12">
-          <h3 class="mb-0">{{ isCarRental ? "Hirers" : "Clients" }}</h3>
+          <h3 class="mb-0">{{ isCarRental ? "Hirers List" : "Clients" }}</h3>
         </div>
       </div>
 
       <!-- Search and button row -->
       <div class="row align-items-center">
         <div class="col-12 col-md-4 mb-3 mb-md-0">
-          <div class="input-group">
-            <input
-              type="text"
-              class="form-control"
-              [placeholder]="isCarRental ? 'Search hirers' : 'Search clients'"
-              aria-label="Search"
-              [(ngModel)]="searchCriteria"
-            />
-            <div class="input-group-append pointer" (click)="searchClient()">
-              <span class="input-group-text">
-                <i class="fa fa-search"></i>
-              </span>
-            </div>
-          </div>
+          <input
+            type="text"
+            class="form-control"
+            [placeholder]="isCarRental ? 'Search hirers...' : 'Search clients...'"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+        </div>
+        <div class="col-12 col-md-4 mb-3 mb-md-0">
+          <button class="btn btn-primary" (click)="applyFilter()">
+            <i class="fa fa-search"></i> Search
+          </button>
+          <button class="btn btn-secondary ml-2" (click)="clearFilters()">
+            <i class="fa fa-times"></i> Clear
+          </button>
         </div>
 
         <div class="col-12 col-md-4" *ngIf="!isCarRental">
@@ -50,24 +51,45 @@
       <table class="table table-striped mb-0 styled-table text-left">
         <thead>
           <tr class="text-left">
-            <th>Name</th>
-            <th>Rating</th>
-            <th>Bookings</th>
-            <th>Verification</th>
-            <th *ngIf="!isCarRental">Service</th>
-            <th>Phone</th>
-            <th>Email</th>
+            <th (click)="sort('name')" class="pointer">
+              Name
+              <app-sort-icon [sortBy]="sortBy()" column="name" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th  >
+              Rating
+            </th>
+            <th  >
+              Bookings
+            </th>
+            <th >
+              Verification
+            </th>
+            <th *ngIf="!isCarRental" (click)="sort('service')" class="pointer">
+              Service
+              <app-sort-icon [sortBy]="sortBy()" column="service" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('telephone')" class="pointer">
+              Phone
+              <app-sort-icon [sortBy]="sortBy()" column="telephone" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th (click)="sort('email')" class="pointer">
+              Email
+              <app-sort-icon [sortBy]="sortBy()" column="email" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
             <th>Actions</th>
-            <!-- <th>Status</th> -->
-
-            <!-- <th *ngIf="userType != 'agency'">Actions</th> -->
-            <th *ngIf="!isCarRental">Purchase Order #</th>
-            <th *ngIf="!isCarRental">SBS Code</th>
+            <th *ngIf="!isCarRental" (click)="sort('purchaseOrder')" class="pointer">
+              Purchase Order #
+              <app-sort-icon [sortBy]="sortBy()" column="purchaseOrder" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
+            <th *ngIf="!isCarRental" (click)="sort('sbsCode')" class="pointer">
+              SBS Code
+              <app-sort-icon [sortBy]="sortBy()" column="sbsCode" [directionAsc]="directionAsc()"></app-sort-icon>
+            </th>
             <th *ngIf="!isCarRental">Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let c of clients">
+          <tr *ngFor="let c of clients()">
             <td class="text-primary-custom">{{ c?.name || "-" }}</td>
             <td class="text-primary-custom">
               {{ c?.rating ? c.rating.toFixed(2) : "-" }}
@@ -149,18 +171,24 @@
           </tr>
         </tbody>
       </table>
-      <section class="pagination-container" *ngIf="clients">
+      <section class="pagination-container" *ngIf="clients()">
         <div class="container-fluid">
           <div class="row m-0">
-            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-              Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of
-              {{ totalItems }}
+            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center d-flex">
+              <span class="acontent-center pr-2">
+                Showing {{ (pageNumber() * pageSize()) + 1 }} - {{ showin() }} of
+                {{ totalItems() }}
+              </span>
+
+              <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); getClients()">
+                <option *ngFor="let size of [10, 20, 25, 50, 100]" [value]="size">{{ size }}</option>
+              </select>
             </div>
             <div class="col-12 col-sm-6 col-md-4 text-right">
               <button
                 class="btn text-white"
                 (click)="handlePageChange('prev')"
-                [disabled]="first"
+                [disabled]="first()"
               >
                 <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
               </button>
@@ -169,7 +197,7 @@
               <button
                 class="btn text-white"
                 (click)="handlePageChange('next')"
-                [disabled]="last"
+                [disabled]="last()"
               >
                 Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
               </button>
@@ -225,7 +253,7 @@
                       Select Other Client
                     </option>
                     <option value="NEW">New Client</option>
-                    <option *ngFor="let a of allClients" value="{{ a.id }}">
+                    <option *ngFor="let a of allClients()" value="{{ a.id }}">
                       {{ a.name }}
                     </option>
                   </select>
@@ -246,7 +274,7 @@
                       <option value="" selected disabled>
                         Select Services
                       </option>
-                      <option *ngFor="let s of services" value="{{ s.id }}">
+                      <option *ngFor="let s of services()" value="{{ s.id }}">
                         {{ s.name }}
                       </option>
                     </select>
@@ -481,7 +509,7 @@
                 <div class="form-group col-12 col-sm-12 col-md-12">
                   <select formControlName="serviceId" class="form-control">
                     <option value="" selected disabled>Select Services</option>
-                    <option *ngFor="let s of services" value="{{ s.id }}">
+                    <option *ngFor="let s of services()" value="{{ s.id }}">
                       {{ s.name }}
                     </option>
                   </select>
@@ -684,8 +712,8 @@
             <th>Status</th>
           </tr>
         </thead>
-        <tbody *ngIf="userList">
-          <tr *ngFor="let u of userList">
+        <tbody *ngIf="userList()">
+          <tr *ngFor="let u of userList()">
             <td>{{ u.firstname }}</td>
             <!-- <td>{{u.username}} </td> -->
             <td>{{ u.email }}</td>

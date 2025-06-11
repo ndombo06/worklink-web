@@ -1,7 +1,7 @@
 import { AuthService } from './../../../shared/services/auth.service';
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ServicesService } from './../../../shared/services/services.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed, effect, resource, signal } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -9,7 +9,19 @@ import { ClientService } from 'src/app/shared/services/client.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
+import { ActivatedRoute, Router } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
 declare var $: any;
+
+interface Page<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  last: boolean;
+  first: boolean;
+  size: number;
+  number: number;
+}
 
 @Component({
     selector: 'app-clients-list',
@@ -19,27 +31,91 @@ declare var $: any;
 })
 export class ClientsListComponent implements OnInit {
 
-    clients: any;
-    allClients: any;
-    userList: any;
-    agencies: any;
-    services: any;
-    searchCriteria: any;
-    selectedClient: any;
-    clientId: number;
+    // Search filter as signal
+    searchQuery = signal('');
 
+    // UI state as signals
+    allClients = signal<any[]>([]);
+    userList = signal<any[]>([]);
+    agencies = signal<any[]>([]);
+    services = signal<any[]>([]);
+    selectedClient = signal<any>(null);
+    clientId = signal<number | null>(null);
+    showUsers = signal(false);
+    submitted = signal(false);
+
+    // Pagination state as signals
+    pageNumber = signal(0);
+    pageSize = signal(25);
+    sortBy = signal('name');
+    directionAsc = signal(true);
+
+    // Forms
     addForm: UntypedFormGroup;
     editForm: UntypedFormGroup;
 
-    page = 1;
-    pageSize = 25;
-    totalItems = 0;
-    showin = 0;
-    first: boolean;
-    last: boolean;
+    // Computed resource parameters
+    resourceParams = computed(() => ({
+        page: this.pageNumber(),
+        size: this.pageSize(),
+        sort: this.sortBy(),
+        direction: this.directionAsc(),
+        searchQuery: this.searchQuery()
+    }));
+
+    // Define the type for our resource parameters
+    private resourceParamsType = {
+        page: 0,
+        size: 25,
+        sort: 'name',
+        direction: true,
+        searchQuery: ''
+    };
+
+    // Resource for clients
+    clientsResource = resource<Page<any>, typeof this.resourceParamsType>({
+        request: () => ({
+            page: this.pageNumber(),
+            size: this.pageSize(),
+            sort: this.sortBy(),
+            direction: this.directionAsc(),
+            searchQuery: this.searchQuery()
+        }),
+        loader: async ({ request }) => {
+            if (this.userType === 'agency') {
+                return await lastValueFrom(this.agencyService.getPaginatedAgencyClients(
+                    request.page,
+                    request.size,
+                    this.storageService.decrypt(localStorage.getItem('agentId'))
+                ));
+            } else {
+                return await lastValueFrom(this.clientService.getPaginatedClients(
+                    request.page,
+                    request.size,
+                    request.searchQuery,
+                    request.sort,
+                    request.direction
+                ));
+            }
+        }
+    });
+
+    // Computed properties for UI
+    clients = computed(() => {
+        return this.clientsResource.value()?.content || [];
+    });
+
+    totalItems = computed(() => this.clientsResource.value()?.totalElements || 0);
+    first = computed(() => this.clientsResource.value()?.first || false);
+    last = computed(() => this.clientsResource.value()?.last || false);
+    showin = computed(() => {
+        const total = this.totalItems();
+        const page = this.pageNumber();
+        const size = this.pageSize();
+        return (page + 1) * size > total ? total : (page + 1) * size;
+    });
 
     userType: string;
-    showUsers: boolean;
     new: boolean = true;
     existing: boolean;
     formArea: boolean;
@@ -55,24 +131,76 @@ export class ClientsListComponent implements OnInit {
         private agencyService: AgencyService,
         private authService: AuthService,
         private usersService: UsersService,
-        private storageService: StorageService
+        private storageService: StorageService,
+        private router: Router,
+        private route: ActivatedRoute
     ) {
         this.userType = authService.getUserType();
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+
+        // Initialize sortBy with a default value
+        this.sortBy.set('name');
+
+        // Set up effect to refresh clients when filters change
+        effect(() => {
+            // This will run whenever any of the dependencies change
+            console.log('Filters changed, refreshing clients');
+            console.log('Filters:', this.searchQuery());
+            console.log('Page:', this.pageNumber());
+            console.log('Sort:', this.sortBy(), this.directionAsc());
+
+            // Update URL with current state
+            this.updateUrlWithState();
+        });
     }
 
     ngOnInit(): void {
-        this.getClients();
-
+        // Initialize forms
+        this.formInit();
         this.editForm = this.fb.group({
             id: 0
         });
 
+        // Get services and agencies for dropdowns
         this.getServices();
         this.getAgencies();
+
+        // Read URL parameters and set initial state
+        this.route.queryParams.subscribe(params => {
+            if (params['page']) this.pageNumber.set(Number(params['page']));
+            if (params['size']) this.pageSize.set(Number(params['size']));
+            if (params['sortBy']) this.sortBy.set(params['sortBy']);
+            if (params['directionAsc']) this.directionAsc.set(params['directionAsc'] === 'true');
+            if (params['searchQuery']) this.searchQuery.set(params['searchQuery']);
+        });
+
+        // Load initial data
+        this.getClients();
     }
 
-    formInit(modal) {
+    // Update URL with current state
+    updateUrlWithState(): void {
+        // Build query params object with current state
+        const queryParams: any = {
+            page: this.pageNumber(),
+            size: this.pageSize(),
+            sortBy: this.sortBy(),
+            directionAsc: this.directionAsc().toString()
+        };
+
+        // Add filter values if they exist
+        if (this.searchQuery()) queryParams.searchQuery = this.searchQuery();
+
+        // Update URL without reloading the page
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: queryParams,
+            queryParamsHandling: 'merge', // Keep existing query params
+            replaceUrl: true // Replace the current URL to avoid adding to browser history
+        });
+    }
+
+    formInit(modal?) {
         this.addForm = this.fb.group({
             name: ['', Validators.required],
             logo: [""],
@@ -94,120 +222,79 @@ export class ClientsListComponent implements OnInit {
             billingEmail: ['', Validators.required],
             purchaseOrder: ['', Validators.required],
             sbsCode: ['', Validators.required]
-
-
         });
 
-        this.openModal(modal);
+        if (modal) {
+            this.openModal(modal);
+        }
     }
 
-    handlePageChange(event) {
-
-        if (event == 'next') {
-            this.page += 1;
-        }
-        else if (event == 'prev' && this.page != 1) {
-            this.page -= 1;
+    handlePageChange(event: string) {
+        if (event === 'next' && !this.last()) {
+            this.pageNumber.set(this.pageNumber() + 1);
+        } else if (event === 'prev' && this.pageNumber() > 0) {
+            this.pageNumber.set(this.pageNumber() - 1);
         }
 
         this.getClients();
     }
 
+    resetPageNumber(): void {
+        this.pageNumber.set(0);
+    }
+
     getClients() {
-        if (this.userType == 'agency') {
-            this.agencyService.getPaginatedAgencyClients(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
-                data => {
-                    console.table(data.content);
-                    this.totalItems = data.totalElements;
-                    this.first = data.first;
-                    this.last = data.last;
+        // Refresh the resource to load clients with current filters
+        this.clientsResource.reload();
+    }
 
-                    if (this.page * this.pageSize > data.totalElements) {
-                        this.showin = data.totalElements;
-                    }
-                    else {
-                        this.showin = this.page * this.pageSize;
-                    }
+    applyFilter(): void {
+        this.resetPageNumber();
+        this.getClients();
+    }
 
-                    this.clients = data.content;
-                }
-            );
+    clearFilters(): void {
+        this.searchQuery.set('');
+        this.resetPageNumber();
+        this.getClients();
+    }
+
+    sort(field: string): void {
+        // Reset to first page when sorting
+        this.pageNumber.set(0);
+
+        if (this.sortBy() === field) {
+            // Toggle sorting direction
+            this.directionAsc.set(!this.directionAsc());
+        } else {
+            // Set new column to sort by
+            this.sortBy.set(field);
+            this.directionAsc.set(true);
         }
-        else {
-            this.clientService.getPaginatedClients(this.page - 1, this.pageSize).subscribe(
-                data => {
-                    console.table(data.content);
-                    this.totalItems = data.totalElements;
-                    this.first = data.first;
-                    this.last = data.last;
 
-                    if (this.page * this.pageSize > data.totalElements) {
-                        this.showin = data.totalElements;
-                    }
-                    else {
-                        this.showin = this.page * this.pageSize;
-                    }
-
-                    this.clients = data.content;
-                }
-            );
-        }
+        // Reload clients with new sorting
+        this.getClients();
     }
 
     getAllClients() {
         this.clientService.getPaginatedClients(0, 100).subscribe(
             data => {
-                this.allClients = data.content;
+                this.allClients.set(data.content);
             }
         );
     }
 
-  searchClient(){
-    if((this.searchCriteria == null || this.searchCriteria == '')) return this.toast.warning('Please enter a search criteria.');
-    if(this.userType=='agency'){
-      this.clientService.searchAgencyClients(this.agencyId, this.searchCriteria,0, 100).subscribe(
-        data => {
-            this.totalItems = data.totalElements;
-            this.first = data.first;
-            this.last = data.last;
-
-                    if (this.page * this.pageSize > data.totalElements) {
-                        this.showin = data.totalElements;
-                    }
-                    else {
-                        this.showin = this.page * this.pageSize;
-                    }
-
-                    this.clients = data.content;
-                }
-            );
-        }
-        else {
-            this.clientService.searchClient(this.searchCriteria, 0, 100).subscribe(
-                data => {
-                    this.totalItems = data.totalElements;
-                    this.first = data.first;
-                    this.last = data.last;
-
-                    if (this.page * this.pageSize > data.totalElements) {
-                        this.showin = data.totalElements;
-                    }
-                    else {
-                        this.showin = this.page * this.pageSize;
-                    }
-
-                    this.clients = data.content;
-                }
-            );
-        }
-
+    searchClient() {
+        // This method is now replaced by the applyFilter method
+        // The search is handled automatically through the resource
+        this.applyFilter();
     }
 
     getServices() {
         this.servicesService.getPaginatedServices(0, 100).subscribe(
             data => {
                 // console.table(data.content);
-                this.services = data.content;
+                this.services.set(data.content);
             }
         );
     }
@@ -215,7 +302,7 @@ export class ClientsListComponent implements OnInit {
     getAgencies() {
         this.agencyService.getPaginatedAgencies(0, 100).subscribe(
             data => {
-                this.agencies = data.content;
+                this.agencies.set(data.content);
             }
         );
     }
@@ -224,7 +311,7 @@ export class ClientsListComponent implements OnInit {
     getServiceId(ref) {
         let sid;
         if (ref) {
-            this.services.forEach(r => {
+            this.services().forEach(r => {
                 if (r.name == ref) {
                     sid = r.id;
                 }
@@ -276,38 +363,35 @@ export class ClientsListComponent implements OnInit {
 
     loadClient(ref, modal, edit) {
         if (ref) {
-            this.clients.forEach(r => {
-                if (r.id == ref) {
-                    this.selectedClient = r;
-                }
-            });
+            const client = this.clients().find(r => r.id == ref);
+            if (client) {
+                this.selectedClient.set(client);
+            }
 
             if (edit) {
+                const selectedClient = this.selectedClient();
                 this.editForm = this.fb.group({
-                    id: [this.selectedClient.id],
-                    name: [this.selectedClient.name, Validators.required],
-                    email: [this.selectedClient.email, Validators.required],
-                    billingEmail: [this.selectedClient.billingEmail, Validators.required],
-                    purchaseOrder: [this.selectedClient.purchaseOrder],
-                    sbsCode: [this.selectedClient.sbsCode],
-                    // status: [this.selectedClient.status, Validators.required],
-                    serviceId: [this.getServiceId(this.selectedClient.service), Validators.required],
+                    id: [selectedClient.id],
+                    name: [selectedClient.name, Validators.required],
+                    email: [selectedClient.email, Validators.required],
+                    billingEmail: [selectedClient.billingEmail, Validators.required],
+                    purchaseOrder: [selectedClient.purchaseOrder],
+                    sbsCode: [selectedClient.sbsCode],
+                    // status: [selectedClient.status, Validators.required],
+                    serviceId: [this.getServiceId(selectedClient.service), Validators.required],
                     address: this.fb.group({
-                        firstLine: [this.selectedClient.firstLine],
-                        postcode: [this.selectedClient.postCode],
-                        town: [this.selectedClient?.town],
+                        firstLine: [selectedClient.firstLine],
+                        postcode: [selectedClient.postCode],
+                        town: [selectedClient?.town],
                     }),
-                    telephone: [this.selectedClient.telephone, Validators.required],
+                    telephone: [selectedClient.telephone, Validators.required],
                 });
 
-                this.editForm.patchValue(this.selectedClient);
-
-
+                this.editForm.patchValue(selectedClient);
             }
 
             this.openModal(modal);
         }
-
     }
 
     validateEmail(email) {
@@ -331,9 +415,9 @@ export class ClientsListComponent implements OnInit {
     }
 
     deleteClient() {
-
-        if (this.selectedClient.id) {
-            this.clientService.deleteClient(this.selectedClient.id).subscribe(
+        const selectedClient = this.selectedClient();
+        if (selectedClient?.id) {
+            this.clientService.deleteClient(selectedClient.id).subscribe(
                 resp => {
                     // console.table(resp);
                     this.modalService.dismissAll();
@@ -348,20 +432,20 @@ export class ClientsListComponent implements OnInit {
     }
 
     getUsers() {
-        this.userList = null;
-        this.usersService.getPaginatedClientUsers(0, 100, this.clientId).subscribe(
+        this.userList.set([]);
+        this.usersService.getPaginatedClientUsers(0, 100, this.clientId()).subscribe(
             data => {
                 console.log(data.content);
 
-                this.userList = data.content;
-                this.showUsers = true;
+                this.userList.set(data.content);
+                this.showUsers.set(true);
             }
         );
     }
 
     openBigModal(modal, ref) {
         console.log(ref);
-        this.clientId = ref;
+        this.clientId.set(ref);
         this.getUsers();
         this.modalService.open(modal, { centered: true, size: 'xl' });
     }
@@ -396,16 +480,13 @@ export class ClientsListComponent implements OnInit {
     loadClientInfo(ele) {
         let ref = ele.target.value;
 
-        // console.log(ref);
-
-
         if (ref) {
             let r;
 
-            this.allClients.forEach(a => {
+            this.allClients().forEach(a => {
                 if (a.id == ref) {
                     r = a;
-                    this.clientId = a.id;
+                    this.clientId.set(a.id);
                 }
             });
 
@@ -460,7 +541,7 @@ export class ClientsListComponent implements OnInit {
                     }),
                     billingEmail: ['', Validators.required],
                     purchaseCode: ['', Validators.required],
-                    sbsCode: ['', , Validators.required]
+                    sbsCode: ['', Validators.required]
                 });
 
                 this.new = true;
@@ -468,7 +549,6 @@ export class ClientsListComponent implements OnInit {
                 this.formArea = false;
             }
         }
-
     }
 
     getAdminInfo(ref) {
@@ -477,8 +557,8 @@ export class ClientsListComponent implements OnInit {
     }
 
     createLinkToAgent() {
-        // console.log(this.clientId);
-        this.clientService.linkClientToAgent(this.clientId, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+        // console.log(this.clientId());
+        this.clientService.linkClientToAgent(this.clientId(), this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
             resp => {
                 console.table(resp);
                 this.modalService.dismissAll();
