@@ -57,6 +57,16 @@ export class AssetService {
       return this.http.get(`${this.base_url}/vehicle/agency/find-available/${agencyId}/${page}/${size}?searchCriteria=${searchCriteria??''}&start=${start??''}&end=${end??''}`);
   }
 
+  getAdminAvailableVehicles(start, end, searchCriteria: string, page, size, location?: number): Observable<any> {
+      let params = new HttpParams()
+        .set('start', start ?? '')
+        .set('end', end ?? '')
+        .set('searchCriteria', searchCriteria ?? '')
+        .set('location', (location || 1).toString()); // Default to location ID 1 if not provided
+
+      return this.http.get(`${this.base_url}/vehicle/public-search/${page}/${size}`, { params });
+  }
+
   getAsset(id: Int32Array): Observable<any> {
     return this.http.get(`${this.base_url}/vehicle/${id}}`);
   }

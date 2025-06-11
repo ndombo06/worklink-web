@@ -6,6 +6,7 @@ import { Vehicle, WeekDay } from 'src/app/shared/models/VehicleResponse';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
     selector: 'app-create-vehicle-booking',
@@ -42,6 +43,8 @@ export class CreateVehicleBookingComponent implements OnInit {
     availableAddons: any[] = [];
     createdBooking: VehicleBooking;
     agencyId: any;
+    userType: string;
+    bookingLocationId: number | null = null; // Store the location ID from booking data
     total = signal(0)
     subTotal = signal(0)
 
@@ -56,9 +59,11 @@ export class CreateVehicleBookingComponent implements OnInit {
         private assetService: AssetService,
         private bookingService: VehicleBookingService,
         private storageService: StorageService,
-        private toast: ToastrService
+        private toast: ToastrService,
+        private authService: AuthService
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+        this.userType = this.authService.getUserType();
 
         // Initialize form with current date for pickup and current date + 1 day for dropoff
         const currentDate = new Date();
@@ -72,12 +77,18 @@ export class CreateVehicleBookingComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        // Extract location ID from booking data if editing
+        this.extractBookingLocationId();
+
         this.addForm.valueChanges.subscribe(values => {
             // Update signals when form changes
             if (this.selectedVehicle) {
                 this.total.set(this.getTotalAmount());
                 this.subTotal.set(this.getAfterDiscountAmount());
             }
+
+            // Re-extract location ID when form values change (for editing scenarios)
+            this.extractBookingLocationId();
         });
 
         // Set up listener for pickup time changes
@@ -96,6 +107,23 @@ export class CreateVehicleBookingComponent implements OnInit {
         });
     }
 
+    private extractBookingLocationId(): void {
+        // Check if we're editing a booking (has an ID) and extract location
+        const bookingId = this.addForm.get('id')?.value;
+        const vehicle = this.addForm.get('vehicle')?.value;
+
+        if (bookingId && vehicle?.location?.id) {
+            const newLocationId = vehicle.location.id;
+            // Only update if location has changed to avoid unnecessary reloads
+            if (this.bookingLocationId !== newLocationId) {
+                this.bookingLocationId = newLocationId;
+                console.log('Extracted location ID from booking:', this.bookingLocationId);
+                // Reload vehicles when location changes
+                this.vehicles.reload();
+            }
+        }
+    }
+
     formatDateToLocalISOString(date: Date): string {
         const pad = (n: number) => n < 10 ? '0' + n : n;
         return date.getFullYear() + '-' +
@@ -111,7 +139,16 @@ export class CreateVehicleBookingComponent implements OnInit {
     vehicles = resource<Vehicle[], { queryPickup: string, queryDropOff: string }>({
         request: () => ({ queryPickup: this.queryPickup(), queryDropOff: this.queryDropOff() }),
         loader: async ({ request, abortSignal }) => {
-            const data = await this.assetService.getAgencyAvailableVehicles(this.agencyId, request.queryPickup, request.queryDropOff, "", 0, 200).toPromise();
+            let data: any;
+            if (this.userType === 'admin') {
+                // Admin users can see vehicles from all agencies
+                // Use location from booking if available, otherwise default to 1
+                const locationId = this.bookingLocationId || 1;
+                data = await this.assetService.getAdminAvailableVehicles(request.queryPickup, request.queryDropOff, "", 0, 200, locationId).toPromise();
+            } else {
+                // Agency users see only their own vehicles
+                data = await this.assetService.getAgencyAvailableVehicles(this.agencyId, request.queryPickup, request.queryDropOff, "", 0, 200).toPromise();
+            }
             return data.content;
         }
     });
