@@ -412,21 +412,34 @@ export class AgenciesListComponent implements OnInit {
     );
   }
 
-  activateAgent(ref){
+  activateAgent(ref, agencyName = 'this agency'){
     if(ref){
-      this.agencyService.activateAgency(ref).subscribe(
-        resp => {
-          this.getAgencies();
-          this.toast.success('Agency Activated Successfully');
-        },
-        err => {
-          if(err.status == 0){
-            this.toast.error('Network Connection Failure');
-          }else if(err.status == 500){
-            this.toast.error('Internal Server Error')
+      // Show confirmation dialog with information about user impact
+      const confirmMessage = `Are you sure you want to activate ${agencyName}?\n\n` +
+        `This action will:\n` +
+        `• Activate the agency and make it operational\n` +
+        `• Activate all users associated with this agency\n` +
+        `• Allow all agency users to log in and access the platform\n` +
+        `• Send activation email notifications to all affected users\n\n` +
+        `Continue with activation?`;
+
+      if (confirm(confirmMessage)) {
+        this.agencyService.activateAgency(ref).subscribe(
+          resp => {
+            this.getAgencies();
+            this.toast.success('Agency and all associated users have been activated successfully. Notification emails have been sent.');
+          },
+          err => {
+            if(err.status == 0){
+              this.toast.error('Network Connection Failure');
+            } else if(err.status == 500){
+              this.toast.error('Internal Server Error: ' + (err.error?.message || 'Unknown error occurred'));
+            } else {
+              this.toast.error('Error activating agency: ' + (err.error?.message || 'Unknown error occurred'));
+            }
           }
-        }
-      );
+        );
+      }
     }
     else{
       this.toast.warning('Missing Required Info.');

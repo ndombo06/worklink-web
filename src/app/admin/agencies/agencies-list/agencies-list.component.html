@@ -88,7 +88,7 @@
                             <span class="mr-3 text-danger-custom pointer" title="Deactivate Agency" (click)="deactivateAgent(a.agencyId, a.name)" *ngIf="a.status == 'ACTIVE'">
                                 <i class="fa fa-lock"></i>
                             </span>
-                            <span class="mr-3 text-success pointer" title="Activate Agency" (click)="activateAgent(a.agencyId)" *ngIf="a.status == 'INACTIVE'">
+                            <span class="mr-3 text-success pointer" title="Activate Agency" (click)="activateAgent(a.agencyId, a.name)" *ngIf="a.status == 'INACTIVE'">
                                 <i class="fa fa-lock-open"></i>
                             </span>
                             <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, a.agencyId)">
