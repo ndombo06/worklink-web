@@ -189,15 +189,18 @@
   <div class="modal-dialog modal-md">
     <!-- Use modal-md for medium size or custom CSS -->
     <div class="modal-content">
-      <div class="modal-header bg-main">
-        <p></p>
-        <h3
-          class="text-white text-right"
+      <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">
+          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promotion
+        </h5>
+        <span
+          type="button"
+          class="close text-white shadow-none"
           (click)="modal.dismiss('Cross click')"
           aria-hidden="true"
         >
-          &times;
-        </h3>
+          <span>&times;</span>
+        </span>
       </div>
       <div>
         <div class="modal-body">
@@ -213,14 +216,6 @@
                   <!-- Heading and Description -->
                   <div>
                     <div class="row">
-                      <div class="col-12">
-                        <h3 class="mb-1">
-                          {{
-                            codeForm.value.id == null ? "Create a" : "Edit"
-                          }}
-                          Promotion
-                        </h3>
-                      </div>
                       <div class="col-6 mb-3">
                         <label class="form-label mb-1"
                           >Title <span class="text-danger">*</span>
@@ -781,9 +776,7 @@
                       </div>
                       <div class="col-6">
                         <h4>
-                          {{
-                            selectedVehiclesPage?.totalElements ?? 0
-                          }}
+                          {{ selectedVehiclesPage?.totalElements ?? 0 }}
                           vehicles will be legible for this promotion
                         </h4>
                         <div>
