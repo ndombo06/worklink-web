@@ -221,7 +221,7 @@ export class PromoCodeListComponent implements OnInit {
 
             filterType: [this.userType == 'agency' ? 'vehicles' : 'filters'],
             daysHired: [0],
-            discount: ["", [Validators.min(1)]],
+            discount: [""],
             expiryDate: ['', [Validators.required, futureDateValidator]],
             startDate: ['', [Validators.required, futureDateValidator]],
             code: [],
@@ -243,7 +243,7 @@ export class PromoCodeListComponent implements OnInit {
             if (type === 'DISCOUNT') {
                 this.codeForm.get('discount').setValidators([Validators.required, Validators.min(1)]);
             } else if (type === 'EXTRA_MILEAGE') {
-                this.codeForm.get('extraMileage');
+                this.codeForm.get('extraMileage').setValidators([Validators.required]);
             } else if (type === 'EXTRA_DAYS') {
                 this.codeForm.get('extraDays').setValidators([Validators.required, Validators.min(1)]);
             }
@@ -253,6 +253,19 @@ export class PromoCodeListComponent implements OnInit {
             this.codeForm.get('extraMileage').updateValueAndValidity();
             this.codeForm.get('extraDays').updateValueAndValidity();
         })
+
+        // Trigger initial validation based on default promotion type
+        const initialPromotionType = this.codeForm.get('promotionType').value;
+        if (initialPromotionType === 'DISCOUNT') {
+            this.codeForm.get('discount').setValidators([Validators.required, Validators.min(1)]);
+            this.codeForm.get('discount').updateValueAndValidity();
+        } else if (initialPromotionType === 'EXTRA_MILEAGE') {
+            this.codeForm.get('extraMileage').setValidators([Validators.required]);
+            this.codeForm.get('extraMileage').updateValueAndValidity();
+        } else if (initialPromotionType === 'EXTRA_DAYS') {
+            this.codeForm.get('extraDays').setValidators([Validators.required, Validators.min(1)]);
+            this.codeForm.get('extraDays').updateValueAndValidity();
+        }
     }
 
     getLocations() {
@@ -351,22 +364,9 @@ export class PromoCodeListComponent implements OnInit {
 
 
     createCode(form: FormGroup<any>) {
-
-        // Ensure promotion type-specific fields are not null
-        if (form.value.promotionType === 'DISCOUNT' && !form.value.discount) {
-            this.toast.warning('Discount value cannot be empty for Discount promotions.');
-            return;
-        }
-
-        if (form.value.promotionType === 'EXTRA_DAYS' && !form.value.extraDays) {
-            this.toast.warning('Extra Days value cannot be empty for Extra Days promotions.');
-            return;
-        }
-
-        if (form.value.promotionType === 'EXTRA_MILEAGE' && !form.value.extraMileage) {
-            this.toast.warning('Extra Mileage value cannot be empty for Extra Mileage promotions.');
-            return;
-        }
+        // Set form as submitted to show validation errors
+        this.formSubmitted = true;
+        if (form.invalid) return;
 
         if (form.value.extraMileage == "Unlimited") form.patchValue({ extraMileage: null });
 
@@ -492,6 +492,7 @@ export class PromoCodeListComponent implements OnInit {
                 )
                 .subscribe(() => {
                     this.toast.success("Promotion created");
+                    this.formSubmitted = false; // Reset form submission state
                     this.modalService.dismissAll();
                     this.loadPromoCodes();
                 });
@@ -505,6 +506,7 @@ export class PromoCodeListComponent implements OnInit {
                 )
                 .subscribe(() => {
                     this.toast.success("Promotion updated");
+                    this.formSubmitted = false; // Reset form submission state
                     this.modalService.dismissAll();
                     this.loadPromoCodes();
                 });
@@ -564,6 +566,7 @@ export class PromoCodeListComponent implements OnInit {
         this.initCodeForm();
         this.isEditMode.set(false);
         this.isLoading.set(false);
+        this.formSubmitted = false; // Reset form submission state
 
         this.vehicleFilterForm.enable() // Set edit mode to false for new promotions
         const modalRef = this.modalService.open(modal, { centered: true, size: 'lg' });
@@ -599,6 +602,7 @@ export class PromoCodeListComponent implements OnInit {
         this.initCodeForm();
         this.selectedPromotion.set(code);
         this.isLoading.set(false);
+        this.formSubmitted = false; // Reset form submission state
 
         if (code.vehicleFilter.locationIds?.length == 0) {
             code.vehicleFilter.locationIds = null;

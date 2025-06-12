@@ -4,7 +4,6 @@
     <div class="">
       <div class="text-left">
         <h3>Promotions</h3>
-
       </div>
     </div>
   </div>
@@ -17,26 +16,33 @@
           class="form-control text-center"
           [ngModel]="searchQuery()"
           (ngModelChange)="searchQuery.set($event)"
-          placeholder="Search ">
+          placeholder="Search "
+        />
       </div>
       <div class="col-md-3 text-left">
         <ng-select
-        [items]="statuses"
+          [items]="statuses"
           virtualScroll
           placeholder="Select statuses"
           multiple
           [ngModel]="selectedPromoCodes()"
           (ngModelChange)="selectedPromoCodes.set($event)"
-          ></ng-select>
+        ></ng-select>
       </div>
       <div class="col-md-3 text-left">
         <div class="btn-group">
-          <button class="btn btn-primary" (click)="searchPromoCodes()"><i class="fa fa-search"></i> Search</button>
-          <button class="btn btn-secondary" (click)="clearFilters()"><i class="fa fa-times"></i> Clear Filters</button>
+          <button class="btn btn-primary" (click)="searchPromoCodes()">
+            <i class="fa fa-search"></i> Search
+          </button>
+          <button class="btn btn-secondary" (click)="clearFilters()">
+            <i class="fa fa-times"></i> Clear Filters
+          </button>
         </div>
       </div>
       <div class="col-md-3 text-left">
-        <button class="btn btn-primary" (click)="openModal(addModal)">Add Promotion</button>
+        <button class="btn btn-primary" (click)="openModal(addModal)">
+          Add Promotion
+        </button>
       </div>
     </div>
   </div>
@@ -45,35 +51,58 @@
   <section class="content mt-2">
     <!-- Status Tabs with Counts -->
     <div class="container-fluid">
-
       <div>
-        <table class="table table-striped mb-0 styled-table ">
+        <table class="table table-striped mb-0 styled-table">
           <thead class="">
             <tr>
               <th (click)="sort('id')">
                 Id
-                <app-sort-icon [sortBy]="sortBy()" column="id" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="id"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
               <th (click)="sort('title')">
                 Title
-                <app-sort-icon [sortBy]="sortBy()" column="title" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="title"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
-              <th (click)="sort('startDate')" class="pointer" >
+              <th (click)="sort('startDate')" class="pointer">
                 Start Date
-                <app-sort-icon [sortBy]="sortBy()" column="startDate" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="startDate"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
-              <th class="text-center" >Times Used</th>
+              <th class="text-center">Times Used</th>
               <th (click)="sort('expiryDate')" class="pointer">
                 Expiry Date
-                <app-sort-icon [sortBy]="sortBy()" column="expiryDate" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="expiryDate"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
               <th (click)="sort('discount')" class="pointer text-center">
                 Discount %
-                <app-sort-icon [sortBy]="sortBy()" column="discount" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="discount"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
               <th (click)="sort('status')" class="pointer">
                 Status
-                <app-sort-icon [sortBy]="sortBy()" column="status" [directionAsc]="directionAsc()"></app-sort-icon>
+                <app-sort-icon
+                  [sortBy]="sortBy()"
+                  column="status"
+                  [directionAsc]="directionAsc()"
+                ></app-sort-icon>
               </th>
               <th>Actions</th>
             </tr>
@@ -82,20 +111,19 @@
             <tr *ngFor="let code of promoCodes()">
               <td>{{ code?.id }}</td>
               <td>{{ code?.title }}</td>
-              <td>{{ code?.startDate | date : "dd/MM/yyyy HH:mm"}}</td>
-              <td class="text-center">{{ code?.usageCount}}</td>
+              <td>{{ code?.startDate | date : "dd/MM/yyyy HH:mm" }}</td>
+              <td class="text-center">{{ code?.usageCount }}</td>
               <td>{{ code?.expiryDate | date : "dd/MM/yyyy HH:mm" }}</td>
               <td class="text-center">{{ code?.discount }}</td>
               <td>{{ code?.status }}</td>
               <td>
-
-                <span
-                  class="m-1 text-primary-custom pointer"
-                >
-                  <i (click)="editCdoe(addModal,code)" class="fa fa-eye" title="view"></i>
+                <span class="m-1 text-primary-custom pointer">
+                  <i
+                    (click)="editCdoe(addModal, code)"
+                    class="fa fa-eye"
+                    title="view"
+                  ></i>
                 </span>
-
-
               </td>
             </tr>
           </tbody>
@@ -104,16 +132,30 @@
         <section class="pagination-container" *ngIf="page()">
           <div class="container-fluid">
             <div class="row m-0">
-              <div class="col-sm-6 d-flex col-md-6 text-left ">
+              <div class="col-sm-6 d-flex col-md-6 text-left">
                 <span class="acontent-center pr-2">
                   <ng-container *ngIf="page() as pageData">
-                    Showing {{ pageData.number * pageData.size + 1 }} - {{ pageData.number * pageData.size + pageData.numberOfElements }} of
+                    Showing {{ pageData.number * pageData.size + 1 }} -
+                    {{
+                      pageData.number * pageData.size +
+                        pageData.numberOfElements
+                    }}
+                    of
                     {{ pageData.totalElements }}
                   </ng-container>
                 </span>
 
-                <select style="width: min-content; justify-self: right;" class="form-control" [ngModel]="pageSize()" (ngModelChange)="pageSize.set($event); resetPageNumber(); searchPromoCodes()">
-                  <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
+                <select
+                  style="width: min-content; justify-self: right"
+                  class="form-control"
+                  [ngModel]="pageSize()"
+                  (ngModelChange)="
+                    pageSize.set($event); resetPageNumber(); searchPromoCodes()
+                  "
+                >
+                  <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">
+                    {{ size }}
+                  </option>
                 </select>
               </div>
               <div class="col-sm-6 col-md-6 text-right">
@@ -144,117 +186,235 @@
 
 <!-- Add Modal -->
 <ng-template #addModal let-modal>
-  <div class="modal-dialog modal-md"> <!-- Use modal-md for medium size or custom CSS -->
+  <div class="modal-dialog modal-md">
+    <!-- Use modal-md for medium size or custom CSS -->
     <div class="modal-content">
-      <div class="modal-header bg-main">
-        <p></p>
-        <h3 class="text-white text-right" (click)="modal.dismiss('Cross click')" aria-hidden="true">&times;</h3>
+      <div class="modal-header bg-main text-white">
+        <h5 class="modal-title text-center w-100">
+          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promotion
+        </h5>
+        <span
+          type="button"
+          class="close text-white shadow-none"
+          (click)="modal.dismiss('Cross click')"
+          aria-hidden="true"
+        >
+          <span>&times;</span>
+        </span>
       </div>
       <div>
         <div class="modal-body">
           <form
-            *ngIf="!formSubmitted"
             (keydown.enter)="$event.preventDefault()"
             [formGroup]="codeForm"
             (ngSubmit)="createCode(codeForm)"
           >
             <div class="bg-modal card-body">
               <div>
-                <div >
+                <div>
                   <!-- Heading and Description -->
                   <div>
                     <div class="row">
-                      <div class="col-12">
-                        <h3 class="mb-1">
-                          {{ codeForm.value.id == null ? "Create a" : "Edit" }} Promotion
-                        </h3>
+                      <div class="col-6 mb-3">
+                        <label class="form-label mb-1"
+                          >Promo Code (Leave Blank if not required)</label
+                        >
+                        <input
+                          type="text"
+                          formControlName="code"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter the code that customers will use"
+                        />
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Title <span class="text-danger">*</span> <small>(Max 50 characters)</small></label>
+                        <label class="form-label mb-1"
+                          >Title <span class="text-danger">*</span>
+                          <small>(Max 50 characters)</small></label
+                        >
                         <input
                           type="text"
                           formControlName="title"
-                          [ngClass]="{'is-invalid': codeForm.get('title').invalid && codeForm.get('title').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('title').invalid && formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion title"
                           maxlength="50"
                         />
                         <small class="text-muted">
-                          {{codeForm.get('title').value?.length || 0}}/50 characters
+                          {{ codeForm.get("title").value?.length || 0 }}/50
+                          characters
                         </small>
-                        <div *ngIf="codeForm.get('title').invalid && codeForm.get('title').touched" class="invalid-feedback">
-                          <span *ngIf="codeForm.get('title').hasError('required')">Title is required.</span>
-                          <span *ngIf="codeForm.get('title').hasError('maxlength')">Title cannot exceed 50 characters.</span>
+                        <div
+                          *ngIf="codeForm.get('title').invalid && formSubmitted"
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="codeForm.get('title').hasError('required')"
+                            >Title is required.</span
+                          >
+                          <span
+                            *ngIf="codeForm.get('title').hasError('maxlength')"
+                            >Title cannot exceed 50 characters.</span
+                          >
                         </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Description <span class="text-danger">*</span> <small>(Max 200 characters)</small></label>
+                        <label class="form-label mb-1"
+                          >Description <span class="text-danger">*</span>
+                          <small>(Max 200 characters)</small></label
+                        >
                         <textarea
                           type="text"
                           formControlName="description"
-                          [ngClass]="{'is-invalid': codeForm.get('description').invalid && codeForm.get('description').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('description').invalid &&
+                              formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter promotion description"
                           maxlength="200"
                           rows="3"
                         ></textarea>
                         <small class="text-muted">
-                          {{codeForm.get('description').value?.length || 0}}/200 characters
+                          {{
+                            codeForm.get("description").value?.length || 0
+                          }}/200 characters
                         </small>
-                        <div *ngIf="codeForm.get('description').invalid && codeForm.get('description').touched" class="invalid-feedback">
-                          <span *ngIf="codeForm.get('description').hasError('required')">Description is required.</span>
-                          <span *ngIf="codeForm.get('description').hasError('maxlength')">Description cannot exceed 200 characters.</span>
+                        <div
+                          *ngIf="
+                            codeForm.get('description').invalid && formSubmitted
+                          "
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="
+                              codeForm.get('description').hasError('required')
+                            "
+                            >Description is required.</span
+                          >
+                          <span
+                            *ngIf="
+                              codeForm.get('description').hasError('maxlength')
+                            "
+                            >Description cannot exceed 200 characters.</span
+                          >
                         </div>
                       </div>
+                      <div class="col-6 mb-3"></div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Promo Start Date <span class="text-danger">*</span></label>
+                        <label class="form-label mb-1"
+                          >Promo Start Date
+                          <span class="text-danger">*</span></label
+                        >
                         <input
                           type="datetime-local"
                           formControlName="startDate"
                           [min]="!isEditMode ? minDate : null"
-                          [ngClass]="{'is-invalid': codeForm.get('startDate').invalid && codeForm.get('startDate').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('startDate').invalid && formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter start date of the code"
                         />
-                        <div *ngIf="codeForm.get('startDate').invalid && codeForm.get('startDate').touched" class="invalid-feedback">
-                          <span *ngIf="codeForm.get('startDate').hasError('required')">Start date is required.</span>
-                          <span *ngIf="codeForm.get('startDate').hasError('notFutureDate') && !isEditMode">Start date must be in the future.</span>
+                        <div
+                          *ngIf="
+                            codeForm.get('startDate').invalid && formSubmitted
+                          "
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="
+                              codeForm.get('startDate').hasError('required')
+                            "
+                            >Start date is required.</span
+                          >
+                          <span
+                            *ngIf="
+                              codeForm
+                                .get('startDate')
+                                .hasError('notFutureDate') && !isEditMode
+                            "
+                            >Start date must be in the future.</span
+                          >
                         </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Expiry Date <span class="text-danger">*</span></label>
+                        <label class="form-label mb-1"
+                          >Expiry Date <span class="text-danger">*</span></label
+                        >
                         <input
                           type="datetime-local"
                           formControlName="expiryDate"
                           [min]="minDate"
-                          [ngClass]="{'is-invalid': codeForm.get('expiryDate').invalid && codeForm.get('expiryDate').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('expiryDate').invalid &&
+                              formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter expiry date of the code"
                         />
-                        <div *ngIf="codeForm.get('expiryDate').invalid && codeForm.get('expiryDate').touched" class="invalid-feedback">
-                          <span *ngIf="codeForm.get('expiryDate').hasError('required')">Expiry date is required.</span>
-                          <span *ngIf="codeForm.get('expiryDate').hasError('notFutureDate')">Expiry date must be in the future.</span>
+                        <div
+                          *ngIf="
+                            codeForm.get('expiryDate').invalid && formSubmitted
+                          "
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="
+                              codeForm.get('expiryDate').hasError('required')
+                            "
+                            >Expiry date is required.</span
+                          >
+                          <span
+                            *ngIf="
+                              codeForm
+                                .get('expiryDate')
+                                .hasError('notFutureDate')
+                            "
+                            >Expiry date must be in the future.</span
+                          >
                         </div>
                       </div>
 
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1" matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled">
-                          Bookings Limit (How many bookings can use this promotion) <span class="text-danger">*</span></label>
+                        <label
+                          class="form-label mb-1"
+                          matTooltip="Specifiy the number of bookings that can use this promotion before it is disabled"
+                        >
+                          Bookings Limit (How many bookings can use this
+                          promotion) <span class="text-danger">*</span></label
+                        >
                         <input
                           type="number"
                           max="1000"
                           min="1"
                           formControlName="usageLimit"
-                          [ngClass]="{'is-invalid': codeForm.get('usageLimit').invalid && codeForm.get('usageLimit').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('usageLimit').invalid &&
+                              formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
                           placeholder="Enter maximum number of bookings on this promotion"
                         />
-                        <div *ngIf="codeForm.get('usageLimit').invalid && codeForm.get('usageLimit').touched" class="invalid-feedback">
+                        <div
+                          *ngIf="
+                            codeForm.get('usageLimit').invalid && formSubmitted
+                          "
+                          class="invalid-feedback"
+                        >
                           Bookings limit is required.
                         </div>
                       </div>
                       <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Required booked days to award promo </label>
+                        <label class="form-label mb-1"
+                          >Required booked days to award promo
+                        </label>
                         <input
                           type="number"
                           max="1000"
@@ -264,99 +424,173 @@
                           placeholder="Enter minimum number of days hired to award promo"
                         />
                       </div>
-                      <div class="col-6 mb-3">
-                        <label class="form-label mb-1">Promo Code (Leave Blank if not required)</label>
-                        <input
-                          type="text"
-                          formControlName="code"
-                          class="form-control form-control-sm half-width-input"
-                          placeholder="Enter the code that customers will use"
-                        />
-                      </div>
 
-                      <div class="col-12" *ngIf="userType!='admin'"><hr></div>
-                      <div class="col-12" *ngIf="userType=='admin'">
-                        Promotion will be based on promotion title and description
+                      <div class="col-12" *ngIf="userType != 'admin'">
+                        <hr />
                       </div>
-                      <div class="col-6 mb-3" *ngIf="userType!='admin'" >
-                        <label class="form-label mb-1" >Promotion Type <span class="text-danger">*</span></label>
+                      <div class="col-12" *ngIf="userType == 'admin'">
+                        Promotion will be based on promotion title and
+                        description
+                      </div>
+                      <div class="col-6 mb-3" *ngIf="userType != 'admin'">
+                        <label class="form-label mb-1"
+                          >Promotion Type
+                          <span class="text-danger">*</span></label
+                        >
                         <select
                           formControlName="promotionType"
-                          [ngClass]="{'is-invalid': codeForm.get('promotionType').invalid && codeForm.get('promotionType').touched}"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('promotionType').invalid &&
+                              formSubmitted
+                          }"
                           class="form-control form-control-sm half-width-input"
-                          [hidden]="userType=='admin'"
+                          [hidden]="userType == 'admin'"
                         >
-                            <option *ngFor="let type of promotionTypes" selected [value]="userType!='admin'?type.id:'OTHER_AWARD'">
+                          <option
+                            *ngFor="let type of promotionTypes"
+                            selected
+                            [value]="
+                              userType != 'admin' ? type.id : 'OTHER_AWARD'
+                            "
+                          >
                             {{ type.name }}
-                            </option>
+                          </option>
                         </select>
-                        <div *ngIf="codeForm.get('promotionType').invalid && codeForm.get('promotionType').touched" class="invalid-feedback">
+                        <div
+                          *ngIf="
+                            codeForm.get('promotionType').invalid &&
+                            formSubmitted
+                          "
+                          class="invalid-feedback"
+                        >
                           Promotion type is required.
                         </div>
                       </div>
-                      <div class="col-6" *ngIf="userType!='admin'">
+                      <div class="col-6" *ngIf="userType != 'admin'">
                         @if(codeForm.value.promotionType == 'DISCOUNT'){
-                          <label class="form-label mb-1">Discount Percentage <span class="text-danger">*</span></label>
-                          <input
-                            type="number"
-                            max="50"
-                            min="1"
-                            formControlName="discount"
-                            [ngClass]="{'is-invalid': codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'}"
-                            class="form-control form-control-sm half-width-input"
-                            placeholder="Enter discount percent (minimum 1)"
-                          />
-                          <div *ngIf="codeForm.get('discount').invalid && codeForm.get('discount').touched && codeForm.value.promotionType == 'DISCOUNT'" class="invalid-feedback">
-                            <span *ngIf="codeForm.get('discount').hasError('required')">Discount percentage is required.</span>
-                            <span *ngIf="codeForm.get('discount').hasError('min')">Discount percentage must be at least 1.</span>
-                          </div>
-                        }
-                        @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
-                          <label class="form-label mb-1">Additional Mileage on Mileage Limit <span class="text-danger">*</span></label>
-                            <select
-                            formControlName="extraMileage"
-                            [ngClass]="{'is-invalid': codeForm.get('extraMileage').invalid && codeForm.get('extraMileage').touched && codeForm.value.promotionType == 'EXTRA_MILEAGE'}"
-                            class="form-control form-control-sm half-width-input"
-                            >
-                            <option [value]="100">100</option>
-                            <option [value]="200">200</option>
-                            <option [value]="300">300</option>
-                            <option [value]="400">400</option>
-                            <option [value]="500">500</option>
-                            <option [value]="'Unlimited'">Unlimited</option>
-                            </select>
-                            <div *ngIf="codeForm.get('extraMileage').invalid && codeForm.get('extraMileage').touched && codeForm.value.promotionType == 'EXTRA_MILEAGE'" class="invalid-feedback">
-                              Additional mileage is required.
-                            </div>
-                        }
-                        @if(codeForm.value.promotionType == 'EXTRA_DAYS'){
-                          <label class="form-label mb-1">Number of free days <span class="text-danger">*</span></label>
-                          <input
-                            type="number"
-                            max="50"
-                            min="1"
-                            formControlName="extraDays"
-                            [ngClass]="{'is-invalid': codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'}"
-                            class="form-control form-control-sm half-width-input"
-                            placeholder="Enter number of free days (minimum 1)"
-                          />
-                          <div *ngIf="codeForm.get('extraDays').invalid && codeForm.get('extraDays').touched && codeForm.value.promotionType == 'EXTRA_DAYS'" class="invalid-feedback">
-                            <span *ngIf="codeForm.get('extraDays').hasError('required')">Number of free days is required.</span>
-                            <span *ngIf="codeForm.get('extraDays').hasError('min')">Number of free days must be at least 1.</span>
-                          </div>
-                        }
-                        @if(codeForm.value.promotionType == 'OTHER_AWARD'){
-                          <p class="form-label mb-1">Promotion wil be based on the title and description</p>
+                        <label class="form-label mb-1"
+                          >Discount Percentage
+                          <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="number"
+                          max="50"
+                          min="1"
+                          formControlName="discount"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('discount').invalid &&
+                              formSubmitted &&
+                              codeForm.value.promotionType == 'DISCOUNT'
+                          }"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter discount percent (minimum 1)"
+                        />
+                        <div
+                          *ngIf="
+                            codeForm.get('discount').invalid &&
+                            formSubmitted &&
+                            codeForm.value.promotionType == 'DISCOUNT'
+                          "
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="
+                              codeForm.get('discount').hasError('required')
+                            "
+                            >Discount percentage is required.</span
+                          >
+                          <span *ngIf="codeForm.get('discount').hasError('min')"
+                            >Discount percentage must be at least 1.</span
+                          >
+                        </div>
+                        } @if(codeForm.value.promotionType == 'EXTRA_MILEAGE'){
+                        <label class="form-label mb-1"
+                          >Additional Mileage on Mileage Limit
+                          <span class="text-danger">*</span></label
+                        >
+                        <select
+                          formControlName="extraMileage"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('extraMileage').invalid &&
+                              formSubmitted &&
+                              codeForm.value.promotionType == 'EXTRA_MILEAGE'
+                          }"
+                          class="form-control form-control-sm half-width-input"
+                        >
+                          <option [value]="100">100</option>
+                          <option [value]="200">200</option>
+                          <option [value]="300">300</option>
+                          <option [value]="400">400</option>
+                          <option [value]="500">500</option>
+                          <option [value]="'Unlimited'">Unlimited</option>
+                        </select>
+                        <div
+                          *ngIf="
+                            codeForm.get('extraMileage').invalid &&
+                            formSubmitted &&
+                            codeForm.value.promotionType == 'EXTRA_MILEAGE'
+                          "
+                          class="invalid-feedback"
+                        >
+                          Additional mileage is required.
+                        </div>
+                        } @if(codeForm.value.promotionType == 'EXTRA_DAYS'){
+                        <label class="form-label mb-1"
+                          >Number of free days
+                          <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="number"
+                          max="50"
+                          min="1"
+                          formControlName="extraDays"
+                          [ngClass]="{
+                            'is-invalid':
+                              codeForm.get('extraDays').invalid &&
+                              formSubmitted &&
+                              codeForm.value.promotionType == 'EXTRA_DAYS'
+                          }"
+                          class="form-control form-control-sm half-width-input"
+                          placeholder="Enter number of free days (minimum 1)"
+                        />
+                        <div
+                          *ngIf="
+                            codeForm.get('extraDays').invalid &&
+                            formSubmitted &&
+                            codeForm.value.promotionType == 'EXTRA_DAYS'
+                          "
+                          class="invalid-feedback"
+                        >
+                          <span
+                            *ngIf="
+                              codeForm.get('extraDays').hasError('required')
+                            "
+                            >Number of free days is required.</span
+                          >
+                          <span
+                            *ngIf="codeForm.get('extraDays').hasError('min')"
+                            >Number of free days must be at least 1.</span
+                          >
+                        </div>
+                        } @if(codeForm.value.promotionType == 'OTHER_AWARD'){
+                        <p class="form-label mb-1">
+                          Promotion will be based on the title and description
+                        </p>
 
                         }
-
                       </div>
-                      <div class="col-12"><hr></div>
+                      <div class="col-12"><hr /></div>
 
                       <!-- Vehicle Selector -->
                       <div class="col-6">
                         <div *ngIf="isEditMode()" class="alert alert-info mb-2">
-                          <small>Vehicle filters cannot be changed when editing an existing promotion.</small>
+                          <small
+                            >Vehicle filters cannot be changed when editing an
+                            existing promotion.</small
+                          >
                         </div>
 
                         <div *ngIf="userType == 'agency' && !isEditMode()" class="mb-3">
@@ -367,9 +601,14 @@
                               type="radio"
                               formControlName="filterType"
                               value="vehicles"
-                              (change)="initVehicleFilters(); getFilteredVehcles()"
+                              (change)="
+                                initVehicleFilters(); getFilteredVehcles()
+                              "
                             />
-                            <label class="form-check-label" for="filterTypeVehicles">
+                            <label
+                              class="form-check-label"
+                              for="filterTypeVehicles"
+                            >
                               Vehicles
                             </label>
                           </span>
@@ -380,74 +619,62 @@
                               formControlName="filterType"
                               value="filters"
                               [disabled]="isEditMode()"
-                              (change)="initVehicleFilters(); getFilteredVehcles()"
+                              (change)="
+                                initVehicleFilters(); getFilteredVehcles()
+                              "
                             />
-                            <label class="form-check-label" for="filterTypeFilters">
+                            <label
+                              class="form-check-label"
+                              for="filterTypeFilters"
+                            >
                               Filters
                             </label>
                           </span>
                         </div>
 
-
                         @if(codeForm.value.filterType=='vehicles'){
-                          <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
+                        <form
+                          [formGroup]="vehicleFilterForm"
+                          (keydown.enter)="$event.preventDefault()"
+                        >
+                          <label> Select Vehicles </label>
 
+                          @if (vehicles.isLoading()) {
+                          <mat-progress-bar mode="query" />
+                          } @if (vehicles.error()) {
+                          <div class="text-danger">
+                            An error occured while fetching your vehicles
+                          </div>
+                          } @if ( (vehicles.hasValue() &&
+                          (vehicles.value()?.length>0)) ) {
 
-                              <label>
-                                Select Vehicles
-                              </label>
+                          <ng-select
+                            (change)="getFilteredVehcles()"
+                            formControlName="vehicleIds"
+                            bindLabel="model"
+                            bindValue="id"
+                            [items]="vehicles.value()"
+                            [virtualScroll]="true"
+                            placeholder="Choose vehicles"
+                            [multiple]="true"
+                            [disabled]="isEditMode()"
+                          ></ng-select>
 
+                          }@if(vehicles.value()?.length === 0 ) {
+                          <div class="text-info">
+                            No vehicles available on these dates in your fleet
+                          </div>
 
-
-
-
-                                @if (vehicles.isLoading()) {
-                                <mat-progress-bar mode="query" />
-                                } @if (vehicles.error()) {
-                                <div class="text-danger">
-                                  An error occured while fetching your vehicles
-                                </div>
-                                } @if ( (vehicles.hasValue() && (vehicles.value()?.length>0)) ) {
-
-
-
-                                  <ng-select
-                                  (change)="getFilteredVehcles()"
-                                  formControlName="vehicleIds"
-                                  bindLabel="model"
-                                  bindValue="id"
-                                  [items]="vehicles.value()"
-                                  [virtualScroll]="true"
-                                  placeholder="Choose vehicles"
-                                  [multiple]="true"
-                                  [disabled]="isEditMode()"
-                                  ></ng-select>
-
-
-                                }@if(vehicles.value()?.length === 0 ) {
-                                <div class="text-info">
-                                  No vehicles available on these dates in your fleet
-                                </div>
-
-                                }
-
-
-
-
-
-
-
-
-
-
-                          </form>
-                        }
-                        @else{
-                          <form [formGroup]="vehicleFilterForm"  (keydown.enter)="$event.preventDefault()">
-
-
-                            <div *ngIf="!isEditMode()" class="text-left my-2">
-                              <ng-select (change)="getFilteredVehcles()"
+                          }
+                        </form>
+                        } @else{
+                        <form
+                          [formGroup]="vehicleFilterForm"
+                          (keydown.enter)="$event.preventDefault()"
+                        >
+                          <div *ngIf="!isEditMode()" class="text-left my-2">
+                            <ng-select
+                              (change)="getFilteredVehcles()"
                               [items]="filters"
                               [virtualScroll]="true"
                               bindLabel="name"
@@ -456,26 +683,46 @@
                               [multiple]="true"
                               [disabled]="isEditMode()"
                               (change)="printFilters()"
-                              ></ng-select>
-                            </div>
+                            ></ng-select>
+                          </div>
 
+                          <div
+                            *ngFor="
+                              let f of vehicleFilterForm.value.selectedFilters
+                            "
+                            class="d-flex text-left"
+                          >
+                            <span>
+                              <p
+                                style="width: 110px"
+                                class="btn btn-default text-left"
+                              >
+                                <b>{{ f.name }}</b>
+                              </p>
+                            </span>
 
-                            <div *ngFor="let f of vehicleFilterForm.value.selectedFilters" class="d-flex text-left ">
+                            <span class="mr-1">
+                              <select
+                                style="width: 120px"
+                                (change)="getFilteredVehcles()"
+                                [formControlName]="f.operatorFormControlName"
+                                class="form-control form-control-sm"
+                                [disabled]="isEditMode()"
+                              >
+                                <option
+                                  *ngFor="let operator of operators"
+                                  [value]="operator.value"
+                                >
+                                  {{ operator.name }}
+                                  <i class="{{ operator.icon }}"></i>
+                                </option>
+                              </select>
+                            </span>
 
-                              <span>
-                                <p style="width:110px" class="btn btn-default text-left"><b>{{f.name}}</b></p>
-                              </span>
-
-                              <span class="mr-1">
-                                <select style="width:120px" (change)="getFilteredVehcles()" [formControlName]="f.operatorFormControlName" class="form-control form-control-sm" [disabled]="isEditMode()">
-                                  <option *ngFor="let operator of (operators)" [value]="operator.value">{{ operator.name }} <i class="{{ operator.icon }}"></i></option>
-                                </select>
-                              </span>
-
-                              <span>
-
-
-                                <ng-select  *ngIf="f.type=='text'" [items]="[]"
+                            <span>
+                              <ng-select
+                                *ngIf="f.type == 'text'"
+                                [items]="[]"
                                 [formControlName]="f.formControlName"
                                 bindLabel="name"
                                 (change)="getFilteredVehcles()"
@@ -483,50 +730,51 @@
                                 [addTag]="addCustomUser"
                                 [multiple]="true"
                                 [disabled]="isEditMode()"
-                                placeholder="Select {{f.name}}"
-                                [(ngModel)]="selectedUserIds"></ng-select>
+                                placeholder="Select {{ f.name }}"
+                                [(ngModel)]="selectedUserIds"
+                              ></ng-select>
 
-
-
-
-
-                                <ng-select
+                              <ng-select
                                 (change)="getFilteredVehcles()"
-                                *ngIf="f.type=='location'" [formControlName]="f.formControlName"
+                                *ngIf="f.type == 'location'"
+                                [formControlName]="f.formControlName"
                                 [items]="f.values"
                                 bindLabel="city"
                                 bindValue="id"
                                 [virtualScroll]="true"
-                                placeholder="Choose {{f.name}}"
+                                placeholder="Choose {{ f.name }}"
                                 [multiple]="true"
                                 [disabled]="isEditMode()"
-                                ></ng-select>
+                              ></ng-select>
 
-
-
-                                <ng-select
+                              <ng-select
                                 (change)="getFilteredVehcles()"
-                                *ngIf="f.type=='selector'" [formControlName]="f.formControlName"
+                                *ngIf="f.type == 'selector'"
+                                [formControlName]="f.formControlName"
                                 [items]="f.values"
                                 [virtualScroll]="true"
-                                placeholder="Choose {{f.name}}"
+                                placeholder="Choose {{ f.name }}"
                                 [multiple]="true"
                                 [disabled]="isEditMode()"
-                                ></ng-select>
-
-                              </span>
-
-                            </div>
-
-                          </form>
+                              ></ng-select>
+                            </span>
+                          </div>
+                        </form>
                         }
-
-
                       </div>
                       <div class="col-6">
-                        <h4>{{selectedVehiclesPage?.totalElements??0}} vehicles will be legible for this promotion</h4>
+                        <h4>
+                          {{ selectedVehiclesPage?.totalElements ?? 0 }}
+                          vehicles will be legible for this promotion
+                        </h4>
                         <div>
-                          <p *ngFor="let v of selectedVehiclesPage?.content??[]">{{v.name+" "+v.model+" "+ v.regno}}</p>
+                          <p
+                            *ngFor="
+                              let v of selectedVehiclesPage?.content ?? []
+                            "
+                          >
+                            {{ v.name + " " + v.model + " " + v.regno }}
+                          </p>
                           ...
                         </div>
                       </div>
@@ -534,33 +782,50 @@
                       <!-- Vehicle Selector Ends -->
 
                       <div class="col-6 mt-2">
-
-                        @if(selectedPromotion()?.status  == 'INACTIVE') {
-                          <button type="button" (click)="activatePromo()" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
-                            <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
-                            Activate Promotion
-                          </button>
+                        @if(selectedPromotion()?.status == 'INACTIVE') {
+                        <button
+                          type="button"
+                          (click)="activatePromo()"
+                          [disabled]="isLoading()"
+                          class="btn btn-primary mr-1 btn-sm"
+                        >
+                          <span *ngIf="isLoading()"
+                            ><i class="fa fa-spinner fa-spin"></i>
+                          </span>
+                          Activate Promotion
+                        </button>
+                        } @if(selectedPromotion()?.status == 'ACTIVE') {
+                        <button
+                          type="button"
+                          (click)="cancelPromo()"
+                          [disabled]="isLoading()"
+                          class="btn btn-primary mr-1 btn-sm"
+                        >
+                          <span *ngIf="isLoading()"
+                            ><i class="fa fa-spinner fa-spin"></i>
+                          </span>
+                          End Promotion
+                        </button>
                         }
-
-                        @if(selectedPromotion()?.status == 'ACTIVE') {
-                          <button type="button" (click)="cancelPromo()" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
-                            <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
-                            End Promotion
-                          </button>
-                        }
-
-
-
                       </div>
 
-
-
-                      <div class="col-12"><hr></div>
-                      <button type="submit" [disabled]="isLoading()" class="btn btn-primary mr-1 btn-sm">
-                        <span *ngIf="isLoading()"><i class="fa fa-spinner fa-spin"></i> </span>
+                      <div class="col-12"><hr /></div>
+                      <button
+                        type="submit"
+                        [disabled]="isLoading()"
+                        class="btn btn-primary mr-1 btn-sm"
+                      >
+                        <span *ngIf="isLoading()"
+                          ><i class="fa fa-spinner fa-spin"></i>
+                        </span>
                         Submit
                       </button>
-                      <button type="button" [disabled]="isLoading()" (click)="modal.dismiss" class="btn btn-danger btn-sm">
+                      <button
+                        type="button"
+                        [disabled]="isLoading()"
+                        (click)="(modal.dismiss)"
+                        class="btn btn-danger btn-sm"
+                      >
                         Cancel
                       </button>
                       <div class="mb-4"></div>
