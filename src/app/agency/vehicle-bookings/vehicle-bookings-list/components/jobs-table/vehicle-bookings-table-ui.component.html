@@ -46,7 +46,7 @@
 
           <span *ngIf="booking?.invoices?.[0]?.payments?.[0]?.paymentType as paymentType" class="badge badge-main ml-1">
             <ng-container  [ngSwitch]="paymentType">
-              <i *ngSwitchCase="'PAYNOW'" class="fab fa-cc-stripe text-primary" title="Stripe Payment"></i>
+              <i *ngSwitchCase="'STRIPE'" class="fab fa-cc-stripe text-primary" title="Stripe Payment"></i>
               <i *ngSwitchCase="'PAYNOW'" class="fas fa-mobile-alt text-success" title="PayNow Payment"></i>
               <i *ngSwitchCase="'CASH'" class="fas fa-money-bill-wave text-warning" title="Cash Payment"></i>
               <i *ngSwitchDefault class="fas fa-question-circle text-muted" title="Unknown Payment Type"></i>
