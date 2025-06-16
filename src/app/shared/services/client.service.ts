@@ -22,7 +22,7 @@ export class ClientService {
         }
     }
 
-    getPaginatedClients(page, size, searchQuery?: string, sort?: string, direction?: boolean): Observable<any> {
+    getPaginatedClients(page, size, searchQuery?: string, sort?: string, direction?: boolean, agencyId?): Observable<any> {
         // Build query parameters
         let params = new HttpParams()
             .set('page', page.toString())
@@ -35,6 +35,10 @@ export class ClientService {
         if (sort) {
             params = params.set('sort', sort);
             params = params.set('direction', direction ? 'ASC' : 'DESC');
+        }
+
+        if(agencyId){
+            params = params.set('agencyId', agencyId); 
         }
 
         return this.http.get(`${this.base_url}/clients/${page}/${size}`, { params });

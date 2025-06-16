@@ -84,21 +84,17 @@ export class ClientsListComponent implements OnInit {
             searchQuery: this.searchQuery()
         }),
         loader: async ({ request }) => {
-            if (this.userType === 'agency') {
-                return await lastValueFrom(this.agencyService.getPaginatedAgencyClients(
-                    request.page,
-                    request.size,
-                    this.storageService.decrypt(localStorage.getItem('agentId'))
-                ));
-            } else {
+ 
                 return await lastValueFrom(this.clientService.getPaginatedClients(
                     request.page,
                     request.size,
                     request.searchQuery,
                     request.sort,
-                    request.direction
+                    request.direction,
+                    this.userType=='admin' ? null : this.storageService.decrypt(localStorage.getItem('agentId'))
+
                 ));
-            }
+          
         }
     });
 
