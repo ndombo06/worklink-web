@@ -20,7 +20,8 @@
             class="form-control"
             placeholder="Search"
             [ngModel]="searchMake()"
-            (ngModelChange)="searchMake.set($event); resetPageNumber()"
+            (ngModelChange)="onSearchMakeChange($event)"
+            (keyup.enter)="applyFilter()"
           />
         </div>
         <div class="col-md-3">
@@ -29,7 +30,7 @@
             [ngModel]="searchStatus()"
             (ngModelChange)="searchStatus.set($event); resetPageNumber()"
           >
-            <option value=" ">All Status</option>
+            <option value="">All Status</option>
             <option value="AVAILABLE">Available</option>
             <option value="AWAITING">Awaiting</option>
             <option value="EDITED">Edited</option>
