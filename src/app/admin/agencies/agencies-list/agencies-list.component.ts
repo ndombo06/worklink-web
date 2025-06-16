@@ -284,7 +284,7 @@ export class AgenciesListComponent implements OnInit {
   }
 
   openModal(modal){
-    this.modalService.open(modal, {centered: true, size: 'lg'});
+    this.modalService.open(modal, {centered: true, size: 'xl'});
   }
 
   openBigModal(modal, ref){
@@ -333,19 +333,15 @@ export class AgenciesListComponent implements OnInit {
       if(agency){
         this.selectedAgency.set(agency);
         this.editForm = this.fb.group({
-          agencyId: [agency.agencyId, Validators.required],
-          email: [agency.email, Validators.required],
-          name: [agency.name, Validators.required],
-          logo: [agency.logo, Validators.required],
-          serviceId: [this.getServiceId(agency.service), Validators.required],
+          agencyId: [agency.agencyId, Validators.required], 
+          name: [agency.name, Validators.required],  
           address: this.fb.group({
             firstLine: [agency.address.firstLine, Validators.required],
             postcode: [agency.address.postcode, Validators.required],
             town: [agency.address.town, Validators.required],
           }),
-          telephone: [agency.telephone, Validators.required],
-          agencyType: ["DEFAULT", Validators.required],
-          billingEmail: [agency.billingEmail, Validators.required],
+          telephone: [agency.telephone], 
+          billingEmail: [agency.billingEmail],
         });
       }
 
