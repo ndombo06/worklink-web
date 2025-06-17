@@ -106,7 +106,7 @@ export interface Location {
       }
 
       .location-tag {
-        background-color: #007bff;
+        background-color: var(--primarycustom);
         color: white;
         padding: 2px 8px;
         border-radius: 12px;
