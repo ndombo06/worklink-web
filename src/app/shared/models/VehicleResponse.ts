@@ -35,7 +35,7 @@ export class Vehicle {
     capacity: number;
     type: VehicleType = VehicleType.DEFAULT;
     agency: Agency;
-    location: Location;
+    locations: Location[];
     transports: Set<Transport> = new Set<Transport>();
     vehicleRates: Set<VehicleRate> = new Set<VehicleRate>();
     vehicleAddons: Set<VehicleInventory> = new Set<VehicleInventory>();

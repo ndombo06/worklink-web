@@ -142,13 +142,8 @@
                 [directionAsc]="directionAsc()"
               ></app-sort-icon>
             </th>
-            <th (click)="sort('location.city')" class="pointer">
-              Location
-              <app-sort-icon
-                [sortBy]="sortBy()"
-                column="location.city"
-                [directionAsc]="directionAsc()"
-              ></app-sort-icon>
+            <th>
+              Locations
             </th>
             <th (click)="sort('status')" class="pointer">
               Status
@@ -175,7 +170,16 @@
             <td>{{ d.model }}</td>
             <td *ngIf="isRental">{{ d.fuelType }}</td>
             <td>{{ d.regno }}</td>
-            <td>{{ d.location?.city }}</td>
+            <td>
+              <span *ngIf="d.locations && d.locations.length > 0; else noLocations">
+                <span *ngFor="let location of d.locations; let last = last">
+                  {{ location.city }}<span *ngIf="!last">, </span>
+                </span>
+              </span>
+              <ng-template #noLocations>
+                <span class="text-muted">No locations</span>
+              </ng-template>
+            </td>
             <td>{{ d.status }}</td>
             <td>
               <!-- <a [routerLink]="['/', userType, 'jobs', 'vehicle', 'view', d.id]">
@@ -643,17 +647,17 @@
               </div>
               <div class="col-md-4">
                 <div class="form-group">
-                  <app-location-selector
-                    formControlName="locationId"
-                    id="location"
+                  <app-multi-location-selector
+                    formControlName="locationIds"
+                    id="locations"
                     [locations]="locations()"
-                    placeholder="Vehicle Location"
+                    placeholder="Select Vehicle Locations"
                   />
                   <div
                     class="error-message"
-                    *ngIf="submitted() && addForm.get('locationId')?.errors?.['required']"
+                    *ngIf="submitted() && addForm.get('locationIds')?.errors?.['required']"
                   >
-                    Location is required
+                    At least one location is required
                   </div>
                 </div>
               </div>

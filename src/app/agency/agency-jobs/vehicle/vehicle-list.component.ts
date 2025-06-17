@@ -351,10 +351,7 @@ export class VehicleListComponent implements OnInit {
             engineSize: ['', Validators.required],
             forRental: [true],
             fuelType: ['', Validators.required],
-            locationId: ['', Validators.required],
-            location: this.fb.group({
-                id: ['', Validators.required],
-            }),
+            locationIds: [[], Validators.required],
             mainPhoto: [''],
             maxAge: [''],
             depositAmt: ['0'],
@@ -635,8 +632,13 @@ export class VehicleListComponent implements OnInit {
 
     createVehicle(form: UntypedFormGroup) {
         this.submitted.set(true);
+
+        // Convert locationIds array to locations array for backend
+        const locationIds = form.value.locationIds || [];
+        const locations = locationIds.map((id: number) => ({ id }));
+
         form.patchValue({
-            location: { id: form.value.locationId },
+            locations: locations,
         });
 
         if (form.valid) {

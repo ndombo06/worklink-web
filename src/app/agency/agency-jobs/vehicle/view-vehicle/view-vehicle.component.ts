@@ -66,10 +66,7 @@ export class ViewVehicleComponent implements OnInit {
         status: [''],
         type: [''],
         agency: [''],
-        locationId: ['', Validators.required],
-        location: this.fb.group({
-          id: ['', Validators.required],
-        }),
+        locationIds: [[], Validators.required],
 
         doors: [''],
         seats: [''],
@@ -162,9 +159,21 @@ export class ViewVehicleComponent implements OnInit {
       this.vehicle = data;
       console.log('Vehicle Data:', this.vehicle); // Verify the data
       this.vehicleForm.patchValue(data);
-      this.vehicleForm.patchValue({
-        locationId: data.location.id,
-      });
+
+      // Handle multiple locations
+      if (data.locations && data.locations.length > 0) {
+        const locationIds = data.locations.map(location => location.id);
+        this.vehicleForm.patchValue({
+          locationIds: locationIds,
+        });
+      } else {
+        // Fallback for backward compatibility with single location
+        if (data.location && data.location.id) {
+          this.vehicleForm.patchValue({
+            locationIds: [data.location.id],
+          });
+        }
+      }
     });
   }
 

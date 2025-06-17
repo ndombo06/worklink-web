@@ -110,9 +110,13 @@ export class AboutVehicleTabComponent implements OnChanges {
   }
 
   updateVehicle() {
+    // Convert locationIds array to locations array for backend
+    const locationIds = this.form.value.locationIds || [];
+    const locations = locationIds.map((id: number) => ({ id }));
+
     this.form.patchValue({
       agency: { id: this.form.value.agency.id },
-      location: { id: this.form.value.locationId },
+      locations: locations,
     });
     this.transportService.updateVehicle(this.form.value).subscribe((data) => {
       this.toast.success('Info updated');

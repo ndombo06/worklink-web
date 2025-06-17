@@ -195,11 +195,12 @@
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
-        <label for="location">Location</label>
-        <app-location-selector
-          formControlName="locationId"
-          id="location"
+        <label for="locations">Locations</label>
+        <app-multi-location-selector
+          formControlName="locationIds"
+          id="locations"
           [locations]="locations"
+          placeholder="Select vehicle locations"
         />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
