@@ -40,7 +40,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     'trackerId',
     'contactPerson',
     'contactPhone',
-    'locationId',
+    'locationIds',
     'contactAddress',
     'agency',
     'mileage',
