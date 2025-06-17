@@ -38,6 +38,7 @@ import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.c
 import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
 import { VehicleSelectorComponent } from './vehicle/vehicle-selector/vehicle-selector.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
+import { MultiLocationSelectorComponent } from './vehicle/multi-location-selector/multi-location-selector.component';
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { PhoneInputComponent } from "../../shared/components/phone-input/phone-input.component";
@@ -69,6 +70,7 @@ import { PhoneInputComponent } from "../../shared/components/phone-input/phone-i
         RejectPopupComponent,
         VehicleMakeSelectorComponent,
         LocationSelectorComponent,
+        MultiLocationSelectorComponent,
         DoorSelectorComponent,
         SeatSelectorComponent,
         WarningIconComponent,
