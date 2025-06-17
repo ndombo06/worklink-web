@@ -341,7 +341,14 @@
                     formControlName="name"
                     placeholder="Body Type"
                     class="form-control"
+                    [class.is-invalid]="submitted() && addForm.get('name')?.errors?.['required']"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted() && addForm.get('name')?.errors?.['required']"
+                  >
+                    Body Type is required
+                  </div>
                 </div>
               </div>
               <div class="">
@@ -353,7 +360,14 @@
                     formControlName="model"
                     placeholder="Model"
                     class="form-control"
+                    [class.is-invalid]="submitted() && addForm.get('model')?.errors?.['required']"
                   />
+                  <div
+                    class="error-message"
+                    *ngIf="submitted() && addForm.get('model')?.errors?.['required']"
+                  >
+                    Model is required
+                  </div>
                 </div>
               </div>
               <div class="">

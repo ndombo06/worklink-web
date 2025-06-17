@@ -633,23 +633,100 @@ export class VehicleListComponent implements OnInit {
     createVehicle(form: UntypedFormGroup) {
         this.submitted.set(true);
 
-        // Convert locationIds array to locations array for backend
-        const locationIds = form.value.locationIds || [];
-        const locations = locationIds.map((id: number) => ({ id }));
+        if (form.valid) {
+            this.assetService.createAsset(form.value).subscribe({
+                next: () => {
+                    this.modalService.dismissAll();
+                    this.getVehicles();
+                    this.toast.success('Vehicle Added Successfully');
+                },
+                error: (error) => {
+                    console.error('Vehicle creation error:', error);
 
-        form.patchValue({
-            locations: locations,
+                    // Handle specific validation errors
+                    if (error.status === 400 && error.error?.violations) {
+                        // Handle field-specific validation errors
+                        error.error.violations.forEach((violation: any) => {
+                            this.toast.error(`${violation.field}: ${violation.message}`);
+                        });
+                    } else if (error.status === 409 && error.error?.message) {
+                        // Handle business validation errors (like duplicate registration)
+                        this.toast.error(error.error.message);
+                    } else if (error.status === 500 && error.error?.message) {
+                        // Handle server errors with specific message
+                        this.toast.error(error.error.message);
+                    } else {
+                        // Generic error message
+                        this.toast.error('Failed to create vehicle. Please check all required fields and try again.');
+                    }
+                }
+            });
+        } else {
+            // Show specific validation errors for invalid form fields
+            this.showFormValidationErrors(form);
+        }
+    }
+
+    private showFormValidationErrors(form: UntypedFormGroup) {
+        const formErrors: string[] = [];
+
+        Object.keys(form.controls).forEach(key => {
+            const control = form.get(key);
+            if (control && control.invalid) {
+                const fieldName = this.getFieldDisplayName(key);
+                if (control.errors?.['required']) {
+                    formErrors.push(`${fieldName} is required`);
+                } else if (control.errors?.['maxlength']) {
+                    formErrors.push(`${fieldName} is too long`);
+                } else if (control.errors?.['min']) {
+                    formErrors.push(`${fieldName} value is too low`);
+                } else if (control.errors?.['max']) {
+                    formErrors.push(`${fieldName} value is too high`);
+                }
+            }
         });
 
-        if (form.valid) {
-            this.assetService.createAsset(form.value).subscribe(() => {
-                this.modalService.dismissAll();
-                this.getVehicles();
-                this.toast.success('Vehicle Added Successfully');
+        // Also check FormArray controls (like vehicleRates)
+        const vehicleRatesArray = form.get('vehicleRates') as UntypedFormArray;
+        if (vehicleRatesArray) {
+            vehicleRatesArray.controls.forEach((rateControl, index) => {
+                if (rateControl.invalid) {
+                    const rateGroup = rateControl as UntypedFormGroup;
+                    const desc = rateGroup.get('desc')?.value || `Rate ${index + 1}`;
+                    if (rateGroup.get('rate')?.errors?.['required']) {
+                        formErrors.push(`${desc} rate is required`);
+                    }
+                }
             });
+        }
+
+        if (formErrors.length > 0) {
+            formErrors.forEach(error => this.toast.warning(error));
         } else {
             this.toast.warning('Please fill in all required fields');
         }
+    }
+
+    private getFieldDisplayName(fieldName: string): string {
+        const fieldDisplayNames: { [key: string]: string } = {
+            'name': 'Body Type',
+            'model': 'Vehicle Model',
+            'regno': 'Registration Number',
+            'color': 'Colour',
+            'type': 'Vehicle Type',
+            'doors': 'Number of Doors',
+            'seats': 'Number of Seats',
+            'engineNumber': 'Engine Number',
+            'engineSize': 'Engine Capacity',
+            'trackerId': 'Tracker ID',
+            'transmissionType': 'Transmission Type',
+            'fuelType': 'Fuel Type',
+            'locationIds': 'Vehicle Locations',
+            'maxDailyMileage': 'Daily Mileage Allowance',
+            'excessMileageRate': 'Excess Mileage Rate'
+        };
+
+        return fieldDisplayNames[fieldName] || fieldName;
     }
 
     updateDirectorate(form: UntypedFormGroup) {
