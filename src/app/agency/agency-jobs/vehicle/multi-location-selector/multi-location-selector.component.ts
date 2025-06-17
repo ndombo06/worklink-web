@@ -1,5 +1,8 @@
 import {
   Component,
+  OnInit,
+  OnChanges,
+  SimpleChanges,
   Input,
   forwardRef,
   ElementRef,
@@ -172,7 +175,7 @@ export interface Location {
     `,
   ],
 })
-export class MultiLocationSelectorComponent implements ControlValueAccessor {
+export class MultiLocationSelectorComponent implements OnInit, OnChanges, ControlValueAccessor {
   @Input() locations: Location[] = [];
   @Input() id: string =
     'multi-location-combobox-' + Math.random().toString(36).substring(2);
@@ -193,6 +196,26 @@ export class MultiLocationSelectorComponent implements ControlValueAccessor {
 
   ngOnInit() {
     this.filteredLocations = this.locations;
+    console.log('MultiLocationSelector - ngOnInit - locations:', this.locations);
+    console.log('MultiLocationSelector - ngOnInit - selectedLocationIds:', this.selectedLocationIds);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['locations'] && changes['locations'].currentValue) {
+      console.log('MultiLocationSelector - ngOnChanges - locations changed:', changes['locations'].currentValue);
+      this.filteredLocations = this.locations;
+      // Re-filter selected locations when locations array changes
+      this.updateSelectedLocations();
+    }
+  }
+
+  private updateSelectedLocations() {
+    if (this.selectedLocationIds && this.selectedLocationIds.length > 0) {
+      this.selectedLocations = this.locations.filter(loc =>
+        this.selectedLocationIds.includes(loc.id)
+      );
+      console.log('MultiLocationSelector - updateSelectedLocations - updated selectedLocations:', this.selectedLocations);
+    }
   }
 
   @HostListener('document:click', ['$event'])
@@ -267,10 +290,10 @@ export class MultiLocationSelectorComponent implements ControlValueAccessor {
   }
 
   writeValue(locationIds: number[] | null): void {
+    console.log('MultiLocationSelector - writeValue called with:', locationIds);
+    console.log('MultiLocationSelector - available locations:', this.locations);
     this.selectedLocationIds = locationIds || [];
-    this.selectedLocations = this.locations.filter(loc => 
-      this.selectedLocationIds.includes(loc.id)
-    );
+    this.updateSelectedLocations();
   }
 
   registerOnChange(fn: any): void {
