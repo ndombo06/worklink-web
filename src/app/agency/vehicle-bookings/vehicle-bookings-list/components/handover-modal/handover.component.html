@@ -1803,22 +1803,6 @@
               </div>
               } @else {
               <div class="document-upload-container">
-                <div class="upload-options mb-3">
-                  <button
-                    type="button"
-                    class="btn btn-outline-primary me-2"
-                    (click)="licenseInput.click()"
-                  >
-                    <i class="fas fa-folder-open me-1"></i>Select File
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-secondary"
-                    (click)="openCameraModal('LICENCE')"
-                  >
-                    <i class="fas fa-camera me-1"></i>Take Picture
-                  </button>
-                </div>
                 <div
                   class="upload-area"
                   (dragover)="onDragOver($event)"
@@ -1835,11 +1819,27 @@
                     <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
                   </div>
                   <div class="upload-text text-center">
-                    <div>Or drag and drop document here</div>
+                    <div>Drag and drop document here</div>
                     <small class="text-muted"
                       >Supported formats: JPG, PNG, JPEG, WEBM</small
                     >
                   </div>
+                </div>
+                <div class="upload-options mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary me-2"
+                    (click)="licenseInput.click()"
+                  >
+                    <i class="fas fa-folder-open me-1"></i>Select File
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="openCameraModal('LICENCE')"
+                  >
+                    <i class="fas fa-camera me-1"></i>Take Picture
+                  </button>
                 </div>
               </div>
               }
@@ -1888,22 +1888,6 @@
               </div>
               } @else {
               <div class="document-upload-container">
-                <div class="upload-options mb-3">
-                  <button
-                    type="button"
-                    class="btn btn-outline-primary me-2"
-                    (click)="residenceInput.click()"
-                  >
-                    <i class="fas fa-folder-open me-1"></i>Select File
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-secondary"
-                    (click)="openCameraModal('PROOF_OF_RESIDENCE')"
-                  >
-                    <i class="fas fa-camera me-1"></i>Take Picture
-                  </button>
-                </div>
                 <div
                   class="upload-area"
                   (dragover)="onDragOver($event)"
@@ -1920,11 +1904,27 @@
                     <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
                   </div>
                   <div class="upload-text text-center">
-                    <div>Or drag and drop document here</div>
+                    <div>Drag and drop document here</div>
                     <small class="text-muted"
                       >Supported formats: JPG, PNG, JPEG, WEBM</small
                     >
                   </div>
+                </div>
+                <div class="upload-options mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary me-2"
+                    (click)="residenceInput.click()"
+                  >
+                    <i class="fas fa-folder-open me-1"></i>Select File
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="openCameraModal('PROOF_OF_RESIDENCE')"
+                  >
+                    <i class="fas fa-camera me-1"></i>Take Picture
+                  </button>
                 </div>
               </div>
               }
