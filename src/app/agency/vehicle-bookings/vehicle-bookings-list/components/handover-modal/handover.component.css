@@ -292,3 +292,56 @@
     max-width: 100%;
   }
 }
+
+/* Camera Modal Styles */
+.camera-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #dee2e6;
+}
+
+.camera-container webcam {
+  border-radius: 6px;
+}
+
+.captured-image-container {
+  text-align: center;
+}
+
+.captured-image-container img {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Upload Options Styles */
+.upload-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.upload-options .btn {
+  flex: 1;
+  min-width: 120px;
+  max-width: 150px;
+}
+
+@media (max-width: 576px) {
+  .upload-options {
+    flex-direction: column;
+  }
+
+  .upload-options .btn {
+    width: 100%;
+    max-width: none;
+  }
+
+  .camera-container webcam {
+    max-height: 300px;
+  }
+}

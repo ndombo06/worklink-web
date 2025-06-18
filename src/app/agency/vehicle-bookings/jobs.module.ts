@@ -28,6 +28,7 @@ import { VehicleBookingsTableComponent } from './vehicle-bookings-list/component
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
 import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
 import { CountrySelectorComponent } from 'src/app/shared/components/country-selector/country-selector.component';
+import { WebcamModule } from 'ngx-webcam';
 @NgModule({
     declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
         VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
@@ -46,7 +47,8 @@ import { CountrySelectorComponent } from 'src/app/shared/components/country-sele
         NgbModule,
         MatSliderModule,      // For Angular Material slider
         PhoneInputComponent,
-        CountrySelectorComponent
+        CountrySelectorComponent,
+        WebcamModule
     ],
     exports: [
         TransportInfoModalComponent,

@@ -1802,27 +1802,44 @@
                 </div>
               </div>
               } @else {
-              <div
-                class="upload-area"
-                (click)="licenseInput.click()"
-                (dragover)="onDragOver($event)"
-                (drop)="onDrop($event, 'LICENCE')"
-              >
-                <input
-                  #licenseInput
-                  type="file"
-                  class="d-none"
-                  accept="image/png,image/jpeg,image/jpg,image/webp"
-                  (change)="onFileChange($event, 'LICENCE')"
-                />
-                <div class="upload-icon">
-                  <i class="fas fa-plus"></i>
-                </div>
-                <div class="upload-text">
-                  <div>Click to upload document</div>
-                  <small class="text-muted"
-                    >Supported formats: JPG, PNG, JPEG, WEBM</small
+              <div class="document-upload-container">
+                <div class="upload-options mb-3">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary me-2"
+                    (click)="licenseInput.click()"
                   >
+                    <i class="fas fa-folder-open me-1"></i>Select File
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="openCameraModal('LICENCE')"
+                  >
+                    <i class="fas fa-camera me-1"></i>Take Picture
+                  </button>
+                </div>
+                <div
+                  class="upload-area"
+                  (dragover)="onDragOver($event)"
+                  (drop)="onDrop($event, 'LICENCE')"
+                >
+                  <input
+                    #licenseInput
+                    type="file"
+                    class="d-none"
+                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                    (change)="onFileChange($event, 'LICENCE')"
+                  />
+                  <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                  </div>
+                  <div class="upload-text text-center">
+                    <div>Or drag and drop document here</div>
+                    <small class="text-muted"
+                      >Supported formats: JPG, PNG, JPEG, WEBM</small
+                    >
+                  </div>
                 </div>
               </div>
               }
@@ -1870,27 +1887,44 @@
                 </div>
               </div>
               } @else {
-              <div
-                class="upload-area"
-                (click)="residenceInput.click()"
-                (dragover)="onDragOver($event)"
-                (drop)="onDrop($event, 'PROOF_OF_RESIDENCE')"
-              >
-                <input
-                  #residenceInput
-                  type="file"
-                  class="d-none"
-                  accept="image/png,image/jpeg,image/jpg,image/webp"
-                  (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
-                />
-                <div class="upload-icon">
-                  <i class="fas fa-plus"></i>
-                </div>
-                <div class="upload-text">
-                  <div>Click to upload document</div>
-                  <small class="text-muted"
-                    >Supported formats: JPG, PNG, JPEG, WEBM</small
+              <div class="document-upload-container">
+                <div class="upload-options mb-3">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary me-2"
+                    (click)="residenceInput.click()"
                   >
+                    <i class="fas fa-folder-open me-1"></i>Select File
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="openCameraModal('PROOF_OF_RESIDENCE')"
+                  >
+                    <i class="fas fa-camera me-1"></i>Take Picture
+                  </button>
+                </div>
+                <div
+                  class="upload-area"
+                  (dragover)="onDragOver($event)"
+                  (drop)="onDrop($event, 'PROOF_OF_RESIDENCE')"
+                >
+                  <input
+                    #residenceInput
+                    type="file"
+                    class="d-none"
+                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                    (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
+                  />
+                  <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                  </div>
+                  <div class="upload-text text-center">
+                    <div>Or drag and drop document here</div>
+                    <small class="text-muted"
+                      >Supported formats: JPG, PNG, JPEG, WEBM</small
+                    >
+                  </div>
                 </div>
               </div>
               }
@@ -1997,5 +2031,112 @@
         </button>
       </div>
     </form>
+  </div>
+</ng-template>
+
+<!-- Camera Modal -->
+<ng-template #cameraModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">
+      <i class="fas fa-camera me-2"></i>
+      Take Picture for
+      {{
+        currentDocumentType === "LICENCE"
+          ? "Driver's License"
+          : "Proof of Residence"
+      }}
+    </h5>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="closeCameraModal()"
+    ></button>
+  </div>
+
+  <div class="modal-body">
+    @if (!capturedImageDataUrl) {
+    <!-- Camera View -->
+    <div class="camera-container mb-3">
+      <webcam
+        [trigger]="triggerObservable"
+        [switchCamera]="switchCameraObservable"
+        [width]="640"
+        [height]="480"
+        [allowCameraSwitch]="true"
+        [mirrorImage]="'auto'"
+        [imageType]="'image/jpeg'"
+        [imageQuality]="0.8"
+        (imageCapture)="onImageCaptured($event)"
+        (initError)="onCameraInitError($event)"
+        class="w-100"
+        style="max-height: 400px; object-fit: cover"
+      >
+      </webcam>
+    </div>
+
+    <!-- Camera Controls -->
+    <div class="d-flex justify-content-center gap-2">
+      <button
+        type="button"
+        class="btn btn-primary btn-lg"
+        (click)="captureImage()"
+      >
+        <i class="fas fa-camera me-2"></i>Capture
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="switchCameraDevice()"
+      >
+        <i class="fas fa-sync-alt me-2"></i>Switch Camera
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="closeCameraModal()"
+      >
+        <i class="fas fa-times me-2"></i>Cancel
+      </button>
+    </div>
+    } @else {
+    <!-- Captured Image Preview -->
+    <div class="captured-image-container mb-3">
+      <h6 class="mb-2">Captured Image Preview:</h6>
+      <div class="text-center">
+        <img
+          [src]="capturedImageDataUrl"
+          alt="Captured image"
+          class="img-fluid border rounded"
+          style="max-height: 400px; max-width: 100%"
+        />
+      </div>
+    </div>
+
+    <!-- Preview Controls -->
+    <div class="d-flex justify-content-center gap-2">
+      <button
+        type="button"
+        class="btn btn-success btn-lg"
+        (click)="confirmCapturedImage()"
+      >
+        <i class="fas fa-check me-2"></i>Use This Image
+      </button>
+      <button
+        type="button"
+        class="btn btn-warning"
+        (click)="capturedImageDataUrl = null; webcamImage = null"
+      >
+        <i class="fas fa-redo me-2"></i>Take Another
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="closeCameraModal()"
+      >
+        <i class="fas fa-times me-2"></i>Cancel
+      </button>
+    </div>
+    }
   </div>
 </ng-template>

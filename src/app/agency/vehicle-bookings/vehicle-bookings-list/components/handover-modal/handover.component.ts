@@ -23,8 +23,9 @@ import { Comment } from "src/app/shared/services/types";
 import html2canvas from "html2canvas";
 import { PDFService } from "src/app/shared/services/pdf.service";
 import { ClientService } from "src/app/shared/services/client.service";
-import { lastValueFrom, Observable, forkJoin } from "rxjs";
+import { lastValueFrom, Observable, forkJoin, Subject } from "rxjs";
 import { DocumentViewerModalComponent } from "src/app/shared/components/document-viewer-modal/document-viewer-modal.component";
+import { WebcamImage, WebcamInitError } from 'ngx-webcam';
 
 @Component({
     selector: "handover-modal",
@@ -363,6 +364,14 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.newCommentPosition = null;
         this.newCommentText = "";
         this.damageInfoOut.clear();
+
+        // Clean up camera resources
+        if (this.trigger) {
+            this.trigger.complete();
+        }
+        if (this.switchCamera) {
+            this.switchCamera.complete();
+        }
     }
 
     initForm() {
@@ -1061,6 +1070,26 @@ export class HandOverComponent implements OnInit, OnDestroy {
     @ViewChild("licenseInput") licenseInput!: ElementRef;
     @ViewChild("residenceInput") residenceInput!: ElementRef;
 
+    // Camera modal properties
+    @ViewChild("cameraModal") cameraModal: any;
+    showCameraModal = false;
+    currentDocumentType: "LICENCE" | "PROOF_OF_RESIDENCE" | null = null;
+
+    // Camera functionality
+    private trigger: Subject<void> = new Subject<void>();
+    private switchCamera: Subject<boolean | string> = new Subject<boolean | string>();
+
+    webcamImage: WebcamImage | null = null;
+    capturedImageDataUrl: string | null = null;
+
+    get triggerObservable(): Observable<void> {
+        return this.trigger.asObservable();
+    }
+
+    get switchCameraObservable(): Observable<boolean | string> {
+        return this.switchCamera.asObservable();
+    }
+
     onDragOver(event: DragEvent): void {
         event.preventDefault();
         event.stopPropagation();
@@ -1357,5 +1386,81 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const totalAllowedMileage = daysHired * totalMileageAllowance;
 
         return totalAllowedMileage === 0 ? 0 : startingMileage + totalAllowedMileage;
+    }
+
+    // Camera functionality methods
+    openCameraModal(documentType: "LICENCE" | "PROOF_OF_RESIDENCE"): void {
+        this.currentDocumentType = documentType;
+        this.showCameraModal = true;
+        this.capturedImageDataUrl = null;
+        this.webcamImage = null;
+
+        // Use setTimeout to ensure the modal is rendered before opening
+        setTimeout(() => {
+            this.modalService.open(this.cameraModal, {
+                size: 'lg',
+                backdrop: 'static',
+                keyboard: false
+            });
+        });
+    }
+
+    captureImage(): void {
+        this.trigger.next();
+    }
+
+    switchCameraDevice(): void {
+        this.switchCamera.next(true);
+    }
+
+    onImageCaptured(webcamImage: WebcamImage): void {
+        this.webcamImage = webcamImage;
+        this.capturedImageDataUrl = webcamImage.imageAsDataUrl;
+        console.log('Image captured:', webcamImage);
+    }
+
+    onCameraInitError(error: WebcamInitError): void {
+        console.error('Camera init error:', error);
+        if (error.mediaStreamError && error.mediaStreamError.name === "NotAllowedError") {
+            this.toast.error("Camera access was denied. Please allow camera access and try again.");
+        } else if (error.mediaStreamError && error.mediaStreamError.name === "NotFoundError") {
+            this.toast.error("No camera found. Please ensure a camera is connected.");
+        } else {
+            this.toast.error("Failed to initialize camera. Please try again.");
+        }
+        this.closeCameraModal();
+    }
+
+    closeCameraModal(): void {
+        this.showCameraModal = false;
+        this.currentDocumentType = null;
+        this.capturedImageDataUrl = null;
+        this.webcamImage = null;
+        this.modalService.dismissAll();
+    }
+
+    async confirmCapturedImage(): Promise<void> {
+        if (!this.webcamImage || !this.currentDocumentType) {
+            this.toast.error("No image captured or document type selected");
+            return;
+        }
+
+        try {
+            // Convert data URL to File
+            const response = await fetch(this.webcamImage.imageAsDataUrl);
+            const blob = await response.blob();
+            const timestamp = new Date().getTime();
+            const fileName = `camera_capture_${this.currentDocumentType}_${timestamp}.jpg`;
+            const file = new File([blob], fileName, { type: 'image/jpeg' });
+
+            // Handle the file the same way as regular file upload
+            this.handleFile(file, this.currentDocumentType);
+
+            this.closeCameraModal();
+            this.toast.success("Image captured and uploaded successfully");
+        } catch (error) {
+            console.error('Error processing captured image:', error);
+            this.toast.error("Failed to process captured image");
+        }
     }
 }
