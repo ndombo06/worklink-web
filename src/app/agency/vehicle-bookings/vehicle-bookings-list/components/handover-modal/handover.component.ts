@@ -372,6 +372,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
         if (this.switchCamera) {
             this.switchCamera.complete();
         }
+
+        // Close camera modal if it's open
+        if (this.cameraModalRef) {
+            this.cameraModalRef.dismiss();
+            this.cameraModalRef = null;
+        }
     }
 
     initForm() {
@@ -1074,6 +1080,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
     @ViewChild("cameraModal") cameraModal: any;
     showCameraModal = false;
     currentDocumentType: "LICENCE" | "PROOF_OF_RESIDENCE" | null = null;
+    private cameraModalRef: any = null; // Store reference to opened camera modal
 
     // Camera functionality
     private trigger: Subject<void> = new Subject<void>();
@@ -1397,7 +1404,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
         // Use setTimeout to ensure the modal is rendered before opening
         setTimeout(() => {
-            this.modalService.open(this.cameraModal, {
+            this.cameraModalRef = this.modalService.open(this.cameraModal, {
                 size: 'lg',
                 backdrop: 'static',
                 keyboard: false,
@@ -1437,7 +1444,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.currentDocumentType = null;
         this.capturedImageDataUrl = null;
         this.webcamImage = null;
-        this.modalService.dismissAll();
+
+        // Close only the camera modal if it exists
+        if (this.cameraModalRef) {
+            this.cameraModalRef.dismiss();
+            this.cameraModalRef = null;
+        }
     }
 
     async confirmCapturedImage(): Promise<void> {
