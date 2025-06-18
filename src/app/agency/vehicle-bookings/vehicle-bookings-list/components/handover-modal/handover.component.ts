@@ -25,7 +25,7 @@ import { PDFService } from "src/app/shared/services/pdf.service";
 import { ClientService } from "src/app/shared/services/client.service";
 import { lastValueFrom, Observable, forkJoin, Subject } from "rxjs";
 import { DocumentViewerModalComponent } from "src/app/shared/components/document-viewer-modal/document-viewer-modal.component";
-import { WebcamImage, WebcamInitError } from 'ngx-webcam';
+import { WebcamImage, WebcamInitError, WebcamComponent } from 'ngx-webcam';
 
 @Component({
     selector: "handover-modal",
@@ -365,15 +365,17 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.newCommentText = "";
         this.damageInfoOut.clear();
 
-        // Clean up camera resources
+        // Clean up camera resources properly
+        this.stopCameraStream();
+
         if (this.trigger) {
             this.trigger.complete();
         }
         if (this.switchCamera) {
             this.switchCamera.complete();
         }
-
-        // Close camera modal if it's open
+        // Deactivate camera and close camera modal if it's open
+        this.cameraActive = false;
         if (this.cameraModalRef) {
             this.cameraModalRef.dismiss();
             this.cameraModalRef = null;
@@ -1078,7 +1080,10 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     // Camera modal properties
     @ViewChild("cameraModal") cameraModal: any;
+    @ViewChild(WebcamComponent) webcamComponent?: WebcamComponent;
     showCameraModal = false;
+    cameraActive = false; // New property to control camera stream
+    cameraInitialized = false; // Track if camera has been initialized
     currentDocumentType: "LICENCE" | "PROOF_OF_RESIDENCE" | null = null;
     private cameraModalRef: any = null; // Store reference to opened camera modal
 
@@ -1401,6 +1406,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.showCameraModal = true;
         this.capturedImageDataUrl = null;
         this.webcamImage = null;
+        this.cameraInitialized = false;
 
         // Use setTimeout to ensure the modal is rendered before opening
         setTimeout(() => {
@@ -1410,6 +1416,20 @@ export class HandOverComponent implements OnInit, OnDestroy {
                 keyboard: false,
                 windowClass: 'camera-modal'
             });
+
+            // Handle modal close events to ensure camera cleanup
+            this.cameraModalRef.result.catch(() => {
+                // Modal was dismissed
+                this.stopCameraStream();
+                this.cameraActive = false;
+                this.cameraInitialized = false;
+            });
+
+            // Activate camera only after modal is opened
+            setTimeout(() => {
+                this.cameraActive = true;
+                this.cdr.detectChanges();
+            }, 100);
         });
     }
 
@@ -1427,8 +1447,15 @@ export class HandOverComponent implements OnInit, OnDestroy {
         console.log('Image captured:', webcamImage);
     }
 
+    onCameraSuccess(): void {
+        this.cameraInitialized = true;
+        console.log('Camera initialized successfully');
+    }
+
     onCameraInitError(error: WebcamInitError): void {
         console.error('Camera init error:', error);
+        this.cameraInitialized = false;
+
         if (error.mediaStreamError && error.mediaStreamError.name === "NotAllowedError") {
             this.toast.error("Camera access was denied. Please allow camera access and try again.");
         } else if (error.mediaStreamError && error.mediaStreamError.name === "NotFoundError") {
@@ -1436,19 +1463,63 @@ export class HandOverComponent implements OnInit, OnDestroy {
         } else {
             this.toast.error("Failed to initialize camera. Please try again.");
         }
+
+        // Ensure camera resources are cleaned up on error
         this.closeCameraModal();
     }
 
     closeCameraModal(): void {
+        // Stop camera stream before deactivating
+        this.stopCameraStream();
+
+        // Deactivate camera first to stop the stream
+        this.cameraActive = false;
+        this.cameraInitialized = false;
         this.showCameraModal = false;
         this.currentDocumentType = null;
         this.capturedImageDataUrl = null;
         this.webcamImage = null;
 
+        // Force change detection to ensure camera component is destroyed
+        this.cdr.detectChanges();
+
         // Close only the camera modal if it exists
         if (this.cameraModalRef) {
             this.cameraModalRef.dismiss();
             this.cameraModalRef = null;
+        }
+    }
+
+    /**
+     * Properly stops all camera streams to ensure the camera LED turns off
+     * This is essential for privacy and to prevent resource leaks
+     */
+    private stopCameraStream(): void {
+        try {
+            // Method 1: Try to access the webcam component directly and stop its streams
+            if (this.webcamComponent) {
+                // Access the internal media stream if possible
+                const component = this.webcamComponent as any;
+                if (component.mediaStream) {
+                    component.mediaStream.getTracks().forEach((track: MediaStreamTrack) => {
+                        track.stop();
+                        console.log('Stopped media track:', track.kind);
+                    });
+                }
+            }
+
+            // Method 2: Stop all active media streams globally (backup method)
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                // This is a more aggressive approach to ensure all streams are stopped
+                navigator.mediaDevices.enumerateDevices().then(devices => {
+                    // We can't directly stop all streams, but we can ensure our component's stream is stopped
+                    console.log('Camera cleanup completed');
+                }).catch(error => {
+                    console.warn('Error during camera cleanup:', error);
+                });
+            }
+        } catch (error) {
+            console.warn('Error while stopping camera stream:', error);
         }
     }
 

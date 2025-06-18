@@ -2056,10 +2056,11 @@
   </div>
 
   <div class="modal-body p-4 camera-modal-width">
-    @if (!capturedImageDataUrl) {
+    @if (!capturedImageDataUrl && cameraActive) {
     <!-- Camera View -->
     <div class="camera-container mb-3">
       <webcam
+        #webcamRef
         [trigger]="triggerObservable"
         [switchCamera]="switchCameraObservable"
         [width]="640"
@@ -2070,6 +2071,7 @@
         [imageQuality]="0.8"
         (imageCapture)="onImageCaptured($event)"
         (initError)="onCameraInitError($event)"
+        (cameraSwitched)="onCameraSuccess()"
         class="w-100"
         style="max-height: 400px; object-fit: cover"
       >
@@ -2077,7 +2079,7 @@
     </div>
 
     <!-- Camera Controls -->
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center gap-2">
       <button
         type="button"
         class="btn btn-primary btn-lg mr-2"
@@ -2099,6 +2101,19 @@
       >
         <i class="fas fa-times mr-2"></i>Cancel
       </button>
+    </div>
+    } @else if (!capturedImageDataUrl && !cameraActive) {
+    <!-- Camera Loading State -->
+    <div
+      class="d-flex justify-content-center align-items-center"
+      style="min-height: 300px"
+    >
+      <div class="text-center">
+        <div class="spinner-border text-primary mb-3" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+        <p>Initializing camera...</p>
+      </div>
     </div>
     } @else {
     <!-- Captured Image Preview -->
@@ -2126,7 +2141,9 @@
       <button
         type="button"
         class="btn btn-warning mr-2"
-        (click)="capturedImageDataUrl = null; webcamImage = null"
+        (click)="
+          capturedImageDataUrl = null; webcamImage = null; cameraActive = true
+        "
       >
         <i class="fas fa-redo mr-2"></i>Take Another
       </button>
