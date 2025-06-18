@@ -14,7 +14,8 @@
         <input
           type="text"
           class="form-control text-center"
-          [(ngModel)]="searchTerm"
+          [ngModel]="searchTerm"
+          (ngModelChange)="onSearchChange($event)"
           placeholder="Search for booking"
         />
       </div>

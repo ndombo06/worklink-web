@@ -1,5 +1,5 @@
 import { AuthService } from './../../../shared/services/auth.service';
-import { Component, OnInit, TemplateRef, computed, effect, inject, resource, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, TemplateRef, computed, effect, inject, resource, signal } from '@angular/core';
 import {
     FormArray,
     FormGroup,
@@ -10,7 +10,8 @@ import {
 } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { Subscription, lastValueFrom } from 'rxjs';
+import { Subscription, lastValueFrom, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 // AgencyService is not used in this component
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
@@ -29,7 +30,7 @@ import { ActivatedRoute, Router } from '@angular/router';
     styleUrls: ['./vehicle-list.component.css'],
     standalone: false,
 })
-export class VehicleListComponent implements OnInit {
+export class VehicleListComponent implements OnInit, OnDestroy {
     // Inject services
     private shiftsService = inject(ShiftService);
     private toast = inject(ToastrService);
@@ -41,6 +42,9 @@ export class VehicleListComponent implements OnInit {
     private authService = inject(AuthService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
+
+    private destroy$ = new Subject<void>();
+    private searchMakeSubject = new Subject<string>();
 
     // Filter state as signals
     searchMake = signal('');
@@ -228,6 +232,17 @@ export class VehicleListComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        // Setup debounced search for make
+        this.searchMakeSubject.pipe(
+            debounceTime(400), // Wait 400ms after last keystroke
+            distinctUntilChanged(),
+            takeUntil(this.destroy$)
+        ).subscribe(term => {
+            this.searchMake.set(term);
+            this.resetPageNumber();
+            // Don't auto-apply filter here to allow for Enter key press
+        });
+
         // Get state from URL query parameters if available
         this.route.queryParams.subscribe(params => {
             // Only set values if they exist in the URL
@@ -256,10 +271,10 @@ export class VehicleListComponent implements OnInit {
         });
     }
 
-
-
-    ngOnDestroy() {
-        this.maxDailyMileage$.unsubscribe();
+    ngOnDestroy(): void {
+        // Clean up subscriptions
+        this.destroy$.next();
+        this.destroy$.complete();
     }
 
     onRateInput(event: any, index: number) {
@@ -272,8 +287,9 @@ export class VehicleListComponent implements OnInit {
         event.target.value = '$' + rawValue;
     }
 
-
-
+    onSearchMakeChange(term: string): void {
+        this.searchMakeSubject.next(term);
+    }
 
     get vehicleAddons(): FormArray {
         return (this.addForm?.get('vehicleAddons') ?? []) as FormArray;

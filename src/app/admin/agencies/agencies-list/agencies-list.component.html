@@ -11,7 +11,8 @@
                     class="form-control"
                     placeholder="Search providers..."
                     [ngModel]="searchQuery()"
-                    (ngModelChange)="searchQuery.set($event)"
+                    (ngModelChange)="onSearchChange($event)"
+                    (keyup.enter)="applyFilter()"
                 />
             </div>
             <!-- <div class="col-md-3" *ngIf="true">
@@ -425,7 +426,7 @@
                                         class="form-control"
                                     />
                                 </div>
-                            </div> 
+                            </div>
                             <div class="col-12 mt-4">
                                 <i class="bi bi-info-circle"></i>
                                 <span class="ml-2">Contacts and Addresses</span>
