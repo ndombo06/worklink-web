@@ -1412,6 +1412,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
         setTimeout(() => {
             this.cameraModalRef = this.modalService.open(this.cameraModal, {
                 size: 'lg',
+                centered: true,
                 backdrop: 'static',
                 keyboard: false,
                 windowClass: 'camera-modal'
