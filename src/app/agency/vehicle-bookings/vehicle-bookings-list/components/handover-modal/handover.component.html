@@ -2036,7 +2036,7 @@
 
 <!-- Camera Modal -->
 <ng-template #cameraModal let-modal>
-  <div class="modal-header">
+  <div class="modal-header camera-modal-width bg-main text-white">
     <h5 class="modal-title">
       <i class="fas fa-camera me-2"></i>
       Take Picture for
@@ -2046,15 +2046,16 @@
           : "Proof of Residence"
       }}
     </h5>
-    <button
+    <span
       type="button"
-      class="btn-close"
-      aria-label="Close"
-      (click)="closeCameraModal()"
-    ></button>
+      class="close text-white shadow-none"
+      (click)="modal.dismiss()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </span>
   </div>
 
-  <div class="modal-body">
+  <div class="modal-body p-4 camera-modal-width">
     @if (!capturedImageDataUrl) {
     <!-- Camera View -->
     <div class="camera-container mb-3">
@@ -2076,27 +2077,27 @@
     </div>
 
     <!-- Camera Controls -->
-    <div class="d-flex justify-content-center gap-2">
+    <div class="d-flex justify-content-center">
       <button
         type="button"
-        class="btn btn-primary btn-lg"
+        class="btn btn-primary btn-lg mr-2"
         (click)="captureImage()"
       >
-        <i class="fas fa-camera me-2"></i>Capture
+        <i class="fas fa-camera mr-2"></i>Capture
       </button>
       <button
         type="button"
-        class="btn btn-secondary"
+        class="btn btn-secondary mr-2"
         (click)="switchCameraDevice()"
       >
-        <i class="fas fa-sync-alt me-2"></i>Switch Camera
+        <i class="fas fa-sync-alt mr-2"></i>Switch Camera
       </button>
       <button
         type="button"
-        class="btn btn-outline-secondary"
+        class="btn btn-outline-secondary mr-2"
         (click)="closeCameraModal()"
       >
-        <i class="fas fa-times me-2"></i>Cancel
+        <i class="fas fa-times mr-2"></i>Cancel
       </button>
     </div>
     } @else {
@@ -2117,24 +2118,24 @@
     <div class="d-flex justify-content-center gap-2">
       <button
         type="button"
-        class="btn btn-success btn-lg"
+        class="btn btn-success btn-lg mr-2"
         (click)="confirmCapturedImage()"
       >
-        <i class="fas fa-check me-2"></i>Use This Image
+        <i class="fas fa-check mr-2"></i>Use This Image
       </button>
       <button
         type="button"
-        class="btn btn-warning"
+        class="btn btn-warning mr-2"
         (click)="capturedImageDataUrl = null; webcamImage = null"
       >
-        <i class="fas fa-redo me-2"></i>Take Another
+        <i class="fas fa-redo mr-2"></i>Take Another
       </button>
       <button
         type="button"
-        class="btn btn-outline-secondary"
+        class="btn btn-outline-secondary mr-2"
         (click)="closeCameraModal()"
       >
-        <i class="fas fa-times me-2"></i>Cancel
+        <i class="fas fa-times mr-2"></i>Cancel
       </button>
     </div>
     }

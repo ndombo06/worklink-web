@@ -1400,7 +1400,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
             this.modalService.open(this.cameraModal, {
                 size: 'lg',
                 backdrop: 'static',
-                keyboard: false
+                keyboard: false,
+                windowClass: 'camera-modal'
             });
         });
     }

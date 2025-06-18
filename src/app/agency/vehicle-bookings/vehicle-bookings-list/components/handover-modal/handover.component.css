@@ -294,6 +294,23 @@
 }
 
 /* Camera Modal Styles */
+/* Ensure camera modal appears above all other modals */
+::ng-deep .camera-modal {
+  z-index: 1070 !important;
+}
+
+::ng-deep .camera-modal .modal-dialog {
+  max-width: 600px !important;
+}
+
+::ng-deep .camera-modal .modal-backdrop {
+  z-index: 1065 !important;
+}
+
+.camera-modal-width {
+  min-width: 640px !important;
+}
+
 .camera-container {
   display: flex;
   justify-content: center;
@@ -339,9 +356,5 @@
   .upload-options .btn {
     width: 100%;
     max-width: none;
-  }
-
-  .camera-container webcam {
-    max-height: 300px;
   }
 }
