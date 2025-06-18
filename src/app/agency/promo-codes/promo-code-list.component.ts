@@ -220,7 +220,7 @@ export class PromoCodeListComponent implements OnInit {
 
 
             filterType: [this.userType == 'agency' ? 'vehicles' : 'filters'],
-            daysHired: [1],
+            daysHired: [0],
             discount: ["", [Validators.min(1)]],
             expiryDate: ['', [Validators.required, futureDateValidator]],
             startDate: ['', [Validators.required, futureDateValidator]],
