@@ -579,21 +579,7 @@
       <span class="text-white">Dashboard</span>
     </a>
   </li>
-<!-- Nav Item - Promotion -->
-  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
-    <a
-      class="nav-link"
-      routerLink="/agency/promo-codes"
-      routerLinkActive="active"
-    >
-      <img
-        class="nav-icon"
-        src="/assets/images/svg/jobs.svg"
-        alt="promo-codes"
-      />
-      <span class="text-white">Promotions</span>
-    </a>
-  </li>
+
 
       <!-- Nav Item - Vehicle Bookings -->
       <li class="nav-item">
@@ -622,14 +608,21 @@
     </a>
   </li>
 
-
-
-
-
-
-
-
-
+  <!-- Nav Item - Promotion -->
+  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
+    <a
+      class="nav-link"
+      routerLink="/agency/promo-codes"
+      routerLinkActive="active"
+    >
+      <img
+        class="nav-icon"
+        src="/assets/images/svg/Gift box promo.svg"
+        alt="promo-codes"
+      />
+      <span class="text-white">Promotions</span>
+    </a>
+  </li>
 
   <!-- Nav Item - Hirers -->
   <li class="nav-item">
