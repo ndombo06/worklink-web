@@ -229,18 +229,6 @@
                 </span>
               </div>
 
-        <div class="col d-flex justify-content-center align-items-center text-center">
-                <span class="text-muted ms-2">
-                  &#9432; The hirer is responsible for all fuel used once leaving our branch<br />
-               
-                  @if (limit === 0) {
-                    There is no return mileage limit
-                  } @else {
-                    The return mileage limit is
-                    <strong>{{ getReturnMileageLimit() }}km</strong>
-                  }
-                </span>
-              </div>
 
         <div class="row">
           <div class="col-6">
@@ -343,17 +331,7 @@
                   disabled
                 />
               </div>
-              <div class="col d-flex align-items-center">
-                <span class="text-muted ms-2">
-                  &#9432; The hirer is responsible for all fuel used once
-                  leaving our branch<br />
-                  @if (limit === 0) {
-                  There is no return mileage limit } @else { The return mileage
-                  limit is
-                  <strong>{{ getReturnMileageLimit() }}km</strong>
-                  }
-                </span>
-              </div>
+              
               <div class="col-3">
                 <label for="mileageIn" class="form-label fw-light text-muted"
                   >Mileage In</label
