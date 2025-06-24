@@ -33,7 +33,7 @@
                 </div>
 
                 <!-- Right Column: Business Address and Phone Number -->
-                <form
+                <!-- <form
                   [formGroup]="bankForm"
                   (ngSubmit)="createSettings(bankForm)"
                 >
@@ -47,9 +47,9 @@
                       />
                     </div>
 
-                    <div class="mt-4">
+                    <div class="mt-4"> -->
                       <!-- <input type="text" class="form-control" formControlName="phoneNumber" placeholder="Enter Phone Number"> -->
-                      <phone-input
+                      <!-- <phone-input
                         formControlName="phoneNumber"
                         [defaultCountry]="'ZW'"
                         (validationStateChange)="
@@ -62,8 +62,8 @@
                           bankForm.get('phoneNumber')?.touched &&
                           bankForm.get('phoneNumber')?.errors?.['required']
                         "
-                      >
-                        Phone number is required
+                      > -->
+                        <!-- Phone number is required
                       </div>
                       <div
                         class="invalid-feedback d-block"
@@ -77,7 +77,17 @@
                     </div>
                   </div>
                 </form>
+              </div> -->
+
+              <div class="card-body">
+              <div class="row">
+                <div class="col-md-6" style="margin-top: 75px;">
+                  <p class="mb-1"><strong>Company or Trade Name:</strong> {{ selectedagency?.name }}</p>
+                  <p class="mb-0"><strong>Email:</strong> {{ selectedagency?.email }}</p>
+                  <p class="mb-0"><strong>Phone Number:</strong> {{ selectedagency?.telephone }}</p>
+                </div>
               </div>
+            <!-- </div> -->
 
               <!-- Save Settings Button -->
               <button
