@@ -15,8 +15,8 @@
             type="text"
             class="form-control"
             [placeholder]="isCarRental ? 'Search hirers...' : 'Search clients...'"
-            [ngModel]="searchInput()"
-            (ngModelChange)="searchInput.set($event)"
+            [(ngModel)]="searchInput"
+            (change) = "setSearchInput($event)"
             (keyup.enter)="applyFilter()"
           />
         </div>

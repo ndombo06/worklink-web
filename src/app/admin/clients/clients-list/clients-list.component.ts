@@ -32,9 +32,9 @@ interface Page<T> {
 export class ClientsListComponent implements OnInit {
 
     // Search filter as signal
-    searchQuery = signal('');
+    searchQuery = signal('ac');
     // Input field value (doesn't trigger search automatically)
-    searchInput = signal('');
+    searchInput = '';
 
     // UI state as signals
     allClients = signal<any[]>([]);
@@ -171,8 +171,7 @@ export class ClientsListComponent implements OnInit {
             if (params['sortBy']) this.sortBy.set(params['sortBy']);
             if (params['directionAsc']) this.directionAsc.set(params['directionAsc'] === 'true');
             if (params['searchQuery']) {
-                this.searchQuery.set(params['searchQuery']);
-                this.searchInput.set(params['searchQuery']); // Also set the input field
+                this.searchQuery.set(params['searchQuery']); // Also set the input field
             }
         });
 
@@ -252,16 +251,22 @@ export class ClientsListComponent implements OnInit {
         this.clientsResource.reload();
     }
 
+    setSearchInput(event) {
+        this.searchInput = event.target.value;
+        console.log(this.searchInput);
+    }
+
     applyFilter(): void {
+        var searchInp = this.searchInput; 
         // Copy the input value to the actual search query
-        this.searchQuery.set(this.searchInput());
+        this.searchQuery.set(this.searchInput);
         this.resetPageNumber();
         this.getClients();
     }
 
     clearFilters(): void {
         this.searchQuery.set('');
-        this.searchInput.set(''); // Also clear the input field
+        this.searchInput = ''; // Also clear the input field
         this.resetPageNumber();
         this.getClients();
     }
