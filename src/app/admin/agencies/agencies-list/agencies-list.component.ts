@@ -351,9 +351,10 @@ export class AgenciesListComponent implements OnInit {
                     agencyId: [agency.agencyId, Validators.required],
                     name: [agency.name, Validators.required],
                     address: this.fb.group({
-                        firstLine: [agency.address.firstLine, Validators.required],
-                        postcode: [agency.address.postcode, Validators.required],
-                        town: [agency.address.town, Validators.required],
+                        firstLine: [agency.address.firstLine],
+                        postcode: [agency.address.postcode],
+                        town: [agency.address.town],
+                        country: [agency.address.country],
                     }),
                     telephone: [agency.telephone],
                     billingEmail: [agency.billingEmail],

@@ -6,6 +6,7 @@ import { AgenciesRoutingModule } from './agencies-routing.module';
 import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
+import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
     ReactiveFormsModule,
     NgxPaginationModule,
     FormsModule,
-    SharedComponentsModule
+    SharedComponentsModule,
+    PhoneInputComponent
   ]
 })
 export class AgenciesModule { }
