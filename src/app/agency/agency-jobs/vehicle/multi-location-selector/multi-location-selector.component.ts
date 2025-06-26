@@ -17,6 +17,7 @@ export interface Location {
   lng: number | null;
   lat: number | null;
   country: string;
+  name: string;
   iso3: string | null;
   iso2: string | null;
   capital: string | null;
@@ -226,7 +227,7 @@ export class MultiLocationSelectorComponent implements OnInit, OnChanges, Contro
   }
 
   formatLocation(location: Location): string {
-    return `${location.city}, ${location.country}`;
+    return `${location.name?(location.name+', '):''}${location.city}, ${location.country}`;
   }
 
   onSearch() {
@@ -234,7 +235,8 @@ export class MultiLocationSelectorComponent implements OnInit, OnChanges, Contro
     this.filteredLocations = this.locations.filter(
       (location) =>
         location.city.toLowerCase().includes(searchTerm) ||
-        location.country.toLowerCase().includes(searchTerm)
+        location.country.toLowerCase().includes(searchTerm) ||
+        location.name?.toLowerCase().includes(searchTerm) 
     );
   }
 

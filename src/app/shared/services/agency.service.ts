@@ -87,7 +87,7 @@ export class AgencyService {
 
   getPaginatedAgencyClients(page, size, agency): Observable<any> {
     return this.http.get(
-      `${this.base_url}/agency-clients/${agency}/${page}/${size}`
+      `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
     );
   }
 
@@ -262,7 +262,7 @@ export class AgencyService {
 
   getAgencyInvoiceReports(agencyId, page, size): Observable<any> {
     return this.http.get(
-      `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId}&page=${page}&size=${size}`
+      `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId??''}&page=${page}&size=${size}`
     );
   }
 
@@ -395,7 +395,7 @@ export class AgencyService {
 
   getAdminAgencyInvoiceReports(clientId, page, size): Observable<any> {
     return this.http.get(
-      `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId}&page=${page}&size=${size}`
+      `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId??''}&page=${page}&size=${size}`
     );
   }
 
