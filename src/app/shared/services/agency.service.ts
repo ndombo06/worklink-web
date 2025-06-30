@@ -295,6 +295,13 @@ export class AgencyService {
     );
   }
 
+  updateAgencyBaseCurrency(agencyId: number, baseCurrency: string): Observable<any> {
+    return this.http.put(
+      `${this.base_url}/agency/base-currency/${agencyId}`,
+      { baseCurrency }
+    );
+  }
+
   //Assignment Code Rates
   getAgencyAssRates(agencyId): Observable<any> {
     return this.http.get(
