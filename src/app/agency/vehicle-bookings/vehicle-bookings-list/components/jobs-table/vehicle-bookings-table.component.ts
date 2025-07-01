@@ -200,6 +200,9 @@ export class VehicleBookingsTableComponent implements OnChanges {
             ariaLabelledBy: 'modal-basic-title',
             backdrop: true,
             centered: true,
+            windowClass: 'handover-modal',
+            backdropClass: 'handover-modal-backdrop',
+            size: 'xl'
         });
     }
 

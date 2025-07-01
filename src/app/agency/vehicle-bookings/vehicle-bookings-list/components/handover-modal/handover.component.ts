@@ -649,6 +649,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const modalRef = this.modalService.open(modal, {
             size: "lg",
             centered: true,
+            windowClass: "signature-modal",
+            backdropClass: "signature-modal-backdrop",
         });
 
         modalRef.result.then(
@@ -680,6 +682,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const modalRef = this.modalService.open(modal, {
             size: "lg",
             centered: true,
+            windowClass: "signature-modal",
+            backdropClass: "signature-modal-backdrop",
         });
 
         modalRef.result.then(
@@ -709,7 +713,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     openModal(modal: any): void {
         this.modalService.dismissAll();
-        this.modalService.open(modal, { size: "lg", centered: true });
+        this.modalService.open(modal, { 
+            size: "lg", 
+            centered: true,
+            windowClass: "edit-booking-modal",
+            backdropClass: "edit-booking-modal-backdrop",
+        });
     }
 
     closeModal(): void {
@@ -1036,7 +1045,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "lg",
             windowClass: "hirer-details-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "hirer-details-modal-backdrop",
             animation: true,
         });
 
@@ -1266,7 +1275,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "md",
             windowClass: "document-viewer-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "document-viewer-modal-backdrop",
             animation: true,
         });
 
@@ -1300,7 +1309,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "md",
             windowClass: "edit-address-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "edit-address-modal-backdrop",
             animation: true,
         });
 
@@ -1415,7 +1424,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
                 centered: true,
                 backdrop: 'static',
                 keyboard: false,
-                windowClass: 'camera-modal'
+                windowClass: 'camera-modal',
+                backdropClass: 'camera-modal-backdrop'
             });
 
             // Handle modal close events to ensure camera cleanup
