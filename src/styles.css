@@ -206,3 +206,8 @@ mat-slider {
 .hirer-details-modal-width {
   width: 800px;
 }
+
+
+.bg-primary {
+    background-color: var(--primarycustom) !important;
+}
