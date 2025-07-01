@@ -12,7 +12,8 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription, lastValueFrom, Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
-// AgencyService is not used in this component
+import { AgencyService } from 'src/app/shared/services/agency.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -42,6 +43,8 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     private authService = inject(AuthService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
+    private agencyService = inject(AgencyService);
+    private currencyService = inject(CurrencyService);
 
     private destroy$ = new Subject<void>();
     private searchMakeSubject = new Subject<string>();
@@ -191,6 +194,8 @@ export class VehicleListComponent implements OnInit, OnDestroy {
 
     locationId = signal<number | null>(null);
     agencyId: string;
+    agency: any;
+    currencySymbol: string = '$'; // Default fallback
     shareLink = signal('');
     userType: string;
     clients: any;
@@ -263,6 +268,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         // Initial load of vehicles will happen automatically through the resource
         // because we're using signals that trigger the resource to reload
         this.getLocations();
+        this.loadAgencyInfo(); // Load agency info to get currency
 
         this.addAddOn(); // Add initial input field
 
@@ -277,14 +283,57 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         this.destroy$.complete();
     }
 
+    loadAgencyInfo(): void {
+        this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+        if (this.agencyId) {
+            this.agencyService.getAgencyById(this.agencyId).subscribe(
+                data => {
+                    this.agency = data;
+                    this.updateCurrencySymbol();
+                },
+                err => {
+                    console.error('Failed to load agency info:', err);
+                    // Keep default currency symbol
+                }
+            );
+        }
+    }
+
+    updateCurrencySymbol(): void {
+        const baseCurrency = this.agency?.baseCurrency || 'USD';
+        try {
+            this.currencySymbol = this.currencyService.getCurrencySymbol(baseCurrency);
+        } catch (err) {
+            console.error('Failed to get currency symbol:', err);
+            // Fallback to basic symbol mapping
+            this.currencySymbol = this.getBasicCurrencySymbol(baseCurrency);
+        }
+    }
+
+    getBasicCurrencySymbol(currencyCode: string): string {
+        const symbolMap: { [key: string]: string } = {
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£',
+            'CAD': 'C$',
+            'AUD': 'A$',
+            'JPY': '¥',
+            'CHF': 'CHF',
+            'SEK': 'kr',
+            'NOK': 'kr',
+            'DKK': 'kr',
+            'PLN': 'zł'
+        };
+        return symbolMap[currencyCode] || currencyCode;
+    }
+
     onRateInput(event: any, index: number) {
         let rawValue = event.target.value.replace(/\D/g, '');
 
         const control = this.ratesArray.at(index);
         control.get('rate')?.setValue(rawValue);
 
-
-        event.target.value = '$' + rawValue;
+        event.target.value = this.currencySymbol + rawValue;
     }
 
     onSearchMakeChange(term: string): void {
