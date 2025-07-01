@@ -302,6 +302,20 @@ export class AgencyService {
     );
   }
 
+  updateAgencyProfile(agencyId: number, profileData: any): Observable<any> {
+    const updateData = {
+      agencyId: agencyId,
+      name: profileData.name,
+      telephone: profileData.telephone,
+      email: profileData.email,
+      address: profileData.address,
+      billingEmail: profileData.billingEmail,
+      baseCurrency: profileData.baseCurrency
+    };
+
+    return this.http.put(`${this.base_url}/agency`, updateData);
+  }
+
   //Assignment Code Rates
   getAgencyAssRates(agencyId): Observable<any> {
     return this.http.get(

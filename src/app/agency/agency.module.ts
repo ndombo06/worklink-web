@@ -18,10 +18,11 @@ import { MultiInputComponent } from "../shared/components/multi-input/multi-inpu
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { SharedComponentsModule } from '../shared/components/shared-components.module';
 import { BackButtonComponent } from '../shared/components/back-button/back-button.component';
+import { ProfileCompletionModalComponent } from './components/profile-completion-modal/profile-completion-modal.component';
 
 
 @NgModule({
-    declarations: [AgencyContainerComponent, PromoCodeListComponent, AgencyHomeComponent, WorkerComplianceComponent],
+    declarations: [AgencyContainerComponent, PromoCodeListComponent, AgencyHomeComponent, WorkerComplianceComponent, ProfileCompletionModalComponent],
     imports: [
         CommonModule,
         AgencyRoutingModule,

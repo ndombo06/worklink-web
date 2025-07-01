@@ -26,18 +26,26 @@
             
             <!-- Quick Currency Selection -->
             <div class="mb-3">
-              <label class="form-label">Common Currencies</label>
+              <label class="form-label">
+                Supported Currencies
+                <span *ngIf="loadingCurrencies" class="spinner-border spinner-border-sm ms-2"></span>
+              </label>
               <div class="d-flex flex-wrap gap-2">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   class="btn btn-sm"
                   [class.btn-primary]="currencyForm.value.baseCurrency === currency.code"
                   [class.btn-outline-primary]="currencyForm.value.baseCurrency !== currency.code"
-                  *ngFor="let currency of commonCurrencies"
+                  *ngFor="let currency of getDisplayCurrencies()"
+                  [disabled]="loadingCurrencies"
                   (click)="selectCurrency(currency.code)">
                   {{ currency.code }} ({{ currency.symbol }})
                 </button>
               </div>
+              <small class="text-muted" *ngIf="supportedCurrencies.length === 0 && !loadingCurrencies">
+                <i class="fas fa-info-circle"></i>
+                Showing fallback currencies. Some may not be available for transactions.
+              </small>
             </div>
 
             <!-- Dropdown Selection -->
