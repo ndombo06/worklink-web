@@ -85,11 +85,11 @@ export class AgencyService {
     return this.http.get(`${this.base_url}/agency/${ref}`);
   }
 
-  getPaginatedAgencyClients(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
-    );
-  }
+  // getPaginatedAgencyClients(page, size, agency): Observable<any> {
+  //   return this.http.get(
+  //     `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
+  //   );
+  // }
 
   getPaginatedAgencyShifts(page, size, agency): Observable<any> {
     return this.http.get(

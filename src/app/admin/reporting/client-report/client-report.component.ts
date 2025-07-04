@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import * as fileSaver from 'file-saver';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { ClientService } from 'src/app/shared/services/client.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
 
@@ -52,6 +53,7 @@ export class ClientReportComponent implements OnInit {
   constructor(
     private router: Router,
     private toast: ToastrService,
+    private clientService: ClientService,
     private agencyService: AgencyService,
     private modalService: NgbModal,
     private storageService: StorageService,
@@ -156,7 +158,7 @@ export class ClientReportComponent implements OnInit {
   }
 
   getClients(){
-    this.agencyService.getPaginatedAgencyClients(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+     this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
       data => {
         // console.table(data.content);
 

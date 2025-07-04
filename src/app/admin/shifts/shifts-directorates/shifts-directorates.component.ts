@@ -4,6 +4,7 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
+import { ClientService } from 'src/app/shared/services/client.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 declare var $: any;
@@ -39,6 +40,7 @@ export class ShiftsDirectoratesComponent implements OnInit {
   constructor(
     private shiftsService: ShiftService,
     private toast: ToastrService,
+    private clientService: ClientService,
     private modalService: NgbModal,
     private agencyService: AgencyService,
     private storageService: StorageService,
@@ -60,7 +62,7 @@ export class ShiftsDirectoratesComponent implements OnInit {
   }
 
   getClients(){
-    this.agencyService.getPaginatedAgencyClients(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+     this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
       data => {this.clients = data.content}
     );
   }

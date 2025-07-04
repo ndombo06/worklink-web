@@ -158,7 +158,7 @@ export class NewShiftComponent implements OnInit {
   }
 
   getClients(){
-    this.agencyService.getPaginatedAgencyClients(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+     this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
       data => {
         this.clients = data.content;
       }

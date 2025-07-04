@@ -260,7 +260,7 @@ export class CreateTransportJobComponent implements OnInit {
 
   getClients(){
     if(this.userType == 'agency'){
-      this.agencyService.getPaginatedAgencyClients(0, 1000, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+      this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
         data => {
           this.clients = data.content;
         }
