@@ -1,10 +1,13 @@
-
-
-
 <section class="">
   <div class="d-flex my-1">
     <span><h5>Inventory</h5></span>
-    <button  *ngIf=" userType =='agency' " class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory, false)">Add new</button>
+    <button
+      *ngIf="userType == 'agency'"
+      class="btn btn-primary btn-sm ml-auto"
+      (click)="openModalFunction(inventory, false)"
+    >
+      Add new
+    </button>
   </div>
   <table class="table table-striped mb-0 styled-table text-left">
     <thead>
@@ -16,40 +19,44 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let d of filteredInventory;" >
-        <td>{{d.name}}</td>
-        <td>{{d.dateInstalled | date: 'dd/MM/yy'}}</td>
-        <td>{{d.nextCheckDate | date: 'dd/MM/yy'}}</td>
+      <tr *ngFor="let d of filteredInventory">
+        <td>{{ d.name }}</td>
+        <td>{{ d.dateInstalled | date: "dd/MM/yy" }}</td>
+        <td>{{ d.nextCheckDate | date: "dd/MM/yy" }}</td>
         <td>
           <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
             <i class="fa fa-trash-alt" title="Delete"></i>
           </span>
           <app-warning-icon *ngIf="d" [job]="d"></app-warning-icon>
-
         </td>
       </tr>
     </tbody>
   </table>
 
-
   <div class="d-flex my-1 mt-3">
-    <span><h5>Select Add-on item </h5></span>
-    <button  *ngIf=" userType =='agency'" class="btn btn-primary btn-sm ml-auto" (click)="openModalFunction(inventory, true)">Add new</button>
+    <span><h5>Select Add-on item</h5></span>
+    <button
+      *ngIf="userType == 'agency'"
+      class="btn btn-primary btn-sm ml-auto"
+      (click)="openModalFunction(inventory, true)"
+    >
+      Add new
+    </button>
   </div>
   <table class="table table-striped mb-0 styled-table text-left">
     <thead>
       <tr class="text-left">
         <th>Item</th>
         <th>Description</th>
-        <th>Price {{currency}}</th>
+        <th>Price ({{ baseCurrency }})</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let d of filteredAddons;">
-        <td>{{d.name}}</td>
-        <td>{{d.description }}</td>
-        <td>{{d.price }}</td>
+      <tr *ngFor="let d of filteredAddons">
+        <td>{{ d.name }}</td>
+        <td>{{ d.description }}</td>
+        <td>{{ d.price | baseCurrency }}</td>
         <td>
           <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
             <i class="fa fa-trash-alt" title="Delete"></i>
@@ -60,7 +67,6 @@
   </table>
 </section>
 
-
 <div class="d-flex mt-2">
   <div class="ml-auto btn-group">
     <button type="button" class="btn-secondary btn" (click)="goBack()">Back</button>
@@ -70,67 +76,124 @@
 
 <ng-template #inventory let-modal>
   <div>
-      <div class="modal-header bg-main text-white">
-          <h5 class="modal-title text-center w-100">{{isAddon? "Add Extras":"Add Inventory Item"}}</h5>
-          <span class="close bg-transparent text-white shadow-none" role="button" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
-            <span aria-hidden="true">&times;</span>
-          </span>
-      </div>
-      <div class="modal-body">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">
+        {{ isAddon ? "Add Extras" : "Add Inventory Item" }}
+      </h5>
+      <span
+        class="close bg-transparent text-white shadow-none"
+        role="button"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="bg-modal card-body">
+        <div class="bg-primary-accent">
           <div class="bg-modal card-body">
-              <div class="bg-primary-accent">
-                  <div class="bg-modal card-body">
-                      <div class="container-fluid">
-                          <form >
-                              <div class="">
-                                  <div class="">
-                                      <div class="">
-                                          <div class="form-group">
-                                              <select id="itemSelect" [(ngModel)]="selectedItem" name="item" class="form-control" required>
-                                                  <option [value]="null" selected disabled>Select extra item</option>
-                                                  <option *ngFor="let item of items" [value]="item">{{ item }}</option>
-                                              </select>
-                                          </div>
-                                      </div>
-                                      <div class="" *ngIf="!isAddon">
-                                          <div class="form-group">
-                                              <label>Date Installed</label>
-                                              <input type="date" name="dateInstalled" [(ngModel)]="dateInstalled" class="form-control" name="date" required />
-                                          </div>
-                                      </div>
-                                      <div class="" *ngIf="isAddon">
-                                          <div class="form-group">
-                                              <label>Description</label>
-                                              <input type="text" name="description" [(ngModel)]="description" class="form-control" name="date" required />
-                                          </div>
-                                      </div>
-                                      <div class="" *ngIf="isAddon">
-                                          <div class="form-group">
-                                              <label>Rate Per Day</label>
-                                              <input type="number" name="price" [(ngModel)]="price" class="form-control" name="date" required />
-                                          </div>
-                                      </div>
-                                      <div  class="" *ngIf="!isAddon">
-                                          <div class="form-group">
-                                              <label>Next Check Date</label>
-                                              <input type="date" name="nextCheckDate" [(ngModel)]="nextCheckDate" class="form-control" name="date" required />
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
-                              <div align="right" class="mt-3">
-                                  <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
-                                      Cancel
-                                  </button>
-                                  <button type="button" (click)="submitInventories()" class="btn btn-sm btn-primary">
-                                      Add
-                                  </button>
-                              </div>
-                          </form>
+            <div class="container-fluid">
+              <form>
+                <div class="">
+                  <div class="">
+                    <div class="">
+                      <div class="form-group">
+                        <select
+                          id="itemSelect"
+                          [(ngModel)]="selectedItem"
+                          name="item"
+                          class="form-control"
+                          required
+                        >
+                          <option [value]="null" selected disabled>Select extra item</option>
+                          <option *ngFor="let item of items" [value]="item">{{ item }}</option>
+                        </select>
                       </div>
+                    </div>
+                    <div class="" *ngIf="!isAddon">
+                      <div class="form-group">
+                        <label>Date Installed</label>
+                        <input
+                          type="date"
+                          name="dateInstalled"
+                          [(ngModel)]="dateInstalled"
+                          class="form-control"
+                          name="date"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="" *ngIf="isAddon">
+                      <div class="form-group">
+                        <label>Description</label>
+                        <input
+                          type="text"
+                          name="description"
+                          [(ngModel)]="description"
+                          class="form-control"
+                          name="date"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="" *ngIf="isAddon">
+                      <div class="form-group">
+                        <label>Rate Per Day</label>
+                        <div class="input-group">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 0.9rem">{{
+                              baseCurrency
+                            }}</span>
+                          </div>
+                          <input
+                            type="number"
+                            name="price"
+                            [(ngModel)]="price"
+                            class="form-control"
+                            name="date"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="" *ngIf="!isAddon">
+                      <div class="form-group">
+                        <label>Next Check Date</label>
+                        <input
+                          type="date"
+                          name="nextCheckDate"
+                          [(ngModel)]="nextCheckDate"
+                          class="form-control"
+                          name="date"
+                          required
+                        />
+                      </div>
+                    </div>
                   </div>
-              </div>
+                </div>
+                <div align="right" class="mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm mr-3"
+                    (click)="modal.dismiss()"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    (click)="submitInventories()"
+                    class="btn btn-sm btn-primary"
+                  >
+                    Add
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
+        </div>
       </div>
+    </div>
   </div>
 </ng-template>
