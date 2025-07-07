@@ -14,13 +14,13 @@ import { lastValueFrom } from 'rxjs';
 declare var $: any;
 
 interface Page<T> {
-  content: T[];
-  totalElements: number;
-  totalPages: number;
-  last: boolean;
-  first: boolean;
-  size: number;
-  number: number;
+    content: T[];
+    totalElements: number;
+    totalPages: number;
+    last: boolean;
+    first: boolean;
+    size: number;
+    number: number;
 }
 
 @Component({
@@ -74,6 +74,11 @@ export class ClientsListComponent implements OnInit {
         searchQuery: ''
     };
 
+    navigateToClient(clientId: number): void {
+        // Navigate to the client details page
+        this.router.navigate(['/agency/clients', clientId]);
+    }
+
     // Resource for clients
     clientsResource = resource<Page<any>, typeof this.resourceParamsType>({
         request: () => ({
@@ -84,17 +89,17 @@ export class ClientsListComponent implements OnInit {
             searchQuery: this.searchQuery()
         }),
         loader: async ({ request }) => {
- 
-                return await lastValueFrom(this.clientService.getPaginatedClients(
-                    request.page,
-                    request.size,
-                    request.searchQuery,
-                    request.sort,
-                    request.direction,
-                    this.userType=='admin' ? null : this.storageService.decrypt(localStorage.getItem('agentId'))
 
-                ));
-          
+            return await lastValueFrom(this.clientService.getPaginatedClients(
+                request.page,
+                request.size,
+                request.searchQuery,
+                request.sort,
+                request.direction,
+                this.userType == 'admin' ? null : this.storageService.decrypt(localStorage.getItem('agentId'))
+
+            ));
+
         }
     });
 
@@ -257,7 +262,7 @@ export class ClientsListComponent implements OnInit {
     }
 
     applyFilter(): void {
-        var searchInp = this.searchInput; 
+        var searchInp = this.searchInput;
         // Copy the input value to the actual search query
         this.searchQuery.set(this.searchInput);
         this.resetPageNumber();

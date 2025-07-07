@@ -7,91 +7,77 @@
         <th>Vehicle</th>
         <th>Reg Number</th>
         <th>Days Hired</th>
-        <th>Amount</th>
+        <th>Amount ({{ baseCurrency }})</th>
         <th>Status</th>
         <th>Full Details</th>
       </tr>
     </thead>
     <tbody>
-      @if(loading()) {
-      <tr>
-        <td colspan="8" class="text-center">Loading hirer bookings...</td>
-      </tr>
-
+      @if (loading()) {
+        <tr>
+          <td colspan="8" class="text-center">Loading hirer bookings...</td>
+        </tr>
       } @else if (error()) {
-      <tr>
-        <td colspan="8" class="text-center">Error loading hirer bookings</td>
-      </tr>
-      } @else { @for (booking of bookings()?.content; track booking.id) {
-      <tr>
-        <td>{{ booking.id }}</td>
-        <td>{{ booking.start | date : "MMM d, y, h:mm a" }}</td>
-        <td>{{ booking.vehicle.name }} {{ booking.vehicle.model }}</td>
-        <td>{{ booking.vehicle.regno }}</td>
-        <td>{{ calculateDaysHired(booking) }}</td>
-        <td>${{ booking.invoices[0]?.totalAmount.toFixed(2) }}</td>
-        <td>
-          @if (booking.status === 'COMPLETE') {
-            <i class="fa fa-check-circle text-success" title="Completed"></i>
-          } @else if (booking.status === 'CANCELLED') {
-            <i class="fa fa-times-circle text-danger" title="Cancelled"></i>
-          } @else {
-            <span class="text-muted">Pending</span>
-          }
-        </td>
-        <td>
-          <a
-            [routerLink]="[
-              '/agency/clients',
-              clientId(),
-              'bookings',
-              booking.id
-            ]"
-            class="text-primary-custom pointer"
-          >
-            <i class="fa fa-eye" title="View booking details"></i>
-          </a>
-        </td>
-      </tr>
-      } @empty {
-      <tr>
-        <td colspan="8" class="text-center">This hirer has no bookings</td>
-      </tr>
-      } }
+        <tr>
+          <td colspan="8" class="text-center">Error loading hirer bookings</td>
+        </tr>
+      } @else {
+        @for (booking of bookings()?.content; track booking.id) {
+          <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.start | date: "MMM d, y, h:mm a" }}</td>
+            <td>{{ booking.vehicle.name }} {{ booking.vehicle.model }}</td>
+            <td>{{ booking.vehicle.regno }}</td>
+            <td>{{ calculateDaysHired(booking) }}</td>
+            <td>{{ booking.invoices[0]?.totalAmount | baseCurrency }}</td>
+            <td>
+              @if (booking.status === "COMPLETE") {
+                <i class="fa fa-check-circle text-success" title="Completed"></i>
+              } @else if (booking.status === "CANCELLED") {
+                <i class="fa fa-times-circle text-danger" title="Cancelled"></i>
+              } @else {
+                <span class="text-muted">Pending</span>
+              }
+            </td>
+            <td>
+              <a
+                [routerLink]="['/agency/clients', clientId(), 'bookings', booking.id]"
+                class="text-primary-custom pointer"
+              >
+                <i class="fa fa-eye" title="View booking details"></i>
+              </a>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center">This hirer has no bookings</td>
+          </tr>
+        }
+      }
     </tbody>
   </table>
 
-  @if(bookings()) {
-  <section class="pagination-container">
-    <div class="container-fluid">
-      <div class="row m-0">
-        <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-          Showing {{ bookings().number * bookings().size + 1 }} -
-          {{
-            bookings().number * bookings().size + bookings().numberOfElements
-          }}
-          of {{ bookings().totalElements }}
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 text-right">
-          <button
-            class="btn text-white"
-            (click)="previousPage()"
-            [disabled]="bookings()?.first"
-          >
-            <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
-          </button>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
-          <button
-            class="btn text-white"
-            (click)="nextPage()"
-            [disabled]="bookings()?.last"
-          >
-            Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
-          </button>
+  @if (bookings()) {
+    <section class="pagination-container">
+      <div class="container-fluid">
+        <div class="row m-0">
+          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+            Showing {{ bookings().number * bookings().size + 1 }} -
+            {{ bookings().number * bookings().size + bookings().numberOfElements }}
+            of {{ bookings().totalElements }}
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 text-right">
+            <button class="btn text-white" (click)="previousPage()" [disabled]="bookings()?.first">
+              <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+            </button>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+            <button class="btn text-white" (click)="nextPage()" [disabled]="bookings()?.last">
+              Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
   }
 </div>

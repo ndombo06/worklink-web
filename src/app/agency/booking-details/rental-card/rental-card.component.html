@@ -12,19 +12,23 @@
     <div class="car-details">
       <h2 class="car-title">{{ booking().vehicle.name }}</h2>
       <p class="car-subtitle">{{ booking().vehicle.model }}</p>
-      <p class="car-price">${{ rate().toFixed(2) }}/Day</p>
-      @let rating = booking().vehicle.rating; @if(!rating ||rating === 0) {
-      <p class="car-rating">Not yet rated</p>
+      <p class="car-price">{{ rate() | baseCurrency }}/Day</p>
+      @let rating = booking().vehicle.rating;
+      @if (!rating || rating === 0) {
+        <p class="car-rating">Not yet rated</p>
       } @else {
-      <p class="car-rating">
-        @for (star of [1,2,3,4,5]; track star) { @if (rating >= star) {
-        <i class="fas fa-star text-warning"></i>
-        } @else if (rating >= star - 0.5) {
-        <i class="fas fa-star-half-alt text-warning"></i>
-        } @else {
-        <i class="far fa-star text-warning"></i>
-        } } ({{ (rating ?? 0).toFixed(1) }})
-      </p>
+        <p class="car-rating">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            @if (rating >= star) {
+              <i class="fas fa-star text-warning"></i>
+            } @else if (rating >= star - 0.5) {
+              <i class="fas fa-star-half-alt text-warning"></i>
+            } @else {
+              <i class="far fa-star text-warning"></i>
+            }
+          }
+          ({{ (rating ?? 0).toFixed(1) }})
+        </p>
       }
     </div>
 
@@ -43,9 +47,7 @@
         <i class="bi bi-snow spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Air Conditioning</span>
-          <span class="spec-value">{{
-            booking().vehicle.airConditioning ? "Yes" : "No"
-          }}</span>
+          <span class="spec-value">{{ booking().vehicle.airConditioning ? "Yes" : "No" }}</span>
         </div>
       </div>
 
@@ -77,9 +79,7 @@
         <i class="bi bi-gear spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Transmission Type</span>
-          <span class="spec-value">{{
-            booking().vehicle.transmissionType
-          }}</span>
+          <span class="spec-value">{{ booking().vehicle.transmissionType }}</span>
         </div>
       </div>
 
@@ -87,9 +87,7 @@
         <i class="bi bi-speedometer2 spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Mileage Allowance</span>
-          <span class="spec-value"
-            >{{ booking().vehicle.maxDailyMileage }}KM/day</span
-          >
+          <span class="spec-value">{{ booking().vehicle.maxDailyMileage }}KM/day</span>
         </div>
       </div>
 
@@ -97,9 +95,7 @@
         <i class="bi bi-cash-coin spec-icon"></i>
         <div class="spec-details">
           <span class="spec-title">Excess Mileage Rate</span>
-          <span class="spec-value"
-            >${{ booking().vehicle.excessMileageRate.toFixed(2) }}</span
-          >
+          <span class="spec-value">{{ booking().vehicle.excessMileageRate | baseCurrency }}</span>
         </div>
       </div>
     </div>
@@ -110,7 +106,7 @@
       <div class="trip-point pickup">
         <h3 class="trip-title">Pick Up</h3>
         <p class="trip-date">
-          {{ booking().start | date : "dd MMM yyyy, 'at' hh:mma" }}
+          {{ booking().start | date: "dd MMM yyyy, 'at' hh:mma" }}
         </p>
         <p class="trip-location">
           {{ booking().vehicle.location.city }},
@@ -120,7 +116,7 @@
       <div class="trip-point dropoff">
         <h3 class="trip-title">Drop Off</h3>
         <p class="trip-date">
-          {{ booking().end | date : "dd MMM yyyy, 'at' hh:mma" }}
+          {{ booking().end | date: "dd MMM yyyy, 'at' hh:mma" }}
         </p>
         <p class="trip-location">
           {{ booking().vehicle.location.city }},
