@@ -268,7 +268,6 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         // Initial load of vehicles will happen automatically through the resource
         // because we're using signals that trigger the resource to reload
         this.getLocations();
-        this.loadAgencyInfo(); // Load agency info to get currency
 
         this.addAddOn(); // Add initial input field
 
@@ -281,33 +280,6 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         // Clean up subscriptions
         this.destroy$.next();
         this.destroy$.complete();
-    }
-
-    loadAgencyInfo(): void {
-        this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
-        if (this.agencyId) {
-            this.agencyService.getAgencyById(this.agencyId).subscribe(
-                data => {
-                    this.agency = data;
-                    this.updateCurrencySymbol();
-                },
-                err => {
-                    console.error('Failed to load agency info:', err);
-                    // Keep default currency symbol
-                }
-            );
-        }
-    }
-
-    updateCurrencySymbol(): void {
-        const baseCurrency = this.agency?.baseCurrency || 'USD';
-        try {
-            this.currencySymbol = this.currencyService.getCurrencySymbol(baseCurrency);
-        } catch (err) {
-            console.error('Failed to get currency symbol:', err);
-            // Fallback to basic symbol mapping
-            this.currencySymbol = this.getBasicCurrencySymbol(baseCurrency);
-        }
     }
 
     getBasicCurrencySymbol(currencyCode: string): string {

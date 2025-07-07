@@ -4,30 +4,45 @@
       <th (click)="sort('id')">
         Id
         <app-sort-icon [sortBy]="sortBy" column="id" [directionAsc]="directionAsc"></app-sort-icon>
-
       </th>
       <th (click)="sort('start')">
         Start Date
-        <app-sort-icon [sortBy]="sortBy" column="start" [directionAsc]="directionAsc"></app-sort-icon>
+        <app-sort-icon
+          [sortBy]="sortBy"
+          column="start"
+          [directionAsc]="directionAsc"
+        ></app-sort-icon>
       </th>
       <th (click)="sort('vehicle.model')">
         Model
-        <app-sort-icon [sortBy]="sortBy" column="vehicle.model" [directionAsc]="directionAsc"></app-sort-icon>
+        <app-sort-icon
+          [sortBy]="sortBy"
+          column="vehicle.model"
+          [directionAsc]="directionAsc"
+        ></app-sort-icon>
       </th>
       <th (click)="sort('vehicle.regno')">
         Reg Number
-        <app-sort-icon [sortBy]="sortBy" column="vehicle.regno" [directionAsc]="directionAsc"></app-sort-icon>
+        <app-sort-icon
+          [sortBy]="sortBy"
+          column="vehicle.regno"
+          [directionAsc]="directionAsc"
+        ></app-sort-icon>
       </th>
       <!-- <th *ngIf="userType == 'admin'"  >
         Payment Type
       </th> -->
       <th *ngIf="userType == 'admin'" (click)="sort('vehicle.agency.name')">
         Provider
-        <app-sort-icon [sortBy]="sortBy" column="vehicle.agency.name" [directionAsc]="directionAsc"></app-sort-icon>
+        <app-sort-icon
+          [sortBy]="sortBy"
+          column="vehicle.agency.name"
+          [directionAsc]="directionAsc"
+        ></app-sort-icon>
       </th>
       <th>Days Hired</th>
-      <th>Amount ({{ currency }})</th>
-      <th *ngIf="userType == 'admin'">Reservation<br>Fee ({{ currency }})</th>
+      <th>Amount ({{ baseCurrency }})</th>
+      <th *ngIf="userType == 'admin'">Reservation<br />Fee ({{ baseCurrency }})</th>
       <th>Actions</th>
     </tr>
   </thead>
@@ -39,40 +54,65 @@
           <span *ngIf="booking?.byAgency" class="badge badge-info ml-1" title="Created by Agency">
             <i class="fas fa-building"></i>
           </span>
-          <span *ngIf="!booking?.byAgency" class="badge badge-warning ml-1" title="Created by Hirer">
+          <span
+            *ngIf="!booking?.byAgency"
+            class="badge badge-warning ml-1"
+            title="Created by Hirer"
+          >
             <i class="fas fa-user-shield"></i>
           </span>
 
-
-          <span *ngIf="booking?.invoices?.[0]?.payments?.[0]?.paymentType as paymentType" class="badge badge-main ml-1">
-            <ng-container  [ngSwitch]="paymentType">
-              <i *ngSwitchCase="'STRIPE'" class="fab fa-cc-stripe text-primary" title="Stripe Payment"></i>
-              <i *ngSwitchCase="'PAYNOW'" class="fas fa-mobile-alt text-success" title="PayNow Payment"></i>
-              <i *ngSwitchCase="'CASH'" class="fas fa-money-bill-wave text-warning" title="Cash Payment"></i>
-              <i *ngSwitchDefault class="fas fa-question-circle text-muted" title="Unknown Payment Type"></i>
+          <span
+            *ngIf="booking?.invoices?.[0]?.payments?.[0]?.paymentType as paymentType"
+            class="badge badge-main ml-1"
+          >
+            <ng-container [ngSwitch]="paymentType">
+              <i
+                *ngSwitchCase="'STRIPE'"
+                class="fab fa-cc-stripe text-primary"
+                title="Stripe Payment"
+              ></i>
+              <i
+                *ngSwitchCase="'PAYNOW'"
+                class="fas fa-mobile-alt text-success"
+                title="PayNow Payment"
+              ></i>
+              <i
+                *ngSwitchCase="'CASH'"
+                class="fas fa-money-bill-wave text-warning"
+                title="Cash Payment"
+              ></i>
+              <i
+                *ngSwitchDefault
+                class="fas fa-question-circle text-muted"
+                title="Unknown Payment Type"
+              ></i>
             </ng-container>
           </span>
         </small>
-
       </td>
-      <td>{{ booking?.start ? (booking?.start | date : "dd/MM/yyyy") : "N/A" }}</td>
+      <td>{{ booking?.start ? (booking?.start | date: "dd/MM/yyyy") : "N/A" }}</td>
       <td>{{ booking?.vehicle.name + " " + booking?.vehicle.model }}</td>
       <td>{{ booking?.vehicle.regno }}</td>
       <!-- <td *ngIf="userType == 'admin'" >{{ booking?.invoices[0]?.payments[0]?.paymentType }}</td> -->
       <td *ngIf="userType == 'admin'">{{ booking?.vehicle.agency.name }}</td>
       <td>{{ daysHired(booking) }}</td>
       <td>
-        {{ booking?.invoices[0]?.totalAmount | number : "1.2-2" }}
+        {{ booking?.invoices[0]?.totalAmount | baseCurrency }}
       </td>
       <td *ngIf="userType == 'admin'">
-        {{  !booking?.byAgency ? ((booking?.invoices[0]?.subTotalAmount*0.07 ) | number : "1.2-2") : "_"}}
+        {{
+          !booking?.byAgency ? (booking?.invoices[0]?.subTotalAmount * 0.07 | baseCurrency) : "_"
+        }}
       </td>
       <td>
-        <div
-          (click)="openActionsModal(booking, actionsModal)"
-        >
-            <i class="fas fa-ellipsis-h mr-1"></i>
-          <span *ngIf="booking.promotion!=null" class="badge badge-success ml-1" title="Booking has promotion">
+        <div (click)="openActionsModal(booking, actionsModal)">
+          <i class="fas fa-ellipsis-h mr-1"></i>
+          <span
+            *ngIf="booking.promotion != null"
+            class="badge badge-success ml-1"
+            title="Booking has promotion"
+          >
             <i class="fas fa-tag"></i>
           </span>
         </div>
@@ -84,29 +124,27 @@
 <section class="pagination-container" *ngIf="page">
   <div class="container-fluid">
     <div class="row m-0">
-      <div class="col-sm-6 d-flex col-md-6 text-left ">
+      <div class="col-sm-6 d-flex col-md-6 text-left">
         <span class="acontent-center pr-2">
-          Showing {{ page.number * page.size + 1 }} - {{ page.number * page.size + page.numberOfElements }} of
-        {{ page.totalElements }}
+          Showing {{ page.number * page.size + 1 }} -
+          {{ page.number * page.size + page.numberOfElements }} of
+          {{ page.totalElements }}
         </span>
 
-        <select style="width: min-content; justify-self: right;" class="form-control" [(ngModel)]="pageSize" (change)="resetPageNumber(); refreshResource()">
+        <select
+          style="width: min-content; justify-self: right"
+          class="form-control"
+          [(ngModel)]="pageSize"
+          (change)="resetPageNumber(); refreshResource()"
+        >
           <option *ngFor="let size of [10, 25, 50, 100]" [value]="size">{{ size }}</option>
         </select>
       </div>
       <div class="col-sm-6 col-md-6 text-right">
-        <button
-          class="btn text-white"
-          (click)="handlePageChange('prev')"
-          [disabled]="page.first"
-        >
+        <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="page.first">
           <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
         </button>
-        <button
-          class="btn text-white"
-          (click)="handlePageChange('next')"
-          [disabled]="page.last"
-        >
+        <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="page.last">
           Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
         </button>
       </div>
@@ -119,7 +157,11 @@
 <!-- Job Info Modal -->
 <ng-template #vehicleHandOver>
   <div class="card">
-    <handover-modal [log]="selectedVehicle" (updated)="refreshPage($event)" [refreshBookings]="refreshBookings">
+    <handover-modal
+      [log]="selectedVehicle"
+      (updated)="refreshPage($event)"
+      [refreshBookings]="refreshBookings"
+    >
     </handover-modal>
   </div>
 </ng-template>
@@ -145,31 +187,26 @@
             <tr>
               <th>Invoice ID</th>
               <th>Date</th>
-              <th>Amount</th>
+              <th>Amount ({{ baseCurrency }})</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             @for (invoice of selectedVehicle?.invoices; track invoice.id) {
-            <tr>
-              <td>{{ invoice.id }}</td>
-              <td>{{ invoice.invoiceDate | date : "dd/MM/yyyy" }}</td>
-              <td>{{ invoice.totalAmount | currency }}</td>
-              <td>
-                <button
-                  class="btn btn-link"
-                  (click)="debitNote(invoice.id); modal.dismiss()"
-                >
-                  <i class="fa fa-eye" title="View Invoice Details"></i>
-                </button>
-
-
-              </td>
-            </tr>
+              <tr>
+                <td>{{ invoice.id }}</td>
+                <td>{{ invoice.invoiceDate | date: "dd/MM/yyyy" }}</td>
+                <td>{{ invoice.totalAmount | baseCurrency }}</td>
+                <td>
+                  <button class="btn btn-link" (click)="debitNote(invoice.id); modal.dismiss()">
+                    <i class="fa fa-eye" title="View Invoice Details"></i>
+                  </button>
+                </td>
+              </tr>
             } @empty {
-            <tr>
-              <td colspan="4">No Invoices</td>
-            </tr>
+              <tr>
+                <td colspan="4">No Invoices</td>
+              </tr>
             }
           </tbody>
         </table>
@@ -180,25 +217,20 @@
 
 <ng-template #vehicleReturn>
   <div class="card">
-    <return-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
-    </return-modal>
+    <return-modal [log]="selectedVehicle" (updated)="refreshPage($event)"> </return-modal>
   </div>
 </ng-template>
 
 <!-- Edit Job Modal -->
 <ng-template #vehicleComplete>
   <div class="card">
-    <complete-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
-    </complete-modal>
+    <complete-modal [log]="selectedVehicle" (updated)="refreshPage($event)"> </complete-modal>
   </div>
 </ng-template>
 
 <ng-template #jobInfo>
   <div class="card">
-    <transport-info-modal
-      [log]="selectedVehicle"
-      (updated)="refreshPage($event)"
-    >
+    <transport-info-modal [log]="selectedVehicle" (updated)="refreshPage($event)">
     </transport-info-modal>
   </div>
 </ng-template>
@@ -206,10 +238,7 @@
 <!-- Delete Job Modal -->
 <ng-template #deleteModal>
   <div class="card">
-    <app-delete-transport-modal
-      [selectedJob]="selectedJob"
-      (updated)="refreshPage($event)"
-    >
+    <app-delete-transport-modal [selectedJob]="selectedJob" (updated)="refreshPage($event)">
     </app-delete-transport-modal>
   </div>
 </ng-template>
@@ -221,7 +250,7 @@
 
 <!-- Resend Email Modal -->
 <ng-template #resendEmailModal let-modal>
-  <div >
+  <div>
     <div class="modal-header bg-main text-white">
       <h5 class="modal-title text-center w-100">Resend Booking Email</h5>
       <span
@@ -247,14 +276,14 @@
           <div class="row">
             <div class="col-12">
               <div class="list-group">
-              <button
-                *ngFor="let type of emailTypes"
-                class="list-group-item list-group-item-action"
-                (click)="prepareResendEmail(selectedVehicle, type.value)"
-                [ngStyle]="{'display': shouldShowEmailType(type.value) ? 'block' : 'none'}"
-              >
-                {{ type.label }}
-              </button>
+                <button
+                  *ngFor="let type of emailTypes"
+                  class="list-group-item list-group-item-action"
+                  (click)="prepareResendEmail(selectedVehicle, type.value)"
+                  [ngStyle]="{ display: shouldShowEmailType(type.value) ? 'block' : 'none' }"
+                >
+                  {{ type.label }}
+                </button>
               </div>
             </div>
           </div>
@@ -283,36 +312,52 @@
                 <div class="card-body">
                   <div class="row">
                     <div class="col-md-6">
-                      <p class="mb-1"><strong>Name:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                      <p class="mb-1">
+                        <strong>Name:</strong> {{ selectedVehicle?.firstname }}
+                        {{ selectedVehicle?.surname }}
+                      </p>
                       <p class="mb-1"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
                       <p class="mb-0"><strong>Phone:</strong> {{ selectedVehicle?.phone }}</p>
                     </div>
                     <div class="col-md-6">
                       <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
-                      <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
-                      <p class="mb-0"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
+                      <p class="mb-1">
+                        <strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }}
+                        {{ selectedVehicle?.vehicle?.model }}
+                      </p>
+                      <p class="mb-0">
+                        <strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
-              <p class="text-muted mt-3 text-center">This will send a new email to the recipient shown above.</p>
+              <p class="text-muted mt-3 text-center">
+                This will send a new email to the recipient shown above.
+              </p>
             </div>
           </div>
         </div>
       </div>
-    <!-- </div>
+      <!-- </div>
     <div class="modal-footer"> -->
       <!-- Different footer buttons based on state -->
       <div *ngIf="!isConfirmingEmail" class="d-flex w-100 mt-1 justify-content-between">
-        <button type="button" class="btn btn-secondary" (click)="modal.dismiss(); cancelResendEmail()">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="modal.dismiss(); cancelResendEmail()"
+        >
           Cancel
         </button>
       </div>
       <div *ngIf="isConfirmingEmail" class="d-flex w-100 mt-1 justify-content-between">
-        <button type="button" class="btn btn-secondary" (click)="cancelResendEmail()">
-          Back
-        </button>
-        <button type="button" class="btn btn-primary" (click)="confirmResendEmail(selectedVehicle); modal.dismiss()">
+        <button type="button" class="btn btn-secondary" (click)="cancelResendEmail()">Back</button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="confirmResendEmail(selectedVehicle); modal.dismiss()"
+        >
           Confirm Send
         </button>
       </div>
@@ -348,14 +393,24 @@
                 <div class="row">
                   <div class="col-md-6">
                     <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
-                    <p class="mb-1"><strong>Customer:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                    <p class="mb-1">
+                      <strong>Customer:</strong> {{ selectedVehicle?.firstname }}
+                      {{ selectedVehicle?.surname }}
+                    </p>
                     <p class="mb-0"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
                     <p class="mb-0"><strong>Phone Number:</strong> {{ selectedVehicle?.phone }}</p>
                   </div>
                   <div class="col-md-6">
-                    <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
-                    <p class="mb-1"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
-                    <p class="mb-0"><strong>Start Date:</strong> {{ selectedVehicle?.start | date:'dd/MM/yyyy' }}</p>
+                    <p class="mb-1">
+                      <strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }}
+                      {{ selectedVehicle?.vehicle?.model }}
+                    </p>
+                    <p class="mb-1">
+                      <strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}
+                    </p>
+                    <p class="mb-0">
+                      <strong>Start Date:</strong> {{ selectedVehicle?.start | date: "dd/MM/yyyy" }}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -367,7 +422,10 @@
         <div class="row">
           <div class="col-12">
             <!-- Cancellation Reason (only shown for cancelled bookings) -->
-            <div *ngIf="selectedVehicle?.status === 'CANCELLED' && selectedVehicle?.cancelReason" class="alert alert-info mb-3">
+            <div
+              *ngIf="selectedVehicle?.status === 'CANCELLED' && selectedVehicle?.cancelReason"
+              class="alert alert-info mb-3"
+            >
               <h6 class="font-weight-bold mb-2">Cancellation Reason:</h6>
               <p class="mb-0">{{ selectedVehicle.cancelReason }}</p>
             </div>
@@ -376,7 +434,7 @@
             <div class="list-group">
               <!-- Handover Action -->
               <button
-                *ngIf="selectedVehicle?.status === 'BOOKED' "
+                *ngIf="selectedVehicle?.status === 'BOOKED'"
                 class="list-group-item list-group-item-action d-flex align-items-center"
                 (click)="viewDetails(selectedVehicle, vehicleHandOver); modal.dismiss()"
               >
@@ -402,7 +460,7 @@
 
               <!-- Complete Action -->
               <button
-                *ngIf="selectedVehicle?.status === 'COMPLETE' "
+                *ngIf="selectedVehicle?.status === 'COMPLETE'"
                 class="list-group-item list-group-item-action d-flex align-items-center"
                 (click)="viewDetails(selectedVehicle, vehicleComplete); modal.dismiss()"
               >
@@ -433,15 +491,21 @@
                 <i class="fas fa-envelope mr-3 text-primary-custom"></i>
                 <div>
                   <strong>Resend Email</strong>
-                  <p class="mb-0 small text-muted">Resend booking confirmation or notification emails</p>
+                  <p class="mb-0 small text-muted">
+                    Resend booking confirmation or notification emails
+                  </p>
                 </div>
               </button>
 
               <!-- Cancel Booking Action -->
               <button
-                *ngIf="selectedVehicle?.status !== 'CANCELLED' && selectedVehicle?.status !== 'COMPLETE'"
+                *ngIf="
+                  selectedVehicle?.status !== 'CANCELLED' && selectedVehicle?.status !== 'COMPLETE'
+                "
                 class="list-group-item list-group-item-action d-flex align-items-center"
-                (click)="openCancelBookingModal(selectedVehicle, cancelBookingModal); modal.dismiss()"
+                (click)="
+                  openCancelBookingModal(selectedVehicle, cancelBookingModal); modal.dismiss()
+                "
               >
                 <i class="fas fa-times-circle mr-3 text-danger"></i>
                 <div>
@@ -495,13 +559,23 @@
                 <div class="row">
                   <div class="col-md-6">
                     <p class="mb-1"><strong>Booking ID:</strong> {{ selectedVehicle?.id }}</p>
-                    <p class="mb-1"><strong>Customer:</strong> {{ selectedVehicle?.firstname }} {{ selectedVehicle?.surname }}</p>
+                    <p class="mb-1">
+                      <strong>Customer:</strong> {{ selectedVehicle?.firstname }}
+                      {{ selectedVehicle?.surname }}
+                    </p>
                     <p class="mb-0"><strong>Email:</strong> {{ selectedVehicle?.email }}</p>
                   </div>
                   <div class="col-md-6">
-                    <p class="mb-1"><strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }} {{ selectedVehicle?.vehicle?.model }}</p>
-                    <p class="mb-1"><strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}</p>
-                    <p class="mb-0"><strong>Start Date:</strong> {{ selectedVehicle?.start | date:'dd/MM/yyyy' }}</p>
+                    <p class="mb-1">
+                      <strong>Vehicle:</strong> {{ selectedVehicle?.vehicle?.name }}
+                      {{ selectedVehicle?.vehicle?.model }}
+                    </p>
+                    <p class="mb-1">
+                      <strong>Reg Number:</strong> {{ selectedVehicle?.vehicle?.regno }}
+                    </p>
+                    <p class="mb-0">
+                      <strong>Start Date:</strong> {{ selectedVehicle?.start | date: "dd/MM/yyyy" }}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -522,13 +596,14 @@
                 rows="3"
                 [(ngModel)]="cancelReason"
                 placeholder="Please provide a reason for cancellation"
-                [ngClass]="{'is-invalid': isReasonInvalid}"
+                [ngClass]="{ 'is-invalid': isReasonInvalid }"
               ></textarea>
               <div class="invalid-feedback" *ngIf="isReasonInvalid">
                 A reason is required for cancellations within 48 hours of the booking start time.
               </div>
               <small class="text-muted">
-                This booking is within 48 hours of the start time, so a cancellation reason is required.
+                This booking is within 48 hours of the start time, so a cancellation reason is
+                required.
               </small>
             </div>
           </div>
@@ -537,10 +612,18 @@
 
       <!-- Footer buttons -->
       <div class="d-flex w-100 mt-3 justify-content-between">
-        <button type="button" class="btn btn-secondary" (click)="modal.dismiss(); cancelCancellation()">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="modal.dismiss(); cancelCancellation()"
+        >
           Back
         </button>
-        <button type="button" class="btn btn-danger" (click)="confirmCancelBooking(selectedVehicle); modal.dismiss()">
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="confirmCancelBooking(selectedVehicle); modal.dismiss()"
+        >
           Confirm Cancellation
         </button>
       </div>

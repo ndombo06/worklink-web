@@ -12,6 +12,7 @@ import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.s
 import { HttpClient } from '@angular/common/http';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 
 @Component({
     selector: 'app-agency-jobs-list',
@@ -53,7 +54,6 @@ export class VehicleBookingsListComponent implements OnInit, OnDestroy {
     bookingDetails: any;
     errorMessage: any;
 
-
     constructor(
         private http: HttpClient,
         private toast: ToastrService,
@@ -64,9 +64,10 @@ export class VehicleBookingsListComponent implements OnInit, OnDestroy {
         private authService: AuthService,
         private storageService: StorageService,
         private modalService: NgbModal,
-        private bookingService: VehicleBookingService
-
-    ) { this.userType = authService.getUserType(); }
+        private bookingService: VehicleBookingService,
+    ) {
+        this.userType = authService.getUserType();
+    }
 
     getBookingById(id: number): void {
         this.bookingService.getVehicleBookingById(id).subscribe(
@@ -118,7 +119,7 @@ export class VehicleBookingsListComponent implements OnInit, OnDestroy {
 
     getClients() {
         if (this.userType == 'agency') {
-             this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+            this.clientService.getPaginatedClients(0, 1000, null, null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
                 data => {
                     console.table(data.content);
                     this.totalItems = data.totalElements;
