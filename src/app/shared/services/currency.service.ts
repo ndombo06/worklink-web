@@ -328,6 +328,38 @@ export class CurrencyService {
     }
 
     /**
+     * Format currency amount using internationalization (Intl.NumberFormat)
+     * @param amount - The amount to format
+     * @param currencyCode - The currency code (e.g., 'USD', 'EUR', 'JPY')
+     * @param locale - Optional locale override, defaults to user's browser language
+     * @returns Formatted currency string according to locale
+     */
+    formatCurrencyIntl(amount: number, currencyCode: string, locale?: string): string {
+        if (amount === null || amount === undefined) {
+            return '';
+        }
+
+        try {
+            // Use provided locale or user's browser language preference, fallback to 'en-US' on server-side
+            const userLocale = locale || (typeof navigator !== 'undefined' ? navigator.language : 'en-US');
+
+            const formatter = new Intl.NumberFormat(userLocale, {
+                style: 'currency',
+                currency: currencyCode,
+                // TODO: Make it so that the minimumFractionDigits are obtained from the API
+                minimumFractionDigits: currencyCode === 'JPY' ? 0 : 2,
+            });
+
+            return formatter.format(amount);
+        } catch (error) {
+            console.error('Error formatting currency with Intl.NumberFormat:', error);
+            // Fallback to simple formatting if Intl.NumberFormat fails
+            const fixedAmount = amount.toFixed(currencyCode === 'JPY' ? 0 : 2);
+            return `${currencyCode} ${fixedAmount}`;
+        }
+    }
+
+    /**
      * Helper method to get currency display name
      */
     getCurrencyDisplayName(currency: Currency): string {

@@ -15,7 +15,7 @@ export class BaseCurrencyPipe implements PipeTransform, OnDestroy {
         // Subscribe to currency changes
         this.currencySubscription = this.currencyService.getBaseCurrencyObservable().subscribe(
             (currency) => {
-                this.currentCurrency = currency;
+                this.currentCurrency = currency || 'USD';
             }
         );
     }
@@ -26,15 +26,11 @@ export class BaseCurrencyPipe implements PipeTransform, OnDestroy {
         }
     }
 
-    transform(
-        amount: number,
-        decimalPlaces: number = 2
-    ): string {
+    transform(amount: number): string {
         if (amount === null || amount === undefined) {
             return '';
         }
 
-        const fixedAmount = amount.toFixed(decimalPlaces);
-        return `${fixedAmount} ${this.currentCurrency}`;
+        return this.currencyService.formatCurrencyIntl(amount, this.currentCurrency);
     }
 }
