@@ -4,462 +4,462 @@ import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class AgencyService {
-  //base_url: string = environment.API_url + ':8300/api/v1';
-  base_url: string = environment.API_url + environment.coreService + '/api/v1';
+    //base_url: string = environment.API_url + ':8300/api/v1';
+    base_url: string = environment.API_url + environment.coreService + '/api/v1';
 
-  constructor(private http: HttpClient) {}
+    constructor(private http: HttpClient) { }
 
-  getPaginatedAgencies(page, size, agencyTypeFilter?: string, searchQuery?: string, phone?: string, email?: string, sort?: string, direction?: boolean): Observable<any> {
-    // Build query parameters
-    let params = new HttpParams()
-      .set('page', page.toString())
-      .set('size', size.toString());
+    getPaginatedAgencies(page, size, agencyTypeFilter?: string, searchQuery?: string, phone?: string, email?: string, sort?: string, direction?: boolean): Observable<any> {
+        // Build query parameters
+        let params = new HttpParams()
+            .set('page', page.toString())
+            .set('size', size.toString());
 
-    // Add optional filters
-    if (agencyTypeFilter) params = params.set('agencyTypeFilter', agencyTypeFilter);
-    if (searchQuery) params = params.set('searchQuery', searchQuery);
+        // Add optional filters
+        if (agencyTypeFilter) params = params.set('agencyTypeFilter', agencyTypeFilter);
+        if (searchQuery) params = params.set('searchQuery', searchQuery);
 
-    // Add sorting parameters if provided
-    if (sort) {
-      params = params.set('sort', sort);
-      params = params.set('direction', direction ? 'ASC' : 'DESC');
+        // Add sorting parameters if provided
+        if (sort) {
+            params = params.set('sort', sort);
+            params = params.set('direction', direction ? 'ASC' : 'DESC');
+        }
+
+        return this.http.get(`${this.base_url}/agencies/${page}/${size}`, { params });
     }
 
-    return this.http.get(`${this.base_url}/agencies/${page}/${size}`, { params });
-  }
-
-  getPaginatedDefaultAgencies(page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/agencies/default/${page}/${size}`);
-  }
-
-  getTrainers(): Observable<any> {
-    return this.http.get(`${this.base_url}/trainers`);
-  }
-
-  forceGenerate(agencyId): Observable<any> {
-    return this.http.post(
-      `${this.base_url}/invoice/admin-billing/agency/${agencyId}`,
-      {}
-    );
-  }
-
-  getAgencyNotifications(id): Observable<any> {
-    return this.http.get(`${this.base_url}/sent-notifications/agency/${id}`);
-  }
-
-  deleteMessage(id): Observable<any> {
-    return this.http.delete(`${this.base_url}/notification/${id}`);
-  }
-
-  getClientNotifications(id): Observable<any> {
-    return this.http.get(`${this.base_url}/sent-notifications/client/${id}`);
-  }
-  getAdminNotifications(): Observable<any> {
-    return this.http.get(`${this.base_url}/sent-notifications/admin`);
-  }
-
-  createAgency(data): Observable<any> {
-    return this.http.post(`${this.base_url}/agency`, data);
-  }
-
-  inviteWorker(data): Observable<any> {
-    return this.http.post(`${this.base_url}/agency/invite-worker`, data);
-  }
-
-  updateAgency(data): Observable<any> {
-    return this.http.put(`${this.base_url}/agency`, data);
-  }
-
-  deactivateAgency(ref): Observable<any> {
-    return this.http.put(`${this.base_url}/agency-deactivate/${ref}`, null);
-  }
-
-  activateAgency(ref): Observable<any> {
-    return this.http.put(`${this.base_url}/agency-activate/${ref}`, null);
-  }
-
-  getAgencyById(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/agency/${ref}`);
-  }
-
-  // getPaginatedAgencyClients(page, size, agency): Observable<any> {
-  //   return this.http.get(
-  //     `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
-  //   );
-  // }
-
-  getPaginatedAgencyShifts(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-shifts/${agency}/${page}/${size}`
-    );
-  }
-
-  getPaginatedAgencyShiftsByStatus(
-    page,
-    size,
-    agency,
-    status
-  ): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-shifts-status/${agency}/${page}/${size}/${status}`
-    );
-  }
-
-  getPaginatedAdminAgencyShiftsByStatus(
-    page,
-    size,
-    agency,
-    startDate,
-    endDate
-  ): Observable<any> {
-    if (startDate && endDate) {
-      return this.http.get(
-        `${this.base_url}/admin-billing-shifts?agencyId=${agency}&endDate=${endDate}&page=${page}&size=${size}&startDate=${startDate}`
-      );
-    } else {
-      return this.http.get(
-        `${this.base_url}/admin-billing-shifts?agencyId=${agency}&page=${page}&size=${size}`
-      );
+    getPaginatedDefaultAgencies(page, size): Observable<any> {
+        return this.http.get(`${this.base_url}/agencies/default/${page}/${size}`);
     }
-  }
 
-  getPaginatedAgencyWorkers(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-workers/${agency}/${page}/${size}`
-    );
-  }
+    getTrainers(): Observable<any> {
+        return this.http.get(`${this.base_url}/trainers`);
+    }
 
-  getLegibleTransportWorkers(transportId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/transport/legible-workers/${transportId}`
-    );
-  }
+    forceGenerate(agencyId): Observable<any> {
+        return this.http.post(
+            `${this.base_url}/invoice/admin-billing/agency/${agencyId}`,
+            {}
+        );
+    }
 
-  getPaginatedAgencyApplicants(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-applicants/${agency}/${page}/${size}`
-    );
-  }
+    getAgencyNotifications(id): Observable<any> {
+        return this.http.get(`${this.base_url}/sent-notifications/agency/${id}`);
+    }
 
-  getPaginatedAgencyWorkersPending(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-workers/pending-shifts/${agency}/${page}/${size}`
-    );
-  }
+    deleteMessage(id): Observable<any> {
+        return this.http.delete(`${this.base_url}/notification/${id}`);
+    }
 
-  deleteAgency(ref): Observable<any> {
-    return this.http.delete(`${this.base_url}/agency/${ref}`);
-  }
-  // Billing
-  createDebitNote(data): Observable<any> {
-    return this.http.post(`${this.base_url}/billing/debit-note/create`, data);
-  }
+    getClientNotifications(id): Observable<any> {
+        return this.http.get(`${this.base_url}/sent-notifications/client/${id}`);
+    }
+    getAdminNotifications(): Observable<any> {
+        return this.http.get(`${this.base_url}/sent-notifications/admin`);
+    }
 
-  getAgencyDebitNotes(page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/billing/${page}/${size}`);
-  }
+    createAgency(data): Observable<any> {
+        return this.http.post(`${this.base_url}/agency`, data);
+    }
 
-  getAgencyDebitNote(ref): Observable<any> {
-    return this.http.get(`${this.base_url}/billing/${ref}`);
-  }
+    inviteWorker(data): Observable<any> {
+        return this.http.post(`${this.base_url}/agency/invite-worker`, data);
+    }
 
-  publishInvoice(invoiceId, sendEmail): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/invoice/agency/publish?invoiceId=${invoiceId}&sendEmail=${sendEmail}`,
-      invoiceId
-    );
-  }
+    updateAgency(data): Observable<any> {
+        return this.http.put(`${this.base_url}/agency`, data);
+    }
 
-  changeAdminBillStatus(data): Observable<any> {
-    return this.http.put(`${this.base_url}/billing/debit-note/status`, data);
-  }
+    deactivateAgency(ref): Observable<any> {
+        return this.http.put(`${this.base_url}/agency-deactivate/${ref}`, null);
+    }
 
-  setDiscount(invoiceId, discount): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/invoice/agency/discount?discount=${discount}&invoiceId=${invoiceId}`,
-      discount
-    );
-  }
+    activateAgency(ref): Observable<any> {
+        return this.http.put(`${this.base_url}/agency-activate/${ref}`, null);
+    }
 
-  createClientInvoices(client, data, agent): Observable<any> {
-    return this.http.post(
-      `${this.base_url}/invoice/client/create?payerId=${client}&payeeId=${agent}`,
-      data
-    );
-  }
+    getAgencyById(ref): Observable<any> {
+        return this.http.get(`${this.base_url}/agency/${ref}`);
+    }
 
-  createTrainerAgencyInvoices(agencyId, trainerId, data): Observable<any> {
-    return this.http.post(
-      `${this.base_url}/invoice/trainer/invoice-trainings?agencyId=${agencyId}&trainerId=${trainerId}`,
-      data
-    );
-  }
+    // getPaginatedAgencyClients(page, size, agency): Observable<any> {
+    //   return this.http.get(
+    //     `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
+    //   );
+    // }
 
-  createAgencyInvoices(client, data, agent): Observable<any> {
-    return this.http.post(
-      `${this.base_url}/invoice/agency/create?clientId=${client}&agencyId=${agent}`,
-      data
-    );
-  }
+    getPaginatedAgencyShifts(page, size, agency): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-shifts/${agency}/${page}/${size}`
+        );
+    }
 
-  createWorkerPayAdvices(worker, data, payDate, agent): Observable<any> {
-    return this.http.post(
-      `${this.base_url}/payAdvice/worker/create?workerId=${worker}&payeeId=${agent}&agentId=${agent}&payDate=${payDate}`,
-      data
-    );
-  }
+    getPaginatedAgencyShiftsByStatus(
+        page,
+        size,
+        agency,
+        status
+    ): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-shifts-status/${agency}/${page}/${size}/${status}`
+        );
+    }
 
-  viewClientInvoices(client, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/client/view?clientId=${client}&page=${page}&size=${size}`
-    );
-  }
+    getPaginatedAdminAgencyShiftsByStatus(
+        page,
+        size,
+        agency,
+        startDate,
+        endDate
+    ): Observable<any> {
+        if (startDate && endDate) {
+            return this.http.get(
+                `${this.base_url}/admin-billing-shifts?agencyId=${agency}&endDate=${endDate}&page=${page}&size=${size}&startDate=${startDate}`
+            );
+        } else {
+            return this.http.get(
+                `${this.base_url}/admin-billing-shifts?agencyId=${agency}&page=${page}&size=${size}`
+            );
+        }
+    }
 
-  viewAdminInvoices(page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/admin/view?page=${page}&size=${size}`
-    );
-  }
+    getPaginatedAgencyWorkers(page, size, agency): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-workers/${agency}/${page}/${size}`
+        );
+    }
 
-  deleteInvoices(id): Observable<any> {
-    return this.http.delete(`${this.base_url}/invoice/${id}`);
-  }
+    getLegibleTransportWorkers(transportId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/transport/legible-workers/${transportId}`
+        );
+    }
 
-  deleteAdminInvoice(id): Observable<any> {
-    return this.http.delete(`${this.base_url}/invoice/admin/${id}`);
-  }
+    getPaginatedAgencyApplicants(page, size, agency): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-applicants/${agency}/${page}/${size}`
+        );
+    }
 
-  deletePayadvice(id): Observable<any> {
-    return this.http.delete(`${this.base_url}/pay-advice/${id}`);
-  }
+    getPaginatedAgencyWorkersPending(page, size, agency): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-workers/pending-shifts/${agency}/${page}/${size}`
+        );
+    }
 
-  getClientInvoice(invoiceId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/client/view/invoice?invoiceId=${invoiceId}`
-    );
-  }
+    deleteAgency(ref): Observable<any> {
+        return this.http.delete(`${this.base_url}/agency/${ref}`);
+    }
+    // Billing
+    createDebitNote(data): Observable<any> {
+        return this.http.post(`${this.base_url}/billing/debit-note/create`, data);
+    }
 
-  viewWorkerPayAdvices(worker, agencyId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payAdvice/agency-worker/view?workerId=${worker}&agencyId=${agencyId}&page=${page}&size=${size}`
-    );
-  }
+    getAgencyDebitNotes(page, size): Observable<any> {
+        return this.http.get(`${this.base_url}/billing/${page}/${size}`);
+    }
 
-  getWorkerPayAdvice(payadviceId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payAdvice/worker/view/payadvice?payAdviceId=${payadviceId}`
-    );
-  }
+    getAgencyDebitNote(ref): Observable<any> {
+        return this.http.get(`${this.base_url}/billing/${ref}`);
+    }
 
-  getAgencyInvoices(agencyId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}`
-    );
-  }
+    publishInvoice(invoiceId, sendEmail): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/invoice/agency/publish?invoiceId=${invoiceId}&sendEmail=${sendEmail}`,
+            invoiceId
+        );
+    }
 
-  getAgencyInvoiceReports(agencyId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId??''}&page=${page}&size=${size}`
-    );
-  }
+    changeAdminBillStatus(data): Observable<any> {
+        return this.http.put(`${this.base_url}/billing/debit-note/status`, data);
+    }
 
-  downloadInvoice(ref, typ): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/download?invoiceId=${ref}&format=${typ}`,
-      { responseType: 'blob' }
-    );
-  }
+    setDiscount(invoiceId, discount): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/invoice/agency/discount?discount=${discount}&invoiceId=${invoiceId}`,
+            discount
+        );
+    }
 
-  //Settings
-  getAgencySettings(agencyId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-settings?agencyId=${agencyId}`
-    );
-  }
-  createAgencySettings(data): Observable<any> {
-    return this.http.post(`${this.base_url}/agency-settings`, data);
-  }
-  updateAgencySettings(data, settingsId): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency-settings/${settingsId}`,
-      data
-    );
-  }
-  updateAgencyBankingDetails(data, agencyId): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency/bank-details/${agencyId}`,
-      data
-    );
-  }
+    createClientInvoices(client, data, agent): Observable<any> {
+        return this.http.post(
+            `${this.base_url}/invoice/client/create?payerId=${client}&payeeId=${agent}`,
+            data
+        );
+    }
 
-  updateAgencyBaseCurrency(agencyId: number, baseCurrency: string): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency/base-currency/${agencyId}`,
-      { baseCurrency }
-    );
-  }
+    createTrainerAgencyInvoices(agencyId, trainerId, data): Observable<any> {
+        return this.http.post(
+            `${this.base_url}/invoice/trainer/invoice-trainings?agencyId=${agencyId}&trainerId=${trainerId}`,
+            data
+        );
+    }
 
-  updateAgencyProfile(agencyId: number, profileData: any): Observable<any> {
-    const updateData = {
-      agencyId: agencyId,
-      name: profileData.name,
-      telephone: profileData.telephone,
-      email: profileData.email,
-      address: profileData.address,
-      billingEmail: profileData.billingEmail,
-      baseCurrency: profileData.baseCurrency
-    };
+    createAgencyInvoices(client, data, agent): Observable<any> {
+        return this.http.post(
+            `${this.base_url}/invoice/agency/create?clientId=${client}&agencyId=${agent}`,
+            data
+        );
+    }
 
-    return this.http.put(`${this.base_url}/agency`, updateData);
-  }
+    createWorkerPayAdvices(worker, data, payDate, agent): Observable<any> {
+        return this.http.post(
+            `${this.base_url}/payAdvice/worker/create?workerId=${worker}&payeeId=${agent}&agentId=${agent}&payDate=${payDate}`,
+            data
+        );
+    }
 
-  //Assignment Code Rates
-  getAgencyAssRates(agencyId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/assignment-code-rates-agency/${agencyId}`
-    );
-  }
+    viewClientInvoices(client, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/client/view?clientId=${client}&page=${page}&size=${size}`
+        );
+    }
 
-  getClientAssRates(clientId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/assignment-code-rates-client/${clientId}`
-    );
-  }
+    viewAdminInvoices(page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/admin/view?page=${page}&size=${size}`
+        );
+    }
 
-  addRefNumber(invId, ref, payStatus, amount): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/invoice/agency/acknowledge?invoiceId=${invId}&amount=${amount}&payStatus=${payStatus}&paymentRef=${ref}`,
-      ref
-    ); // delete this devip
-  }
+    deleteInvoices(id): Observable<any> {
+        return this.http.delete(`${this.base_url}/invoice/${id}`);
+    }
 
-  getPaginatedInvoiceCreditNotes(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
-    //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
-  }
+    deleteAdminInvoice(id): Observable<any> {
+        return this.http.delete(`${this.base_url}/invoice/admin/${id}`);
+    }
 
-  getInvoiceCreditNoteDetail(id): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
-    //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?id=${id}`);
-  }
+    deletePayadvice(id): Observable<any> {
+        return this.http.delete(`${this.base_url}/pay-advice/${id}`);
+    }
 
-  getPaginatedClosedShifts(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
-    //return this.http.get(`${this.base_url}/invoice/agency/closed-shifts?agencyId=${agencyId}&page=${page}&size=${size}`);
-  }
+    getClientInvoice(invoiceId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/client/view/invoice?invoiceId=${invoiceId}`
+        );
+    }
 
-  getAgencyWorkerProperties(workerId, agencyId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-worker-properties/${workerId}/${agencyId}`
-    );
-  }
+    viewWorkerPayAdvices(worker, agencyId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payAdvice/agency-worker/view?workerId=${worker}&agencyId=${agencyId}&page=${page}&size=${size}`
+        );
+    }
 
-  updateAgencyWorkerProperties(data): Observable<any> {
-    return this.http.post(`${this.base_url}/agency-worker-properties`, data);
-  }
+    getWorkerPayAdvice(payadviceId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payAdvice/worker/view/payadvice?payAdviceId=${payadviceId}`
+        );
+    }
 
-  activateWorker(data): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency-worker-properties/activate-worker`,
-      data
-    );
-  }
+    getAgencyInvoices(agencyId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}`
+        );
+    }
 
-  deactivateWorker(data): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency-worker-properties/deactivate-worker`,
-      data
-    );
-  }
+    getAgencyInvoiceReports(agencyId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId ?? ''}&page=${page}&size=${size}`
+        );
+    }
 
-  activateApplicant(data): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency-worker-properties/activate-applicant`,
-      data
-    );
-  }
+    downloadInvoice(ref, typ): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/download?invoiceId=${ref}&format=${typ}`,
+            { responseType: 'blob' }
+        );
+    }
 
-  deactivateApplicant(data): Observable<any> {
-    return this.http.put(
-      `${this.base_url}/agency-worker-properties/deactivate-applicant`,
-      data
-    );
-  }
+    //Settings
+    getAgencySettings(agencyId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-settings?agencyId=${agencyId}`
+        );
+    }
+    createAgencySettings(data): Observable<any> {
+        return this.http.post(`${this.base_url}/agency-settings`, data);
+    }
+    updateAgencySettings(data, settingsId): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency-settings/${settingsId}`,
+            data
+        );
+    }
+    updateAgencyBankingDetails(data, agencyId): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency/bank-details/${agencyId}`,
+            data
+        );
+    }
 
-  downloadBacsCSV(date, agencyId): Observable<any> {
-    var res = this.http.get(
-      `${this.base_url}/payadvice/bacs-payment-cvs/download/${date}/${agencyId}`
-    );
-    console.log(res);
-    return res;
-  }
+    updateAgencyBaseCurrency(agencyId: number, baseCurrency: string): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency/base-currency/${agencyId}`,
+            { baseCurrency }
+        );
+    }
 
-  getGetDebitNotes(agencyId, page, size): Observable<any> {
-    return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
-    //return this.http.get(`${this.base_url}/agency/debit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
-  }
+    updateAgencyProfile(agencyId: number, profileData: any): Observable<any> {
+        const updateData = {
+            agencyId: agencyId,
+            name: profileData.name,
+            telephone: profileData.telephone,
+            email: profileData.email,
+            address: profileData.address,
+            billingEmail: profileData.billingEmail,
+            baseCurrency: profileData.baseCurrency
+        };
 
-  getClientInvoices(clientId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/client/view?clientId=${clientId}&page=${page}&size=${size}`
-    );
-  }
+        return this.http.put(`${this.base_url}/agency`, updateData);
+    }
 
-  getAdminAgencyInvoices(clientId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/admin-agency/view?agencyId=${clientId}&page=${page}&size=${size}`
-    );
-  }
+    //Assignment Code Rates
+    getAgencyAssRates(agencyId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/assignment-code-rates-agency/${agencyId}`
+        );
+    }
 
-  getAdminAgencyInvoiceReports(clientId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId??''}&page=${page}&size=${size}`
-    );
-  }
+    getClientAssRates(clientId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/assignment-code-rates-client/${clientId}`
+        );
+    }
 
-  getAgencyWorkersforPaslip(agencyId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payroll-workers/${agencyId}/${page}/${size}`
-    );
-  }
+    addRefNumber(invId, ref, payStatus, amount): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/invoice/agency/acknowledge?invoiceId=${invId}&amount=${amount}&payStatus=${payStatus}&paymentRef=${ref}`,
+            ref
+        ); // delete this devip
+    }
 
-  searchAgencyWorkersforPaslip(agencyId, query, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payroll-workers/search/${agencyId}/${query}/${page}/${size}`
-    );
-  }
+    getPaginatedInvoiceCreditNotes(agencyId, page, size): Observable<any> {
+        return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
+        //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
+    }
 
-  // getAgencyPayAdvices(agencyId, page, size): Observable<any> {
-  //   return this.http.get(`${this.base_url}/payAdvice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}`)
-  //   //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
-  // }
+    getInvoiceCreditNoteDetail(id): Observable<any> {
+        return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
+        //return this.http.get(`${this.base_url}/invoice/agency/invoice-credit-notes?id=${id}`);
+    }
 
-  getAgencyPayAdvices(
-    agencyId,
-    page,
-    size,
-    workerId,
-    startDate,
-    endDate
-  ): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payAdvice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}&workerId=${workerId}&startDate=${startDate}&endDate=${endDate}`
-    );
-    //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
-  }
-  getBacsCSV(date, agencyId): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/payadvice/bacs-payment-csv/download/${date}/${agencyId}`
-    );
-  }
+    getPaginatedClosedShifts(agencyId, page, size): Observable<any> {
+        return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
+        //return this.http.get(`${this.base_url}/invoice/agency/closed-shifts?agencyId=${agencyId}&page=${page}&size=${size}`);
+    }
 
-  getWorkerPaslips(workerId, page, size): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/worker-payslips/${workerId}/${page}/${size}?workerId=${workerId}`
-    ); // delete this devip
-    //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
-  }
+    getAgencyWorkerProperties(workerId, agencyId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/agency-worker-properties/${workerId}/${agencyId}`
+        );
+    }
+
+    updateAgencyWorkerProperties(data): Observable<any> {
+        return this.http.post(`${this.base_url}/agency-worker-properties`, data);
+    }
+
+    activateWorker(data): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency-worker-properties/activate-worker`,
+            data
+        );
+    }
+
+    deactivateWorker(data): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency-worker-properties/deactivate-worker`,
+            data
+        );
+    }
+
+    activateApplicant(data): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency-worker-properties/activate-applicant`,
+            data
+        );
+    }
+
+    deactivateApplicant(data): Observable<any> {
+        return this.http.put(
+            `${this.base_url}/agency-worker-properties/deactivate-applicant`,
+            data
+        );
+    }
+
+    downloadBacsCSV(date, agencyId): Observable<any> {
+        var res = this.http.get(
+            `${this.base_url}/payadvice/bacs-payment-cvs/download/${date}/${agencyId}`
+        );
+        console.log(res);
+        return res;
+    }
+
+    getGetDebitNotes(agencyId, page, size): Observable<any> {
+        return this.http.get(`${this.base_url}/assignment-code-rates-agency/1`); // delete this devip
+        //return this.http.get(`${this.base_url}/agency/debit-notes?agencyId=${agencyId}&page=${page}&size=${size}`);
+    }
+
+    getClientInvoices(clientId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/client/view?clientId=${clientId}&page=${page}&size=${size}`
+        );
+    }
+
+    getAdminAgencyInvoices(clientId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/admin-agency/view?agencyId=${clientId}&page=${page}&size=${size}`
+        );
+    }
+
+    getAdminAgencyInvoiceReports(clientId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId ?? ''}&page=${page}&size=${size}`
+        );
+    }
+
+    getAgencyWorkersforPaslip(agencyId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payroll-workers/${agencyId}/${page}/${size}`
+        );
+    }
+
+    searchAgencyWorkersforPaslip(agencyId, query, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payroll-workers/search/${agencyId}/${query}/${page}/${size}`
+        );
+    }
+
+    // getAgencyPayAdvices(agencyId, page, size): Observable<any> {
+    //   return this.http.get(`${this.base_url}/payAdvice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}`)
+    //   //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
+    // }
+
+    getAgencyPayAdvices(
+        agencyId,
+        page,
+        size,
+        workerId,
+        startDate,
+        endDate
+    ): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payAdvice/agency/view?agencyId=${agencyId}&page=${page}&size=${size}&workerId=${workerId}&startDate=${startDate}&endDate=${endDate}`
+        );
+        //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
+    }
+    getBacsCSV(date, agencyId): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/payadvice/bacs-payment-csv/download/${date}/${agencyId}`
+        );
+    }
+
+    getWorkerPaslips(workerId, page, size): Observable<any> {
+        return this.http.get(
+            `${this.base_url}/worker-payslips/${workerId}/${page}/${size}?workerId=${workerId}`
+        ); // delete this devip
+        //return this.http.get(`${this.base_url}/agency/Pay-Advices?agencyId=${agencyId}`);
+    }
 }
