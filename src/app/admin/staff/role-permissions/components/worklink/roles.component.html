@@ -102,7 +102,7 @@
                       </tr>
                      </table>
                   </div>
-                  <!-- <div class="col-md-4">
+                  <div  class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
                           <th>Reports</th>
@@ -123,14 +123,14 @@
                       <td>Flexi-Worker Reports</td>
                         <td><input (click)="updatePermissions($event)"   [checked]="checkRole(50)"  type="checkbox" value="50" > </td>
                         <td><input (click)="updatePermissions($event, 50)"   [checked]="checkRole(51)"  type="checkbox" value="51" > </td>
-                      </tr> -->
+                      </tr>
                       <!--tr>
                         <td>Shift Reports </td>
                         <td><input (click)="updatePermissions($event, 27)"   [checked]="checkRole(26)"  type="checkbox" value="" > </td>
                         <td><input (click)="updatePermissions($event, 27)"   [checked]="checkRole(26)"  type="checkbox" value="" > </td>
                       </tr-->
-                     <!-- </table>
-                  </div> -->
+                      </table>
+                  </div> 
                   <div *ngIf="!isCarRental" class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
@@ -174,24 +174,24 @@
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(83)"  type="checkbox" value="83" > </td>
                         <td><input (click)="updatePermissions($event, 83)"   [checked]="checkRole(84)"  type="checkbox" value="84" > </td>
                       </tr>
-                      <!-- <tr>
+                       <tr *ngIf="!isCarRental" >
                         <td>Training Billing</td>
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(87)"  type="checkbox" value="87" > </td>
                         <td><input (click)="updatePermissions($event, 87)"   [checked]="checkRole(88)"  type="checkbox" value="88" > </td>
-                      </tr> -->
-                      <!-- <tr>
+                      </tr> 
+                       <tr *ngIf="!isCarRental" >
                         <td>Transport Billing</td>
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(85)"  type="checkbox" value="85" > </td>
                         <td><input (click)="updatePermissions($event, 85)"   [checked]="checkRole(86)"  type="checkbox" value="86" > </td>
-                      </tr>
-                      <tr>
+                      </tr >
+                      <tr *ngIf="!isCarRental" >
                        <td>VAT Rate </td>
                         <td><input (click)="updatePermissions($event )"   [checked]="checkRole(59)"  type="checkbox" value="59" > </td>
                         <td><input (click)="updatePermissions($event, 59)"   [checked]="checkRole(60)"  type="checkbox" value="60" > </td>
-                      </tr> -->
+                      </tr>
                      </table>
                   </div>
-                  <!-- <div class="col-md-4">
+                  <div *ngIf="!isCarRental"  class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
                           <th>Agencies</th>
@@ -204,7 +204,7 @@
                         <td><input (click)="updatePermissions($event, 2)"   [checked]="checkRole(3)"  type="checkbox" value="3" > </td>
                       </tr>
                      </table>
-                  </div> -->
+                  </div> 
                   <div class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
@@ -247,7 +247,7 @@
 
                      </table>
                   </div>
-                  <!-- <div class="col-md-4">
+                  <div *ngIf="!isCarRental"  class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
                           <th>Clients</th>
@@ -271,8 +271,8 @@
                       </tr>
 
                      </table>
-                  </div> -->
-                  <!-- <div class="col-md-4">
+                  </div> 
+                   <div *ngIf="!isCarRental"  class="col-md-4">
                       <table style="width:100%" align="left">
                          <tr>
                           <th>Communications</th>
@@ -285,7 +285,7 @@
                         <td><input (click)="updatePermissions($event,72)"   [checked]="checkRole(71)"  type="checkbox" value="71" > </td>
                       </tr>
                      </table>
-                  </div> -->
+                  </div> 
                   <div *ngIf="!isCarRental" class="col-md-4 mt-1">
                     <table style="width:100%" align="left">
                        <tr>
@@ -334,7 +334,7 @@
                     </tr>
                    </table>
                   </div>
-                  <!-- <div class="col-md-4 mt-1">
+                  <div *ngIf="!isCarRental"  class="col-md-4 mt-1">
                     <table style="width:100%" align="left">
                        <tr>
                         <th>Transport</th>
@@ -347,7 +347,7 @@
                       <td><input (click)="updatePermissions($event, 80)"   [checked]="checkRole(81)"  type="checkbox" value="81" > </td>
                     </tr>
                    </table>
-                  </div> -->
+                  </div>
                   <div *ngIf="!isCarRental" class="col-md-4 mt-1">
                     <table style="width:100%" align="left">
                        <tr>
