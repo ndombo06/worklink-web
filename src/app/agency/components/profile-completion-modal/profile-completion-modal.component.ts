@@ -162,8 +162,11 @@ export class ProfileCompletionModalComponent implements OnInit {
     this.loading = false;
     this.toast.success('Profile setup completed successfully!');
     
-    // Mark profile as completed in localStorage
-    localStorage.setItem('profileCompleted', 'true');
+    // Store the selected base currency in local storage
+    const selectedCurrency = this.profileForm.value.baseCurrency;
+    if (selectedCurrency) {
+      this.currencyService.storeBaseCurrency(selectedCurrency);
+    }
     
     this.activeModal.close('completed');
   }
