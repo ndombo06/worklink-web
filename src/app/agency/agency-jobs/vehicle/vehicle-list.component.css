@@ -16,7 +16,9 @@ button.example-custom-date-class {
   color: #dc3545;
   font-size: 12px;
   margin-top: 5px;
-}.vehicle-addons-container {
+}
+
+.vehicle-addons-container {
   width: 100%;
 }
 
@@ -82,7 +84,8 @@ button.example-custom-date-class {
   height: 40px;
 }
 
-.remove-icon, .add-icon {
+.remove-icon,
+.add-icon {
   font-size: 1.2rem;
   margin-right: 5px;
 }
@@ -100,4 +103,3 @@ button.example-custom-date-class {
 .pointer {
   cursor: pointer;
 }
-
