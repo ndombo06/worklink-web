@@ -113,7 +113,8 @@ export class AgenciesListComponent implements OnInit {
 
     // Computed properties for UI
     agencies = computed(() => {
-        return this.agenciesResource.value()?.content || [];
+        const content = this.agenciesResource.value()?.content;
+        return Array.isArray(content) ? content : [];
     });
 
     totalItems = computed(() => this.agenciesResource.value()?.totalElements || 0);
@@ -260,6 +261,7 @@ export class AgenciesListComponent implements OnInit {
         this.servicesService.getPaginatedServices(0, 100).subscribe(
             data => {
                 this.services.set(data.content);
+                console.log(this.services());
             }
         );
     }
