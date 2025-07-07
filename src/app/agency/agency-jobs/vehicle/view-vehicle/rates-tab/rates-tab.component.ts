@@ -1,32 +1,29 @@
-import { Component, EventEmitter, OnInit, Input, Output } from '@angular/core';
-import {
-  ControlContainer,
-  UntypedFormBuilder,
-  UntypedFormGroup,
-} from '@angular/forms';
-import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ToastrService } from 'ngx-toastr';
-import { AgencyService } from 'src/app/shared/services/agency.service';
-import { StorageService } from 'src/app/shared/services/storage.service';
-import { TransportService } from 'src/app/shared/services/transport.service';
-import { UntypedFormArray, Validators } from '@angular/forms';
-import { AssetService } from 'src/app/shared/services/asset.service';
-import { ShiftService } from 'src/app/shared/services/shift.service';
-import { AuthService } from 'src/app/shared/services/auth.service';
-import { environment } from 'src/environments/environment';
+import { Component, EventEmitter, OnInit, Input, Output } from "@angular/core";
+import { ControlContainer, UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
+import { Router } from "@angular/router";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { ToastrService } from "ngx-toastr";
+import { AgencyService } from "src/app/shared/services/agency.service";
+import { StorageService } from "src/app/shared/services/storage.service";
+import { TransportService } from "src/app/shared/services/transport.service";
+import { UntypedFormArray, Validators } from "@angular/forms";
+import { AssetService } from "src/app/shared/services/asset.service";
+import { ShiftService } from "src/app/shared/services/shift.service";
+import { AuthService } from "src/app/shared/services/auth.service";
+import { environment } from "src/environments/environment";
+import { CurrencyService } from "src/app/shared/services/currency.service";
 
 @Component({
-  selector: 'app-rates-tab',
-  templateUrl: './rates-tab.component.html',
-  styleUrls: ['./rates-tab.component.css'],
+  selector: "app-rates-tab",
+  templateUrl: "./rates-tab.component.html",
+  styleUrls: ["./rates-tab.component.css"],
   standalone: false,
 })
 export class RatesTabComponent implements OnInit {
-  @Input('form') form: UntypedFormGroup;
+  @Input("form") form: UntypedFormGroup;
   // @Input('job') job: any;
-  @Input('showExcessMileageRate') showExcessMileageRate: boolean;
-  @Input('tabindex') tabindex: string; // Ensure tabindex is initialized
+  @Input("showExcessMileageRate") showExcessMileageRate: boolean;
+  @Input("tabindex") tabindex: string; // Ensure tabindex is initialized
   @Output() formO = new EventEmitter<UntypedFormGroup>();
   @Output() tabindexO = new EventEmitter<string>();
 
@@ -47,7 +44,9 @@ export class RatesTabComponent implements OnInit {
   userType: string;
   clients: any;
   searchCriteria: string = null;
-  rateType = 'D';
+  rateType = "D";
+
+  baseCurrency: string | null;
 
   constructor(
     private shiftsService: ShiftService,
@@ -58,9 +57,11 @@ export class RatesTabComponent implements OnInit {
     private transportService: TransportService,
     private storageService: StorageService,
     private fb: UntypedFormBuilder,
-    private authService: AuthService
+    private authService: AuthService,
+    private currencyService: CurrencyService,
   ) {
     this.userType = authService.getUserType();
+    this.baseCurrency = currencyService.getBaseCurrency();
   }
 
   ngOnInit(): void {
@@ -84,13 +85,13 @@ export class RatesTabComponent implements OnInit {
   }
 
   get ratesArray() {
-    return <UntypedFormArray>this.form.get('vehicleRates');
+    return <UntypedFormArray>this.form.get("vehicleRates");
   }
 
   handlePageChange(event) {
-    if (event == 'next') {
+    if (event == "next") {
       this.page += 1;
-    } else if (event == 'prev' && this.page != 1) {
+    } else if (event == "prev" && this.page != 1) {
       this.page -= 1;
     }
 
@@ -100,11 +101,11 @@ export class RatesTabComponent implements OnInit {
   getVehicles() {
     this.assetService
       .getAgencyAssets(
-        this.storageService.decrypt(localStorage.getItem('agentId')),
-        'VEHICLE',
+        this.storageService.decrypt(localStorage.getItem("agentId")),
+        "VEHICLE",
         this.searchCriteria,
         this.page - 1,
-        this.pageSize
+        this.pageSize,
       )
       .subscribe((data) => {
         this.totalItems = data.totalElements;
@@ -133,12 +134,10 @@ export class RatesTabComponent implements OnInit {
   }
 
   getLocations() {
-    this.shiftsService
-      .getPaginatedShiftLocations(this.page - 1, 1000)
-      .subscribe((data) => {
-        this.locations = data.content;
-        console.log(this.locations);
-      });
+    this.shiftsService.getPaginatedShiftLocations(this.page - 1, 1000).subscribe((data) => {
+      this.locations = data.content;
+      console.log(this.locations);
+    });
   }
 
   openModal(modal) {
@@ -147,16 +146,14 @@ export class RatesTabComponent implements OnInit {
 
   deleteDirectorate() {
     if (this.selectedDirectorate.id) {
-      this.shiftsService
-        .deleteShiftDirectorate(this.selectedDirectorate.id)
-        .subscribe((resp) => {
-          // console.table(resp);
-          this.modalService.dismissAll();
-          this.getVehicles();
-          this.toast.success('Directorate Deleted Successfully');
-        });
+      this.shiftsService.deleteShiftDirectorate(this.selectedDirectorate.id).subscribe((resp) => {
+        // console.table(resp);
+        this.modalService.dismissAll();
+        this.getVehicles();
+        this.toast.success("Directorate Deleted Successfully");
+      });
     } else {
-      this.toast.warning('Missing Required Info');
+      this.toast.warning("Missing Required Info");
     }
   }
 
@@ -164,28 +161,24 @@ export class RatesTabComponent implements OnInit {
     this.form.patchValue({
       agency: { id: this.form.value.agency.id },
     });
-    this.transportService
-      .updateVehicleRates(this.form.value)
-      .subscribe((data) => {
-        this.toast.success('Info updated');
-        this.disableForm();
-      });
+    this.transportService.updateVehicleRates(this.form.value).subscribe((data) => {
+      this.toast.success("Info updated");
+      this.disableForm();
+    });
   }
 
   updateDirectorate(form: UntypedFormGroup) {
     console.log(form.value);
 
     if (form.valid) {
-      this.shiftsService
-        .updateShiftDirectorate(form.value)
-        .subscribe((resp) => {
-          // console.table(resp);
-          this.modalService.dismissAll();
-          this.getVehicles();
-          this.toast.success('Directorate Updated Successfully');
-        });
+      this.shiftsService.updateShiftDirectorate(form.value).subscribe((resp) => {
+        // console.table(resp);
+        this.modalService.dismissAll();
+        this.getVehicles();
+        this.toast.success("Directorate Updated Successfully");
+      });
     } else {
-      this.toast.warning('Missing Required Info');
+      this.toast.warning("Missing Required Info");
     }
   }
 
@@ -200,16 +193,10 @@ export class RatesTabComponent implements OnInit {
       if (edit && this.selectedDirectorate) {
         this.editForm = this.fb.group({
           id: [this.selectedDirectorate.id, Validators.required],
-          locationId: [
-            this.getLocationId(this.selectedDirectorate.location),
-            Validators.required,
-          ],
+          locationId: [this.getLocationId(this.selectedDirectorate.location), Validators.required],
           name: [this.selectedDirectorate.name, Validators.required],
           postCode: [this.selectedDirectorate.postCode, Validators.required],
-          phoneNumber: [
-            this.selectedDirectorate.phoneNumber,
-            Validators.required,
-          ],
+          phoneNumber: [this.selectedDirectorate.phoneNumber, Validators.required],
         });
       }
     }
