@@ -259,6 +259,27 @@
   touch-action: none;
 }
 
+/* Modal stacking CSS classes for proper backdrop layering */
+/* Progressive Modal Z-Index Stacking System for Return Component */
+
+/* Base return modal (Level 0) - Starting at 1056 to avoid conflicts */
+::ng-deep .return-modal {
+  z-index: 1056 !important;
+}
+
+::ng-deep .return-modal-backdrop {
+  z-index: 1055 !important;
+}
+
+/* First level modals (Level 1) - Opened from return modal */
+::ng-deep .return-signature-modal {
+  z-index: 1066 !important;
+}
+
+::ng-deep .return-signature-modal-backdrop {
+  z-index: 1065 !important;
+}
+
 @media (max-width: 576px) {
   .signature-modal-dialog {
     margin: 0.5rem;
