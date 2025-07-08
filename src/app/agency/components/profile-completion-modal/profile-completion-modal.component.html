@@ -1,18 +1,13 @@
-<div class="modal-header bg-main text-white border-0">
-  <h4 class="modal-title">
-    <i class="fas fa-user-cog me-2"></i>
-    Complete Your Profile
-  </h4>
+<div class="modal-header bg-main text-white border-0 complete-profile-modal-width">
+  <h5 class="modal-title text-center w-100">Complete Your Profile</h5>
 </div>
 
-<div class="modal-body">
+<div class="modal-body complete-profile-modal-width">
   <!-- Progress indicator -->
   <div class="mb-4">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <span class="text-muted small">Step {{ step }} of {{ totalSteps }}</span>
-      <span class="text-muted small"
-        >{{ getProgressPercentage() }}% Complete</span
-      >
+      <span class="text-muted small">{{ getProgressPercentage() }}% Complete</span>
     </div>
     <div class="progress" style="height: 4px">
       <div
@@ -36,15 +31,12 @@
         <h6 class="mb-3">Select Your Base Currency</h6>
         <p class="text-muted small mb-3">
           <i class="fas fa-info-circle"></i>
-          This will be used for all vehicle pricing and invoicing. You can
-          change this later in settings.
+          This will be used for all vehicle pricing and invoicing. You can change this later in
+          settings.
         </p>
 
         <!-- Current selection display -->
-        <div
-          class="alert alert-light border mb-3"
-          *ngIf="profileForm.value.baseCurrency"
-        >
+        <div class="alert alert-light border mb-3" *ngIf="profileForm.value.baseCurrency">
           <div class="d-flex align-items-center">
             <i class="fas fa-check-circle text-success me-2 mr-2"></i>
             <strong>Selected: {{ getCurrentCurrencyInfo().code }}</strong> -
@@ -54,30 +46,21 @@
 
         <!-- Currency selection grid -->
         <div class="row g-2" *ngIf="!loadingCurrencies()">
-          <div
-            class="col-6 col-md-4"
-            *ngFor="let currency of getDisplayCurrencies()"
-          >
+          <div class="col-6 col-md-4" *ngFor="let currency of getDisplayCurrencies()">
             <button
               type="button"
-              class="btn w-100 text-start"
-              [class.btn-primary]="
-                profileForm.value.baseCurrency === currency.code
-              "
-              [class.btn-outline-secondary]="
-                profileForm.value.baseCurrency !== currency.code
-              "
+              class="btn w-100 text-start mb-2"
+              [class.btn-primary]="profileForm.value.baseCurrency === currency.code"
+              [class.btn-outline-secondary]="profileForm.value.baseCurrency !== currency.code"
               (click)="selectCurrency(currency.code)"
             >
               <div class="d-flex justify-content-between align-items-center">
                 <div class="text-left">
                   <strong>{{ currency.code }}</strong>
                   <br />
-                  <small class="text-muted">{{ currency.name }}</small>
+                  <small class="badge bg-light text-dark">{{ currency.name }}</small>
                 </div>
-                <span class="badge bg-light text-dark">{{
-                  currency.symbol
-                }}</span>
+                <span class="badge bg-light text-dark">{{ currency.symbol }}</span>
               </div>
             </button>
           </div>
@@ -85,10 +68,7 @@
 
         <!-- Loading state -->
         <div class="text-center py-4" *ngIf="loadingCurrencies()">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading currencies...</span>
-          </div>
-          <p class="text-muted mt-2">Loading supported currencies...</p>
+          <p class="text-muted mt-2">Loading currencies...</p>
         </div>
 
         <!-- No currencies available notice -->
@@ -114,9 +94,7 @@
 
         <div class="mb-3">
           <label for="telephone" class="form-label">Phone Number</label>
-          <input
-            type="tel"
-            class="form-control"
+          <phone-input
             id="telephone"
             formControlName="telephone"
             placeholder="Enter your phone number"
@@ -126,7 +104,7 @@
         <div formGroupName="address">
           <h6 class="mb-2">Address</h6>
           <div class="row g-2">
-            <div class="col-12">
+            <div class="col-6 mb-2">
               <input
                 type="text"
                 class="form-control"
@@ -134,15 +112,10 @@
                 placeholder="Street Address"
               />
             </div>
-            <div class="col-6">
-              <input
-                type="text"
-                class="form-control"
-                formControlName="city"
-                placeholder="City"
-              />
+            <div class="col-6 mb-2">
+              <input type="text" class="form-control" formControlName="city" placeholder="City" />
             </div>
-            <div class="col-6">
+            <div class="col-6 mb-2">
               <input
                 type="text"
                 class="form-control"
@@ -150,7 +123,7 @@
                 placeholder="State/Province"
               />
             </div>
-            <div class="col-6">
+            <div class="col-6 mb-2">
               <input
                 type="text"
                 class="form-control"
@@ -158,13 +131,8 @@
                 placeholder="Postal Code"
               />
             </div>
-            <div class="col-6">
-              <input
-                type="text"
-                class="form-control"
-                formControlName="country"
-                placeholder="Country"
-              />
+            <div class="col-6 mb-2">
+              <country-selector formControlName="country" placeholder="Select country" />
             </div>
           </div>
         </div>
@@ -177,8 +145,8 @@
         <h6 class="mb-3">Agency Logo</h6>
         <p class="text-muted small mb-3">
           <i class="fas fa-info-circle"></i>
-          Upload your agency logo to personalize your profile. This is optional
-          and can be added later.
+          Upload your agency logo to personalize your profile. This is optional and can be added
+          later.
         </p>
 
         <div class="text-center">
@@ -251,36 +219,20 @@
 
       <div>
         <!-- Skip button (for optional steps) -->
-        <button
-          type="button"
-          class="btn btn-secondary me-2"
-          *ngIf="step > 1"
-          (click)="skipStep()"
-        >
+        <button type="button" class="btn btn-secondary me-2" *ngIf="step > 1" (click)="skipStep()">
           Skip
         </button>
 
         <!-- Next/Complete button -->
         <button
           type="button"
-          class="btn btn-primary"
-          [disabled]="
-            loading || (step === 1 && !profileForm.value.baseCurrency)
-          "
+          class="btn btn-primary ml-2"
+          [disabled]="loading || (step === 1 && !profileForm.value.baseCurrency)"
           (click)="step === totalSteps ? completeProfile() : nextStep()"
         >
-          <span
-            *ngIf="loading"
-            class="spinner-border spinner-border-sm me-1"
-          ></span>
-          <i
-            *ngIf="!loading && step < totalSteps"
-            class="fas fa-arrow-right me-1"
-          ></i>
-          <i
-            *ngIf="!loading && step === totalSteps"
-            class="fas fa-check me-1"
-          ></i>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+          <i *ngIf="!loading && step < totalSteps" class="fas fa-arrow-right me-1"></i>
+          <i *ngIf="!loading && step === totalSteps" class="fas fa-check me-1"></i>
           {{ step === totalSteps ? "Complete Setup" : "Next" }}
         </button>
       </div>

@@ -52,6 +52,11 @@
   padding-right: 1.5rem;
 }
 
+.dropdown-toggle {
+  padding-inline: 0.75rem !important;
+  padding-block: 0.375rem !important;
+}
+
 .country-selector-dropdown .dropdown-toggle::after {
   position: absolute;
   right: 0.75rem;
