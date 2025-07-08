@@ -1,14 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, resource, effect } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { CurrencyService, Currency } from 'src/app/shared/services/currency.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { HttpResponse } from '@angular/common/http';
 import { take } from 'rxjs/operators';
+import { lastValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-profile-completion-modal',
@@ -21,28 +22,20 @@ export class ProfileCompletionModalComponent implements OnInit {
   profileForm: UntypedFormGroup;
   agencyId: number;
   loading = false;
-  loadingCurrencies = true;
   step = 1; // 1: Currency, 2: Contact Details, 3: Logo (optional)
   totalSteps = 3;
   agencyLogo: File | null = null;
   logoPreview: string | null = null;
 
-  // Supported currencies from API
-  supportedCurrencies: Currency[] = [];
+  // Angular resource for currencies
+  currenciesResource = resource({
+    loader: async () => lastValueFrom(this.currencyService.getCurrencies())
+  });
 
-  // Fallback currencies for quick selection
-  fallbackCurrencies: Currency[] = [
-    { code: 'USD', name: 'US Dollar', symbol: '$', active: true, decimalPlaces: 2 },
-    { code: 'EUR', name: 'Euro', symbol: '€', active: true, decimalPlaces: 2 },
-    { code: 'GBP', name: 'British Pound', symbol: '£', active: true, decimalPlaces: 2 },
-    { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$', active: true, decimalPlaces: 2 },
-    { code: 'AUD', name: 'Australian Dollar', symbol: 'A$', active: true, decimalPlaces: 2 },
-    { code: 'JPY', name: 'Japanese Yen', symbol: '¥', active: true, decimalPlaces: 0 },
-    { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF', active: true, decimalPlaces: 2 },
-    { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', active: true, decimalPlaces: 2 },
-    { code: 'SEK', name: 'Swedish Krona', symbol: 'kr', active: true, decimalPlaces: 2 },
-    { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', active: true, decimalPlaces: 2 }
-  ];
+  // Resource properties
+  loadingCurrencies = this.currenciesResource.isLoading;
+  supportedCurrencies = this.currenciesResource.value;
+  currencyError = this.currenciesResource.error;
 
   constructor(
     private fb: UntypedFormBuilder,
@@ -53,7 +46,15 @@ export class ProfileCompletionModalComponent implements OnInit {
     private currencyService: CurrencyService,
     private fileService: FileService,
     private compressImage: CompressImageService
-  ) { }
+  ) {
+    // Effect to handle currency loading errors
+    effect(() => {
+      if (this.currencyError()) {
+        console.error('Failed to load supported currencies:', this.currencyError());
+        this.toast.error('Failed to load supported currencies. Please try again later.');
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
@@ -70,23 +71,6 @@ export class ProfileCompletionModalComponent implements OnInit {
       }),
       logo: ['']
     });
-
-    this.loadSupportedCurrencies();
-  }
-
-  loadSupportedCurrencies(): void {
-    this.loadingCurrencies = true;
-    this.currencyService.getCommonSupportedCurrencies().subscribe(
-      currencies => {
-        this.supportedCurrencies = currencies;
-        this.loadingCurrencies = false;
-      },
-      error => {
-        console.error('Failed to load supported currencies:', error);
-        this.supportedCurrencies = this.fallbackCurrencies;
-        this.loadingCurrencies = false;
-      }
-    );
   }
 
   selectCurrency(currencyCode: string) {
@@ -97,13 +81,13 @@ export class ProfileCompletionModalComponent implements OnInit {
 
   getCurrentCurrencyInfo() {
     const currentCode = this.profileForm.value.baseCurrency;
-    return this.supportedCurrencies.find(c => c.code === currentCode) ||
-           this.fallbackCurrencies.find(c => c.code === currentCode) ||
+    const currencies = this.supportedCurrencies();
+    return currencies?.find(c => c.code === currentCode) ||
            { code: currentCode, name: currentCode, symbol: currentCode };
   }
 
   getDisplayCurrencies() {
-    return this.supportedCurrencies.length > 0 ? this.supportedCurrencies : this.fallbackCurrencies;
+    return this.supportedCurrencies() || [];
   }
 
   nextStep() {
@@ -178,8 +162,11 @@ export class ProfileCompletionModalComponent implements OnInit {
     this.loading = false;
     this.toast.success('Profile setup completed successfully!');
     
-    // Mark profile as completed in localStorage
-    localStorage.setItem('profileCompleted', 'true');
+    // Store the selected base currency in local storage
+    const selectedCurrency = this.profileForm.value.baseCurrency;
+    if (selectedCurrency) {
+      this.currencyService.storeBaseCurrency(selectedCurrency);
+    }
     
     this.activeModal.close('completed');
   }

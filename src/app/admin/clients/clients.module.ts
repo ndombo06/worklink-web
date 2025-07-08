@@ -12,15 +12,15 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
 
 
 @NgModule({
-  declarations: [ClientsListComponent, ClientUsersComponent, ClientsServicesComponent],
-  imports: [
-    CommonModule,
-    ClientsRoutingModule,
-    ReactiveFormsModule,
-    NgxPaginationModule,
-    FormsModule,
-    PipesModule,
-    SharedComponentsModule
-  ]
+    declarations: [ClientsListComponent, ClientUsersComponent, ClientsServicesComponent],
+    imports: [
+        CommonModule,
+        ClientsRoutingModule,
+        ReactiveFormsModule,
+        NgxPaginationModule,
+        FormsModule,
+        PipesModule,
+        SharedComponentsModule,
+    ]
 })
 export class ClientsModule { }

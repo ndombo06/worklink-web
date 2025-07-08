@@ -1,74 +1,83 @@
-import { Component, computed, effect, inject, input, resource, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
-import { lastValueFrom } from 'rxjs';
-import { StorageService } from 'src/app/shared/services/storage.service';
+import { Component, computed, effect, inject, input, resource, signal } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
+import { VehicleBookingService } from "src/app/shared/services/vehicle-booking.service";
+import { lastValueFrom } from "rxjs";
+import { StorageService } from "src/app/shared/services/storage.service";
+import { CurrencyService } from "src/app/shared/services/currency.service";
+import { PipesModule } from "src/app/shared/pipes.module";
 
 interface Booking {
-    id: number;
-    date: string
-    vehicle: string;
-    regNo: string;
-    daysHired: number;
-    amount: number
+  id: number;
+  date: string;
+  vehicle: string;
+  regNo: string;
+  daysHired: number;
+  amount: number;
 }
 
 @Component({
-    selector: 'app-bookings-tab',
-    templateUrl: './bookings-tab.component.html',
-    standalone: true,
-    imports: [CommonModule, RouterModule]
+  selector: "app-bookings-tab",
+  templateUrl: "./bookings-tab.component.html",
+  standalone: true,
+  imports: [CommonModule, RouterModule, PipesModule],
 })
 export class BookingsTabComponent {
-    vehicleBookingService = inject(VehicleBookingService)
-    storageService = inject(StorageService)
+  vehicleBookingService = inject(VehicleBookingService);
+  storageService = inject(StorageService);
+  currencyService = inject(CurrencyService);
 
-    clientId = input<string>()
-    page = signal(0)
-    pageSize = signal(25)
+  clientId = input<string>();
+  page = signal(0);
+  pageSize = signal(25);
 
-    params = computed(() => ({
-        page: this.page(),
-        pageSize: this.pageSize(),
-        clientId: this.clientId(),
-        agencyId: this.storageService.decrypt(localStorage.getItem('agentId')),
-    }))
+  params = computed(() => ({
+    page: this.page(),
+    pageSize: this.pageSize(),
+    clientId: this.clientId(),
+    agencyId: this.storageService.decrypt(localStorage.getItem("agentId")),
+  }));
 
-    bookingsResource = resource({
-        request: this.params,
-        loader: ({ request: { clientId, agencyId, page, pageSize } }) => {
-            return lastValueFrom(this.vehicleBookingService.getClientBookings(clientId, agencyId, page, pageSize))
-        }
-    })
+  bookingsResource = resource({
+    request: this.params,
+    loader: ({ request: { clientId, agencyId, page, pageSize } }) => {
+      return lastValueFrom(
+        this.vehicleBookingService.getClientBookings(clientId, agencyId, page, pageSize),
+      );
+    },
+  });
 
-    bookings = this.bookingsResource.value
-    loading = this.bookingsResource.isLoading
-    error = this.bookingsResource.error
+  bookings = this.bookingsResource.value;
+  loading = this.bookingsResource.isLoading;
+  error = this.bookingsResource.error;
+  baseCurrency: string | null;
 
-    constructor() {
-        effect(() => {
-            if (this.error()) {
-                console.log(this.error())
-            }
-        })
+  constructor() {
+    this.baseCurrency = this.currencyService.getBaseCurrency();
+    effect(() => {
+      if (this.error()) {
+        console.log(this.error());
+      }
+    });
+  }
+
+  nextPage() {
+    const currentBookings = this.bookings();
+    if (currentBookings && !currentBookings.last) {
+      this.page.update((page) => page + 1);
     }
+  }
 
-    nextPage() {
-        const currentBookings = this.bookings();
-        if (currentBookings && !currentBookings.last) {
-            this.page.update(page => page + 1);
-        }
+  previousPage() {
+    const currentBookings = this.bookings();
+    if (currentBookings && !currentBookings.first && this.page() > 0) {
+      this.page.update((page) => page - 1);
     }
+  }
 
-    previousPage() {
-        const currentBookings = this.bookings();
-        if (currentBookings && !currentBookings.first && this.page() > 0) {
-            this.page.update(page => page - 1);
-        }
-    }
-
-    calculateDaysHired(booking) {
-        return booking.invoices[0]?.invoiceItemResult.filter(item => item.description.includes("Car rental for")).length
-    }
+  calculateDaysHired(booking) {
+    return booking.invoices[0]?.invoiceItemResult.filter((item) =>
+      item.description.includes("Car rental for"),
+    ).length;
+  }
 }

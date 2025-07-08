@@ -1,8 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
-import { AgencyService } from 'src/app/shared/services/agency.service';
-import { StorageService } from 'src/app/shared/services/storage.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import { ProfileCompletionModalComponent } from '../components/profile-completion-modal/profile-completion-modal.component';
 
 @Component({
@@ -15,8 +14,7 @@ export class AgencyHomeComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
-    private agencyService: AgencyService,
-    private storageService: StorageService
+    private currencyService: CurrencyService
   ) {}
 
   ngOnInit(): void {
@@ -24,29 +22,12 @@ export class AgencyHomeComponent implements OnInit {
   }
 
   private checkProfileCompletion(): void {
-    // Check if profile completion has been dismissed for this session
-    const profileCompleted = localStorage.getItem('profileCompleted');
-    if (profileCompleted === 'true') {
-      return;
-    }
-
-    // Get agency details to check if base currency is set
-    const agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
-    if (agencyId) {
-      this.agencyService.getAgencyById(agencyId).subscribe(
-        (agency) => {
-          // If base currency is not set, show profile completion modal
-          if (!agency.baseCurrency) {
-            this.showProfileCompletionModal();
-          } else {
-            // Mark as completed if currency is already set
-            localStorage.setItem('profileCompleted', 'true');
-          }
-        },
-        (error) => {
-          console.error('Error checking agency profile:', error);
-        }
-      );
+    // Check if base currency is set in local storage
+    const hasBaseCurrency = this.currencyService.hasBaseCurrency();
+    
+    if (!hasBaseCurrency) {
+      // Base currency is not set, show profile completion modal
+      this.showProfileCompletionModal();
     }
   }
 
@@ -65,9 +46,9 @@ export class AgencyHomeComponent implements OnInit {
           console.log('Profile completion successful');
         }
       },
-      (dismissed) => {
-        // Modal was dismissed - don't show again this session
-        localStorage.setItem('profileCompleted', 'true');
+      () => {
+        // Modal was dismissed - no action needed since we check currency presence
+        console.log('Profile completion modal dismissed');
       }
     );
   }

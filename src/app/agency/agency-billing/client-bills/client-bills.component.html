@@ -1,66 +1,70 @@
 <main class="mt-5">
-
-    <!-- header -->
-    <div class="container-fluid">
-        <div class="row">
-          <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-            <h3>Client Billing</h3>
-            <!-- <h4 class="text-muted ">Invoice Listing</h4> -->
-          </div>
-          <!-- <div *ngIf="'UPDATE_WORKLINK_BILLING' | permission" class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
+  <!-- header -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+        <h3>Client Billing</h3>
+        <!-- <h4 class="text-muted ">Invoice Listing</h4> -->
+      </div>
+      <!-- <div *ngIf="'UPDATE_WORKLINK_BILLING' | permission" class="col-12 col-sm-6 col-md-6 text-md-right text-sm-left mt-2 mt-md-0">
             <button class="btn btn-success" (click)="debitNotesPage()">
                 <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Create new Invoice
             </button>
           </div> -->
-        </div>
     </div>
+  </div>
 
-    <!-- Content -->
-    <section class="content mt-4">
-        <div class="container-fluid">
-            <div class="row">
-              <div class="col-12 col-sm-6 col-md-2 text-left pt-2">
-                <span class="text-black-50">Filters</span>
-              </div>
-              <div class="col-12 col-sm-6 col-md-3 text-left">
-                <select name="" (change)="handleClientSelected($event);" class="form-control"  [(ngModel)]="clientFilter">
-                  <option value="" selected disabled>Select Client</option>
-                  <option *ngFor="let c of clients;" value="{{c.id}}">{{c.name}}</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <div class="container-fluid mt-4">
-            <table class="table table-striped mb-0 styled-table text-left">
-              <thead>
-                <tr class="text-left">
-                  <th>Debit Number</th>
-                  <th>Client</th>
-                  <th >Charge {{currency}}</th>
-                  <!-- <th>Payment Reference</th> -->
-                  <!-- <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th> -->
-                  <!-- <th>PaymentS</th> -->
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let r of debitNotes | billingFilter :clientFilter :startFilter :endFilter;">
-                  <td (click)="debitNote( r.id, selectedClient)">{{r.id}}</td>
-                  <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
-                  <td>{{r.clientName}}</td>
-                  <td >{{(r.totalAmount-r.discount)?.toFixed(2)}}</td>
-                  <td>
-                    <span *ngIf="r.invoiceStatus == 'PAID'">Paid</span>
-                    <span *ngIf="r.invoiceStatus == 'UNPAID'" >Unpaid</span>
-                    <span *ngIf="r.invoiceStatus == 'PARTLY'" >Partly Paid</span>
-                    <span *ngIf="r.invoiceStatus == null" >New</span>
-                </td>
-                  <!-- <td>
+  <!-- Content -->
+  <section class="content mt-4">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-2 text-left pt-2">
+          <span class="text-black-50">Filters</span>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3 text-left">
+          <select
+            name=""
+            (change)="handleClientSelected($event)"
+            class="form-control"
+            [(ngModel)]="clientFilter"
+          >
+            <option value="" selected disabled>Select Client</option>
+            <option *ngFor="let c of clients" value="{{ c.id }}">{{ c.name }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid mt-4">
+      <table class="table table-striped mb-0 styled-table text-left">
+        <thead>
+          <tr class="text-left">
+            <th>Debit Number</th>
+            <th>Client</th>
+            <th>Charge ({{ baseCurrency }})</th>
+            <!-- <th>Payment Reference</th> -->
+            <!-- <th *ngIf="'UPDATE_WORKLINK_BILLING'| permission">Invoice</th> -->
+            <!-- <th>PaymentS</th> -->
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of debitNotes | billingFilter: clientFilter : startFilter : endFilter">
+            <td (click)="debitNote(r.id, selectedClient)">{{ r.id }}</td>
+            <!-- <td>{{r.invoiceItemResult.length}} &nbsp;</td> -->
+            <td>{{ r.clientName }}</td>
+            <td>{{ r.totalAmount - r.discount | baseCurrency }}</td>
+            <td>
+              <span *ngIf="r.invoiceStatus == 'PAID'">Paid</span>
+              <span *ngIf="r.invoiceStatus == 'UNPAID'">Unpaid</span>
+              <span *ngIf="r.invoiceStatus == 'PARTLY'">Partly Paid</span>
+              <span *ngIf="r.invoiceStatus == null">New</span>
+            </td>
+            <!-- <td>
                       {{r.invoiceStatus}}
                   </td> -->
-                  <!-- <td  *ngIf="refEdit!=r.id" title="Click to edit">{{r.paymentRef ? r.paymentRef : 'none'}}</td> -->
-                  <!-- <td  *ngIf="refEdit==r.id">
+            <!-- <td  *ngIf="refEdit!=r.id" title="Click to edit">{{r.paymentRef ? r.paymentRef : 'none'}}</td> -->
+            <!-- <td  *ngIf="refEdit==r.id">
                     <div class="input-group">
                       <input type="text" maxlength="255" [(ngModel)]="paymentRefNo" class="form-control col-6 border-right-0 border-primary" placeholder="Enter Ref"
                       aria-describedby="inputGroupPrepend2" required />
@@ -71,13 +75,13 @@
                       </div>
                     </div>
                   </td> -->
-                  <!-- <td *ngIf="r.published!=true && 'UPDATE_WORKLINK_BILLING'| permission">
+            <!-- <td *ngIf="r.published!=true && 'UPDATE_WORKLINK_BILLING'| permission">
                     <span class="badge btn badge-primary" (click)="debitNote( r.id, selectedClient)">Publish</span>
                   </td> -->
-                  <td *ngIf="r.published==true && 'UPDATE_CLIENT_BILLING'| permission">
-                    <span class="badge badge- text-black-50">PUBLISHED</span>
-                  </td>
-                  <!-- <td>
+            <td *ngIf="r.published == true && 'UPDATE_CLIENT_BILLING' | permission">
+              <span class="badge badge- text-black-50">PUBLISHED</span>
+            </td>
+            <!-- <td>
                     <div class="dropdown">
                       <a class="btn dropdown-toggle text-info-custom" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="bi bi-file-arrow-down"></i>
@@ -90,51 +94,54 @@
                       </div>
                     </div>
                   </td> -->
-                   <!-- <td *ngIf="r.published==true" > -->
-                    <!-- <div class="form-check mt-2">
+            <!-- <td *ngIf="r.published==true" > -->
+            <!-- <div class="form-check mt-2">
                       <input class="form-check-input" type="checkbox" (change)="markAsPaid(r.id)" value="" id="">
                       <label class="form-check-label" for="">
                         <small>Mark as paid</small>
                       </label>
                     </div> -->
-                    <!-- <div class="" (click)="openModal2(addNew, r.id)">
+            <!-- <div class="" (click)="openModal2(addNew, r.id)">
                       <button class="badge badge-primary border-0">ENTER Payment</button>
                     </div> -->
-                  <!-- </td> -->
-                  <!-- <td *ngIf="r.published!=true">
+            <!-- </td> -->
+            <!-- <td *ngIf="r.published!=true">
 
                   </td> -->
-                  <td>
-                    <i class="text-primary-custom pointer fa fa-eye" title="View Items" (click)="debitNote( r.id, selectedClient)"></i>
-                    <!-- <span *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="deleteInvoice(r.id)">
+            <td>
+              <i
+                class="text-primary-custom pointer fa fa-eye"
+                title="View Items"
+                (click)="debitNote(r.id, selectedClient)"
+              ></i>
+              <!-- <span *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  class="text-danger-custom pointer ml-2" title="Delete Assignment Rates" (click)="deleteInvoice(r.id)">
                       <i class="fa fa-trash-alt" title="delete"></i>
                     </span> -->
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <section class="pagination-container" *ngIf="debitNotes">
-              <div class="container-fluid">
-                <div class="row m-0">
-                  <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
-                    Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
-                  </div>
-                  <div class="col-12 col-sm-6 col-md-4 text-right">
-                    <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
-                      <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
-                    </button>
-                  </div>
-                  <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
-                    <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
-                      Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="pagination-container" *ngIf="debitNotes">
+        <div class="container-fluid">
+          <div class="row m-0">
+            <div class="col-12 col-sm-12 col-md-5 text-left acontent-center">
+              Showing {{ (page - 1) * pageSize + 1 }} - {{ showin }} of {{ totalItems }}
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 text-right">
+              <button class="btn text-white" (click)="handlePageChange('prev')" [disabled]="first">
+                <i class="fa fa-caret-up"></i>&nbsp;&nbsp;Previous Page
+              </button>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3 text-right pr-0">
+              <button class="btn text-white" (click)="handlePageChange('next')" [disabled]="last">
+                Next Page&nbsp;&nbsp;<i class="fa fa-caret-down"></i>
+              </button>
+            </div>
           </div>
-    </section>
-
+        </div>
+      </section>
+    </div>
+  </section>
 </main>
 
 <!-- modals -->
@@ -142,78 +149,115 @@
   <div class="">
     <div class="modal-header bg-main text-white">
       <h5 class="modal-title text-center w-100">View DEBIT ITEMS</h5>
-      <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close"
-        (click)="modal.dismiss()">
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
         <span aria-hidden="true">&times;</span>
       </span>
     </div>
     <div class="modal-body">
       <table class="table table-striped mb-0 styled-table table-responsive-md text-center">
         <thead>
-            <tr class="text-center">
-                <th>Shift Id</th>
-                <th>Start<br>Date</th>
-                <th>End<br>Date</th>
-                <th>Start/END<br>Time</th>
-                <th>Total HOURS</th>
-                <th>Rate ({{currency}})</th>
-                <th>Charge ({{currency}})</th>
-            </tr>
+          <tr class="text-center">
+            <th>Shift Id</th>
+            <th>Start<br />Date</th>
+            <th>End<br />Date</th>
+            <th>Start/END<br />Time</th>
+            <th>Total HOURS</th>
+            <th>Rate ({{ currency }})</th>
+            <th>Charge ({{ currency }})</th>
+          </tr>
         </thead>
         <tbody *ngIf="invoiceItems">
-            <tr *ngFor="let u of invoiceItems;">
-                <td class="p-2">{{u.shiftId}}</td>
-                <td class="p-2">{{u.startDate}}</td>
-                <td class="p-2">{{u.endDate}}</td>
-                <td class="p-2">{{u.startTime +" - "+u.endTime}}</td>
-                <td>{{u.numberOfHoursWorked}}</td>
-                <td>{{u.rate}}</td>
-                <td>{{u.total}}</td>
-            </tr>
+          <tr *ngFor="let u of invoiceItems">
+            <td class="p-2">{{ u.shiftId }}</td>
+            <td class="p-2">{{ u.startDate }}</td>
+            <td class="p-2">{{ u.endDate }}</td>
+            <td class="p-2">{{ u.startTime + " - " + u.endTime }}</td>
+            <td>{{ u.numberOfHoursWorked }}</td>
+            <td>{{ u.rate }}</td>
+            <td>{{ u.total }}</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
 </ng-template>
 
-
 <!-- Modals -->
 <ng-template class="modal fade" #addNew let-modal>
   <div class="">
-      <div class="modal-header bg-main text-white">
-          <h5 class="modal-title text-center w-100">Add Payment</h5>
-          <span type="button" class="btn close text-white" data-dismiss="modal" aria-label="Close" (click)="modal.dismiss()">
-            <span aria-hidden="true">&times;</span>
-          </span>
-      </div>
-      <div class="modal-body">
-          <div class="bg-modal card-body">
-              <div class="">
-                <form>
-                  <div class="bg-modal card-body">
-                    <div class="container-fluid">
-                      <div class="row">
-                        <div class="col-12">
-                        <p>Payment Reference</p>
-                          <div class="input-group mb-4">
-                            <input type="text" maxlength="255" name="payDate" class="form-control" [(ngModel)]="paymentRef" required>
-                          </div>
-                        </div>
-                        <div class="col-12">
-                        <p>Amount</p>
-                          <div class="input-group mb-4">
-                            <input type="number" name="number" class="form-control" [(ngModel)]="amount" required>
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="input-group mb-4">
-                            Partly Paid
-                            <input type="radio" name="payStatus" value="partly" [(ngModel)]="type" style="width:50px" required>
-                            Fully paid
-                            <input type="radio" name="payStatus" value="full" [(ngModel)]="type" style="width:50px" required>
-                          </div>
-                        </div>
-                        <!-- <div class="col-12">
+    <div class="modal-header bg-main text-white">
+      <h5 class="modal-title text-center w-100">Add Payment</h5>
+      <span
+        type="button"
+        class="btn close text-white"
+        data-dismiss="modal"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <div class="bg-modal card-body">
+        <div class="">
+          <form>
+            <div class="bg-modal card-body">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-12">
+                    <p>Payment Reference</p>
+                    <div class="input-group mb-4">
+                      <input
+                        type="text"
+                        maxlength="255"
+                        name="payDate"
+                        class="form-control"
+                        [(ngModel)]="paymentRef"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <p>Amount</p>
+                    <div class="input-group mb-4">
+                      <input
+                        type="number"
+                        name="number"
+                        class="form-control"
+                        [(ngModel)]="amount"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="input-group mb-4">
+                      Partly Paid
+                      <input
+                        type="radio"
+                        name="payStatus"
+                        value="partly"
+                        [(ngModel)]="type"
+                        style="width: 50px"
+                        required
+                      />
+                      Fully paid
+                      <input
+                        type="radio"
+                        name="payStatus"
+                        value="full"
+                        [(ngModel)]="type"
+                        style="width: 50px"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <!-- <div class="col-12">
                           <div class="form-group">
                             <input type="date" formControlName="dueDate" class="form-control">
                           </div>
@@ -223,21 +267,25 @@
                             <textarea formControlName="notes" placeholder="Type notes here..." cols="30" rows="7" class="form-control"></textarea>
                           </div>
                         </div> -->
-                      </div>
-                    </div>
-                  </div>
-                  <div align="right" class="mt-3">
-                    <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
-                        Cancel
-                    </button>
-                    <button *ngIf="'UPDATE_WORKLINK_BILLING' | permission"  type="button" (click)="addRefNumber()" class="btn btn-sm btn-primary">
-                        Add Payment
-                    </button>
-                  </div>
-                </form>
+                </div>
               </div>
-          </div>
+            </div>
+            <div align="right" class="mt-3">
+              <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+                Cancel
+              </button>
+              <button
+                *ngIf="'UPDATE_WORKLINK_BILLING' | permission"
+                type="button"
+                (click)="addRefNumber()"
+                class="btn btn-sm btn-primary"
+              >
+                Add Payment
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
+    </div>
   </div>
 </ng-template>
-

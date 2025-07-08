@@ -10,119 +10,146 @@
       Edit
     </button>
   </div>
-  <div class="">
-    <div class="">
-      <div class="row">
-        <div class="col-12">
-          <p>
-            A vehicle can only use one type of rate. Please select your rating
-            type for this vehicle.
-          </p>
-          <form action="">
-            <div class="row">
-              <div class="btn-group col-4">
-                <h4>
-                  <input
-                    type="radio"
-                    [(ngModel)]="rateType"
-                    value="D"
-                    class="form-"
-                    name="rateType"
-                  />Daily Rate
-                </h4>
+  <div class="row">
+    <div class="col-12">
+      <div class="row row-cols-1">
+        <p>
+          A vehicle can only use one type of rate. Please select your rating type for this vehicle.
+        </p>
+        <form>
+          <div class="d-flex flex-column flex-md-row">
+            <h6 class="mr-5">
+              <input type="radio" [(ngModel)]="rateType" value="D" class="form-" name="rateType" />
+
+              <span class="ml-1">Daily Rate</span>
+            </h6>
+            <h6>
+              <input type="radio" [(ngModel)]="rateType" value="H" class="form-" name="rateType" />
+
+              <span class="ml-1">Hourly Rate</span>
+            </h6>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="rateType == 'D'" class="form-group row row-cols-1 row-cols-lg-3">
+        <div
+          *ngFor="let r of ratesArray.controls; let i = index; trackBy: track"
+          class="flex-fill mr-2 mb-3 mb-lg-0"
+        >
+          <form [formGroup]="r" class="d-flex flex-column">
+            <label class="mb-1">{{ r.value.desc }}</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
               </div>
-              <div class="btn-group col-4">
-                <h4>
-                  <input
-                    type="radio"
-                    [(ngModel)]="rateType"
-                    value="H"
-                    class="form-"
-                    name="rateType"
-                  />Hourly Rate
-                </h4>
-              </div>
+              <input
+                type="number"
+                maxlength="255"
+                formControlName="rate"
+                placeholder="{{ currency }}0.00"
+                class="form-control"
+              />
             </div>
           </form>
+        </div>
+      </div>
 
-          <div *ngIf="rateType == 'D'" class="form-group row">
-            <div
-              *ngFor="
-                let r of ratesArray.controls;
-                let i = index;
-                trackBy: track
-              "
-              class="col-md-3"
-            >
-              <form [formGroup]="r">
-                <label>{{ r.value.desc }}</label>
-                <input
-                  type="number"
-                  maxlength="255"
-                  formControlName="rate"
-                  placeholder="{{ currency }}0.00"
-                  class="form-control small-input"
-                />
-              </form>
-            </div>
-          </div>
-
-          <div *ngIf="rateType == 'H'" class="form-group row">
-            <div class="col-md-3">
-              <label>Hourly Rate ({{ currency }}/hr)</label>
+      <div *ngIf="rateType == 'H'" class="form-group row row-cols-1 row-cols-lg-3">
+        <div class="flex-fill mr-2">
+          <div class="d-flex flex-column">
+            <label>Hourly Rate ({{ baseCurrency }}/Hr)</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+              </div>
               <input
                 type="number"
                 maxlength="255"
                 formControlName="hourlyRate"
-                placeholder="{{ currency }}0.00"
-                class="form-control small-input"
-              />
-            </div>
-            <div class="col-md-3">
-              <label>Mileage Rate ({{ currency }}/mile)</label>
-              <input
-                type="number"
-                maxlength="255"
-                formControlName="mileageRate"
-                placeholder="{{ currency }}0.00"
-                class="form-control small-input"
+                placeholder="0.00"
+                class="form-control"
               />
             </div>
           </div>
         </div>
-        <div class="d-flex w-100">
-          <div class="flex-fill mr-2">
-            <h4 class="w-100">Deposit Required</h4>
-            <div class="form-group w-100">
+        <div class="flex-fill mr-2">
+          <div class="d-flex flex-column">
+            <label>Mileage Rate ({{ baseCurrency }}/Mile)</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+              </div>
+              <input
+                type="number"
+                maxlength="255"
+                formControlName="mileageRate"
+                placeholder="0.00"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 no-gutters">
+      <div class="row row-cols-1 row-cols-lg-2">
+        <div class="flex-fill mr-2">
+          <h5>Deposit Required</h5>
+          <div class="form-group w-100">
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+              </div>
               <input
                 type="number"
                 maxlength="11"
                 formControlName="depositAmt"
-                placeholder="$0.00"
-                class="form-control w-100"
+                placeholder="0.00"
+                class="form-control"
               />
             </div>
           </div>
-          <div class="flex-fill mr-2">
-            <h4 class="w-100">Mileage allowance per day</h4>
-            <div class="form-group w-100">
-              <select
-                class="form-control w-100"
-                placeholder=""
-                formControlName="maxDailyMileage"
-              >
-                <option value="100">100km</option>
-                      <option value="200">200km</option>
-                      <option value="300">300km</option>
-                      <option value="400">400km</option>
-                      <option value="500">500km</option>
-                <option value="0">Unlimited</option>
-              </select>
-            </div>
+        </div>
+        <div class="flex-fill">
+          <h5>Minimum Hire Days</h5>
+          <div class="form-group w-100">
+            <select class="form-control" placeholder="" formControlName="minHireDays" value="1">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+            </select>
           </div>
-          <div class="flex-fill mr-2" *ngIf="showExcessMileageRate">
-            <h4>Excess Mileage Rate</h4>
-            <div class="form-group w-100">
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2">
+        <div class="flex-fill mr-2">
+          <h5>Mileage allowance per day</h5>
+          <div class="form-group w-100">
+            <select class="form-control w-100" placeholder="" formControlName="maxDailyMileage">
+              <option value="100">100km</option>
+              <option value="200">200km</option>
+              <option value="300">300km</option>
+              <option value="400">400km</option>
+              <option value="500">500km</option>
+              <option value="0">Unlimited</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-fill" *ngIf="showExcessMileageRate">
+          <h5>Excess Mileage Rate</h5>
+          <div class="form-group w-100">
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+              </div>
               <input
                 type="number"
                 class="form-control"
@@ -134,43 +161,14 @@
               />
             </div>
           </div>
-          <div class="flex-fill">
-            <h4>Minimum Hire Days</h4>
-            <div class="form-group w-100">
-                    <select
-                      class="form-control"
-                      placeholder=""
-                      formControlName="minHireDays"
-                      value="1"
-                    >
-                      <option>1</option>
-                      <option>2</option>
-                      <option>3</option>
-                      <option>4</option>
-                      <option>5</option>
-                      <option>6</option>
-                      <option>7</option>
-                      <option>8</option>
-                      <option>9</option>
-                      <option>10</option>
-                    </select>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="mt-1 btn-group">
-    <button
-      *ngIf="form.enabled"
-      type="button"
-      (click)="disableForm()"
-      class="btn-danger mr-1 btn"
-    >
+  <div class="mt-1 btn-group ml-0">
+    <button *ngIf="form.enabled" type="button" (click)="disableForm()" class="btn-danger mr-1 btn">
       Cancel
     </button>
-    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">
-      Submit
-    </button>
+    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">Submit</button>
   </div>
 </form>

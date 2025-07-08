@@ -1,273 +1,445 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, of } from 'rxjs';
-import { map, catchError, tap } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
+import { inject, Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable, throwError, BehaviorSubject } from "rxjs";
+import { catchError } from "rxjs/operators";
+import { environment } from "src/environments/environment";
+import { StorageService } from "./storage.service";
 
+// Type Definitions
 export interface Currency {
-  code: string;
-  name: string;
-  symbol: string;
-  active: boolean;
-  decimalPlaces: number;
+  active?: boolean;
+  code?: string;
+  decimalPlaces?: number;
+  name?: string;
+  symbol?: string;
 }
 
 export interface ExchangeRate {
-  id: number;
-  fromCurrency: string;
-  toCurrency: string;
-  rate: number;
-  rateDate: string;
-  createdAt: string;
-  source: string;
-  isActive: boolean;
+  createdAt?: string;
+  fromCurrency?: string;
+  id?: number;
+  isActive?: boolean;
+  rate?: number;
+  rateDate?: string;
+  source?: string;
+  toCurrency?: string;
 }
 
+export interface BatchExchangeRateRequest {
+  baseCurrency?: string;
+  targetCurrencies?: string[];
+}
+
+export interface ConvertCurrencyRequest {
+  amount?: number;
+  fromCurrency?: string;
+  toCurrency?: string;
+}
+
+export interface ConvertCurrencyResponse {
+  convertedAmount: number;
+  originalAmount: number;
+  toCurrency: string;
+  exchangeRate: number;
+  fromCurrency: string;
+  rateDate: [number, number, number, number, number, number, number];
+  source: string;
+}
+
+export interface CreateCurrencyRequest {
+  code?: string;
+  name?: string;
+  symbol?: string;
+}
+
+// API Response Types
+export type GetCurrenciesResponse = Currency[];
+export type GetActiveCurrenciesResponse = Currency[];
+export type GetCurrencyResponse = Currency;
+export type BatchExchangeRatesResponse = ExchangeRate[];
+export type GetExchangeRateResponse = ExchangeRate;
+export type GetLatestExchangeRatesResponse = ExchangeRate;
+export type InitializeDefaultCurrenciesResponse = string;
+export type RefreshExchangeRatesResponse = string;
+
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class CurrencyService {
-  private baseUrl: string = environment.API_url + environment.coreService + '/api/v1';
-  
-  // Cache for supported currencies
-  private supportedCurrenciesSubject = new BehaviorSubject<Currency[]>([]);
-  public supportedCurrencies$ = this.supportedCurrenciesSubject.asObservable();
-  
-  private lastFetched: number | null = null;
-  private readonly CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+  private baseUrl: string = environment.API_url + environment.coreService + "/api/v1";
+  private http = inject(HttpClient);
+  private storageService = inject(StorageService);
 
-  constructor(private http: HttpClient) {
-    this.loadSupportedCurrencies();
+  // Base currency management
+  private baseCurrencySubject = new BehaviorSubject<string | null>(null); // Default to null to detect unset state
+  public baseCurrency$ = this.baseCurrencySubject.asObservable();
+
+  constructor() {
+    // Initialize with stored currency on service creation
+    this.initializeBaseCurrency();
+  }
+
+  // TODO: Pending removal
+  getCurrencySymbol(currency) {
+    return "$";
+  }
+
+  /**
+   * Initialize base currency from local storage
+   */
+  private initializeBaseCurrency(): void {
+    const storedCurrency = this.getBaseCurrency();
+    if (storedCurrency) {
+      this.baseCurrencySubject.next(storedCurrency);
+    }
+  }
+
+  /**
+   * Store base currency in local storage and update observable
+   * @param currency - The currency code (e.g., 'USD', 'EUR', 'GBP')
+   */
+  storeBaseCurrency(currency: string): void {
+    if (currency) {
+      localStorage.setItem("agencyBaseCurrency", this.storageService.encrypt(currency));
+      this.baseCurrencySubject.next(currency);
+    }
+  }
+
+  /**
+   * Get base currency from local storage
+   * @returns The base currency code or null if not found
+   */
+  getBaseCurrency(): string | null {
+    const encryptedCurrency = localStorage.getItem("agencyBaseCurrency");
+    if (encryptedCurrency) {
+      try {
+        return this.storageService.decrypt(encryptedCurrency);
+      } catch (error) {
+        console.error("Error decrypting base currency:", error);
+        this.clearBaseCurrency();
+        return null;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Get base currency as observable
+   * @returns Observable of the current base currency
+   */
+  getBaseCurrencyObservable(): Observable<string | null> {
+    return this.baseCurrency$;
+  }
+
+  /**
+   * Get current base currency value synchronously
+   * @returns Current base currency code or null if not set
+   */
+  getCurrentBaseCurrency(): string | null {
+    return this.baseCurrencySubject.value;
+  }
+
+  /**
+   * Clear base currency from local storage and reset to default
+   */
+  clearBaseCurrency(): void {
+    localStorage.removeItem("agencyBaseCurrency");
+    this.baseCurrencySubject.next(null); // Reset to null instead of USD
+  }
+
+  /**
+   * Check if base currency is available
+   * @returns True if base currency is stored, false otherwise
+   */
+  hasBaseCurrency(): boolean {
+    return this.getBaseCurrency() !== null;
+  }
+
+  /**
+   * Check if base currency is set (not null)
+   * @returns True if base currency is set, false if null
+   */
+  isBaseCurrencySet(): boolean {
+    return this.getCurrentBaseCurrency() !== null;
+  }
+
+  /**
+   * Update base currency (useful when currency is changed in settings)
+   * @param currency - The new currency code
+   */
+  updateBaseCurrency(currency: string): void {
+    this.storeBaseCurrency(currency);
   }
 
   /**
    * Get all active currencies
    */
-  getActiveCurrencies(): Observable<Currency[]> {
-    return this.http.get<Currency[]>(`${this.baseUrl}/currencies/active`);
+  getCurrencies(): Observable<Currency[]> {
+    return this.http.get<GetActiveCurrenciesResponse>(`${this.baseUrl}/currencies/active`).pipe(
+      catchError((error) => {
+        console.error("Failed to fetch currencies:", error);
+        return throwError(
+          () => new Error("Unable to fetch supported currencies. Please try again later."),
+        );
+      }),
+    );
   }
 
   /**
    * Get all currencies (active and inactive)
    */
   getAllCurrencies(): Observable<Currency[]> {
-    return this.http.get<Currency[]>(`${this.baseUrl}/currencies`);
+    return this.http.get<GetCurrenciesResponse>(`${this.baseUrl}/currencies`).pipe(
+      catchError((error) => {
+        console.error("Failed to fetch all currencies:", error);
+        return throwError(
+          () => new Error("Unable to fetch all currencies. Please try again later."),
+        );
+      }),
+    );
   }
 
   /**
    * Get a specific currency by code
    */
   getCurrency(code: string): Observable<Currency> {
-    return this.http.get<Currency>(`${this.baseUrl}/currencies/${code}`);
-  }
-
-  /**
-   * Get supported currency codes (just the codes for quick validation)
-   */
-  getSupportedCurrencyCodes(): Observable<string[]> {
-    return this.getActiveCurrencies().pipe(
-      map(currencies => currencies.map(currency => currency.code))
-    );
-  }
-
-  /**
-   * Load and cache supported currencies
-   */
-  private loadSupportedCurrencies(): void {
-    // Check if cache is still valid
-    if (this.lastFetched && (Date.now() - this.lastFetched) < this.CACHE_DURATION) {
-      return;
-    }
-
-    this.getActiveCurrencies().pipe(
-      tap(currencies => {
-        this.supportedCurrenciesSubject.next(currencies);
-        this.lastFetched = Date.now();
+    return this.http.get<GetCurrencyResponse>(`${this.baseUrl}/currencies/${code}`).pipe(
+      catchError((error) => {
+        console.error(`Failed to fetch currency ${code}:`, error);
+        return throwError(
+          () => new Error(`Unable to fetch currency ${code}. Please try again later.`),
+        );
       }),
-      catchError(error => {
-        console.error('Failed to load supported currencies:', error);
-        // Return fallback currencies
-        const fallbackCurrencies: Currency[] = [
-          { code: 'USD', name: 'US Dollar', symbol: '$', active: true, decimalPlaces: 2 },
-          { code: 'EUR', name: 'Euro', symbol: '€', active: true, decimalPlaces: 2 },
-          { code: 'GBP', name: 'British Pound', symbol: '£', active: true, decimalPlaces: 2 },
-          { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$', active: true, decimalPlaces: 2 },
-          { code: 'AUD', name: 'Australian Dollar', symbol: 'A$', active: true, decimalPlaces: 2 },
-          { code: 'JPY', name: 'Japanese Yen', symbol: '¥', active: true, decimalPlaces: 0 },
-          { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF', active: true, decimalPlaces: 2 },
-          { code: 'SEK', name: 'Swedish Krona', symbol: 'kr', active: true, decimalPlaces: 2 },
-          { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', active: true, decimalPlaces: 2 },
-          { code: 'DKK', name: 'Danish Krone', symbol: 'kr', active: true, decimalPlaces: 2 }
-        ];
-        this.supportedCurrenciesSubject.next(fallbackCurrencies);
-        return of(fallbackCurrencies);
-      })
-    ).subscribe();
-  }
-
-  /**
-   * Refresh supported currencies cache
-   */
-  refreshSupportedCurrencies(): void {
-    this.lastFetched = null;
-    this.loadSupportedCurrencies();
-  }
-
-  /**
-   * Get common supported currencies (filtered list)
-   */
-  getCommonSupportedCurrencies(): Observable<Currency[]> {
-    const commonCurrencyCodes = [
-      'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'CHF', 'CNY', 'SEK', 'NOK',
-      'DKK', 'PLN', 'CZK', 'HUF', 'RON', 'BGN', 'HKD', 'SGD', 'KRW', 'TWD',
-      'MYR', 'THB', 'IDR', 'PHP', 'VND', 'INR', 'MXN', 'BRL', 'ARS', 'CLP',
-      'COP', 'PEN', 'AED', 'SAR', 'ILS', 'TRY', 'ZAR', 'EGP', 'NZD'
-    ];
-
-    return this.supportedCurrencies$.pipe(
-      map(currencies => currencies.filter(currency => 
-        commonCurrencyCodes.includes(currency.code)
-      ))
     );
   }
 
   /**
-   * Check if a currency is supported
+   * Create a new currency
    */
-  isCurrencySupported(currencyCode: string): Observable<boolean> {
-    return this.supportedCurrencies$.pipe(
-      map(currencies => currencies.some(currency => currency.code === currencyCode))
+  createCurrency(request: CreateCurrencyRequest): Observable<Currency> {
+    return this.http.post<Currency>(`${this.baseUrl}/currencies`, request).pipe(
+      catchError((error) => {
+        console.error("Failed to create currency:", error);
+        return throwError(() => new Error("Unable to create currency. Please try again later."));
+      }),
     );
   }
 
   /**
-   * Get currency by code from cached currencies
+   * Update currency status
    */
-  getCurrencyByCode(code: string): Observable<Currency | undefined> {
-    return this.supportedCurrencies$.pipe(
-      map(currencies => currencies.find(currency => currency.code === code))
+  updateCurrencyStatus(code: string, active: boolean): Observable<any> {
+    return this.http.put(`${this.baseUrl}/currencies/${code}/status`, { active }).pipe(
+      catchError((error) => {
+        console.error(`Failed to update currency status for ${code}:`, error);
+        return throwError(
+          () => new Error(`Unable to update currency status for ${code}. Please try again later.`),
+        );
+      }),
     );
+  }
+
+  /**
+   * Initialize default currencies
+   */
+  initializeDefaultCurrencies(): Observable<string> {
+    return this.http
+      .post<InitializeDefaultCurrenciesResponse>(`${this.baseUrl}/currencies/initialize`, {})
+      .pipe(
+        catchError((error) => {
+          console.error("Failed to initialize default currencies:", error);
+          return throwError(
+            () => new Error("Unable to initialize default currencies. Please try again later."),
+          );
+        }),
+      );
+  }
+
+  /**
+   * Get exchange rates for multiple currencies
+   */
+  getExchangeRates(baseCurrency: string, targetCurrencies: string[]): Observable<ExchangeRate[]> {
+    const request: BatchExchangeRateRequest = {
+      baseCurrency,
+      targetCurrencies,
+    };
+
+    return this.http
+      .post<BatchExchangeRatesResponse>(`${this.baseUrl}/exchange-rates/batch`, request)
+      .pipe(
+        catchError((error) => {
+          console.error("Failed to fetch exchange rates:", error);
+          return throwError(
+            () => new Error("Unable to fetch exchange rates. Please try again later."),
+          );
+        }),
+      );
   }
 
   /**
    * Get exchange rate between two currencies
    */
   getExchangeRate(fromCurrency: string, toCurrency: string): Observable<ExchangeRate> {
-    return this.http.get<ExchangeRate>(
-      `${this.baseUrl}/exchange-rates/${fromCurrency}/${toCurrency}`
-    );
+    return this.http
+      .get<GetExchangeRateResponse>(`${this.baseUrl}/exchange-rates/${fromCurrency}/${toCurrency}`)
+      .pipe(
+        catchError((error) => {
+          console.error(
+            `Failed to fetch exchange rate from ${fromCurrency} to ${toCurrency}:`,
+            error,
+          );
+          return throwError(
+            () =>
+              new Error(
+                `Unable to fetch exchange rate from ${fromCurrency} to ${toCurrency}. Please try again later.`,
+              ),
+          );
+        }),
+      );
   }
 
   /**
-   * Get multiple exchange rates for a base currency
+   * Get latest exchange rate between two currencies
    */
-  getExchangeRates(baseCurrency: string, targetCurrencies: string[]): Observable<ExchangeRate[]> {
-    return this.http.post<ExchangeRate[]>(
-      `${this.baseUrl}/exchange-rates/batch`,
-      {
-        baseCurrency,
-        targetCurrencies,
-      }
-    );
+  getLatestExchangeRate(fromCurrency: string, toCurrency: string): Observable<ExchangeRate> {
+    return this.http
+      .get<GetLatestExchangeRatesResponse>(
+        `${this.baseUrl}/exchange-rates/latest/${fromCurrency}/${toCurrency}`,
+      )
+      .pipe(
+        catchError((error) => {
+          console.error(
+            `Failed to fetch latest exchange rate from ${fromCurrency} to ${toCurrency}:`,
+            error,
+          );
+          return throwError(
+            () =>
+              new Error(
+                `Unable to fetch latest exchange rate from ${fromCurrency} to ${toCurrency}. Please try again later.`,
+              ),
+          );
+        }),
+      );
   }
 
   /**
-   * Convert amount between currencies
+   * Convert currency amount
    */
-  convertCurrency(
-    amount: number,
-    fromCurrency: string,
-    toCurrency: string
-  ): Observable<{
-    originalAmount: number;
-    convertedAmount: number;
-    exchangeRate: number;
-    fromCurrency: string;
-    toCurrency: string;
-  }> {
-    return this.http.post<{
-      originalAmount: number;
-      convertedAmount: number;
-      exchangeRate: number;
-      fromCurrency: string;
-      toCurrency: string;
-    }>(
-      `${this.baseUrl}/exchange-rates/convert`,
-      {
-        amount,
-        fromCurrency,
-        toCurrency,
-      }
-    );
+  convertCurrency(request: ConvertCurrencyRequest): Observable<ConvertCurrencyResponse> {
+    return this.http
+      .post<ConvertCurrencyResponse>(`${this.baseUrl}/exchange-rates/convert`, request)
+      .pipe(
+        catchError((error) => {
+          console.error("Failed to convert currency:", error);
+          return throwError(() => new Error("Unable to convert currency. Please try again later."));
+        }),
+      );
   }
 
   /**
-   * Update agency's base currency
+   * Refresh exchange rates from external source
    */
-  updateAgencyBaseCurrency(agencyId: number, currencyCode: string): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/agencies/${agencyId}/base-currency`, {
-      baseCurrency: currencyCode,
-    });
+  refreshExchangeRates(): Observable<string> {
+    return this.http
+      .post<RefreshExchangeRatesResponse>(`${this.baseUrl}/exchange-rates/refresh`, {})
+      .pipe(
+        catchError((error) => {
+          console.error("Failed to refresh exchange rates:", error);
+          return throwError(
+            () => new Error("Unable to refresh exchange rates. Please try again later."),
+          );
+        }),
+      );
   }
 
   /**
-   * Refresh exchange rates from Stripe
+   * Helper method to format currency amount with symbol
    */
-  refreshExchangeRates(): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}/exchange-rates/refresh`, {});
+  formatCurrency(amount: number, currency: Currency): string {
+    const symbol = currency.symbol || currency.code || "";
+    const decimalPlaces = currency.decimalPlaces || 2;
+    const formattedAmount = amount.toFixed(decimalPlaces);
+    return `${symbol}${formattedAmount}`;
   }
 
   /**
-   * Get historical exchange rates
+   * Format currency amount using internationalization (Intl.NumberFormat)
+   * @param amount - The amount to format
+   * @param currencyCode - The currency code (e.g., 'USD', 'EUR', 'JPY')
+   * @param locale - Optional locale override, defaults to user's browser language
+   * @returns Formatted currency string according to locale
    */
-  getHistoricalRates(
-    fromCurrency: string,
-    toCurrency: string,
-    fromDate: string,
-    toDate: string
-  ): Observable<ExchangeRate[]> {
-    return this.http.get<ExchangeRate[]>(
-      `${this.baseUrl}/exchange-rates/historical`,
-      {
-        params: {
-          fromCurrency,
-          toCurrency,
-          fromDate,
-          toDate,
-        },
-      }
-    );
-  }
-
-  /**
-   * Format currency amount
-   */
-  formatCurrency(amount: number, currencyCode: string, locale: string = 'en-US'): string {
-    try {
-      return new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: currencyCode,
-      }).format(amount);
-    } catch (error) {
-      // Fallback formatting
-      return `${currencyCode} ${amount.toFixed(2)}`;
+  formatCurrencyIntl(amount: number, currencyCode: string, locale?: string): string {
+    if (amount === null || amount === undefined) {
+      return "";
     }
-  }
 
-  /**
-   * Get currency symbol
-   */
-  getCurrencySymbol(currencyCode: string): string {
     try {
-      const formatter = new Intl.NumberFormat('en-US', {
-        style: 'currency',
+      // Use provided locale or user's browser language preference, fallback to 'en-US' on server-side
+      const userLocale =
+        locale || (typeof navigator !== "undefined" ? navigator.language : "en-US");
+
+      const formatter = new Intl.NumberFormat(userLocale, {
+        style: "currency",
         currency: currencyCode,
+        // TODO: Make it so that the minimumFractionDigits are obtained from the API
+        minimumFractionDigits: currencyCode === "JPY" ? 0 : 2,
       });
-      const parts = formatter.formatToParts(0);
-      const symbolPart = parts.find(part => part.type === 'currency');
-      return symbolPart?.value || currencyCode;
-    } catch {
-      return currencyCode;
+
+      return formatter.format(amount);
+    } catch (error) {
+      console.error("Error formatting currency with Intl.NumberFormat:", error);
+      // Fallback to simple formatting if Intl.NumberFormat fails
+      const fixedAmount = amount.toFixed(currencyCode === "JPY" ? 0 : 2);
+      return `${currencyCode} ${fixedAmount}`;
     }
+  }
+
+  /**
+   * Helper method to get currency display name
+   */
+  getCurrencyDisplayName(currency: Currency): string {
+    return currency.name || currency.code || "Unknown Currency";
+  }
+
+  /**
+   * Helper method to check if a currency is active
+   */
+  isCurrencyActive(currency: Currency): boolean {
+    return currency.active === true;
+  }
+
+  /**
+   * Helper method to convert amount using exchange rate
+   */
+  calculateConvertedAmount(amount: number, exchangeRate: ExchangeRate): number {
+    if (!exchangeRate.rate) {
+      throw new Error("Invalid exchange rate");
+    }
+    return amount * exchangeRate.rate;
+  }
+
+  /**
+   * Helper method to get exchange rate display string
+   */
+  getExchangeRateDisplay(exchangeRate: ExchangeRate): string {
+    const from = exchangeRate.fromCurrency || "";
+    const to = exchangeRate.toCurrency || "";
+    const rate = exchangeRate.rate || 0;
+    return `1 ${from} = ${rate.toFixed(4)} ${to}`;
+  }
+
+  /**
+   * Get the list of supported base currencies
+   */
+  getSupportedBaseCurrencies(): Observable<Currency[]> {
+    return this.http.get<Currency[]>(`${this.baseUrl}/currencies/base`).pipe(
+      catchError((error) => {
+        console.error("Failed to fetch supported base currencies:", error);
+        return throwError(
+          () => new Error("Unable to fetch supported base currencies. Please try again later."),
+        );
+      }),
+    );
   }
 }

@@ -9,84 +9,77 @@
       <span>Hirer</span>
     </div>
 
-    @if(loading()) {
-    <div>Loading booking...</div>
-    } @if(error()) {
-    <div>Error loading booking</div>
-    } @if(booking()) {
-    <!-- Rental Card -->
-    <div>
-      <app-rental-card [booking]="booking()" />
-    </div>
+    @if (loading()) {
+      <div>Loading booking...</div>
+    }
+    @if (error()) {
+      <div>Error loading booking</div>
+    }
+    @if (booking()) {
+      <!-- Rental Card -->
+      <div>
+        <app-rental-card [booking]="booking()" />
+      </div>
 
-    <!-- Rental Stats -->
-    <div class="rental-stats">
-      <div class="stat-item">
-        <div>
-          <div class="stat-label">Rental fee</div>
-          <div class="stat-value">${{ booking().invoices[0].totalAmount }}</div>
+      <!-- Rental Stats -->
+      <div class="rental-stats">
+        <div class="stat-item">
+          <div>
+            <div class="stat-label">Rental fee</div>
+            <div class="stat-value">{{ booking().invoices[0].totalAmount | baseCurrency }}</div>
+          </div>
         </div>
-      </div>
-      <div class="stat-item">
-        <div>
-          <div class="stat-label">Deposit paid</div>
-          <div class="stat-value">
-            ${{ (booking().vehicle.depositAmt ?? 0).toFixed(2) }}
+        <div class="stat-item">
+          <div>
+            <div class="stat-label">Deposit paid</div>
+            <div class="stat-value">{{ booking().vehicle.depositAmt ?? 0 | baseCurrency }}</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div>
+            <div class="stat-label">Hirer Rating</div>
+            <div class="rating-value">
+              @if (hirerRating) {
+                <span class="stat-value">{{ (hirerRating?.rating || 0).toFixed(1) }}</span>
+                <i
+                  class="fas fa-eye text-primary-custom cursor-pointer"
+                  (click)="openHirerRatingModal(hirerRatingModal)"
+                ></i>
+              } @else {
+                <span class="stat-value">Not rated.</span>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div>
+            <div class="stat-label">Booking Rating</div>
+            <div class="rating-value">
+              @if (bookingRating) {
+                <span class="stat-value">{{ (bookingRating?.rating || 0).toFixed(1) }}</span>
+                <i
+                  class="fas fa-eye text-primary-custom cursor-pointer"
+                  (click)="openVehicleRatingModal(vehicleRatingModal)"
+                ></i>
+              } @else {
+                <span class="stat-value">Not rated.</span>
+              }
+            </div>
           </div>
         </div>
       </div>
-      <div class="stat-item">
-        <div>
-          <div class="stat-label">Hirer Rating</div>
-          <div class="rating-value">
-            @if(hirerRating) {
-            <span class="stat-value">{{
-              (hirerRating?.rating || 0).toFixed(1)
-            }}</span>
-            <i
-              class="fas fa-eye text-primary-custom cursor-pointer"
-              (click)="openHirerRatingModal(hirerRatingModal)"
-            ></i>
-            } @else {
-            <span class="stat-value">Not rated.</span>
-            }
-          </div>
-        </div>
-      </div>
-      <div class="stat-item">
-        <div>
-          <div class="stat-label">Booking Rating</div>
-          <div class="rating-value">
-            @if(bookingRating) {
-            <span class="stat-value">{{
-              (bookingRating?.rating || 0).toFixed(1)
-            }}</span>
-            <i
-              class="fas fa-eye text-primary-custom cursor-pointer"
-              (click)="openVehicleRatingModal(vehicleRatingModal)"
-            ></i>
-            } @else {
-            <span class="stat-value">Not rated.</span>
-            }
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Documents -->
-    <div class="documents-list">
-      <button
-        class="document-link"
-        (click)="openConditionReportModal(conditionReportModal)"
-      >
-        <i class="fas fa-file-alt"></i>
-        <span>Vehicle Condition Report form</span>
-      </button>
-      <button class="document-link" (click)="openInvoiceModal(invoiceModal)">
-        <i class="fas fa-file-invoice"></i>
-        <span>Vehicle Booking Invoice</span>
-      </button>
-    </div>
+      <!-- Documents -->
+      <div class="documents-list">
+        <button class="document-link" (click)="openConditionReportModal(conditionReportModal)">
+          <i class="fas fa-file-alt"></i>
+          <span>Vehicle Condition Report form</span>
+        </button>
+        <button class="document-link" (click)="openInvoiceModal(invoiceModal)">
+          <i class="fas fa-file-invoice"></i>
+          <span>Vehicle Booking Invoice</span>
+        </button>
+      </div>
     }
   </div>
 </main>
@@ -94,32 +87,28 @@
 <!-- Modals -->
 <ng-template #hirerRatingModal let-modal>
   <div class="modal-header bg-main text-white rating-modal-width">
-    <h5 class="modal-title text-center w-100">
-      Booking {{ bookingId() }} - Hirer Rating
-    </h5>
-    <span
-      type="button"
-      class="close text-white shadow-none"
-      (click)="modal.dismiss()"
-    >
+    <h5 class="modal-title text-center w-100">Booking {{ bookingId() }} - Hirer Rating</h5>
+    <span type="button" class="close text-white shadow-none" (click)="modal.dismiss()">
       <span aria-hidden="true">&times;</span>
     </span>
   </div>
   <div class="modal-body text-center p-4 rating-modal-width">
     <div class="rating-categories mb-4">
-      @for(item of hirerRating.ratingItems; track item.id) {
-      <div class="rating-category">
-        <p class="mb-2">{{ getRatingItemDescription(item.status) }}</p>
-        <div class="stars">
-          @for (star of [1,2,3,4,5]; track star) { @if (item.rate >= star) {
-          <i class="fas fa-star text-warning"></i>
-          } @else if (item.rate >= star - 0.5) {
-          <i class="fas fa-star-half-alt text-warning"></i>
-          } @else {
-          <i class="far fa-star text-warning"></i>
-          } }
+      @for (item of hirerRating.ratingItems; track item.id) {
+        <div class="rating-category">
+          <p class="mb-2">{{ getRatingItemDescription(item.status) }}</p>
+          <div class="stars">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              @if (item.rate >= star) {
+                <i class="fas fa-star text-warning"></i>
+              } @else if (item.rate >= star - 0.5) {
+                <i class="fas fa-star-half-alt text-warning"></i>
+              } @else {
+                <i class="far fa-star text-warning"></i>
+              }
+            }
+          </div>
         </div>
-      </div>
       }
     </div>
 
@@ -132,14 +121,15 @@
     <div class="overall-rating mb-4">
       <span class="h2">{{ (hirerRating.rating || 0).toFixed(1) }}</span>
       <div class="stars">
-        @for (star of [1,2,3,4,5]; track star) { @if (hirerRating.rating >=
-        star) {
-        <i class="fas fa-star text-warning"></i>
-        } @else if (hirerRating.rating >= star - 0.5) {
-        <i class="fas fa-star-half-alt text-warning"></i>
-        } @else {
-        <i class="far fa-star text-warning"></i>
-        } }
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          @if (hirerRating.rating >= star) {
+            <i class="fas fa-star text-warning"></i>
+          } @else if (hirerRating.rating >= star - 0.5) {
+            <i class="fas fa-star-half-alt text-warning"></i>
+          } @else {
+            <i class="far fa-star text-warning"></i>
+          }
+        }
       </div>
     </div>
 
@@ -149,32 +139,28 @@
 
 <ng-template #vehicleRatingModal let-modal>
   <div class="modal-header bg-main text-white rating-modal-width">
-    <h5 class="modal-title text-center w-100">
-      Booking {{ bookingId() }} - Booking rating
-    </h5>
-    <span
-      type="button"
-      class="close text-white shadow-none"
-      (click)="modal.dismiss()"
-    >
+    <h5 class="modal-title text-center w-100">Booking {{ bookingId() }} - Booking rating</h5>
+    <span type="button" class="close text-white shadow-none" (click)="modal.dismiss()">
       <span aria-hidden="true">&times;</span>
     </span>
   </div>
   <div class="modal-body text-center p-4 rating-modal-width">
     <div class="rating-categories mb-4">
-      @for(item of bookingRating.ratingItems; track item.id) {
-      <div class="rating-category">
-        <p class="mb-2">{{ getRatingItemDescription(item.status) }}</p>
-        <div class="stars">
-          @for (star of [1,2,3,4,5]; track star) { @if (item.rate >= star) {
-          <i class="fas fa-star text-warning"></i>
-          } @else if (item.rate >= star - 0.5) {
-          <i class="fas fa-star-half-alt text-warning"></i>
-          } @else {
-          <i class="far fa-star text-warning"></i>
-          } }
+      @for (item of bookingRating.ratingItems; track item.id) {
+        <div class="rating-category">
+          <p class="mb-2">{{ getRatingItemDescription(item.status) }}</p>
+          <div class="stars">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              @if (item.rate >= star) {
+                <i class="fas fa-star text-warning"></i>
+              } @else if (item.rate >= star - 0.5) {
+                <i class="fas fa-star-half-alt text-warning"></i>
+              } @else {
+                <i class="far fa-star text-warning"></i>
+              }
+            }
+          </div>
         </div>
-      </div>
       }
     </div>
 
@@ -187,14 +173,15 @@
     <div class="overall-rating mb-4">
       <span class="h2">{{ (bookingRating?.rating || 0).toFixed(1) }}</span>
       <div class="stars">
-        @for (star of [1,2,3,4,5]; track star) { @if (bookingRating.rating >=
-        star) {
-        <i class="fas fa-star text-warning"></i>
-        } @else if (bookingRating.rating >= star - 0.5) {
-        <i class="fas fa-star-half-alt text-warning"></i>
-        } @else {
-        <i class="far fa-star text-warning"></i>
-        } }
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          @if (bookingRating.rating >= star) {
+            <i class="fas fa-star text-warning"></i>
+          } @else if (bookingRating.rating >= star - 0.5) {
+            <i class="fas fa-star-half-alt text-warning"></i>
+          } @else {
+            <i class="far fa-star text-warning"></i>
+          }
+        }
       </div>
     </div>
 
@@ -208,11 +195,7 @@
     <h5 class="modal-title text-center w-100">
       Vehicle Condition Report - Booking {{ bookingId() }}
     </h5>
-    <span
-      type="button"
-      class="close text-white shadow-none"
-      (click)="modal.dismiss()"
-    >
+    <span type="button" class="close text-white shadow-none" (click)="modal.dismiss()">
       <span aria-hidden="true">&times;</span>
     </span>
   </div>
@@ -225,14 +208,8 @@
 <ng-template #invoiceModal let-modal>
   @let data = getVehicleBookingDisplayData(booking());
   <div class="modal-header bg-main text-white invoice-width">
-    <h5 class="modal-title text-center w-100">
-      Invoice - Booking {{ data.booking.id }}
-    </h5>
-    <span
-      type="button"
-      class="close text-white shadow-none"
-      (click)="modal.dismiss()"
-    >
+    <h5 class="modal-title text-center w-100">Invoice - Booking {{ data.booking.id }}</h5>
+    <span type="button" class="close text-white shadow-none" (click)="modal.dismiss()">
       <span aria-hidden="true">&times;</span>
     </span>
   </div>
@@ -250,46 +227,44 @@
           <tr>
             <th>Description</th>
             <th>Days Hired</th>
-            <th>Rate</th>
-            <th>Total Amount</th>
+            <th>Rate ({{ baseCurrency }})</th>
+            <th>Total Amount ({{ baseCurrency }})</th>
           </tr>
         </thead>
         <tbody>
-          @for(item of data.items; track item.description) {
-          <tr>
-            <td>{{ item.description }}</td>
-            <td>{{ item.units }}</td>
-            @if(item.rate) {
-            <td>${{ item.rate.toFixed(2) }}</td>
-            } @else {
-            <td>-</td>
-            }
-            <td class="text-right">${{ item.total.toFixed(2) }}</td>
-          </tr>
+          @for (item of data.items; track item.description) {
+            <tr>
+              <td>{{ item.description }}</td>
+              <td>{{ item.units }}</td>
+              @if (item.rate) {
+                <td>{{ item.rate | baseCurrency }}</td>
+              } @else {
+                <td>-</td>
+              }
+              <td class="text-right">{{ item.total | baseCurrency }}</td>
+            </tr>
           }
         </tbody>
         <tfoot>
           <tr class="summary-row">
             <td colspan="2"></td>
             <td class="text-right">Subtotal</td>
-            <td class="text-right">${{ data.totals.subtotal.toFixed(2) }}</td>
+            <td class="text-right">{{ data.totals.subtotal | baseCurrency }}</td>
           </tr>
           <tr class="summary-row">
             <td colspan="2"></td>
             <td class="text-right">Discount</td>
-            <td class="text-right">-${{ data.totals.discount.toFixed(2) }}</td>
+            <td class="text-right">-{{ data.totals.discount | baseCurrency }}</td>
           </tr>
           <tr class="summary-row">
             <td colspan="2"></td>
             <td class="text-right">Total Charge</td>
-            <td class="text-right">${{ data.totals.total.toFixed(2) }}</td>
+            <td class="text-right">{{ data.totals.total | baseCurrency }}</td>
           </tr>
           <tr class="summary-row">
             <td colspan="2"></td>
             <td class="text-right">Amount Due</td>
-            <td class="text-right negative">
-              ${{ data.totals.amountDue.toFixed(2) }}
-            </td>
+            <td class="text-right negative">{{ data.totals.amountDue | baseCurrency }}</td>
           </tr>
         </tfoot>
       </table>
@@ -301,31 +276,29 @@
             <tr>
               <th>Date Processed</th>
               <th>Paid Via</th>
-              <th class="text-right">Total Amount</th>
+              <th class="text-right">Total Amount ({{ baseCurrency }})</th>
             </tr>
           </thead>
           <tbody>
             @for (payment of data.invoice.payments; track payment.id) {
-            <tr>
-              <td>
-                {{ payment.paymentDate | date : "dd MMM, yyyy, 'at' h:mma" }}
-              </td>
-              <td>{{ getPaidVia(payment.ref) }}</td>
-              <td>${{ payment.total }}</td>
-            </tr>
+              <tr>
+                <td>
+                  {{ payment.paymentDate | date: "dd MMM, yyyy, 'at' h:mma" }}
+                </td>
+                <td>{{ getPaidVia(payment.ref) }}</td>
+                <td>{{ payment.total | baseCurrency }}</td>
+              </tr>
             } @empty {
-            <tr>
-              <td colspan="3" class="text-center">No payments made yet.</td>
-            </tr>
+              <tr>
+                <td colspan="3" class="text-center">No payments made yet.</td>
+              </tr>
             }
           </tbody>
         </table>
       </div>
 
       <div class="text-center">
-        <button class="btn btn-primary px-4" (click)="modal.close()">
-          Close
-        </button>
+        <button class="btn btn-primary px-4" (click)="modal.close()">Close</button>
       </div>
     </div>
   </div>
