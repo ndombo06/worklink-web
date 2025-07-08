@@ -85,11 +85,11 @@ export class AgencyService {
     return this.http.get(`${this.base_url}/agency/${ref}`);
   }
 
-  getPaginatedAgencyClients(page, size, agency): Observable<any> {
-    return this.http.get(
-      `${this.base_url}/agency-clients/${agency}/${page}/${size}`
-    );
-  }
+  // getPaginatedAgencyClients(page, size, agency): Observable<any> {
+  //   return this.http.get(
+  //     `${this.base_url}/clients/${page}/${size}?agencyId=${agency??''}`
+  //   );
+  // }
 
   getPaginatedAgencyShifts(page, size, agency): Observable<any> {
     return this.http.get(
@@ -262,7 +262,7 @@ export class AgencyService {
 
   getAgencyInvoiceReports(agencyId, page, size): Observable<any> {
     return this.http.get(
-      `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId}&page=${page}&size=${size}`
+      `${this.base_url}/invoice/agency/view-reports?agencyId=${agencyId??''}&page=${page}&size=${size}`
     );
   }
 
@@ -293,6 +293,27 @@ export class AgencyService {
       `${this.base_url}/agency/bank-details/${agencyId}`,
       data
     );
+  }
+
+  updateAgencyBaseCurrency(agencyId: number, baseCurrency: string): Observable<any> {
+    return this.http.put(
+      `${this.base_url}/agency/base-currency/${agencyId}`,
+      { baseCurrency }
+    );
+  }
+
+  updateAgencyProfile(agencyId: number, profileData: any): Observable<any> {
+    const updateData = {
+      agencyId: agencyId,
+      name: profileData.name,
+      telephone: profileData.telephone,
+      email: profileData.email,
+      address: profileData.address,
+      billingEmail: profileData.billingEmail,
+      baseCurrency: profileData.baseCurrency
+    };
+
+    return this.http.put(`${this.base_url}/agency`, updateData);
   }
 
   //Assignment Code Rates
@@ -395,7 +416,7 @@ export class AgencyService {
 
   getAdminAgencyInvoiceReports(clientId, page, size): Observable<any> {
     return this.http.get(
-      `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId}&page=${page}&size=${size}`
+      `${this.base_url}/invoice/admin-agency/view-reports?agencyId=${clientId??''}&page=${page}&size=${size}`
     );
   }
 

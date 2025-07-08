@@ -11,7 +11,8 @@
                     class="form-control"
                     placeholder="Search providers..."
                     [ngModel]="searchQuery()"
-                    (ngModelChange)="searchQuery.set($event)"
+                    (ngModelChange)="onSearchChange($event)"
+                    (keyup.enter)="applyFilter()"
                 />
             </div>
             <!-- <div class="col-md-3" *ngIf="true">
@@ -244,7 +245,7 @@
                             </div>
                             <div class="col-12 mt-4">
                                 <i class="bi bi-info-circle"></i>
-                                <span class="ml-2">Contacts and Addresses</span>
+                                <span class="ml-2">Contacts Information</span>
                                 <hr class="bg-black mt-0" />
                             </div>
                             <div formGroupName="address">
@@ -292,13 +293,12 @@
                                 <div
                                     class="form-group col-12 col-sm-12 col-md-12"
                                 >
-                                    <input
-                                        type="text"
-                                        maxlength="255"
-                                        formControlName="telephone"
-                                        placeholder="Telephone"
-                                        class="form-control"
-                                    />
+                                <phone-input
+                                type="text"
+                                formControlName="telephone"
+                                maxlength="255"
+                                placeholder=""
+                              />
                                 </div>
                             </div>
                             <!-- <div class="row">
@@ -425,10 +425,10 @@
                                         class="form-control"
                                     />
                                 </div>
-                            </div> 
+                            </div>
                             <div class="col-12 mt-4">
                                 <i class="bi bi-info-circle"></i>
-                                <span class="ml-2">Contacts and Addresses</span>
+                                <span class="ml-2">Contact Info</span>
                                 <hr class="bg-black mt-0" />
                             </div>
                             <div formGroupName="address">
@@ -468,8 +468,8 @@
                                         <input
                                             type="text"
                                             maxlength="255"
-                                            formControlName="postcode"
-                                            placeholder="Post Code"
+                                            formControlName="country"
+                                            placeholder="Country"
                                             class="form-control"
                                         />
                                     </div>
@@ -479,13 +479,13 @@
                                 <div
                                     class="form-group col-12 col-sm-12 col-md-12"
                                 >
-                                    <input
-                                        type="text"
-                                        maxlength="255"
-                                        formControlName="telephone"
-                                        placeholder="Telephone"
-                                        class="form-control"
-                                    />
+                     
+                                    <phone-input
+                                    type="text"
+                                    formControlName="telephone"
+                                    maxlength="255"
+                                    placeholder=""
+                                  />
                                 </div>
                             </div>
                             <div class="col-12 mt-4">

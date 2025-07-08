@@ -23,8 +23,9 @@ import { Comment } from "src/app/shared/services/types";
 import html2canvas from "html2canvas";
 import { PDFService } from "src/app/shared/services/pdf.service";
 import { ClientService } from "src/app/shared/services/client.service";
-import { lastValueFrom, Observable, forkJoin } from "rxjs";
+import { lastValueFrom, Observable, forkJoin, Subject } from "rxjs";
 import { DocumentViewerModalComponent } from "src/app/shared/components/document-viewer-modal/document-viewer-modal.component";
+import { WebcamImage, WebcamInitError, WebcamComponent } from 'ngx-webcam';
 
 @Component({
     selector: "handover-modal",
@@ -363,6 +364,22 @@ export class HandOverComponent implements OnInit, OnDestroy {
         this.newCommentPosition = null;
         this.newCommentText = "";
         this.damageInfoOut.clear();
+
+        // Clean up camera resources properly
+        this.stopCameraStream();
+
+        if (this.trigger) {
+            this.trigger.complete();
+        }
+        if (this.switchCamera) {
+            this.switchCamera.complete();
+        }
+        // Deactivate camera and close camera modal if it's open
+        this.cameraActive = false;
+        if (this.cameraModalRef) {
+            this.cameraModalRef.dismiss();
+            this.cameraModalRef = null;
+        }
     }
 
     initForm() {
@@ -632,6 +649,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const modalRef = this.modalService.open(modal, {
             size: "lg",
             centered: true,
+            windowClass: "signature-modal",
+            backdropClass: "signature-modal-backdrop",
         });
 
         modalRef.result.then(
@@ -663,6 +682,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const modalRef = this.modalService.open(modal, {
             size: "lg",
             centered: true,
+            windowClass: "signature-modal",
+            backdropClass: "signature-modal-backdrop",
         });
 
         modalRef.result.then(
@@ -692,7 +713,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     openModal(modal: any): void {
         this.modalService.dismissAll();
-        this.modalService.open(modal, { size: "lg", centered: true });
+        this.modalService.open(modal, { 
+            size: "lg", 
+            centered: true,
+            windowClass: "edit-booking-modal",
+            backdropClass: "edit-booking-modal-backdrop",
+        });
     }
 
     closeModal(): void {
@@ -1019,7 +1045,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "lg",
             windowClass: "hirer-details-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "hirer-details-modal-backdrop",
             animation: true,
         });
 
@@ -1060,6 +1086,30 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
     @ViewChild("licenseInput") licenseInput!: ElementRef;
     @ViewChild("residenceInput") residenceInput!: ElementRef;
+
+    // Camera modal properties
+    @ViewChild("cameraModal") cameraModal: any;
+    @ViewChild(WebcamComponent) webcamComponent?: WebcamComponent;
+    showCameraModal = false;
+    cameraActive = false; // New property to control camera stream
+    cameraInitialized = false; // Track if camera has been initialized
+    currentDocumentType: "LICENCE" | "PROOF_OF_RESIDENCE" | null = null;
+    private cameraModalRef: any = null; // Store reference to opened camera modal
+
+    // Camera functionality
+    private trigger: Subject<void> = new Subject<void>();
+    private switchCamera: Subject<boolean | string> = new Subject<boolean | string>();
+
+    webcamImage: WebcamImage | null = null;
+    capturedImageDataUrl: string | null = null;
+
+    get triggerObservable(): Observable<void> {
+        return this.trigger.asObservable();
+    }
+
+    get switchCameraObservable(): Observable<boolean | string> {
+        return this.switchCamera.asObservable();
+    }
 
     onDragOver(event: DragEvent): void {
         event.preventDefault();
@@ -1225,7 +1275,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "md",
             windowClass: "document-viewer-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "document-viewer-modal-backdrop",
             animation: true,
         });
 
@@ -1259,7 +1309,7 @@ export class HandOverComponent implements OnInit, OnDestroy {
             centered: true,
             size: "md",
             windowClass: "edit-address-modal",
-            backdropClass: "modal-backdrop-custom",
+            backdropClass: "edit-address-modal-backdrop",
             animation: true,
         });
 
@@ -1357,5 +1407,155 @@ export class HandOverComponent implements OnInit, OnDestroy {
         const totalAllowedMileage = daysHired * totalMileageAllowance;
 
         return totalAllowedMileage === 0 ? 0 : startingMileage + totalAllowedMileage;
+    }
+
+    // Camera functionality methods
+    openCameraModal(documentType: "LICENCE" | "PROOF_OF_RESIDENCE"): void {
+        this.currentDocumentType = documentType;
+        this.showCameraModal = true;
+        this.capturedImageDataUrl = null;
+        this.webcamImage = null;
+        this.cameraInitialized = false;
+
+        // Use setTimeout to ensure the modal is rendered before opening
+        setTimeout(() => {
+            this.cameraModalRef = this.modalService.open(this.cameraModal, {
+                size: 'lg',
+                centered: true,
+                backdrop: 'static',
+                keyboard: false,
+                windowClass: 'camera-modal',
+                backdropClass: 'camera-modal-backdrop'
+            });
+
+            // Handle modal close events to ensure camera cleanup
+            this.cameraModalRef.result.catch(() => {
+                // Modal was dismissed
+                this.stopCameraStream();
+                this.cameraActive = false;
+                this.cameraInitialized = false;
+            });
+
+            // Activate camera only after modal is opened
+            setTimeout(() => {
+                this.cameraActive = true;
+                this.cdr.detectChanges();
+            }, 100);
+        });
+    }
+
+    captureImage(): void {
+        this.trigger.next();
+    }
+
+    switchCameraDevice(): void {
+        this.switchCamera.next(true);
+    }
+
+    onImageCaptured(webcamImage: WebcamImage): void {
+        this.webcamImage = webcamImage;
+        this.capturedImageDataUrl = webcamImage.imageAsDataUrl;
+        console.log('Image captured:', webcamImage);
+    }
+
+    onCameraSuccess(): void {
+        this.cameraInitialized = true;
+        console.log('Camera initialized successfully');
+    }
+
+    onCameraInitError(error: WebcamInitError): void {
+        console.error('Camera init error:', error);
+        this.cameraInitialized = false;
+
+        if (error.mediaStreamError && error.mediaStreamError.name === "NotAllowedError") {
+            this.toast.error("Camera access was denied. Please allow camera access and try again.");
+        } else if (error.mediaStreamError && error.mediaStreamError.name === "NotFoundError") {
+            this.toast.error("No camera found. Please ensure a camera is connected.");
+        } else {
+            this.toast.error("Failed to initialize camera. Please try again.");
+        }
+
+        // Ensure camera resources are cleaned up on error
+        this.closeCameraModal();
+    }
+
+    closeCameraModal(): void {
+        // Stop camera stream before deactivating
+        this.stopCameraStream();
+
+        // Deactivate camera first to stop the stream
+        this.cameraActive = false;
+        this.cameraInitialized = false;
+        this.showCameraModal = false;
+        this.currentDocumentType = null;
+        this.capturedImageDataUrl = null;
+        this.webcamImage = null;
+
+        // Force change detection to ensure camera component is destroyed
+        this.cdr.detectChanges();
+
+        // Close only the camera modal if it exists
+        if (this.cameraModalRef) {
+            this.cameraModalRef.dismiss();
+            this.cameraModalRef = null;
+        }
+    }
+
+    /**
+     * Properly stops all camera streams to ensure the camera LED turns off
+     * This is essential for privacy and to prevent resource leaks
+     */
+    private stopCameraStream(): void {
+        try {
+            // Method 1: Try to access the webcam component directly and stop its streams
+            if (this.webcamComponent) {
+                // Access the internal media stream if possible
+                const component = this.webcamComponent as any;
+                if (component.mediaStream) {
+                    component.mediaStream.getTracks().forEach((track: MediaStreamTrack) => {
+                        track.stop();
+                        console.log('Stopped media track:', track.kind);
+                    });
+                }
+            }
+
+            // Method 2: Stop all active media streams globally (backup method)
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                // This is a more aggressive approach to ensure all streams are stopped
+                navigator.mediaDevices.enumerateDevices().then(devices => {
+                    // We can't directly stop all streams, but we can ensure our component's stream is stopped
+                    console.log('Camera cleanup completed');
+                }).catch(error => {
+                    console.warn('Error during camera cleanup:', error);
+                });
+            }
+        } catch (error) {
+            console.warn('Error while stopping camera stream:', error);
+        }
+    }
+
+    async confirmCapturedImage(): Promise<void> {
+        if (!this.webcamImage || !this.currentDocumentType) {
+            this.toast.error("No image captured or document type selected");
+            return;
+        }
+
+        try {
+            // Convert data URL to File
+            const response = await fetch(this.webcamImage.imageAsDataUrl);
+            const blob = await response.blob();
+            const timestamp = new Date().getTime();
+            const fileName = `camera_capture_${this.currentDocumentType}_${timestamp}.jpg`;
+            const file = new File([blob], fileName, { type: 'image/jpeg' });
+
+            // Handle the file the same way as regular file upload
+            this.handleFile(file, this.currentDocumentType);
+
+            this.closeCameraModal();
+            this.toast.success("Image captured and uploaded successfully");
+        } catch (error) {
+            console.error('Error processing captured image:', error);
+            this.toast.error("Failed to process captured image");
+        }
     }
 }

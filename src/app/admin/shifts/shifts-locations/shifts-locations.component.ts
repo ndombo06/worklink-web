@@ -159,7 +159,7 @@ export class ShiftsLocationsComponent implements OnInit {
 
   getClients(){
     if(this.userType == "agency"){
-      this.agencyService.getPaginatedAgencyClients(0, 100, this.agencyId).subscribe(
+       this.clientService.getPaginatedClients(0, 1000, null,null, null, this.agencyId).subscribe(
         data => { this.clients = data.content }
       );
     }else{

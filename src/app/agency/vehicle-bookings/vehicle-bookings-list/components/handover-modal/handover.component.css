@@ -193,26 +193,63 @@
   white-space: nowrap;
 }
 
-/* Ensure proper modal stacking */
-::ng-deep .document-viewer-modal {
+/* Progressive Modal Z-Index Stacking System */
+
+/* Base handover modal (Level 0) - Default z-index 1050 */
+::ng-deep .handover-modal {
+  z-index: 1050 !important;
+}
+
+::ng-deep .handover-modal-backdrop {
+  z-index: 1049 !important;
+}
+
+/* First level modals (Level 1) - Opened from handover modal */
+::ng-deep .hirer-details-modal,
+::ng-deep .edit-booking-modal {
   z-index: 1060 !important;
 }
 
+::ng-deep .hirer-details-modal-backdrop,
+::ng-deep .edit-booking-modal-backdrop {
+  z-index: 1059 !important;
+}
+
+::ng-deep .hirer-details-modal .modal-dialog,
+::ng-deep .edit-booking-modal .modal-dialog {
+  max-width: 600px;
+}
+
+/* Second level modals (Level 2) - Opened from first level modals */
+::ng-deep .edit-address-modal,
+::ng-deep .document-viewer-modal {
+  z-index: 1070 !important;
+}
+
+::ng-deep .edit-address-modal-backdrop,
+::ng-deep .document-viewer-modal-backdrop {
+  z-index: 1069 !important;
+}
+
+::ng-deep .edit-address-modal .modal-dialog,
 ::ng-deep .document-viewer-modal .modal-dialog {
   max-width: 600px;
 }
 
+/* Third level modals (Level 3) - Opened from second level modals */
+::ng-deep .camera-modal,
+::ng-deep .signature-modal {
+  z-index: 1080 !important;
+}
+
+::ng-deep .camera-modal-backdrop,
+::ng-deep .signature-modal-backdrop {
+  z-index: 1079 !important;
+}
+
+/* Legacy support - keep existing modal-backdrop-custom for compatibility */
 ::ng-deep .modal-backdrop-custom {
-  z-index: 1055 !important;
-}
-
-/* Match document viewer modal stacking exactly */
-::ng-deep .edit-address-modal {
-  z-index: 1060 !important;
-}
-
-::ng-deep .edit-address-modal .modal-dialog {
-  max-width: 600px;
+  z-index: 1069 !important;
 }
 
 /* Button spacing */
@@ -290,5 +327,71 @@
   .signature-modal-dialog {
     margin: 0.5rem;
     max-width: 100%;
+  }
+}
+
+/* Camera Modal Styles */
+/* Camera modal appears above all other modals (Level 3) */
+::ng-deep .camera-modal {
+  z-index: 1080 !important;
+}
+
+::ng-deep .camera-modal .modal-dialog {
+  max-width: 600px !important;
+}
+
+::ng-deep .camera-modal-backdrop {
+  z-index: 1079 !important;
+}
+
+.camera-modal-width {
+  min-width: 640px !important;
+}
+
+.camera-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #dee2e6;
+}
+
+.camera-container webcam {
+  border-radius: 6px;
+}
+
+.captured-image-container {
+  text-align: center;
+}
+
+.captured-image-container img {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Upload Options Styles */
+.upload-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.upload-options .btn {
+  flex: 1;
+  min-width: 120px;
+  max-width: 150px;
+}
+
+@media (max-width: 576px) {
+  .upload-options {
+    flex-direction: column;
+  }
+
+  .upload-options .btn {
+    width: 100%;
+    max-width: none;
   }
 }

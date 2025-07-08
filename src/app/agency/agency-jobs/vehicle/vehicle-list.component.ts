@@ -1,5 +1,5 @@
 import { AuthService } from './../../../shared/services/auth.service';
-import { Component, OnInit, TemplateRef, computed, effect, inject, resource, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, TemplateRef, computed, effect, inject, resource, signal } from '@angular/core';
 import {
     FormArray,
     FormGroup,
@@ -10,8 +10,10 @@ import {
 } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { Subscription, lastValueFrom } from 'rxjs';
-// AgencyService is not used in this component
+import { Subscription, lastValueFrom, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
+import { AgencyService } from 'src/app/shared/services/agency.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import { AssetService } from 'src/app/shared/services/asset.service';
 import { ShiftService } from 'src/app/shared/services/shift.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -29,7 +31,7 @@ import { ActivatedRoute, Router } from '@angular/router';
     styleUrls: ['./vehicle-list.component.css'],
     standalone: false,
 })
-export class VehicleListComponent implements OnInit {
+export class VehicleListComponent implements OnInit, OnDestroy {
     // Inject services
     private shiftsService = inject(ShiftService);
     private toast = inject(ToastrService);
@@ -41,6 +43,11 @@ export class VehicleListComponent implements OnInit {
     private authService = inject(AuthService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
+    private agencyService = inject(AgencyService);
+    private currencyService = inject(CurrencyService);
+
+    private destroy$ = new Subject<void>();
+    private searchMakeSubject = new Subject<string>();
 
     // Filter state as signals
     searchMake = signal('');
@@ -187,6 +194,8 @@ export class VehicleListComponent implements OnInit {
 
     locationId = signal<number | null>(null);
     agencyId: string;
+    agency: any;
+    currencySymbol: string = '$'; // Default fallback
     shareLink = signal('');
     userType: string;
     clients: any;
@@ -228,6 +237,17 @@ export class VehicleListComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        // Setup debounced search for make
+        this.searchMakeSubject.pipe(
+            debounceTime(400), // Wait 400ms after last keystroke
+            distinctUntilChanged(),
+            takeUntil(this.destroy$)
+        ).subscribe(term => {
+            this.searchMake.set(term);
+            this.resetPageNumber();
+            // Don't auto-apply filter here to allow for Enter key press
+        });
+
         // Get state from URL query parameters if available
         this.route.queryParams.subscribe(params => {
             // Only set values if they exist in the URL
@@ -248,6 +268,7 @@ export class VehicleListComponent implements OnInit {
         // Initial load of vehicles will happen automatically through the resource
         // because we're using signals that trigger the resource to reload
         this.getLocations();
+        this.loadAgencyInfo(); // Load agency info to get currency
 
         this.addAddOn(); // Add initial input field
 
@@ -256,10 +277,54 @@ export class VehicleListComponent implements OnInit {
         });
     }
 
+    ngOnDestroy(): void {
+        // Clean up subscriptions
+        this.destroy$.next();
+        this.destroy$.complete();
+    }
 
+    loadAgencyInfo(): void {
+        this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+        if (this.agencyId) {
+            this.agencyService.getAgencyById(this.agencyId).subscribe(
+                data => {
+                    this.agency = data;
+                    this.updateCurrencySymbol();
+                },
+                err => {
+                    console.error('Failed to load agency info:', err);
+                    // Keep default currency symbol
+                }
+            );
+        }
+    }
 
-    ngOnDestroy() {
-        this.maxDailyMileage$.unsubscribe();
+    updateCurrencySymbol(): void {
+        const baseCurrency = this.agency?.baseCurrency || 'USD';
+        try {
+            this.currencySymbol = this.currencyService.getCurrencySymbol(baseCurrency);
+        } catch (err) {
+            console.error('Failed to get currency symbol:', err);
+            // Fallback to basic symbol mapping
+            this.currencySymbol = this.getBasicCurrencySymbol(baseCurrency);
+        }
+    }
+
+    getBasicCurrencySymbol(currencyCode: string): string {
+        const symbolMap: { [key: string]: string } = {
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£',
+            'CAD': 'C$',
+            'AUD': 'A$',
+            'JPY': '¥',
+            'CHF': 'CHF',
+            'SEK': 'kr',
+            'NOK': 'kr',
+            'DKK': 'kr',
+            'PLN': 'zł'
+        };
+        return symbolMap[currencyCode] || currencyCode;
     }
 
     onRateInput(event: any, index: number) {
@@ -268,12 +333,12 @@ export class VehicleListComponent implements OnInit {
         const control = this.ratesArray.at(index);
         control.get('rate')?.setValue(rawValue);
 
-
-        event.target.value = '$' + rawValue;
+        event.target.value = this.currencySymbol + rawValue;
     }
 
-
-
+    onSearchMakeChange(term: string): void {
+        this.searchMakeSubject.next(term);
+    }
 
     get vehicleAddons(): FormArray {
         return (this.addForm?.get('vehicleAddons') ?? []) as FormArray;
@@ -351,10 +416,7 @@ export class VehicleListComponent implements OnInit {
             engineSize: ['', Validators.required],
             forRental: [true],
             fuelType: ['', Validators.required],
-            locationId: ['', Validators.required],
-            location: this.fb.group({
-                id: ['', Validators.required],
-            }),
+            locationIds: [[], Validators.required],
             mainPhoto: [''],
             maxAge: [''],
             depositAmt: ['0'],
@@ -635,19 +697,81 @@ export class VehicleListComponent implements OnInit {
 
     createVehicle(form: UntypedFormGroup) {
         this.submitted.set(true);
-        form.patchValue({
-            location: { id: form.value.locationId },
-        });
 
         if (form.valid) {
-            this.assetService.createAsset(form.value).subscribe(() => {
-                this.modalService.dismissAll();
-                this.getVehicles();
-                this.toast.success('Vehicle Added Successfully');
+            this.assetService.createAsset(form.value).subscribe({
+                next: () => {
+                    this.modalService.dismissAll();
+                    this.getVehicles();
+                    this.toast.success('Vehicle Added Successfully');
+                }
             });
+        } else {
+            // Show specific validation errors for invalid form fields
+            this.showFormValidationErrors(form);
+        }
+    }
+
+    private showFormValidationErrors(form: UntypedFormGroup) {
+        const formErrors: string[] = [];
+
+        Object.keys(form.controls).forEach(key => {
+            const control = form.get(key);
+            if (control && control.invalid) {
+                const fieldName = this.getFieldDisplayName(key);
+                if (control.errors?.['required']) {
+                    formErrors.push(`${fieldName} is required`);
+                } else if (control.errors?.['maxlength']) {
+                    formErrors.push(`${fieldName} is too long`);
+                } else if (control.errors?.['min']) {
+                    formErrors.push(`${fieldName} value is too low`);
+                } else if (control.errors?.['max']) {
+                    formErrors.push(`${fieldName} value is too high`);
+                }
+            }
+        });
+
+        // Also check FormArray controls (like vehicleRates)
+        const vehicleRatesArray = form.get('vehicleRates') as UntypedFormArray;
+        if (vehicleRatesArray) {
+            vehicleRatesArray.controls.forEach((rateControl, index) => {
+                if (rateControl.invalid) {
+                    const rateGroup = rateControl as UntypedFormGroup;
+                    const desc = rateGroup.get('desc')?.value || `Rate ${index + 1}`;
+                    if (rateGroup.get('rate')?.errors?.['required']) {
+                        formErrors.push(`${desc} rate is required`);
+                    }
+                }
+            });
+        }
+
+        if (formErrors.length > 0) {
+            formErrors.forEach(error => this.toast.warning(error));
         } else {
             this.toast.warning('Please fill in all required fields');
         }
+    }
+
+    private getFieldDisplayName(fieldName: string): string {
+        const fieldDisplayNames: { [key: string]: string } = {
+            'name': 'Body Type',
+            'model': 'Vehicle Model',
+            'regno': 'Registration Number',
+            'color': 'Colour',
+            'type': 'Vehicle Type',
+            'doors': 'Number of Doors',
+            'seats': 'Number of Seats',
+            'engineNumber': 'Engine Number',
+            'engineSize': 'Engine Capacity',
+            'trackerId': 'Tracker ID',
+            'transmissionType': 'Transmission Type',
+            'fuelType': 'Fuel Type',
+            'locationIds': 'Vehicle Locations',
+            'maxDailyMileage': 'Daily Mileage Allowance',
+            'excessMileageRate': 'Excess Mileage Rate'
+        };
+
+        return fieldDisplayNames[fieldName] || fieldName;
     }
 
     updateDirectorate(form: UntypedFormGroup) {

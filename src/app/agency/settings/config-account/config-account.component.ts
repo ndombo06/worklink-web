@@ -30,6 +30,7 @@ export class ConfigAccountComponent implements OnInit {
     newToogleValue: any;
     settings: any;
     loading: boolean = true;
+    selectedagency: any;
     agencyLogo: any;
     agency: any;
     baseUrl: string;

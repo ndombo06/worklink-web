@@ -40,7 +40,7 @@ export class AboutVehicleTabComponent implements OnChanges {
     'trackerId',
     'contactPerson',
     'contactPhone',
-    'locationId',
+    'locationIds',
     'contactAddress',
     'agency',
     'mileage',
@@ -110,15 +110,38 @@ export class AboutVehicleTabComponent implements OnChanges {
   }
 
   updateVehicle() {
+    // Ensure agency ID is properly set
     this.form.patchValue({
-      agency: { id: this.form.value.agency.id },
-      location: { id: this.form.value.locationId },
+      agency: { id: this.form.value.agency.id }
     });
-    this.transportService.updateVehicle(this.form.value).subscribe((data) => {
-      this.toast.success('Info updated');
-      this.disableForm();
-      this.tabindexO.emit(this.tabindex);
-      this.formO.emit(this.form);
+
+    this.transportService.updateVehicle(this.form.value).subscribe({
+      next: (data) => {
+        this.toast.success('Info updated');
+        this.disableForm();
+        this.tabindexO.emit(this.tabindex);
+        this.formO.emit(this.form);
+      },
+      error: (error) => {
+        console.error('Vehicle update error:', error);
+
+        // Handle specific validation errors
+        if (error.status === 400 && error.error?.violations) {
+          // Handle field-specific validation errors
+          error.error.violations.forEach((violation: any) => {
+            this.toast.error(`${violation.field}: ${violation.message}`);
+          });
+        } else if (error.status === 409 && error.error?.message) {
+          // Handle business validation errors (like duplicate registration)
+          this.toast.error(error.error.message);
+        } else if (error.status === 500 && error.error?.message) {
+          // Handle server errors with specific message
+          this.toast.error(error.error.message);
+        } else {
+          // Generic error message
+          this.toast.error('Failed to update vehicle. Please try again.');
+        }
+      }
     });
   }
 

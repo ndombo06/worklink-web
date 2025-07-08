@@ -13,6 +13,7 @@ import { ToastrService } from 'ngx-toastr';
 import { take } from 'rxjs/operators';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import { InventoryService } from 'src/app/shared/services/inventory.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { TransportService } from 'src/app/shared/services/transport.service';
@@ -55,13 +56,16 @@ export class VehicleInventoryTabComponent implements OnChanges {
   Actions;
   selectedFile: File = null;
   inventoryPics = [];
-  currency = environment.currency
+  currency = environment.currency; // Default fallback
+  agency: any;
+  agencyId: string;
 
   constructor(
     private toast: ToastrService,
     private transporService: TransportService,
     private storageService: StorageService,
     private agencyService: AgencyService,
+    private currencyService: CurrencyService,
     private fb: UntypedFormBuilder,
     private router: Router,
     private modalService: NgbModal,
@@ -71,6 +75,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
     private http: HttpClient // Inject HttpClient here
   ) {
     this.userType = authService.getUserType();
+    this.loadAgencyInfo();
   }
 
   ngOnChanges(): void {
@@ -271,5 +276,49 @@ export class VehicleInventoryTabComponent implements OnChanges {
 
   closeModal() {
     this.isModalOpen = false;
+  }
+
+  loadAgencyInfo(): void {
+    this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+    if (this.agencyId) {
+      this.agencyService.getAgencyById(this.agencyId).subscribe(
+        data => {
+          this.agency = data;
+          this.updateCurrencySymbol();
+        },
+        err => {
+          console.error('Failed to load agency info:', err);
+          // Keep default currency symbol
+        }
+      );
+    }
+  }
+
+  updateCurrencySymbol(): void {
+    const baseCurrency = this.agency?.baseCurrency || 'USD';
+    try {
+      this.currency = this.currencyService.getCurrencySymbol(baseCurrency);
+    } catch (err) {
+      console.error('Failed to get currency symbol:', err);
+      // Fallback to basic symbol mapping
+      this.currency = this.getBasicCurrencySymbol(baseCurrency);
+    }
+  }
+
+  getBasicCurrencySymbol(currencyCode: string): string {
+    const symbolMap: { [key: string]: string } = {
+      'USD': '$',
+      'EUR': '€',
+      'GBP': '£',
+      'CAD': 'C$',
+      'AUD': 'A$',
+      'JPY': '¥',
+      'CHF': 'CHF',
+      'SEK': 'kr',
+      'NOK': 'kr',
+      'DKK': 'kr',
+      'PLN': 'zł'
+    };
+    return symbolMap[currencyCode] || currencyCode;
   }
 }

@@ -8,17 +8,19 @@ import { AdminHomeComponent } from './admin-home/admin-home.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MatDialogModule } from '@angular/material/dialog';
+import { BackButtonComponent } from '../shared/components/back-button/back-button.component';
 
 
 @NgModule({
-  declarations: [AdminContainerComponent, AdminHomeComponent],
-  imports: [
-    NgSelectModule,
-    CommonModule,
-    AdminRoutingModule,
-    SharedModule,
-    ShiftsModule,
-    MatDialogModule
-  ]
+    declarations: [AdminContainerComponent, AdminHomeComponent],
+    imports: [
+        NgSelectModule,
+        CommonModule,
+        AdminRoutingModule,
+        SharedModule,
+        ShiftsModule,
+        MatDialogModule,
+        BackButtonComponent
+    ]
 })
 export class AdminModule { }

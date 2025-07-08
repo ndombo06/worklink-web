@@ -1,7 +1,7 @@
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ClientService } from './../../../shared/services/client.service';
 import { ToastrService } from 'ngx-toastr';
-import { Component, OnInit, signal, } from '@angular/core';
+import { Component, OnInit, signal, OnDestroy } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Router } from '@angular/router';
@@ -10,6 +10,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { HttpClient } from '@angular/common/http';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
 @Component({
     selector: 'app-agency-jobs-list',
@@ -17,7 +19,9 @@ import { HttpClient } from '@angular/common/http';
     styleUrls: ['./agency-jobs-list.component.css'],
     standalone: false
 })
-export class VehicleBookingsListComponent {
+export class VehicleBookingsListComponent implements OnInit, OnDestroy {
+    private searchSubject = new Subject<string>();
+    private destroy$ = new Subject<void>();
 
     updateBookings = signal(false)
     executeRefreshBookings = this.refreshBookings.bind(this)
@@ -87,7 +91,7 @@ export class VehicleBookingsListComponent {
         console.log("refreshing page")
     }
 
-    resetFilters(){
+    resetFilters() {
 
         this.start = null;
         this.end = null;
@@ -114,7 +118,7 @@ export class VehicleBookingsListComponent {
 
     getClients() {
         if (this.userType == 'agency') {
-            this.agencyService.getPaginatedAgencyClients(this.page - 1, this.pageSize, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
+             this.clientService.getPaginatedClients(0, 1000, null,null, null, this.storageService.decrypt(localStorage.getItem('agentId'))).subscribe(
                 data => {
                     console.table(data.content);
                     this.totalItems = data.totalElements;
@@ -230,5 +234,25 @@ export class VehicleBookingsListComponent {
         this.toast.info("Copied the text: " + val);
     }
 
+    ngOnInit(): void {
+        this.searchSubject.pipe(
+            debounceTime(400),
+            distinctUntilChanged(),
+            takeUntil(this.destroy$)
+        ).subscribe(term => {
+            this.searchTerm = term;
+            this.updateBookings.set(true);
+        });
 
+        this.getClients();
+    }
+
+    onSearchChange(term: string): void {
+        this.searchSubject.next(term);
+    }
+
+    ngOnDestroy(): void {
+        this.destroy$.next();
+        this.destroy$.complete();
+    }
 }

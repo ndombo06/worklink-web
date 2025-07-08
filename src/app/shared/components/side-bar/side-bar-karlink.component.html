@@ -49,6 +49,22 @@
     <input type="hidden" #agency1 />
   </li>
 
+  <!-- Nav Item - Promotion -->
+  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
+    <a
+      class="nav-link"
+      routerLink="/admin/promo-codes"
+      routerLinkActive="active"
+    >
+      <img
+        class="nav-icon"
+        src="/assets/images/svg/discount icon.svg"
+        alt="promo-codes"
+      />
+      <span class="text-white">Promotions</span>
+    </a>
+  </li>
+
   <!-- Nav Item - Clients -->
   <li class="nav-item">
     <a
@@ -64,7 +80,7 @@
     >
       <img
         class="nav-icon"
-        src="/assets/images/svg/clients.svg"
+        src="/assets/images/svg/Steering wheel.svg"
         alt="clients"
       />
       <span class="text-white">Hirers</span>
@@ -280,21 +296,7 @@
   </li>
 
 
-  <!-- Nav Item - Promotion -->
-  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
-    <a
-      class="nav-link"
-      routerLink="/admin/promo-codes"
-      routerLinkActive="active"
-    >
-      <img
-        class="nav-icon"
-        src="/assets/images/svg/jobs.svg"
-        alt="promo-codes"
-      />
-      <span class="text-white">Promotions</span>
-    </a>
-  </li>
+  
 
 
   <!-- Nav Item - Settings -->
@@ -608,21 +610,28 @@
     </a>
   </li>
 
-
-
-
-
-
-
-
-
+  <!-- Nav Item - Promotion -->
+  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
+    <a
+      class="nav-link"
+      routerLink="/agency/promo-codes"
+      routerLinkActive="active"
+    >
+      <img
+        class="nav-icon"
+        src="/assets/images/svg/discount icon.svg"
+        alt="promo-codes"
+      />
+      <span class="text-white">Promotions</span>
+    </a>
+  </li>
 
   <!-- Nav Item - Hirers -->
   <li class="nav-item">
     <a class="nav-link" routerLink="/agency/clients" routerLinkActive="active">
       <img
         class="nav-icon"
-        src="/assets/images/svg/clients.svg"
+        src="/assets/images/svg/Steering wheel.svg"
         alt="dashboard"
       />
       <span class="text-white">Hirers</span>
@@ -794,7 +803,7 @@
 
 
   <!-- Nav Item - Promotion -->
-  <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
+  <!-- <li class="nav-item" *ngIf="'VIEW_PROMO_CODE' | permission">
     <a
       class="nav-link"
       routerLink="/agency/promo-codes"
@@ -807,7 +816,7 @@
       />
       <span class="text-white">Promotions</span>
     </a>
-  </li>
+  </li> -->
 
 
 

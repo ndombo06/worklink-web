@@ -66,10 +66,7 @@ export class ViewVehicleComponent implements OnInit {
         status: [''],
         type: [''],
         agency: [''],
-        locationId: ['', Validators.required],
-        location: this.fb.group({
-          id: ['', Validators.required],
-        }),
+        locationIds: [[], Validators.required],
 
         doors: [''],
         seats: [''],
@@ -133,13 +130,16 @@ export class ViewVehicleComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getVehicle();
+    // Load locations first, then load vehicle data
     this.getLocations();
   }
 
   getLocations() {
     this.shiftsService.getPaginatedShiftLocations(0, 1000).subscribe((data) => {
       this.locations = data.content;
+      console.log('Locations loaded:', this.locations);
+      // Now that locations are loaded, get the vehicle data
+      this.getVehicle();
     });
   }
 
@@ -161,10 +161,30 @@ export class ViewVehicleComponent implements OnInit {
     this.transportService.findVehicleById(this.vehicleId).subscribe((data) => {
       this.vehicle = data;
       console.log('Vehicle Data:', this.vehicle); // Verify the data
+      console.log('Vehicle Locations:', data.locations); // Debug locations specifically
+      console.log('Vehicle Location (single):', data.location); // Debug single location
+      console.log('Available locations for selector:', this.locations); // Debug available locations
       this.vehicleForm.patchValue(data);
-      this.vehicleForm.patchValue({
-        locationId: data.location.id,
-      });
+
+      // Handle multiple locations
+      if (data.locations && data.locations.length > 0) {
+        const locationIds = data.locations.map(location => location.id);
+        console.log('Setting locationIds:', locationIds);
+        this.vehicleForm.patchValue({
+          locationIds: locationIds,
+        });
+      } else {
+        console.log('No locations array found, checking single location...');
+        // Fallback for backward compatibility with single location
+        if (data.location && data.location.id) {
+          console.log('Setting single location ID:', data.location.id);
+          this.vehicleForm.patchValue({
+            locationIds: [data.location.id],
+          });
+        } else {
+          console.log('No locations found at all');
+        }
+      }
     });
   }
 
