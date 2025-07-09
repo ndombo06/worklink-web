@@ -55,13 +55,13 @@ export class CurrencyResolutionService {
   }
 
   /**
-   * Extract currency from invoice object via vehicle relationship
+   * Extract currency from invoice object
    * @param invoice - The invoice object
    * @returns The currency code or null if not found
    */
   getCurrencyFromInvoice(invoice: any): string | null {
-    if (invoice?.booking?.vehicle?.agency?.baseCurrency) {
-      return invoice.booking.vehicle.agency.baseCurrency;
+    if (invoice?.agency?.baseCurrency) {
+      return invoice.agency.baseCurrency;
     }
     return null;
   }
