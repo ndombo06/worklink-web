@@ -58,6 +58,7 @@
           <option value="MPV">MPV</option>
           <option value="SEDAN">SEDAN</option>
           <option value="SPECIAL">SPECIAL/LUXURY</option>
+          <option value="BUS">BUS</option>
         </select>
       </div>
     </div>
@@ -87,11 +88,7 @@
       </div>
       <div class="form-group col-6 col-sm-3 col-md-3">
         <label>Transmission</label>
-        <select
-          class="form-control"
-          formControlName="transmissionType"
-          placeholder=""
-        >
+        <select class="form-control" formControlName="transmissionType" placeholder="">
           <option value="" disabled>Transmission Type</option>
           <option value="AUTO">Auto</option>
           <option value="MANUAL">Manual</option>
@@ -109,9 +106,7 @@
           ></textarea>
         </div>
       </div>
-      <div
-        class="d-flex flex-column justify-content-center col-6 col-sm-3 col-md-4"
-      >
+      <div class="d-flex flex-column justify-content-center col-6 col-sm-3 col-md-4">
         <div class="mt-3">
           <label>Air Conditioning</label>
           <input
@@ -187,21 +182,7 @@
       </div>
       <div class="col-6 col-sm-3 col-md-4">
         <label>Phone</label>
-        <phone-input
-          type="text"
-          formControlName="contactPhone"
-          maxlength="255"
-          placeholder=""
-        />
-      </div>
-      <div class="form-group col-6 col-sm-3 col-md-4">
-        <label for="locations">Locations</label>
-        <app-multi-location-selector
-          formControlName="locationIds"
-          id="locations"
-          [locations]="locations"
-          placeholder="Select vehicle locations"
-        />
+        <phone-input type="text" formControlName="contactPhone" maxlength="255" placeholder="" />
       </div>
       <div class="form-group col-6 col-sm-3 col-md-4">
         <label>Address</label>
@@ -211,6 +192,15 @@
           maxlength="255"
           placeholder=""
           class="form-control"
+        />
+      </div>
+      <div class="form-group col-lg-8 col-sm-3 col-md-4">
+        <label for="locations">Locations</label>
+        <app-multi-location-selector
+          formControlName="locationIds"
+          id="locations"
+          [locations]="locations"
+          placeholder="Select vehicle locations"
         />
       </div>
 
@@ -231,25 +221,16 @@
   </div>
 
   <div class="mt-1 btn-group">
-    <button
-      *ngIf="form.enabled"
-      type="button"
-      (click)="disableForm()"
-      class="btn-danger mr-1 btn"
-    >
+    <button *ngIf="form.enabled" type="button" (click)="disableForm()" class="btn-danger mr-1 btn">
       Cancel
     </button>
-    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">
-      Save Details
-    </button>
+    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">Save Details</button>
   </div>
 
   <div *ngIf="!form.enabled" class="d-flex mt-2">
     <div class="col-12 mt-2 text-right">
       <button class="btn btn-danger" onclick="history.back()">Back</button>
-      <button type="submit" class="btn btn-primary" (click)="goNext()">
-        Next
-      </button>
+      <button type="submit" class="btn btn-primary" (click)="goNext()">Next</button>
     </div>
   </div>
 </form>

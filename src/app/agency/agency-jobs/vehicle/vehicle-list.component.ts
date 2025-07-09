@@ -397,7 +397,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
       mainPhoto: [""],
       maxAge: [""],
       depositAmt: ["0"],
-      minHireDays: ["0"],
+      minHireDays: ["1"],
       airConditioning: [false],
       maxDailyMileage: ["0", Validators.required],
       excessMileageRate: ["0", Validators.required],

@@ -406,11 +406,12 @@
                   <select class="form-control" formControlName="type" placeholder="">
                     <option value="" disabled>Vehicle Type</option>
                     <option value="SUV">SUV</option>
-                    <option value="PICKUP">PICK-UP/BAKKIE</option>
-                    <option value="HATCHBACK">HATCHBACK</option>
+                    <option value="PICKUP">Pick-up/Bakkie</option>
+                    <option value="HATCHBACK">Hatchback</option>
                     <option value="MPV">MPV</option>
-                    <option value="SEDAN">SEDAN</option>
-                    <option value="SPECIAL">SPECIAL/LUXURY</option>
+                    <option value="SEDAN">Sedan</option>
+                    <option value="SPECIAL">Special/Luxury</option>
+                    <option value="BUS">Bus</option>
                   </select>
                   <div
                     class="error-message"
@@ -650,7 +651,7 @@
                       <label>{{ r.value.desc }}</label>
                       <div class="input-group">
                         <div class="input-group-prepend">
-                          <span class="input-group-text" style="font-size: 0.9rem">{{
+                          <span class="input-group-text" style="font-size: 0.85rem">{{
                             baseCurrency
                           }}</span>
                         </div>
@@ -737,16 +738,16 @@
                       formControlName="minHireDays"
                       value="1"
                     >
-                      <option>1</option>
-                      <option>2</option>
-                      <option>3</option>
-                      <option>4</option>
-                      <option>5</option>
-                      <option>6</option>
-                      <option>7</option>
-                      <option>8</option>
-                      <option>9</option>
-                      <option>10</option>
+                      <option value="1" selected>1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
                     </select>
                   </div>
                 </div>
