@@ -14,15 +14,21 @@ export class CurrencyResolutionService {
   /**
    * Determines which currency to use based on user type and context
    * @param userType - The type of user ('admin', 'agency', etc.)
-   * @param dataItem - Optional data item containing currency information
+   * @param dataItem - Optional data item (vehicle, booking, or invoice) containing currency information
    * @returns The currency code to use
    */
   getCurrencyForContext(userType: string, dataItem?: any): string {
     if (userType === 'admin' && dataItem) {
-      // For admin users, try to get currency from the data item
-      const currencyFromData = this.getCurrencyFromBooking(dataItem);
-      if (currencyFromData) {
-        return currencyFromData;
+      // For admin users, detect the data type and extract currency accordingly
+      
+      // Check if it's a booking (has vehicle.agency property)
+      if (dataItem.vehicle?.agency?.baseCurrency) {
+        return dataItem.vehicle.agency.baseCurrency;
+      }
+      
+      // Check if it's a vehicle or invoice (both have agency property directly)
+      if (dataItem.agency?.baseCurrency) {
+        return dataItem.agency.baseCurrency;
       }
     }
     
