@@ -110,3 +110,20 @@ button.example-custom-date-class {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.locations-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+}

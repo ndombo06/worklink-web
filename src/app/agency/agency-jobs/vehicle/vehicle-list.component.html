@@ -172,9 +172,15 @@
             <td class="locations-column">
               <span
                 *ngIf="d.locations && d.locations.length > 0; else noLocations"
+                class="locations-content"
               >
-                <span *ngFor="let location of d.locations; let last = last">
-                  {{ location.city }}<span *ngIf="!last">, </span>
+                <span class="badge badge-primary badge-pill location-badge">{{
+                  d.locations.length
+                }}</span>
+                <span>
+                  <span *ngFor="let location of d.locations; let last = last">
+                    {{ location.city }}<span *ngIf="!last">, </span>
+                  </span>
                 </span>
               </span>
               <ng-template #noLocations>
