@@ -103,3 +103,10 @@ button.example-custom-date-class {
 .pointer {
   cursor: pointer;
 }
+
+.locations-column {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
