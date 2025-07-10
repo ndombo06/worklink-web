@@ -1,15 +1,15 @@
-import { Injectable, inject } from '@angular/core';
-import { CurrencyService } from './currency.service';
-import { AuthService } from './auth.service';
+import { Injectable, inject } from "@angular/core";
+import { CurrencyService } from "./currency.service";
+import { AuthService } from "./auth.service";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class CurrencyResolutionService {
   private currencyService = inject(CurrencyService);
   private authService = inject(AuthService);
 
-  constructor() { }
+  constructor() {}
 
   /**
    * Determines which currency to use based on user type and context
@@ -18,20 +18,20 @@ export class CurrencyResolutionService {
    * @returns The currency code to use
    */
   getCurrencyForContext(userType: string, dataItem?: any): string {
-    if (userType === 'admin' && dataItem) {
+    if (userType === "admin" && dataItem) {
       // For admin users, detect the data type and extract currency accordingly
-      
+
       // Check if it's a booking (has vehicle.agency property)
       if (dataItem.vehicle?.agency?.baseCurrency) {
         return dataItem.vehicle.agency.baseCurrency;
       }
-      
+
       // Check if it's a vehicle or invoice (both have agency property directly)
       if (dataItem.agency?.baseCurrency) {
         return dataItem.agency.baseCurrency;
       }
     }
-    
+
     // For provider users or when admin has no data context, use base currency
     return this.currencyService.getBaseCurrency() || this.getDefaultCurrency();
   }
@@ -77,7 +77,7 @@ export class CurrencyResolutionService {
    * @returns The default currency code
    */
   getDefaultCurrency(): string {
-    return 'USD';
+    return "USD";
   }
 
   /**
@@ -93,7 +93,7 @@ export class CurrencyResolutionService {
    * @returns True if user is admin, false otherwise
    */
   isAdminUser(): boolean {
-    return this.getCurrentUserType() === 'admin';
+    return this.getCurrentUserType() === "admin";
   }
 
   /**
@@ -101,7 +101,7 @@ export class CurrencyResolutionService {
    * @returns True if user is a provider, false otherwise
    */
   isProviderUser(): boolean {
-    return this.getCurrentUserType() === 'agency';
+    return this.getCurrentUserType() === "agency";
   }
 
   /**
@@ -110,13 +110,22 @@ export class CurrencyResolutionService {
    * For admins: Show empty string since each row may have different currencies
    * @returns The header currency text
    */
-  getHeaderCurrency(): string {
+  getHeaderCurrency(formatted = true, dataItem?: any): string {
+    let currency = "";
+
     if (this.isAdminUser()) {
-      return ''; // Generic text for admins since currencies may vary
+      if (dataItem) {
+        currency = this.getCurrencyForContext("admin", dataItem);
+      }
     } else {
-      // For providers, show their base currency
-      const currency = this.currencyService.getBaseCurrency() || 'USD';
-      return `(${currency})`;
+      currency = this.currencyService.getBaseCurrency() || "USD";
     }
+
+    // empty string
+    if (!currency) {
+      return currency;
+    }
+
+    return formatted ? `(${currency})` : `${currency}`;
   }
 }
