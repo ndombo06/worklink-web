@@ -26,7 +26,7 @@ import { ClientService } from "src/app/shared/services/client.service";
 import { lastValueFrom, Observable, forkJoin, Subject } from "rxjs";
 import { DocumentViewerModalComponent } from "src/app/shared/components/document-viewer-modal/document-viewer-modal.component";
 import { WebcamImage, WebcamInitError, WebcamComponent } from "ngx-webcam";
-import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
 @Component({
   selector: "handover-modal",
@@ -79,7 +79,6 @@ export class HandOverComponent implements OnInit, OnDestroy {
   vehicleInventories: any[] = []; // Placeholder for fetched inventories
   today: Date = new Date(); // Add today propert
   acknowledgeTerms: boolean = false;
-  baseCurrency: string | null;
 
   constructor(
     private storageService: StorageService,
@@ -91,10 +90,9 @@ export class HandOverComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private pdfService: PDFService,
     private clientService: ClientService,
-    private currencyService: CurrencyService,
+    private currencyResolutionService: CurrencyResolutionService,
   ) {
     this.agencyId = this.storageService.decrypt(localStorage.getItem("agentId"));
-    this.baseCurrency = this.currencyService.getBaseCurrency();
 
     // Initialize address form
     this.addressForm = this.fb.group({
@@ -143,6 +141,11 @@ export class HandOverComponent implements OnInit, OnDestroy {
       this.comments = comments;
       this.updateDamageInfoOut(); // Update the form whenever comments change
     });
+  }
+
+  getHeaderCurrency(formatted = true) {
+    console.log;
+    return this.currencyResolutionService.getHeaderCurrency(formatted, this.log);
   }
 
   ngOnInit(): void {
