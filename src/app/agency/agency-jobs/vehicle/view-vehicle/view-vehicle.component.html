@@ -14,15 +14,9 @@
           <div *ngIf="vehicle != null" class="p-2 my-4 col-md-4">
             <h4>
               Status:
-              {{
-                vehicle?.status == "AWAITING"
-                  ? "PENDING APPROVAL"
-                  : vehicle?.status
-              }}
+              {{ vehicle?.status == "AWAITING" ? "PENDING APPROVAL" : vehicle?.status }}
             </h4>
-            <h4 *ngIf="userType != 'agency'">
-              Vehicle Provider: {{ vehicle.agency.name }}
-            </h4>
+            <h4 *ngIf="userType != 'agency'">Vehicle Provider: {{ vehicle.agency.name }}</h4>
             <div *ngIf="userType == 'admin'" class="mt-3">
               <button
                 *ngIf="['AWAITING', 'EDITED'].includes(vehicle?.status)"
@@ -33,9 +27,7 @@
                 Reject
               </button>
               <button
-                *ngIf="
-                  !['AWAITING', 'REJECTED', 'EDITED'].includes(vehicle?.status)
-                "
+                *ngIf="!['AWAITING', 'REJECTED', 'EDITED'].includes(vehicle?.status)"
                 type="button"
                 class="btn btn-danger btn-sm mr-3"
                 (click)="openPopup()"
@@ -82,8 +74,8 @@
                 {{ vehicle?.mileage }}
               </div>
               <div class="col-md-4">
-                <b>Total Bookings</b><br>
-                {{vehicle?.jobCount}}
+                <b>Total Bookings</b><br />
+                {{ vehicle?.jobCount }}
               </div>
             </div>
           </div>
@@ -95,7 +87,7 @@
             (click)="selectTab('about')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'about',
-              'bg-custom-unselected': selectedTab != 'about'
+              'bg-custom-unselected': selectedTab != 'about',
             }"
             style="border-top-left-radius: 5px"
           >
@@ -106,11 +98,15 @@
             (click)="selectTab('docs')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'docs',
-              'bg-custom-unselected': selectedTab != 'docs'
+              'bg-custom-unselected': selectedTab != 'docs',
             }"
           >
             Documents
-            <app-warning-icon *ngIf="vehicle" [job]="vehicle" [type]="'document'"></app-warning-icon>
+            <app-warning-icon
+              *ngIf="vehicle"
+              [job]="vehicle"
+              [type]="'document'"
+            ></app-warning-icon>
           </div>
 
           <div
@@ -118,18 +114,22 @@
             (click)="selectTab('inventory')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'inventory',
-              'bg-custom-unselected': selectedTab != 'inventory'
+              'bg-custom-unselected': selectedTab != 'inventory',
             }"
           >
             Inventory
-          <app-warning-icon *ngIf="vehicle" [job]="vehicle" [type]="'inventory'"></app-warning-icon>
+            <app-warning-icon
+              *ngIf="vehicle"
+              [job]="vehicle"
+              [type]="'inventory'"
+            ></app-warning-icon>
           </div>
           <div
             class="col-4 col-md-2 pointer"
             (click)="selectTab('logs')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'logs',
-              'bg-custom-unselected': selectedTab != 'logs'
+              'bg-custom-unselected': selectedTab != 'logs',
             }"
           >
             Logs
@@ -139,7 +139,7 @@
             (click)="selectTab('rates')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'rates',
-              'bg-custom-unselected': selectedTab != 'rates'
+              'bg-custom-unselected': selectedTab != 'rates',
             }"
           >
             Rates
@@ -149,7 +149,7 @@
             (click)="selectTab('photos')"
             [ngClass]="{
               'bg-custom-danger': selectedTab == 'photos',
-              'bg-custom-unselected': selectedTab != 'photos'
+              'bg-custom-unselected': selectedTab != 'photos',
             }"
           >
             Photos
@@ -178,6 +178,7 @@
 
           <app-rates-tab
             *ngIf="selectedTab == 'rates'"
+            [vehicle]="vehicle"
             [form]="vehicleForm"
             [tabindex]="selectedTab"
             (tabindexO)="updateTab($event)"

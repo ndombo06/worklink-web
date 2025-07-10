@@ -11,7 +11,7 @@ import { AssetService } from "src/app/shared/services/asset.service";
 import { ShiftService } from "src/app/shared/services/shift.service";
 import { AuthService } from "src/app/shared/services/auth.service";
 import { environment } from "src/environments/environment";
-import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
 @Component({
   selector: "app-rates-tab",
@@ -20,6 +20,7 @@ import { CurrencyService } from "src/app/shared/services/currency.service";
   standalone: false,
 })
 export class RatesTabComponent implements OnInit {
+  @Input("vehicle") vehicle: any;
   @Input("form") form: UntypedFormGroup;
   // @Input('job') job: any;
   @Input("showExcessMileageRate") showExcessMileageRate: boolean;
@@ -45,9 +46,6 @@ export class RatesTabComponent implements OnInit {
   clients: any;
   searchCriteria: string = null;
   rateType = "D";
-
-  baseCurrency: string | null;
-
   constructor(
     private shiftsService: ShiftService,
     private toast: ToastrService,
@@ -58,14 +56,19 @@ export class RatesTabComponent implements OnInit {
     private storageService: StorageService,
     private fb: UntypedFormBuilder,
     private authService: AuthService,
-    private currencyService: CurrencyService,
+    private currencyResolutionService: CurrencyResolutionService,
   ) {
     this.userType = authService.getUserType();
-    this.baseCurrency = currencyService.getBaseCurrency();
+  }
+
+  getHeaderCurrency(formatted = true) {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, this.vehicle);
   }
 
   ngOnInit(): void {
-    this.getVehicles();
+    if (!environment.isCarRental) {
+      this.getVehicles();
+    }
 
     this.editForm = this.fb.group({
       id: 0,
@@ -136,7 +139,6 @@ export class RatesTabComponent implements OnInit {
   getLocations() {
     this.shiftsService.getPaginatedShiftLocations(this.page - 1, 1000).subscribe((data) => {
       this.locations = data.content;
-      console.log(this.locations);
     });
   }
 
@@ -147,7 +149,6 @@ export class RatesTabComponent implements OnInit {
   deleteDirectorate() {
     if (this.selectedDirectorate.id) {
       this.shiftsService.deleteShiftDirectorate(this.selectedDirectorate.id).subscribe((resp) => {
-        // console.table(resp);
         this.modalService.dismissAll();
         this.getVehicles();
         this.toast.success("Directorate Deleted Successfully");
@@ -168,8 +169,6 @@ export class RatesTabComponent implements OnInit {
   }
 
   updateDirectorate(form: UntypedFormGroup) {
-    console.log(form.value);
-
     if (form.valid) {
       this.shiftsService.updateShiftDirectorate(form.value).subscribe((resp) => {
         // console.table(resp);

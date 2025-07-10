@@ -21,10 +21,13 @@
     <tbody>
       <tr *ngFor="let d of filteredInventory">
         <td>{{ d.name }}</td>
-        <td>{{ d.dateInstalled | date: "dd/MM/yy" }}</td>
-        <td>{{ d.nextCheckDate | date: "dd/MM/yy" }}</td>
+        <td>{{ d.dateInstalled | date : "dd/MM/yy" }}</td>
+        <td>{{ d.nextCheckDate | date : "dd/MM/yy" }}</td>
         <td>
-          <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
+          <span
+            class="text-primary-custom pointer"
+            (click)="deleteInventoryItem(d.id)"
+          >
             <i class="fa fa-trash-alt" title="Delete"></i>
           </span>
           <app-warning-icon *ngIf="d" [job]="d"></app-warning-icon>
@@ -48,7 +51,7 @@
       <tr class="text-left">
         <th>Item</th>
         <th>Description</th>
-        <th>Price ({{ baseCurrency }})</th>
+        <th>Price {{ getHeaderCurrency() }}</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -56,9 +59,12 @@
       <tr *ngFor="let d of filteredAddons">
         <td>{{ d.name }}</td>
         <td>{{ d.description }}</td>
-        <td>{{ d.price | baseCurrency }}</td>
+        <td>{{ d.price | contextualCurrency : job }}</td>
         <td>
-          <span class="text-primary-custom pointer" (click)="deleteInventoryItem(d.id)">
+          <span
+            class="text-primary-custom pointer"
+            (click)="deleteInventoryItem(d.id)"
+          >
             <i class="fa fa-trash-alt" title="Delete"></i>
           </span>
         </td>
@@ -69,8 +75,12 @@
 
 <div class="d-flex mt-2">
   <div class="ml-auto btn-group">
-    <button type="button" class="btn-secondary btn" (click)="goBack()">Back</button>
-    <button type="button" class="btn-primary btn ml-1" (click)="goNext()">Next</button>
+    <button type="button" class="btn-secondary btn" (click)="goBack()">
+      Back
+    </button>
+    <button type="button" class="btn-primary btn ml-1" (click)="goNext()">
+      Next
+    </button>
   </div>
 </div>
 
@@ -107,8 +117,12 @@
                           class="form-control"
                           required
                         >
-                          <option [value]="null" selected disabled>Select extra item</option>
-                          <option *ngFor="let item of items" [value]="item">{{ item }}</option>
+                          <option [value]="null" selected disabled>
+                            Select extra item
+                          </option>
+                          <option *ngFor="let item of items" [value]="item">
+                            {{ item }}
+                          </option>
                         </select>
                       </div>
                     </div>
@@ -143,9 +157,11 @@
                         <label>Rate Per Day</label>
                         <div class="input-group">
                           <div class="input-group-prepend">
-                            <span class="input-group-text" style="font-size: 0.9rem">{{
-                              baseCurrency
-                            }}</span>
+                            <span
+                              class="input-group-text"
+                              style="font-size: 0.9rem"
+                              >{{ getHeaderCurrency(false) }}</span
+                            >
                           </div>
                           <input
                             type="number"

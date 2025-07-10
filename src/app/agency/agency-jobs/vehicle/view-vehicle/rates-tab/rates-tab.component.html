@@ -14,17 +14,30 @@
     <div class="col-12">
       <div class="row row-cols-1">
         <p>
-          A vehicle can only use one type of rate. Please select your rating type for this vehicle.
+          A vehicle can only use one type of rate. Please select your rating
+          type for this vehicle.
         </p>
         <form>
           <div class="d-flex flex-column flex-md-row">
             <h6 class="mr-5">
-              <input type="radio" [(ngModel)]="rateType" value="D" class="form-" name="rateType" />
+              <input
+                type="radio"
+                [(ngModel)]="rateType"
+                value="D"
+                class="form-"
+                name="rateType"
+              />
 
               <span class="ml-1">Daily Rate</span>
             </h6>
             <h6>
-              <input type="radio" [(ngModel)]="rateType" value="H" class="form-" name="rateType" />
+              <input
+                type="radio"
+                [(ngModel)]="rateType"
+                value="H"
+                class="form-"
+                name="rateType"
+              />
 
               <span class="ml-1">Hourly Rate</span>
             </h6>
@@ -32,7 +45,10 @@
         </form>
       </div>
 
-      <div *ngIf="rateType == 'D'" class="form-group row row-cols-1 row-cols-lg-3">
+      <div
+        *ngIf="rateType == 'D'"
+        class="form-group row row-cols-1 row-cols-lg-3"
+      >
         <div
           *ngFor="let r of ratesArray.controls; let i = index; trackBy: track"
           class="flex-fill mr-2 mb-3 mb-lg-0"
@@ -41,7 +57,9 @@
             <label class="mb-1">{{ r.value.desc }}</label>
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+                <span class="input-group-text" style="font-size: 0.8rem">{{
+                  getHeaderCurrency(false)
+                }}</span>
               </div>
               <input
                 type="number"
@@ -55,13 +73,18 @@
         </div>
       </div>
 
-      <div *ngIf="rateType == 'H'" class="form-group row row-cols-1 row-cols-lg-3">
+      <div
+        *ngIf="rateType == 'H'"
+        class="form-group row row-cols-1 row-cols-lg-3"
+      >
         <div class="flex-fill mr-2">
           <div class="d-flex flex-column">
-            <label>Hourly Rate ({{ baseCurrency }}/Hr)</label>
+            <label>Hourly Rate ({{ getHeaderCurrency(false) }}/Hr)</label>
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+                <span class="input-group-text" style="font-size: 0.8rem">{{
+                  getHeaderCurrency(false)
+                }}</span>
               </div>
               <input
                 type="number"
@@ -75,10 +98,12 @@
         </div>
         <div class="flex-fill mr-2">
           <div class="d-flex flex-column">
-            <label>Mileage Rate ({{ baseCurrency }}/Mile)</label>
+            <label>Mileage Rate ({{ getHeaderCurrency(false) }}/Mile)</label>
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+                <span class="input-group-text" style="font-size: 0.8rem">{{
+                  getHeaderCurrency(false)
+                }}</span>
               </div>
               <input
                 type="number"
@@ -99,7 +124,9 @@
           <div class="form-group w-100">
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+                <span class="input-group-text" style="font-size: 0.8rem">{{
+                  getHeaderCurrency(false)
+                }}</span>
               </div>
               <input
                 type="number"
@@ -114,7 +141,12 @@
         <div class="flex-fill">
           <h5>Minimum Hire Days</h5>
           <div class="form-group w-100">
-            <select class="form-control" placeholder="" formControlName="minHireDays" value="1">
+            <select
+              class="form-control"
+              placeholder=""
+              formControlName="minHireDays"
+              value="1"
+            >
               <option>1</option>
               <option>2</option>
               <option>3</option>
@@ -133,7 +165,11 @@
         <div class="flex-fill mr-2">
           <h5>Mileage allowance per day</h5>
           <div class="form-group w-100">
-            <select class="form-control w-100" placeholder="" formControlName="maxDailyMileage">
+            <select
+              class="form-control w-100"
+              placeholder=""
+              formControlName="maxDailyMileage"
+            >
               <option value="100">100km</option>
               <option value="200">200km</option>
               <option value="300">300km</option>
@@ -148,7 +184,9 @@
           <div class="form-group w-100">
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text" style="font-size: 0.8rem">{{ baseCurrency }}</span>
+                <span class="input-group-text" style="font-size: 0.8rem">{{
+                  getHeaderCurrency(false)
+                }}</span>
               </div>
               <input
                 type="number"
@@ -166,9 +204,16 @@
     </div>
   </div>
   <div class="mt-1 btn-group ml-0">
-    <button *ngIf="form.enabled" type="button" (click)="disableForm()" class="btn-danger mr-1 btn">
+    <button
+      *ngIf="form.enabled"
+      type="button"
+      (click)="disableForm()"
+      class="btn-danger mr-1 btn"
+    >
       Cancel
     </button>
-    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">Submit</button>
+    <button *ngIf="form.enabled" type="submit" class="btn-primary btn">
+      Submit
+    </button>
   </div>
 </form>
