@@ -13,7 +13,7 @@ import {
 } from "@angular/core";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
-import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 import { PDFService } from "src/app/shared/services/pdf.service";
 
 @Component({
@@ -33,16 +33,17 @@ export class CompleteComponent implements OnInit, OnChanges {
   returnForm: FormGroup;
   vehicleForm: FormGroup;
   isSliderDisabled = false; // Default state: editable
-  baseCurrency: string | null;
 
   constructor(
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private pdfService: PDFService,
     private toast: ToastrService,
-    private currencyService: CurrencyService,
-  ) {
-    this.baseCurrency = this.currencyService.getBaseCurrency();
+    private currencyResolutionService: CurrencyResolutionService,
+  ) {}
+
+  getHeaderCurrency(formatted = true) {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, this.log);
   }
 
   ngOnInit(): void {

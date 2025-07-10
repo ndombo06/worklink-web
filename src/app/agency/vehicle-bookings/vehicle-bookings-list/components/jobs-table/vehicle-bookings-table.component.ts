@@ -25,6 +25,7 @@ import { VehicleBooking } from "src/app/shared/models/VehicleBookingResponse";
 import { EmailType, EmailTypeUtil } from "src/app/shared/models/email-type.enum";
 import { ToastrService } from "ngx-toastr";
 import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
 @Component({
   selector: "app-bookings-table",
@@ -41,6 +42,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
   private storageService = inject(StorageService);
   private toast = inject(ToastrService);
   private currencyService = inject(CurrencyService);
+  private currencyResolutionService = inject(CurrencyResolutionService);
 
   refreshBookings = this.refreshPage.bind(this);
   updatedBookings = input(false);
@@ -140,6 +142,15 @@ export class VehicleBookingsTableComponent implements OnChanges {
         this.page = this.bookingsResource.value();
       }
     });
+  }
+
+  /**
+   * Get the currency text to display in table headers
+   * Delegates to CurrencyResolutionService for consistent logic
+   * @returns The header currency text
+   */
+  getHeaderCurrency(formatted = true, dataItem?: any): string {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, dataItem);
   }
 
   ngOnChanges(_changes: SimpleChanges): void {

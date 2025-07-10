@@ -360,19 +360,19 @@
                           <tr class="card-header">
                             <th>Area</th>
                             <th>Description (Return Condition)</th>
-                            <th>Charge ({{ baseCurrency }})</th>
+                            <th>Charge {{ getHeaderCurrency() }}</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr *ngFor="let damage of sortedDamageInfoIn">
                             <td>{{ damage.area }}</td>
                             <td>{{ damage.description }}</td>
-                            <td>{{ damage.charge | baseCurrency }}</td>
+                            <td>{{ damage.charge | contextualCurrency: log }}</td>
                           </tr>
                           <tr *ngFor="let charge of log.extraCharges">
                             <td>-</td>
                             <td>{{ charge.description }}</td>
-                            <td>{{ charge.charge | baseCurrency }}</td>
+                            <td>{{ charge.charge | contextualCurrency: log }}</td>
                           </tr>
                         </tbody>
                       </table>

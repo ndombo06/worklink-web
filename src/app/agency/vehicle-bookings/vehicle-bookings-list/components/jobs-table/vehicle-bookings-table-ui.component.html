@@ -41,8 +41,8 @@
         ></app-sort-icon>
       </th>
       <th>Days Hired</th>
-      <th>Amount ({{ baseCurrency }})</th>
-      <th *ngIf="userType == 'admin'">Reservation<br />Fee ({{ baseCurrency }})</th>
+      <th>Amount {{ getHeaderCurrency() }}</th>
+      <th *ngIf="userType == 'admin'">Reservation<br />Fee {{ getHeaderCurrency() }}</th>
       <th>Actions</th>
     </tr>
   </thead>
@@ -98,11 +98,13 @@
       <td *ngIf="userType == 'admin'">{{ booking?.vehicle.agency.name }}</td>
       <td>{{ daysHired(booking) }}</td>
       <td>
-        {{ booking?.invoices[0]?.totalAmount | baseCurrency }}
+        {{ booking?.invoices[0]?.totalAmount | contextualCurrency: booking }}
       </td>
       <td *ngIf="userType == 'admin'">
         {{
-          !booking?.byAgency ? (booking?.invoices[0]?.subTotalAmount * 0.07 | baseCurrency) : "_"
+          !booking?.byAgency
+            ? (booking?.invoices[0]?.subTotalAmount * 0.07 | contextualCurrency: booking)
+            : "_"
         }}
       </td>
       <td>
@@ -187,7 +189,7 @@
             <tr>
               <th>Invoice ID</th>
               <th>Date</th>
-              <th>Amount ({{ baseCurrency }})</th>
+              <th>Amount {{ getHeaderCurrency(true, selectedVehicle) }}</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -196,7 +198,7 @@
               <tr>
                 <td>{{ invoice.id }}</td>
                 <td>{{ invoice.invoiceDate | date: "dd/MM/yyyy" }}</td>
-                <td>{{ invoice.totalAmount | baseCurrency }}</td>
+                <td>{{ invoice.totalAmount | contextualCurrency: selectedVehicle }}</td>
                 <td>
                   <button class="btn btn-link" (click)="debitNote(invoice.id); modal.dismiss()">
                     <i class="fa fa-eye" title="View Invoice Details"></i>

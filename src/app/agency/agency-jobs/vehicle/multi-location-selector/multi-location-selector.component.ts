@@ -1,48 +1,50 @@
 import {
-  Component,
-  OnInit,
-  OnChanges,
-  SimpleChanges,
-  Input,
-  forwardRef,
-  ElementRef,
-  HostListener,
+    Component,
+    OnInit,
+    OnChanges,
+    SimpleChanges,
+    Input,
+    forwardRef,
+    ElementRef,
+    HostListener,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
 export interface Location {
-  id: number;
-  city: string;
-  cityAscii: string | null;
-  lng: number | null;
-  lat: number | null;
-  country: string;
-  name: string;
-  iso3: string | null;
-  iso2: string | null;
-  capital: string | null;
-  adminName: string | null;
+    id: number;
+    city: string;
+    cityAscii: string | null;
+    lng: number | null;
+    lat: number | null;
+    country: string;
+    name: string;
+    iso3: string | null;
+    iso2: string | null;
+    capital: string | null;
+    adminName: string | null;
 }
 
 @Component({
-  selector: 'app-multi-location-selector',
-  standalone: false,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => MultiLocationSelectorComponent),
-      multi: true,
-    },
-  ],
-  template: `
+    selector: 'app-multi-location-selector',
+    standalone: false,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => MultiLocationSelectorComponent),
+            multi: true,
+        },
+    ],
+    template: `
     <div class="position-relative">
-      <div class="form-control multi-select-container" 
+      <div class="form-control multi-select-container"
            [class.disabled]="disabled"
-           (click)="toggleSearch()">
+           (click)="toggleSearch()"
+           style="height: auto"
+           >
         <div class="selected-locations" *ngIf="selectedLocations.length > 0">
           <span class="location-tag" *ngFor="let location of selectedLocations">
             {{ formatLocation(location) }}
-            <button type="button" class="btn-close-tag" 
+            <button type="button" class="btn-close-tag"
                     (click)="removeLocation(location, $event)"
                     [disabled]="disabled">×</button>
           </span>
@@ -73,7 +75,7 @@ export interface Location {
             (click)="toggleLocation(location)"
             [class.selected]="isLocationSelected(location)"
           >
-            <input type="checkbox" 
+            <input type="checkbox"
                    [checked]="isLocationSelected(location)"
                    class="me-2" readonly>
             {{ formatLocation(location) }}
@@ -82,8 +84,8 @@ export interface Location {
       </div>
     </div>
   `,
-  styles: [
-    `
+    styles: [
+        `
       .multi-select-container {
         min-height: 38px;
         cursor: pointer;
@@ -174,139 +176,139 @@ export interface Location {
         z-index: 1000;
       }
     `,
-  ],
+    ],
 })
 export class MultiLocationSelectorComponent implements OnInit, OnChanges, ControlValueAccessor {
-  @Input() locations: Location[] = [];
-  @Input() id: string =
-    'multi-location-combobox-' + Math.random().toString(36).substring(2);
-  @Input() searchPlaceholder: string = 'Search locations...';
-  @Input() placeholder: string = 'Select locations...';
-  @Input() disabled = false;
+    @Input() locations: Location[] = [];
+    @Input() id: string =
+        'multi-location-combobox-' + Math.random().toString(36).substring(2);
+    @Input() searchPlaceholder: string = 'Search locations...';
+    @Input() placeholder: string = 'Select locations...';
+    @Input() disabled = false;
 
-  filteredLocations: Location[] = [];
-  searchText: string = '';
-  selectedLocations: Location[] = [];
-  selectedLocationIds: number[] = [];
-  isSearching: boolean = false;
+    filteredLocations: Location[] = [];
+    searchText: string = '';
+    selectedLocations: Location[] = [];
+    selectedLocationIds: number[] = [];
+    isSearching: boolean = false;
 
-  private onChange: (value: number[]) => void = () => {};
-  private onTouched: () => void = () => {};
+    private onChange: (value: number[]) => void = () => { };
+    private onTouched: () => void = () => { };
 
-  constructor(private elementRef: ElementRef) {}
+    constructor(private elementRef: ElementRef) { }
 
-  ngOnInit() {
-    this.filteredLocations = this.locations;
-    console.log('MultiLocationSelector - ngOnInit - locations:', this.locations);
-    console.log('MultiLocationSelector - ngOnInit - selectedLocationIds:', this.selectedLocationIds);
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['locations'] && changes['locations'].currentValue) {
-      console.log('MultiLocationSelector - ngOnChanges - locations changed:', changes['locations'].currentValue);
-      this.filteredLocations = this.locations;
-      // Re-filter selected locations when locations array changes
-      this.updateSelectedLocations();
+    ngOnInit() {
+        this.filteredLocations = this.locations;
+        console.log('MultiLocationSelector - ngOnInit - locations:', this.locations);
+        console.log('MultiLocationSelector - ngOnInit - selectedLocationIds:', this.selectedLocationIds);
     }
-  }
 
-  private updateSelectedLocations() {
-    if (this.selectedLocationIds && this.selectedLocationIds.length > 0) {
-      this.selectedLocations = this.locations.filter(loc =>
-        this.selectedLocationIds.includes(loc.id)
-      );
-      console.log('MultiLocationSelector - updateSelectedLocations - updated selectedLocations:', this.selectedLocations);
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes['locations'] && changes['locations'].currentValue) {
+            console.log('MultiLocationSelector - ngOnChanges - locations changed:', changes['locations'].currentValue);
+            this.filteredLocations = this.locations;
+            // Re-filter selected locations when locations array changes
+            this.updateSelectedLocations();
+        }
     }
-  }
 
-  @HostListener('document:click', ['$event'])
-  onClickOutside(event: Event) {
-    if (!this.elementRef.nativeElement.contains(event.target)) {
-      this.isSearching = false;
+    private updateSelectedLocations() {
+        if (this.selectedLocationIds && this.selectedLocationIds.length > 0) {
+            this.selectedLocations = this.locations.filter(loc =>
+                this.selectedLocationIds.includes(loc.id)
+            );
+            console.log('MultiLocationSelector - updateSelectedLocations - updated selectedLocations:', this.selectedLocations);
+        }
     }
-  }
 
-  formatLocation(location: Location): string {
-    return `${location.name?(location.name+', '):''}${location.city}, ${location.country}`;
-  }
-
-  onSearch() {
-    const searchTerm = this.searchText.toLowerCase();
-    this.filteredLocations = this.locations.filter(
-      (location) =>
-        location.city.toLowerCase().includes(searchTerm) ||
-        location.country.toLowerCase().includes(searchTerm) ||
-        location.name?.toLowerCase().includes(searchTerm) 
-    );
-  }
-
-  toggleLocation(location: Location) {
-    if (this.isLocationSelected(location)) {
-      this.removeLocationById(location.id);
-    } else {
-      this.addLocation(location);
+    @HostListener('document:click', ['$event'])
+    onClickOutside(event: Event) {
+        if (!this.elementRef.nativeElement.contains(event.target)) {
+            this.isSearching = false;
+        }
     }
-  }
 
-  addLocation(location: Location) {
-    if (!this.isLocationSelected(location)) {
-      this.selectedLocations.push(location);
-      this.selectedLocationIds.push(location.id);
-      this.onChange(this.selectedLocationIds);
-      this.onTouched();
+    formatLocation(location: Location): string {
+        return `${location.name ? (location.name + ', ') : ''}${location.city}, ${location.country}`;
     }
-  }
 
-  removeLocation(location: Location, event?: Event) {
-    if (event) {
-      event.stopPropagation();
+    onSearch() {
+        const searchTerm = this.searchText.toLowerCase();
+        this.filteredLocations = this.locations.filter(
+            (location) =>
+                location.city.toLowerCase().includes(searchTerm) ||
+                location.country.toLowerCase().includes(searchTerm) ||
+                location.name?.toLowerCase().includes(searchTerm)
+        );
     }
-    this.removeLocationById(location.id);
-  }
 
-  removeLocationById(locationId: number) {
-    this.selectedLocations = this.selectedLocations.filter(loc => loc.id !== locationId);
-    this.selectedLocationIds = this.selectedLocationIds.filter(id => id !== locationId);
-    this.onChange(this.selectedLocationIds);
-    this.onTouched();
-  }
-
-  isLocationSelected(location: Location): boolean {
-    return this.selectedLocationIds.includes(location.id);
-  }
-
-  toggleSearch() {
-    if (this.disabled) return;
-
-    this.isSearching = !this.isSearching;
-    if (this.isSearching) {
-      this.filteredLocations = this.locations;
-      setTimeout(() => {
-        document
-          .querySelector<HTMLInputElement>(
-            `input[placeholder="${this.searchPlaceholder}"]`
-          )
-          ?.focus();
-      });
+    toggleLocation(location: Location) {
+        if (this.isLocationSelected(location)) {
+            this.removeLocationById(location.id);
+        } else {
+            this.addLocation(location);
+        }
     }
-  }
 
-  writeValue(locationIds: number[] | null): void {
-    console.log('MultiLocationSelector - writeValue called with:', locationIds);
-    console.log('MultiLocationSelector - available locations:', this.locations);
-    this.selectedLocationIds = locationIds || [];
-    this.updateSelectedLocations();
-  }
+    addLocation(location: Location) {
+        if (!this.isLocationSelected(location)) {
+            this.selectedLocations.push(location);
+            this.selectedLocationIds.push(location.id);
+            this.onChange(this.selectedLocationIds);
+            this.onTouched();
+        }
+    }
 
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
+    removeLocation(location: Location, event?: Event) {
+        if (event) {
+            event.stopPropagation();
+        }
+        this.removeLocationById(location.id);
+    }
 
-  registerOnTouched(fn: any): void {
-    this.onTouched = fn;
-  }
+    removeLocationById(locationId: number) {
+        this.selectedLocations = this.selectedLocations.filter(loc => loc.id !== locationId);
+        this.selectedLocationIds = this.selectedLocationIds.filter(id => id !== locationId);
+        this.onChange(this.selectedLocationIds);
+        this.onTouched();
+    }
 
-  setDisabledState?(isDisabled: boolean): void {
-    this.disabled = isDisabled;
-  }
+    isLocationSelected(location: Location): boolean {
+        return this.selectedLocationIds.includes(location.id);
+    }
+
+    toggleSearch() {
+        if (this.disabled) return;
+
+        this.isSearching = !this.isSearching;
+        if (this.isSearching) {
+            this.filteredLocations = this.locations;
+            setTimeout(() => {
+                document
+                    .querySelector<HTMLInputElement>(
+                        `input[placeholder="${this.searchPlaceholder}"]`
+                    )
+                    ?.focus();
+            });
+        }
+    }
+
+    writeValue(locationIds: number[] | null): void {
+        console.log('MultiLocationSelector - writeValue called with:', locationIds);
+        console.log('MultiLocationSelector - available locations:', this.locations);
+        this.selectedLocationIds = locationIds || [];
+        this.updateSelectedLocations();
+    }
+
+    registerOnChange(fn: any): void {
+        this.onChange = fn;
+    }
+
+    registerOnTouched(fn: any): void {
+        this.onTouched = fn;
+    }
+
+    setDisabledState?(isDisabled: boolean): void {
+        this.disabled = isDisabled;
+    }
 }

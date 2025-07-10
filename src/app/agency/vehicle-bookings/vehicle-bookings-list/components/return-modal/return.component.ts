@@ -20,6 +20,7 @@ import { CommentService } from "src/app/shared/services/comment.service";
 import html2canvas from "html2canvas";
 import { PDFService } from "src/app/shared/services/pdf.service";
 import { firstValueFrom } from "rxjs";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 import { CurrencyService } from "src/app/shared/services/currency.service";
 
 interface RatingItem {
@@ -111,8 +112,6 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
   ratingComment: string = "";
 
-  baseCurrency: string | null;
-
   constructor(
     private fb: FormBuilder,
     private toast: ToastrService,
@@ -121,6 +120,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     private commentService: CommentService,
     private cdr: ChangeDetectorRef,
     private pdfService: PDFService,
+    private currencyResolutionService: CurrencyResolutionService,
     private currencyService: CurrencyService,
   ) {
     this.returnForm = this.fb.group({
@@ -143,8 +143,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
       this.comments = comments;
       this.updateDamageInfoIn(); // Update form whenever comments change
     });
+  }
 
-    this.baseCurrency = this.currencyService.getBaseCurrency();
+  getHeaderCurrency(formatted = true) {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, this.log);
   }
 
   ngOnInit(): void {
@@ -203,11 +205,17 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
     // Only add new charge if there is an excess
     if (mileageResult.excessCharge > 0) {
+      const currency = this.getHeaderCurrency(false);
+      const formattedRate = this.currencyService.formatCurrencyIntl(
+        mileageResult.excessMileageRate,
+        currency,
+      );
+
       this.extraCharges.push(
         this.fb.group({
           area: ["Mileage"],
           description: [
-            `Excess Mileage Cost (${mileageResult.excessMileage} km @ $${mileageResult.excessMileageRate}/km)`,
+            `Excess Mileage Cost (${mileageResult.excessMileage} km @ ${formattedRate}/km)`,
           ],
           charge: [mileageResult.excessCharge, [Validators.required, Validators.min(0)]],
           type: ["EXTRA"],
