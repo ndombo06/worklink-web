@@ -103,4 +103,20 @@ export class CurrencyResolutionService {
   isProviderUser(): boolean {
     return this.getCurrentUserType() === 'agency';
   }
+
+  /**
+   * Get the currency text to display in table headers
+   * For providers: Show their base currency (e.g., "(GBP)")
+   * For admins: Show empty string since each row may have different currencies
+   * @returns The header currency text
+   */
+  getHeaderCurrency(): string {
+    if (this.isAdminUser()) {
+      return ''; // Generic text for admins since currencies may vary
+    } else {
+      // For providers, show their base currency
+      const currency = this.currencyService.getBaseCurrency() || 'USD';
+      return `(${currency})`;
+    }
+  }
 }

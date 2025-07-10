@@ -146,18 +146,11 @@ export class VehicleBookingsTableComponent implements OnChanges {
 
   /**
    * Get the currency text to display in table headers
-   * For providers: Show their base currency (e.g., "Amount (GBP)")
-   * For admins: Show generic text since each row may have different currencies
+   * Delegates to CurrencyResolutionService for consistent logic
    * @returns The header currency text
    */
   getHeaderCurrency(): string {
-    if (this.userType === "admin") {
-      return ""; // Generic text for admins since currencies may vary
-    } else {
-      // For providers, show their base currency
-      const currency = this.currencyService.getBaseCurrency() || "USD";
-      return `(${currency})`;
-    }
+    return this.currencyResolutionService.getHeaderCurrency();
   }
 
   ngOnChanges(_changes: SimpleChanges): void {
