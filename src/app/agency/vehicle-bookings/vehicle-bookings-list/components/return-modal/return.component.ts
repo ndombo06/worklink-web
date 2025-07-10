@@ -20,7 +20,7 @@ import { CommentService } from "src/app/shared/services/comment.service";
 import html2canvas from "html2canvas";
 import { PDFService } from "src/app/shared/services/pdf.service";
 import { firstValueFrom } from "rxjs";
-import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
 interface RatingItem {
   status: string;
@@ -111,8 +111,6 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
   ratingComment: string = "";
 
-  baseCurrency: string | null;
-
   constructor(
     private fb: FormBuilder,
     private toast: ToastrService,
@@ -121,7 +119,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     private commentService: CommentService,
     private cdr: ChangeDetectorRef,
     private pdfService: PDFService,
-    private currencyService: CurrencyService,
+    private currencyResolutionService: CurrencyResolutionService,
   ) {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
@@ -143,8 +141,10 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
       this.comments = comments;
       this.updateDamageInfoIn(); // Update form whenever comments change
     });
+  }
 
-    this.baseCurrency = this.currencyService.getBaseCurrency();
+  getHeaderCurrency(formatted = true) {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, this.log);
   }
 
   ngOnInit(): void {

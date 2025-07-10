@@ -144,7 +144,6 @@ export class HandOverComponent implements OnInit, OnDestroy {
   }
 
   getHeaderCurrency(formatted = true) {
-    console.log;
     return this.currencyResolutionService.getHeaderCurrency(formatted, this.log);
   }
 
