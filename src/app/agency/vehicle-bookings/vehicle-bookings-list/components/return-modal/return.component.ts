@@ -21,6 +21,7 @@ import html2canvas from "html2canvas";
 import { PDFService } from "src/app/shared/services/pdf.service";
 import { firstValueFrom } from "rxjs";
 import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
+import { CurrencyService } from "src/app/shared/services/currency.service";
 
 interface RatingItem {
   status: string;
@@ -120,6 +121,7 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
     private cdr: ChangeDetectorRef,
     private pdfService: PDFService,
     private currencyResolutionService: CurrencyResolutionService,
+    private currencyService: CurrencyService,
   ) {
     this.returnForm = this.fb.group({
       fuelIn: [0, [Validators.required, Validators.min(0)]],
@@ -203,11 +205,17 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
 
     // Only add new charge if there is an excess
     if (mileageResult.excessCharge > 0) {
+      const currency = this.getHeaderCurrency(false);
+      const formattedRate = this.currencyService.formatCurrencyIntl(
+        mileageResult.excessMileageRate,
+        currency,
+      );
+
       this.extraCharges.push(
         this.fb.group({
           area: ["Mileage"],
           description: [
-            `Excess Mileage Cost (${mileageResult.excessMileage} km @ $${mileageResult.excessMileageRate}/km)`,
+            `Excess Mileage Cost (${mileageResult.excessMileage} km @ ${formattedRate}/km)`,
           ],
           charge: [mileageResult.excessCharge, [Validators.required, Validators.min(0)]],
           type: ["EXTRA"],

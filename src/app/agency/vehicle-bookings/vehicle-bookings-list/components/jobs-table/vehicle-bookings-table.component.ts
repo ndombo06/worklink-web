@@ -149,8 +149,8 @@ export class VehicleBookingsTableComponent implements OnChanges {
    * Delegates to CurrencyResolutionService for consistent logic
    * @returns The header currency text
    */
-  getHeaderCurrency(): string {
-    return this.currencyResolutionService.getHeaderCurrency();
+  getHeaderCurrency(formatted = true, dataItem?: any): string {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, dataItem);
   }
 
   ngOnChanges(_changes: SimpleChanges): void {
