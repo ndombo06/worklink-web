@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostBinding, Renderer2, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -31,9 +32,15 @@ export class AppComponent {
 
   constructor(
     private router: Router,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private titleService: Title
   ) {
 
+    // Set dynamic title based on environment
+    this.titleService.setTitle(environment.appName);
+
+    // Set dynamic favicon based on environment
+    this.setFavicon();
 
     this.setCssVariable('--primarycustom', environment.primarycustom);
     this.setCssVariable('--dangercustom', environment.dangercustom);
@@ -55,6 +62,15 @@ export class AppComponent {
 
   setCssVariable(variable: string, value: string): void {
     document.documentElement.style.setProperty(variable, value);
+  }
+
+  setFavicon(): void {
+    const faviconPath = `/assets/images/${environment.appName}/favicon.png`;
+    const link: HTMLLinkElement = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/x-icon';
+    link.rel = 'shortcut icon';
+    link.href = faviconPath;
+    document.getElementsByTagName('head')[0].appendChild(link);
   }
 
 
