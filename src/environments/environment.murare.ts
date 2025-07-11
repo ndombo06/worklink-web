@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  API_url: 'https://qa-api.myworklink.uk',
-  baseUrl: 'https://test-admin.mykarlink.com',
+  API_url: 'https://api.mykarlink.com',
+  baseUrl: 'https://admin.murare.co.zw',
   coreService: '/karlink-service',
   isCarRental: true,
   currency: '$',
