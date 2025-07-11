@@ -43,7 +43,7 @@ export class ApplicantListDialog {
   visible = true;
   selectable = true;
   removable = true;
-  link = environment.baseUrl+'/guest/'+localStorage.getItem('agentId')+'/agency#guest-land';
+  link = environment.baseUrl+'/guest/'+this.storageService.decrypt(localStorage.getItem('agentId'))+'/agency#guest-land';
 
 
   separatorKeysCodes: number[] = [ENTER, COMMA];
