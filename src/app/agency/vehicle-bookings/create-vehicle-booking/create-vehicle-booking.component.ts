@@ -7,6 +7,8 @@ import { AssetService } from 'src/app/shared/services/asset.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
+import { CurrencyResolutionService } from 'src/app/shared/services/currency-resolution.service';
 
 @Component({
     selector: 'app-create-vehicle-booking',
@@ -47,6 +49,7 @@ export class CreateVehicleBookingComponent implements OnInit {
     bookingLocationId: number | null = null; // Store the location ID from booking data
     total = signal(0)
     subTotal = signal(0)
+    baseCurrency: string | null;
 
     formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -60,10 +63,13 @@ export class CreateVehicleBookingComponent implements OnInit {
         private bookingService: VehicleBookingService,
         private storageService: StorageService,
         private toast: ToastrService,
-        private authService: AuthService
+        private authService: AuthService,
+        private currencyService: CurrencyService,
+        private currencyResolutionService: CurrencyResolutionService
     ) {
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
         this.userType = this.authService.getUserType();
+        this.baseCurrency = this.currencyResolutionService.getCurrencyForContext(this.userType)
 
         // Initialize form with current date for pickup and current date + 1 day for dropoff
         const currentDate = new Date();
@@ -74,6 +80,11 @@ export class CreateVehicleBookingComponent implements OnInit {
             pickupTime: this.formatDateToLocalISOString(currentDate),
             dropoffTime: this.formatDateToLocalISOString(nextDayDate)
         });
+    }
+
+
+    getHeaderCurrency(formatted = true) {
+        return this.currencyResolutionService.getHeaderCurrency(formatted);
     }
 
     ngOnInit(): void {
@@ -167,7 +178,7 @@ export class CreateVehicleBookingComponent implements OnInit {
         this.addForm.patchValue({ vehicleId: selected.id });
         // If vehicle addons are available as a Set, convert them to an Array.
         if (selected.vehicleAddons) {
-            this.availableAddons = Array.from(selected.vehicleAddons).map(addon => ({ ...addon, formattedPrice: this.formatter.format(addon.price) }));
+            this.availableAddons = Array.from(selected.vehicleAddons).map(addon => ({ ...addon, formattedPrice: this.currencyService.formatCurrencyIntl(addon.price, this.baseCurrency) }));
 
             // Reset FormArray for addons.
             const addonsFormArray = this.addForm.get('addons') as FormArray;
