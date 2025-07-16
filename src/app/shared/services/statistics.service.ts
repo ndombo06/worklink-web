@@ -52,9 +52,9 @@ export class StatisticsService {
   }
 
   getAgencyTransportShiftsDashboard(ref): Observable<any> {
-    if(this.userType=='AGENCY'){
+    
       return this.http.get(`${this.base_url}/transport/agency/dashboard/${ref}`);
-    }
+    
   }
 
   getAgencyTransportLogsShiftsDashboard(ref): Observable<any> {
