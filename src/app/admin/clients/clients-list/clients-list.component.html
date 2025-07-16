@@ -33,10 +33,10 @@
 
         @if (!isCarRental) {
         <div class="col-12 col-md-4">
-          @if (userType == "agency" && "UPDATE_CLIENT" | permission) {
+          @if (userType == "agency" ) {
           <button
             class="btn btn-success"
-            (click)="getAllClients(); formInit(add)"
+            (click)="getClients(); formInit(add)"
             title="Add a new client or link with existing client."
           >
             <i class="fa fa-plus-circle"></i>
@@ -268,7 +268,7 @@
       </span>
     </div>
     <div class="modal-body">
-      <form [formGroup]="addForm" (ngSubmit)="newClient(addForm)">
+      <form [formGroup]="addClientForm" (ngSubmit)="newClient(addClientForm)" >
         <div class="bg-modal card-body">
           <div class="container-fluid">
             <section>
@@ -287,7 +287,7 @@
                   />
                 </div> -->
                 <div class="form-group col-12 col-sm-12 col-md-12">
-                  <select
+                  <!-- <select
                     id="clientList"
                     (change)="loadClientInfo($event)"
                     class="form-control"
@@ -301,7 +301,7 @@
                       {{ a.name }}
                     </option>
                     }
-                  </select>
+                  </select> -->
                 </div>
               </div>
               <fieldset>
@@ -309,7 +309,7 @@
                   <div class="form-group col-12 col-sm-12 col-md-6">
                     <input
                       type="text"
-                      formControlName="name"
+                      formControlName="nameklo"
                       placeholder="Client Name"
                       class="form-control"
                     />
@@ -319,11 +319,11 @@
                       <option value="" selected disabled>
                         Select Services
                       </option>
-                      @for (s of services(); track s.id) {
+                      <!-- @for (s of services(); track s.id) {
                       <option value="{{ s.id }}">
                         {{ s.name }}
                       </option>
-                      }
+                      } -->
                     </select>
                   </div>
                 </div>
@@ -446,10 +446,8 @@
 
                 <div class="row">
                   <div class="form-group col-12 col-sm-12 col-md-12">
-                    <input
-                      type="email"
-                      formControlName="purchaseOrder"
-                      (keyup)="checkEmail($event)"
+                    <input 
+                      formControlName="purchaseOrder" 
                       placeholder="Purchase order number"
                       class="form-control"
                     />
@@ -464,10 +462,8 @@
 
                 <div class="row">
                   <div class="form-group col-12 col-sm-12 col-md-12">
-                    <input
-                      type="email"
-                      formControlName="sbsCode"
-                      (keyup)="checkEmail($event)"
+                    <input 
+                      formControlName="sbsCodes" 
                       placeholder="SBS Code"
                       class="form-control"
                     />
@@ -487,11 +483,11 @@
           >
             Cancel
           </button>
-          @if (new) {
-          <button type="submit" class="btn btn-sm btn-success">
+          <!-- @if (new) { -->
+          <button type="button" (click)="newClient(addClientForm)" class="btn btn-sm btn-success">
             Add Client
           </button>
-          } @if (existing) {
+          <!-- } @if (existing) {
           <button
             type="button"
             (click)="createLinkToAgent()"
@@ -499,7 +495,7 @@
           >
             Add Client Link
           </button>
-          }
+          } -->
         </div>
       </form>
     </div>
@@ -639,7 +635,7 @@
               <div class="row">
                 <div class="form-group col-12 col-sm-12 col-md-12">
                   <input
-                    type="email"
+                    type="text"
                     formControlName="purchaseOrder"
                     placeholder="Purchase order Number"
                     class="form-control"
@@ -658,7 +654,7 @@
               <div class="row">
                 <div class="form-group col-12 col-sm-12 col-md-12">
                   <input
-                    type="email"
+                    type="text"
                     formControlName="sbsCode"
                     placeholder="Billing Email"
                     class="form-control"

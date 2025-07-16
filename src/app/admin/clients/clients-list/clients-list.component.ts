@@ -2,7 +2,7 @@ import { AuthService } from './../../../shared/services/auth.service';
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ServicesService } from './../../../shared/services/services.service';
 import { Component, OnInit, computed, effect, resource, signal } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormGroup, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
@@ -54,6 +54,7 @@ export class ClientsListComponent implements OnInit {
 
     // Forms
     addForm: UntypedFormGroup;
+    addClientForm: FormGroup;
     editForm: UntypedFormGroup;
 
     // Computed resource parameters
@@ -138,6 +139,7 @@ export class ClientsListComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute
     ) {
+        this.initAddClientForm();
         this.userType = authService.getUserType();
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
 
@@ -145,17 +147,17 @@ export class ClientsListComponent implements OnInit {
         this.sortBy.set('name');
 
         // Set up effect to update URL when any state changes
-        effect(() => {
-            // This will run whenever pagination, sorting, or search query changes
-            // Note: searchQuery is included to update URL when search is applied/cleared
-            console.log('State changed, updating URL');
-            console.log('Page:', this.pageNumber());
-            console.log('Sort:', this.sortBy(), this.directionAsc());
-            console.log('Search:', this.searchQuery());
+        // effect(() => {
+        //     // This will run whenever pagination, sorting, or search query changes
+        //     // Note: searchQuery is included to update URL when search is applied/cleared
+        //     console.log('State changed, updating URL');
+        //     console.log('Page:', this.pageNumber());
+        //     console.log('Sort:', this.sortBy(), this.directionAsc());
+        //     console.log('Search:', this.searchQuery());
 
-            // Update URL with current state
-            this.updateUrlWithState();
-        });
+        //     // Update URL with current state
+        //     this.updateUrlWithState();
+        // });
     }
 
     ngOnInit(): void {
@@ -208,28 +210,53 @@ export class ClientsListComponent implements OnInit {
         });
     }
 
-    formInit(modal?) {
-        this.addForm = this.fb.group({
+    initAddClientForm(){
+                this.addClientForm = this.fb.group({
             name: ['', Validators.required],
             logo: [""],
-            email: ['', Validators.required],
-            // status: ['ACTIVE', Validators.required],
-            serviceId: ['', Validators.required],
+            email: ['', Validators.required], 
+            serviceId: [''],
             agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
             address: this.fb.group({
-                firstLine: ['', Validators.required],
-                postcode: ['', Validators.required],
-                town: ['', Validators.required],
+                firstLine: [''],
+                postcode: [''],
+                town: [''],
             }),
-            telephone: ['', Validators.required],
+            telephone: [''],
             administratorCreateDto: this.fb.group({
                 adminEmail: ['', Validators.required],
                 firstname: ['', Validators.required],
                 lastname: ['', Validators.required],
             }),
             billingEmail: ['', Validators.required],
-            purchaseOrder: ['', Validators.required],
-            sbsCode: ['', Validators.required]
+            purchaseOrder: [''],
+            sbsCode: ['']
+        });
+    }
+
+
+    formInit(modal?) {
+        this.addForm = this.fb.group({
+            name: ['', Validators.required],
+            logo: [""],
+            email: ['', Validators.required],
+            // status: ['ACTIVE', Validators.required],
+            serviceId: [''],
+            agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
+            address: this.fb.group({
+                firstLine: [''],
+                postcode: [''],
+                town: [''],
+            }),
+            telephone: [''],
+            administratorCreateDto: this.fb.group({
+                adminEmail: ['', Validators.required],
+                firstname: ['', Validators.required],
+                lastname: ['', Validators.required],
+            }),
+            billingEmail: ['', Validators.required],
+            purchaseOrder: [''],
+            sbsCode: ['']
         });
 
         if (modal) {
@@ -293,13 +320,7 @@ export class ClientsListComponent implements OnInit {
         this.getClients();
     }
 
-    getAllClients() {
-        this.clientService.getPaginatedClients(0, 100).subscribe(
-            data => {
-                this.allClients.set(data.content);
-            }
-        );
-    }
+
 
     searchClient() {
         // This method is now replaced by the applyFilter method
@@ -343,7 +364,7 @@ export class ClientsListComponent implements OnInit {
         this.modalService.open(modal, { centered: true, size: 'lg' });
     }
 
-    newClient(form: UntypedFormGroup) {
+    newClient(form) {
         if (form.valid) {
             this.clientService.createClient(form.value).subscribe(
                 resp => {
@@ -354,6 +375,7 @@ export class ClientsListComponent implements OnInit {
             );
         }
         else {
+            console.log(this.addClientForm.value);
             this.toast.warning('Missing Required Info.');
         }
     }
@@ -395,13 +417,13 @@ export class ClientsListComponent implements OnInit {
                     purchaseOrder: [selectedClient.purchaseOrder],
                     sbsCode: [selectedClient.sbsCode],
                     // status: [selectedClient.status, Validators.required],
-                    serviceId: [this.getServiceId(selectedClient.service), Validators.required],
+                    serviceId: [this.getServiceId(selectedClient.service)],
                     address: this.fb.group({
                         firstLine: [selectedClient.firstLine],
                         postcode: [selectedClient.postCode],
                         town: [selectedClient?.town],
                     }),
-                    telephone: [selectedClient.telephone, Validators.required],
+                    telephone: [selectedClient.telephone],
                 });
 
                 this.editForm.patchValue(selectedClient);
@@ -511,16 +533,15 @@ export class ClientsListComponent implements OnInit {
                 this.addForm = this.fb.group({
                     name: [r.name, Validators.required],
                     logo: [r.logo],
-                    email: [r.email, Validators.required],
-                    // status: ['ACTIVE', Validators.required],
-                    serviceId: [this.getServiceId(r.service), Validators.required],
+                    email: [r.email, Validators.required], 
+                    serviceId: [this.getServiceId(r.service)],
                     agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
                     address: this.fb.group({
-                        firstLine: [r.firstLine, Validators.required],
-                        postcode: [r.postCode, Validators.required],
-                        town: ['', Validators.required],
+                        firstLine: [r.firstLine],
+                        postcode: [r.postCode],
+                        town: [''],
                     }),
-                    telephone: [r.telephone, Validators.required],
+                    telephone: [r.telephone],
                     administratorCreateDto: this.fb.group({
                         adminEmail: ['', Validators.required],
                         firstname: ['', Validators.required],
@@ -543,22 +564,22 @@ export class ClientsListComponent implements OnInit {
                     logo: [''],
                     email: ['', Validators.required],
                     // status: ['ACTIVE', Validators.required],
-                    serviceId: ['', Validators.required],
+                    serviceId: [''],
                     agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
                     address: this.fb.group({
-                        firstLine: ['', Validators.required],
-                        postcode: ['', Validators.required],
-                        town: ['', Validators.required],
+                        firstLine: [''],
+                        postcode: [''],
+                        town: [''],
                     }),
-                    telephone: ['', Validators.required],
+                    telephone: [''],
                     administratorCreateDto: this.fb.group({
                         adminEmail: ['', Validators.required],
                         firstname: ['', Validators.required],
                         lastname: ['', Validators.required],
                     }),
                     billingEmail: ['', Validators.required],
-                    purchaseCode: ['', Validators.required],
-                    sbsCode: ['', Validators.required]
+                    purchaseCode: [''],
+                    sbsCode: ['']
                 });
 
                 this.new = true;
