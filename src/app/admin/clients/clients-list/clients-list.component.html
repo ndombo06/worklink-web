@@ -67,7 +67,7 @@
             </th>
             <th>Rating</th>
             <th>Bookings</th>
-            <th>Verification</th>
+                      @if (isCarRental) {<th>Verification</th>}
             @if (!isCarRental) {
             <th (click)="sort('service')" class="pointer">
               Service
@@ -93,8 +93,7 @@
                 column="email"
                 [directionAsc]="directionAsc()"
               ></app-sort-icon>
-            </th>
-            <th>Actions</th>
+            </th> 
             @if (!isCarRental) {
             <th (click)="sort('purchaseOrder')" class="pointer">
               Purchase Order #
@@ -126,7 +125,7 @@
               {{ c?.rating ? c.rating.toFixed(2) : "-" }}
             </td>
             <td>{{ c?.totalBooking || "-" }}</td>
-            <td>
+                      @if (isCarRental) {<td>
               <i
                 class="bi bi-patch-check-fill fa-lg mr-2"
                 [ngClass]="{
@@ -136,14 +135,14 @@
               ></i>
               <span>{{ c?.verified ? "Verified" : "Unverified" }}</span>
             </td>
-
+          }
             @if (!isCarRental) {
             <td>{{ c.service }}</td>
             }
             <td>{{ c?.telephone || "-" }}</td>
             <td>{{ c?.email || "-" }}</td>
+                  @if (isCarRental) {
             <td>
-              <!-- [routerLink]="['/agency/clients', c.id]" -->
               <a
                 (click)="navigateToClient(c.id)"
                 class="text-primary-custom pointer"
@@ -152,6 +151,7 @@
                 <i class="fa fa-eye"></i>
               </a>
             </td>
+          }
 
             @if (!isCarRental) {
             <td>{{ c.purchaseOrder }}</td>
@@ -183,18 +183,13 @@
             </td>
             } @if (userType == "agency" && !isCarRental) {
             <td>
-              @if ("UPDATE_CLIENT" | permission) {
-              <span
+                       @if (isCarRental) {  <span
                 class="mr-3 text-success pointer"
                 (click)="loadClient(c.id, edit, true)"
                 title="View or edit client info"
               >
                 <i class="fa fa-pencil-alt" title="edit"></i>
-              </span>
-              }
-              <!-- <span class="text-primary-custom pointer" title="Manage Users" (click)="openBigModal(users, c.id)">
-                <i class="fa fa-users-cog"></i>
-              </span> -->
+              </span> }
             </td>
             }
           </tr>
@@ -674,7 +669,7 @@
           >
             Cancel
           </button>
-          <button type="submit" class="btn btn-sm btn-success">
+          <button type="button" (click)="updateClient(editForm)" class="btn btn-sm btn-success">
             Update Client
           </button>
         </div>

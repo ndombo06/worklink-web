@@ -32,7 +32,7 @@ interface Page<T> {
 export class ClientsListComponent implements OnInit {
 
     // Search filter as signal
-    searchQuery = signal('ac');
+    searchQuery = signal('');
     // Input field value (doesn't trigger search automatically)
     searchInput = '';
 
