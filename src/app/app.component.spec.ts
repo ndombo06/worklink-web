@@ -1,9 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
+import { Title } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
+import { environment } from '../environments/environment';
 
 describe('AppComponent', () => {
+  let titleService: jasmine.SpyObj<Title>;
+
   beforeEach(async () => {
+    const titleSpy = jasmine.createSpyObj('Title', ['setTitle']);
+
     await TestBed.configureTestingModule({
       imports: [
         RouterTestingModule
@@ -11,7 +17,12 @@ describe('AppComponent', () => {
       declarations: [
         AppComponent
       ],
+      providers: [
+        { provide: Title, useValue: titleSpy }
+      ]
     }).compileComponents();
+
+    titleService = TestBed.inject(Title) as jasmine.SpyObj<Title>;
   });
 
   it('should create the app', () => {
@@ -26,10 +37,9 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('worklinkangular');
   });
 
-  it('should render title', () => {
+  it('should set dynamic title based on environment', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement;
-    expect(compiled.querySelector('.content span').textContent).toContain('worklinkangular app is running!');
+    expect(titleService.setTitle).toHaveBeenCalledWith(environment.appName);
   });
 });
