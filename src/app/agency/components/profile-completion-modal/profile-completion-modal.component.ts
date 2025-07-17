@@ -1,4 +1,4 @@
-import { Component, OnInit, resource, effect } from "@angular/core";
+import { Component, OnInit, resource, effect, ChangeDetectorRef } from "@angular/core";
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { ToastrService } from "ngx-toastr";
@@ -45,6 +45,7 @@ export class ProfileCompletionModalComponent implements OnInit {
     private currencyService: CurrencyService,
     private fileService: FileService,
     private compressImage: CompressImageService,
+    private cdr: ChangeDetectorRef,
   ) {
     // Effect to handle currency loading errors
     effect(() => {
@@ -274,8 +275,13 @@ export class ProfileCompletionModalComponent implements OnInit {
           const reader = new FileReader();
           reader.onload = (e: any) => {
             this.logoPreview = e.target.result;
+            // Manually trigger change detection after async operation
+            this.cdr.detectChanges();
           };
           reader.readAsDataURL(compressedImage);
+          
+          // Also trigger change detection after setting agencyLogo
+          this.cdr.detectChanges();
         });
     }
   }
@@ -288,6 +294,8 @@ export class ProfileCompletionModalComponent implements OnInit {
     if (fileInput) {
       fileInput.value = "";
     }
+    // Trigger change detection
+    this.cdr.detectChanges();
   }
 
   uploadLogo(): Promise<void> {
