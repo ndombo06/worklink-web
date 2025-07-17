@@ -1,229 +1,608 @@
-@if (!!invoiceItems.vehicleBookingId) {
-  @let data = vehicleBookingDisplayData();
-  @let totalAmount = 0;
-  <main class="mt-5">
-    <!-- Header part -->
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12 col-lg-12 col-sm-12 col-md-12 text-left">
-          <h3>Invoice</h3>
-          <p class="m-0 p-0" style="font-weight: bold">Invoice Details:</p>
-          <div class="mt-2 text-left">
-            <hr class="mt-1 mb-1" />
-            <div class="row">
-              <div class="col m-auto p-2">
-                <div class="h-100 m-1 p-2">
-                  <p class="m-0 p-0">Invoice ID:&nbsp;{{ data.invoice.id }}</p>
-                  <p class="m-0 p-0">
-                    Issue date:&nbsp;{{ data.invoice.invoiceDate | date: "dd MMM, yyyy" }}
-                  </p>
-                  <p class="m-0 p-0">
-                    Due date: &nbsp;&nbsp;&nbsp;{{ data.invoice.dueDate | date: "dd MMM, yyyy" }}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 col-sm-8 mt-2 text-left">
-          <p class="m-0 p-0" style="font-weight: bold">Bill from:</p>
-          <hr class="mt-1 mb-1 w-75" />
+@if (!!invoiceItems.vehicleBookingId) { @let data = vehicleBookingDisplayData();
+@let totalAmount = 0;
+<main class="mt-5">
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-lg-12 col-sm-12 col-md-12 text-left">
+        <h3>Invoice</h3>
+        <p class="m-0 p-0" style="font-weight: bold">Invoice Details:</p>
+        <div class="mt-2 text-left">
+          <hr class="mt-1 mb-1" />
           <div class="row">
-            <div class="col-6 p-2">
+            <div class="col m-auto p-2">
               <div class="h-100 m-1 p-2">
-                <p class="m-0 p-0">{{ data.agency?.name || payee?.name }}</p>
-                <p class="m-0 p-0">{{ data.agency?.email || payee?.email }}</p>
+                <p class="m-0 p-0">Invoice ID:&nbsp;{{ data.invoice.id }}</p>
                 <p class="m-0 p-0">
-                  {{ data.agency?.telephone || payee?.telephone }}
+                  Issue date:&nbsp;{{
+                    data.invoice.invoiceDate | date : "dd MMM, yyyy"
+                  }}
                 </p>
-                @if (data.agency?.address?.firstLine || payee?.address?.firstLine) {
-                  <p class="m-0 p-0">
-                    {{ data.agency?.address?.firstLine || payee?.address?.firstLine }}
-                  </p>
-                }
-                @if (data.agency?.address?.town || payee?.address?.town) {
-                  <p class="m-0 p-0">
-                    {{ data.agency?.address?.town || payee?.address?.town }}
-                  </p>
-                }
-                @if (data.agency?.address?.postcode || payee?.address?.postcode) {
-                  <p class="m-0 p-0">
-                    {{ data.agency?.address?.postcode || payee?.address?.postcode }}
-                  </p>
-                }
-              </div>
-            </div>
-            @if (data.agency?.logo || payee?.logo) {
-              <div class="col-4 p-2" style="align-self: center">
-                <div class="m-1 p-2">
-                  <img
-                    class="logo-sm my-auto"
-                    [src]="data.agency?.logo || payee?.logo"
-                    alt="car rental logo image"
-                  />
-                </div>
-              </div>
-            }
-          </div>
-        </div>
-        <div class="col-lg-6 col-sm-4 mt-2 text-right">
-          <p class="m-0 p-0" style="font-weight: bold">Bill To:</p>
-          <hr class="mt-1 mb-1 w-75" />
-          <div class="row">
-            <div class="col-2"></div>
-            <div class="col-4 p-2" style="align-self: center"></div>
-            <div class="col-6 p-2">
-              <div class="h-100 m-1 p-2">
-                <p class="m-0 p-0">{{ data.invoice.client.name }}</p>
-                <p class="m-0 p-0">{{ data.invoice.client.email }}</p>
-                <p class="m-0 p-0">{{ data.invoice.client.telephone }}</p>
+                <p class="m-0 p-0">
+                  Due date: &nbsp;&nbsp;&nbsp;{{
+                    data.invoice.dueDate | date : "dd MMM, yyyy"
+                  }}
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="col-lg-6 col-sm-8 mt-2 text-left">
+        <p class="m-0 p-0" style="font-weight: bold">Bill from:</p>
+        <hr class="mt-1 mb-1 w-75" />
+        <div class="row">
+          <div class="col-6 p-2">
+            <div class="h-100 m-1 p-2">
+              <p class="m-0 p-0">{{ data.agency?.name || payee?.name }}</p>
+              <p class="m-0 p-0">{{ data.agency?.email || payee?.email }}</p>
+              <p class="m-0 p-0">
+                {{ data.agency?.telephone || payee?.telephone }}
+              </p>
+              @if (data.agency?.address?.firstLine || payee?.address?.firstLine)
+              {
+              <p class="m-0 p-0">
+                {{
+                  data.agency?.address?.firstLine || payee?.address?.firstLine
+                }}
+              </p>
+              } @if (data.agency?.address?.town || payee?.address?.town) {
+              <p class="m-0 p-0">
+                {{ data.agency?.address?.town || payee?.address?.town }}
+              </p>
+              } @if (data.agency?.address?.postcode || payee?.address?.postcode)
+              {
+              <p class="m-0 p-0">
+                {{ data.agency?.address?.postcode || payee?.address?.postcode }}
+              </p>
+              }
+            </div>
+          </div>
+          @if (data.agency?.logo || payee?.logo) {
+          <div class="col-4 p-2" style="align-self: center">
+            <div class="m-1 p-2">
+              <img
+                class="logo-sm my-auto"
+                [src]="data.agency?.logo || payee?.logo"
+                alt="car rental logo image"
+              />
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-lg-6 col-sm-4 mt-2 text-right">
+        <p class="m-0 p-0" style="font-weight: bold">Bill To:</p>
+        <hr class="mt-1 mb-1 w-75" />
+        <div class="row">
+          <div class="col-2"></div>
+          <div class="col-4 p-2" style="align-self: center"></div>
+          <div class="col-6 p-2">
+            <div class="h-100 m-1 p-2">
+              <p class="m-0 p-0">{{ data.invoice.client.name }}</p>
+              <p class="m-0 p-0">{{ data.invoice.client.email }}</p>
+              <p class="m-0 p-0">{{ data.invoice.client.telephone }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- Content -->
-    <section class="content mt-4">
-      <div class="container-fluid">
-        <table class="table table-striped mb-0 styled-table table-responsive-sm">
-          <thead>
-            <tr class="">
-              <th>Description</th>
-              <th>Units</th>
-              <!-- <th>Rate ({{ baseCurrency }})</th> -->
-              <th class="text-right">Total ({{ baseCurrency }})</th>
-            </tr>
-          </thead>
+  </div>
+  <!-- Content -->
+  <section class="content mt-4">
+    <div class="container-fluid">
+      <table class="table table-striped mb-0 styled-table table-responsive-sm">
+        <thead>
+          <tr class="">
+            <th>Description</th>
+            <th>Units</th>
+            <!-- <th>Rate ({{ contextualCurrency: invoice }})</th> -->
+            <th class="text-right">
+              Total {{ getHeaderCurrency(true, data.invoice) }}
+            </th>
+          </tr>
+        </thead>
 
-          <tbody>
-            @for (item of data.items; track item.id) {
-              <tr>
-                <td class="p-2">
-                  {{ item.description }}
-                </td>
-                <td class="p-2">
-                  {{ item.units ?? "-" }}
-                </td>
-                <!-- <td class="p-2">{{ item.rate ?? "-" }}</td> -->
-                <td class="p-2 text-right">{{ item.total | baseCurrency }}</td>
-              </tr>
-            }
-          </tbody>
+        <tbody>
+          @for (item of data.items; track item.id) {
+          <tr>
+            <td class="p-2">
+              {{ item.description }}
+            </td>
+            <td class="p-2">
+              {{ item.units ?? "-" }}
+            </td>
+            <!-- <td class="p-2">{{ item.rate ?? "-" }}</td> -->
+            <td class="p-2 text-right">
+              {{ item.total | contextualCurrency : invoice }}
+            </td>
+          </tr>
+          }
+        </tbody>
 
-          <!-- Totals -->
-          <tbody>
-            <tr>
-              <td class="p-2"></td>
-              <!-- <td class="p-2"></td> -->
-              <td class="p-2">Sub Total</td>
-              <td class="p-2" class="text-right">
-                {{ data.totals.subtotal | baseCurrency }}
-              </td>
-            </tr>
-            <tr>
-              <!-- <td class="p-2"></td> -->
-              <td class="p-2 text-right">
-                <div class="form-check" *ngIf="invoiceItems?.published != true">
-                  <input
-                    type="checkbox"
-                    (click)="toggleDiscount()"
-                    class="form-check-input"
-                    name=""
-                    id=""
-                    value="checkedValue"
-                  />
-                </div>
-              </td>
-              <td class="p-2">Discount</td>
-              <td *ngIf="saveDiscount && invoiceItems?.published != true" class="p-2 text-right">
-                <div class="input-group text-right">
-                  <input
-                    type="number"
-                    class="form-control col-6 border-right-0 border-primary text-right"
-                    value="{{ data.totals.discount.toFixed(2) }}"
-                    [(ngModel)]="discount"
-                    aria-describedby="inputGroupPrepend2"
-                    required
-                  />
-                  <div class="input-group-prepend text-right">
-                    <span
-                      class="input-group-text bg-white border-primary border-left-0"
-                      id="inputGroupPrepend2"
+        <!-- Totals -->
+        <tbody>
+          <tr>
+            <td class="p-2"></td>
+            <!-- <td class="p-2"></td> -->
+            <td class="p-2">Sub Total</td>
+            <td class="p-2" class="text-right">
+              {{ data.totals.subtotal | contextualCurrency : invoice }}
+            </td>
+          </tr>
+          <tr>
+            <!-- <td class="p-2"></td> -->
+            <td class="p-2 text-right">
+              <div class="form-check" *ngIf="invoiceItems?.published != true">
+                <input
+                  type="checkbox"
+                  (click)="toggleDiscount()"
+                  class="form-check-input"
+                  name=""
+                  id=""
+                  value="checkedValue"
+                />
+              </div>
+            </td>
+            <td class="p-2">Discount</td>
+            <td
+              *ngIf="saveDiscount && invoiceItems?.published != true"
+              class="p-2 text-right"
+            >
+              <div class="input-group text-right">
+                <input
+                  type="number"
+                  class="form-control col-6 border-right-0 border-primary text-right"
+                  value="{{ data.totals.discount.toFixed(2) }}"
+                  [(ngModel)]="discount"
+                  aria-describedby="inputGroupPrepend2"
+                  required
+                />
+                <div class="input-group-prepend text-right">
+                  <span
+                    class="input-group-text bg-white border-primary border-left-0"
+                    id="inputGroupPrepend2"
+                  >
+                    <button
+                      class="badge badge-primary border-0"
+                      (click)="setDiscount()"
                     >
-                      <button class="badge badge-primary border-0" (click)="setDiscount()">
-                        Save
-                      </button>
-                    </span>
-                  </div>
+                      Save
+                    </button>
+                  </span>
                 </div>
-              </td>
-              <td *ngIf="!(saveDiscount && invoiceItems?.published != true)" class="p-2 text-right">
-                {{ data.totals.discount | baseCurrency }}
-              </td>
-            </tr>
-            <tr>
-              <!-- <td class="p-2"></td> -->
-              <td class="p-2"></td>
-              <td class="p-2">Total Amount</td>
-              <td class="p-2 text-right">
-                {{ data.totals.total | baseCurrency }}
-              </td>
-            </tr>
-            <tr>
-              <!-- <td class="p-2"></td> -->
-              <td class="p-2"></td>
-              <td class="p-2">Amount Due</td>
-              <td class="p-2 text-right">
-                {{ data.totals.amountDue | baseCurrency }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </div>
+            </td>
+            <td
+              *ngIf="!(saveDiscount && invoiceItems?.published != true)"
+              class="p-2 text-right"
+            >
+              {{ data.totals.discount | contextualCurrency : invoice }}
+            </td>
+          </tr>
+          <tr>
+            <!-- <td class="p-2"></td> -->
+            <td class="p-2"></td>
+            <td class="p-2">Total Amount</td>
+            <td class="p-2 text-right">
+              {{ data.totals.total | contextualCurrency : invoice }}
+            </td>
+          </tr>
+          <tr>
+            <!-- <td class="p-2"></td> -->
+            <td class="p-2"></td>
+            <td class="p-2">Amount Due</td>
+            <td class="p-2 text-right">
+              {{ data.totals.amountDue | contextualCurrency : invoice }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-        <div class="text-right hideMePrint">
-          <span>
-            <button class="btn btn-success my-2" onclick="window.print();">Download</button
-            >&nbsp;&nbsp;
-          </span>
-        </div>
+      <div class="text-right hideMePrint">
+        <span>
+          <button class="btn btn-success my-2" onclick="window.print();">
+            Download</button
+          >&nbsp;&nbsp;
+        </span>
+      </div>
 
-        <div class="row pt-3 mt-4">
-          <div class="col-12 p-3">
-            <h3 class="my-2">Invoice Payments</h3>
-            <table class="table table-striped mb-0 styled-table table-responsive-sm text-center">
-              <thead>
-                <tr>
-                  <th>Date Processed</th>
-                  <th>Paid Via</th>
-                  <th>Amount Paid ({{ baseCurrency }})</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (payment of data.invoice.payments; track payment.id) {
-                  <tr class="text-left">
-                    <td>
-                      {{ payment.paymentDate | date: "dd MMM, yyyy, 'at' h:mma" }}
-                    </td>
-                    <td>{{ getPaidVia(payment.ref) }}</td>
-                    <td>{{ payment?.total | baseCurrency }}</td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="3">No payments</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-          <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef == '[]'">
-            <h3 class="my-2">No Invoice Payments</h3>
+      <div class="row pt-3 mt-4">
+        <div class="col-12 p-3">
+          <h3 class="my-2">Invoice Payments</h3>
+          <table
+            class="table table-striped mb-0 styled-table table-responsive-sm text-center"
+          >
+            <thead>
+              <tr>
+                <th>Date Processed</th>
+                <th>Paid Via</th>
+                <th>Amount Paid {{ getHeaderCurrency(true, invoice) }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (payment of data.invoice.payments; track payment.id) {
+              <tr class="text-left">
+                <td>
+                  {{ payment.paymentDate | date : "dd MMM, yyyy, 'at' h:mma" }}
+                </td>
+                <td>{{ getPaidVia(payment.ref) }}</td>
+                <td>{{ payment?.total | contextualCurrency : invoice }}</td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="3">No payments</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef == '[]'">
+          <h3 class="my-2">No Invoice Payments</h3>
+        </div>
+      </div>
+      <div
+        class="text-left hideMePrint"
+        *ngIf="isCarRental && data.totals.amountDue > 0"
+      >
+        <button
+          *ngIf="'UPDATE_WORKLINK_BILLING' | permission"
+          class="btn btn-success my-2 ml-auto"
+          (click)="openModal2(addNew)"
+          id="dropdownMenuButton"
+          data-toggle="dropdown"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Add Payment
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+} @else {
+<main class="mt-5">
+  <!-- Header part -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-lg-12 col-sm-12 col-md-12 text-left">
+        <h3>Invoice</h3>
+        <p class="m-0 p-0" style="font-weight: bold">Invoice Details:</p>
+        <div class="mt-2 text-left">
+          <hr class="mt-1 mb-1" />
+          <div class="row">
+            <div class="col m-auto p-2">
+              <div class="h-100 m-1 p-2">
+                <p class="m-0 p-0">Debit Note:&nbsp;{{ invoiceItems?.id }}</p>
+                <p class="m-0 p-0">
+                  Issue date:&nbsp;{{ invoiceItems?.invoiceDate }}
+                </p>
+                <p class="m-0 p-0">
+                  Due date: &nbsp;&nbsp;&nbsp;{{ invoiceItems?.dueDate }}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="text-left hideMePrint" *ngIf="isCarRental && data.totals.amountDue > 0">
+      </div>
+
+      <div class="col-lg-6 col-sm-8 mt-2 text-left">
+        <p class="m-0 p-0" style="font-weight: bold">Bill from:</p>
+        <hr class="mt-1 mb-1 w-75" />
+        <div class="row">
+          <div class="col-6 p-2">
+            <div class="h-100 m-1 p-2">
+              <p class="m-0 p-0">{{ payee?.name }}</p>
+              <p class="m-0 p-0">{{ payee?.address?.firstLine }}</p>
+              <p class="m-0 p-0">{{ payee?.address?.town }}</p>
+              <p class="m-0 p-0">{{ payee?.address?.postcode }}</p>
+            </div>
+          </div>
+          <div class="col-4 p-2" style="align-self: center">
+            <div class="m-1 p-2">
+              <img
+                class="logo-sm my-auto"
+                [src]="payee?.logo"
+                alt="worklink logo image"
+                (error)="
+                  $event.target.src = '/assets/images/' + appName + '/logo.svg'
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-sm-4 mt-2 text-right">
+        <p class="m-0 p-0" style="font-weight: bold">Bill To:</p>
+        <hr class="mt-1 mb-1 w-75" />
+        <div class="row">
+          <div class="col-2"></div>
+          <div class="col-4 p-2" style="align-self: center"></div>
+          <div class="col-6 p-2">
+            <div
+              *ngIf="invoiceItems?.invoiceType == 'CLIENT'"
+              class="h-100 m-1 p-2"
+            >
+              <p class="m-0 p-0">{{ payer?.name }}</p>
+              <p class="m-0 p-0">{{ payer?.firstLine }}</p>
+              <p class="m-0 p-0">{{ payer?.town }}</p>
+              <p class="m-0 p-0">{{ payer?.postCode }}</p>
+            </div>
+            <div
+              *ngIf="
+                invoiceItems?.invoiceType == 'AGENCY' ||
+                invoiceItems?.invoiceType == 'AGENCYTRAINING'
+              "
+              class="h-100 m-1 p-2"
+            >
+              <p class="m-0 p-0">{{ payer?.name }}</p>
+              <p class="m-0 p-0">{{ payer?.address?.firstLine }}</p>
+              <p class="m-0 p-0">{{ payer?.address?.town }}</p>
+              <p class="m-0 p-0">{{ payer?.address?.postcode }}</p>
+            </div>
+            <div
+              *ngIf="invoiceItems?.invoiceType == 'WORKERTRAINING'"
+              class="h-100 m-1 p-2"
+            >
+              <p class="m-0 p-0">{{ payer?.firstname + payer?.lastname }}</p>
+              <p class="m-0 p-0">{{ payer?.address?.firstLine }}</p>
+              <!-- <p class="m-0 p-0">{{payer?.address.town}}</p> -->
+              <p class="m-0 p-0">{{ payer?.postcode }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Content -->
+  <section class="content mt-4">
+    <div class="container-fluid">
+      <table class="table table-striped mb-0 styled-table table-responsive-sm">
+        <thead>
+          <tr class="">
+            <th>Description</th>
+            <th *ngIf="invoice?.invoiceType == 'AGENCY'" class="text-center">
+              Bookings
+            </th>
+            <th class="text-center">Units</th>
+            <th>Rate ({{ currency }})</th>
+            <th class="text-right">Total ({{ currency }})</th>
+          </tr>
+        </thead>
+
+        <!-- Show as single items -->
+        <tbody *ngIf="invoice?.invoiceType != 'AGENCY'">
+          <tr *ngFor="let u of invoiceShifts">
+            <td class="p-2" *ngIf="u.description != null">
+              {{ u.description }}
+            </td>
+            <td class="p-2" *ngIf="u.description == null">
+              {{ u.shiftType }} shift:{{ u.shiftId }} for {{ u.client }}, code:
+              {{ u.assignmentCode }}
+            </td>
+            <td class="p-2 text-center">
+              {{ u.numberOfHoursWorked?.toFixed(2) }}
+            </td>
+            <td class="p-2">{{ u.rate?.toFixed(2) }}</td>
+            <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
+          </tr>
+        </tbody>
+
+        <!-- Show grouped items -->
+        <tbody *ngIf="invoice?.invoiceType == 'AGENCY'">
+          <tr *ngFor="let u of invoiceShifts2">
+            <td class="p-2 text-left">
+              {{ u.shiftType }} shifts for {{ u.client }}, code:
+              {{ u.assignmentCode }}
+            </td>
+            <td
+              (click)="openModal(viewShifts, u)"
+              class="text-primary-custom text-center"
+            >
+              {{ u.shiftCount }} <i class="fa fa-eye" title="view"></i>
+            </td>
+            <td class="p-2 text-center">
+              {{ u?.numberOfHoursWorked?.toFixed(2) }}
+            </td>
+            <td class="p-2 text-center">{{ u?.rate }}</td>
+            <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
+          </tr>
+
+          <tr *ngFor="let u of invoiceShifts3">
+            <td class="p-2 text-left">{{ u.description }}</td>
+            <td
+              (click)="openTrainingsModal(viewTrainings, u)"
+              class="text-primary-custom text-center"
+            >
+              {{ u.trainingCount }} <i class="fa fa-eye" title="view"></i>
+            </td>
+
+            <td class="p-2 text-center">{{ u.trainingCount }}</td>
+            <td class="p-2 text-center">1</td>
+            <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
+          </tr>
+        </tbody>
+
+        <!-- Totals -->
+        <tbody>
+          <tr>
+            <td class="p-2"></td>
+            <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
+            <td class="p-2"></td>
+            <td class="p-2">Sub Total</td>
+            <td class="p-2" class="text-right">
+              {{ invoiceItems?.actualTotal }}
+            </td>
+          </tr>
+          <tr>
+            <td class="p-2"></td>
+            <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
+            <td class="p-2 text-center">
+              <div class="form-check" *ngIf="invoiceItems?.published != true">
+                <input
+                  type="checkbox"
+                  (click)="toggleDiscount()"
+                  class="form-check-input"
+                  name=""
+                  id=""
+                  value="checkedValue"
+                />
+              </div>
+            </td>
+            <td class="p-2">Discount</td>
+            <td
+              *ngIf="saveDiscount && invoiceItems?.published != true"
+              class="p-2 text-right"
+            >
+              <div class="input-group text-right">
+                <input
+                  type="number"
+                  class="form-control col-6 border-right-0 border-primary text-right"
+                  value="{{ invoiceItems?.discount.toFixed(2) }}"
+                  [(ngModel)]="discount"
+                  aria-describedby="inputGroupPrepend2"
+                  required
+                />
+                <div class="input-group-prepend text-right">
+                  <span
+                    class="input-group-text bg-white border-primary border-left-0"
+                    id="inputGroupPrepend2"
+                  >
+                    <button
+                      class="badge badge-primary border-0"
+                      (click)="setDiscount()"
+                    >
+                      Save
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td
+              *ngIf="!(saveDiscount && invoiceItems?.published != true)"
+              class="p-2 text-right"
+            >
+              {{ invoiceItems?.discount.toFixed(2) }}
+            </td>
+          </tr>
+          <tr>
+            <td class="p-2"></td>
+            <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
+            <td class="p-2"></td>
+            <td class="p-2">VAT {{ invoiceItems?.vatPercentage }}%</td>
+            <td class="p-2 text-right">{{ invoiceItems?.vatAmount }}</td>
+          </tr>
+          <tr>
+            <td class="p-2"></td>
+            <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
+            <td class="p-2"></td>
+            <td class="p-2">Total Due</td>
+            <td class="p-2 text-right">
+              {{
+                (
+                  parseFloat(invoiceItems?.totalAmount ?? 0) -
+                  parseFloat(invoiceItems?.discount ?? 0)
+                )?.toFixed(2)
+              }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="pagination-container">
+        <div class="">
+          <div class="row m-0">
+            <div
+              class="col-12 col-sm-12 col-md-5 text-left acontent-center"
+            ></div>
+            <div class="col-12 col-sm-6 col-md-4 text-right"></div>
+            <div class="col-12 col-sm-6 col-md-3 text-right pr-0"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-right hideMePrint">
+        <button
+          *ngIf="
+            invoiceItems?.published != true &&
+              userType != 'admin' &&
+              !isCarRental &&
+              invoiceItems?.invoiceStatus != 'PAID' &&
+              'UPDATE_WORKLINK_BILLING' | permission
+          "
+          class="btn btn-success my-2 ml-auto"
+          (click)="openModalOnly(publishModal)"
+          id="dropdownMenuButton"
+          data-toggle="dropdown"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Publish To Client
+        </button>
+        <button
+          *ngIf="
+            invoiceItems?.published != true &&
+              userType == 'admin' &&
+              !isCarRental &&
+              invoiceItems?.invoiceStatus != 'PAID' &&
+              'UPDATE_WORKLINK_BILLING' | permission
+          "
+          class="btn btn-success my-2 ml-auto"
+          (click)="openModalOnly(publishModal)"
+          id="dropdownMenuButton"
+          data-toggle="dropdown"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Publish To Agency
+        </button>
+        <span class="dropdown mx-4">
+          <button class="btn btn-success my-2" onclick="window.print();">
+            Download</button
+          >&nbsp;&nbsp;
+        </span>
+      </div>
+
+      <div class="row pt-3 MT-4">
+        <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef != '[]'">
+          <h3 class="my-2">Invoice Payments</h3>
+          <table
+            class="table table-striped mb-0 styled-table table-responsive-sm text-center"
+          >
+            <thead>
+              <tr class="text-center">
+                <th>Date</th>
+                <th>Amount Due ({{ currency }})</th>
+                <th>Amount Paid ({{ currency }})</th>
+                <th>Ref</th>
+                <th>Total Due ({{ currency }})</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of invoiceItems?.paymentRef">
+                <td *ngIf="r.paymentDate != null">{{ r.paymentDate }}</td>
+                <td *ngIf="r.paymentDate == null"></td>
+                <td>{{ r?.amountDue | number : "1.2-2" }}</td>
+                <td>{{ r?.total | number : "1.2-2" }}</td>
+                <td>{{ r?.ref }}</td>
+                <td>{{ r?.totalDue | number : "1.2-2" }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <section class="pagination-container">
+            <div class="container-fluid"></div>
+          </section>
+        </div>
+        <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef == '[]'">
+          <h3 class="my-2">No Invoice Payments</h3>
+        </div>
+        <div
+          class="text-left hideMePrint"
+          *ngIf="invoiceItems?.invoiceStatus != 'PAID'"
+        >
           <button
-            *ngIf="'UPDATE_WORKLINK_BILLING' | permission"
+            *ngIf="'UPDATE_CLIENT_BILLING' | permission"
             class="btn btn-success my-2 ml-auto"
             (click)="openModal2(addNew)"
             id="dropdownMenuButton"
@@ -235,330 +614,9 @@
           </button>
         </div>
       </div>
-    </section>
-  </main>
-} @else {
-  <main class="mt-5">
-    <!-- Header part -->
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12 col-lg-12 col-sm-12 col-md-12 text-left">
-          <h3>Invoice</h3>
-          <p class="m-0 p-0" style="font-weight: bold">Invoice Details:</p>
-          <div class="mt-2 text-left">
-            <hr class="mt-1 mb-1" />
-            <div class="row">
-              <div class="col m-auto p-2">
-                <div class="h-100 m-1 p-2">
-                  <p class="m-0 p-0">Debit Note:&nbsp;{{ invoiceItems?.id }}</p>
-                  <p class="m-0 p-0">Issue date:&nbsp;{{ invoiceItems?.invoiceDate }}</p>
-                  <p class="m-0 p-0">Due date: &nbsp;&nbsp;&nbsp;{{ invoiceItems?.dueDate }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 col-sm-8 mt-2 text-left">
-          <p class="m-0 p-0" style="font-weight: bold">Bill from:</p>
-          <hr class="mt-1 mb-1 w-75" />
-          <div class="row">
-            <div class="col-6 p-2">
-              <div class="h-100 m-1 p-2">
-                <p class="m-0 p-0">{{ payee?.name }}</p>
-                <p class="m-0 p-0">{{ payee?.address?.firstLine }}</p>
-                <p class="m-0 p-0">{{ payee?.address?.town }}</p>
-                <p class="m-0 p-0">{{ payee?.address?.postcode }}</p>
-              </div>
-            </div>
-            <div class="col-4 p-2" style="align-self: center">
-              <div class="m-1 p-2">
-                <img
-                  class="logo-sm my-auto"
-                  [src]="payee?.logo"
-                  alt="worklink logo image"
-                  (error)="$event.target.src = '/assets/images/' + appName + '/logo.svg'"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6 col-sm-4 mt-2 text-right">
-          <p class="m-0 p-0" style="font-weight: bold">Bill To:</p>
-          <hr class="mt-1 mb-1 w-75" />
-          <div class="row">
-            <div class="col-2"></div>
-            <div class="col-4 p-2" style="align-self: center"></div>
-            <div class="col-6 p-2">
-              <div *ngIf="invoiceItems?.invoiceType == 'CLIENT'" class="h-100 m-1 p-2">
-                <p class="m-0 p-0">{{ payer?.name }}</p>
-                <p class="m-0 p-0">{{ payer?.firstLine }}</p>
-                <p class="m-0 p-0">{{ payer?.town }}</p>
-                <p class="m-0 p-0">{{ payer?.postCode }}</p>
-              </div>
-              <div
-                *ngIf="
-                  invoiceItems?.invoiceType == 'AGENCY' ||
-                  invoiceItems?.invoiceType == 'AGENCYTRAINING'
-                "
-                class="h-100 m-1 p-2"
-              >
-                <p class="m-0 p-0">{{ payer?.name }}</p>
-                <p class="m-0 p-0">{{ payer?.address?.firstLine }}</p>
-                <p class="m-0 p-0">{{ payer?.address?.town }}</p>
-                <p class="m-0 p-0">{{ payer?.address?.postcode }}</p>
-              </div>
-              <div *ngIf="invoiceItems?.invoiceType == 'WORKERTRAINING'" class="h-100 m-1 p-2">
-                <p class="m-0 p-0">{{ payer?.firstname + payer?.lastname }}</p>
-                <p class="m-0 p-0">{{ payer?.address?.firstLine }}</p>
-                <!-- <p class="m-0 p-0">{{payer?.address.town}}</p> -->
-                <p class="m-0 p-0">{{ payer?.postcode }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-    <!-- Content -->
-    <section class="content mt-4">
-      <div class="container-fluid">
-        <table class="table table-striped mb-0 styled-table table-responsive-sm">
-          <thead>
-            <tr class="">
-              <th>Description</th>
-              <th *ngIf="invoice?.invoiceType == 'AGENCY'" class="text-center">Bookings</th>
-              <th class="text-center">Units</th>
-              <th>Rate ({{ currency }})</th>
-              <th class="text-right">Total ({{ currency }})</th>
-            </tr>
-          </thead>
-
-          <!-- Show as single items -->
-          <tbody *ngIf="invoice?.invoiceType != 'AGENCY'">
-            <tr *ngFor="let u of invoiceShifts">
-              <td class="p-2" *ngIf="u.description != null">
-                {{ u.description }}
-              </td>
-              <td class="p-2" *ngIf="u.description == null">
-                {{ u.shiftType }} shift:{{ u.shiftId }} for {{ u.client }}, code:
-                {{ u.assignmentCode }}
-              </td>
-              <td class="p-2 text-center">
-                {{ u.numberOfHoursWorked?.toFixed(2) }}
-              </td>
-              <td class="p-2">{{ u.rate?.toFixed(2) }}</td>
-              <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
-            </tr>
-          </tbody>
-
-          <!-- Show grouped items -->
-          <tbody *ngIf="invoice?.invoiceType == 'AGENCY'">
-            <tr *ngFor="let u of invoiceShifts2">
-              <td class="p-2 text-left">
-                {{ u.shiftType }} shifts for {{ u.client }}, code:
-                {{ u.assignmentCode }}
-              </td>
-              <td (click)="openModal(viewShifts, u)" class="text-primary-custom text-center">
-                {{ u.shiftCount }} <i class="fa fa-eye" title="view"></i>
-              </td>
-              <td class="p-2 text-center">
-                {{ u?.numberOfHoursWorked?.toFixed(2) }}
-              </td>
-              <td class="p-2 text-center">{{ u?.rate }}</td>
-              <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
-            </tr>
-
-            <tr *ngFor="let u of invoiceShifts3">
-              <td class="p-2 text-left">{{ u.description }}</td>
-              <td
-                (click)="openTrainingsModal(viewTrainings, u)"
-                class="text-primary-custom text-center"
-              >
-                {{ u.trainingCount }} <i class="fa fa-eye" title="view"></i>
-              </td>
-
-              <td class="p-2 text-center">{{ u.trainingCount }}</td>
-              <td class="p-2 text-center">1</td>
-              <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
-            </tr>
-          </tbody>
-
-          <!-- Totals -->
-          <tbody>
-            <tr>
-              <td class="p-2"></td>
-              <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
-              <td class="p-2"></td>
-              <td class="p-2">Sub Total</td>
-              <td class="p-2" class="text-right">
-                {{ invoiceItems?.actualTotal }}
-              </td>
-            </tr>
-            <tr>
-              <td class="p-2"></td>
-              <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
-              <td class="p-2 text-center">
-                <div class="form-check" *ngIf="invoiceItems?.published != true">
-                  <input
-                    type="checkbox"
-                    (click)="toggleDiscount()"
-                    class="form-check-input"
-                    name=""
-                    id=""
-                    value="checkedValue"
-                  />
-                </div>
-              </td>
-              <td class="p-2">Discount</td>
-              <td *ngIf="saveDiscount && invoiceItems?.published != true" class="p-2 text-right">
-                <div class="input-group text-right">
-                  <input
-                    type="number"
-                    class="form-control col-6 border-right-0 border-primary text-right"
-                    value="{{ invoiceItems?.discount.toFixed(2) }}"
-                    [(ngModel)]="discount"
-                    aria-describedby="inputGroupPrepend2"
-                    required
-                  />
-                  <div class="input-group-prepend text-right">
-                    <span
-                      class="input-group-text bg-white border-primary border-left-0"
-                      id="inputGroupPrepend2"
-                    >
-                      <button class="badge badge-primary border-0" (click)="setDiscount()">
-                        Save
-                      </button>
-                    </span>
-                  </div>
-                </div>
-              </td>
-              <td *ngIf="!(saveDiscount && invoiceItems?.published != true)" class="p-2 text-right">
-                {{ invoiceItems?.discount.toFixed(2) }}
-              </td>
-            </tr>
-            <tr>
-              <td class="p-2"></td>
-              <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
-              <td class="p-2"></td>
-              <td class="p-2">VAT {{ invoiceItems?.vatPercentage }}%</td>
-              <td class="p-2 text-right">{{ invoiceItems?.vatAmount }}</td>
-            </tr>
-            <tr>
-              <td class="p-2"></td>
-              <td class="p-2" *ngIf="invoice?.invoiceType == 'AGENCY'"></td>
-              <td class="p-2"></td>
-              <td class="p-2">Total Due</td>
-              <td class="p-2 text-right">
-                {{
-                  (
-                    parseFloat(invoiceItems?.totalAmount ?? 0) -
-                    parseFloat(invoiceItems?.discount ?? 0)
-                  )?.toFixed(2)
-                }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <section class="pagination-container">
-          <div class="">
-            <div class="row m-0">
-              <div class="col-12 col-sm-12 col-md-5 text-left acontent-center"></div>
-              <div class="col-12 col-sm-6 col-md-4 text-right"></div>
-              <div class="col-12 col-sm-6 col-md-3 text-right pr-0"></div>
-            </div>
-          </div>
-        </section>
-
-        <div class="text-right hideMePrint">
-          <button
-            *ngIf="
-              invoiceItems?.published != true &&
-                userType != 'admin' &&
-                !isCarRental &&
-                invoiceItems?.invoiceStatus != 'PAID' &&
-                'UPDATE_WORKLINK_BILLING' | permission
-            "
-            class="btn btn-success my-2 ml-auto"
-            (click)="openModalOnly(publishModal)"
-            id="dropdownMenuButton"
-            data-toggle="dropdown"
-            aria-haspopup="true"
-            aria-expanded="false"
-          >
-            Publish To Client
-          </button>
-          <button
-            *ngIf="
-              invoiceItems?.published != true &&
-                userType == 'admin' &&
-                !isCarRental &&
-                invoiceItems?.invoiceStatus != 'PAID' &&
-                'UPDATE_WORKLINK_BILLING' | permission
-            "
-            class="btn btn-success my-2 ml-auto"
-            (click)="openModalOnly(publishModal)"
-            id="dropdownMenuButton"
-            data-toggle="dropdown"
-            aria-haspopup="true"
-            aria-expanded="false"
-          >
-            Publish To Agency
-          </button>
-          <span class="dropdown mx-4">
-            <button class="btn btn-success my-2" onclick="window.print();">Download</button
-            >&nbsp;&nbsp;
-          </span>
-        </div>
-
-        <div class="row pt-3 MT-4">
-          <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef != '[]'">
-            <h3 class="my-2">Invoice Payments</h3>
-            <table class="table table-striped mb-0 styled-table table-responsive-sm text-center">
-              <thead>
-                <tr class="text-center">
-                  <th>Date</th>
-                  <th>Amount Due ({{ currency }})</th>
-                  <th>Amount Paid ({{ currency }})</th>
-                  <th>Ref</th>
-                  <th>Total Due ({{ currency }})</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let r of invoiceItems?.paymentRef">
-                  <td *ngIf="r.paymentDate != null">{{ r.paymentDate }}</td>
-                  <td *ngIf="r.paymentDate == null"></td>
-                  <td>{{ r?.amountDue | number: "1.2-2" }}</td>
-                  <td>{{ r?.total | number: "1.2-2" }}</td>
-                  <td>{{ r?.ref }}</td>
-                  <td>{{ r?.totalDue | number: "1.2-2" }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <section class="pagination-container">
-              <div class="container-fluid"></div>
-            </section>
-          </div>
-          <div class="col-10 p-1 m-3" *ngIf="invoiceItems?.paymentRef == '[]'">
-            <h3 class="my-2">No Invoice Payments</h3>
-          </div>
-          <div class="text-left hideMePrint" *ngIf="invoiceItems?.invoiceStatus != 'PAID'">
-            <button
-              *ngIf="'UPDATE_CLIENT_BILLING' | permission"
-              class="btn btn-success my-2 ml-auto"
-              (click)="openModal2(addNew)"
-              id="dropdownMenuButton"
-              data-toggle="dropdown"
-              aria-haspopup="true"
-              aria-expanded="false"
-            >
-              Add Payment
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  </section>
+</main>
 }
 
 <!-- Modals -->
@@ -586,8 +644,15 @@
                   <div class="col-12">
                     <p>Payment Reference</p>
                     <div class="input-group mb-4">
-                      <select name="payDate" class="form-control" [(ngModel)]="paymentRef" required>
-                        <option value="" disabled selected>Select payment method</option>
+                      <select
+                        name="payDate"
+                        class="form-control"
+                        [(ngModel)]="paymentRef"
+                        required
+                      >
+                        <option value="" disabled selected>
+                          Select payment method
+                        </option>
                         <option value="Mobile Money">Mobile Money</option>
                         <option value="Card">Card</option>
                         <option value="Cash">Cash</option>
@@ -595,7 +660,7 @@
                     </div>
                   </div>
                   <div class="col-12">
-                    <p>Amount ({{ baseCurrency }})</p>
+                    <p>Amount {{ getHeaderCurrency(true, invoice) }}</p>
                     <div class="input-group mb-4">
                       <input
                         type="number"
@@ -610,7 +675,11 @@
               </div>
             </div>
             <div align="right" class="mt-3">
-              <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+              <button
+                type="button"
+                class="btn btn-danger btn-sm mr-3"
+                (click)="modal.dismiss()"
+              >
                 Cancel
               </button>
               <button
@@ -651,11 +720,13 @@
               <div>
                 <div>
                   <p>
-                    This will allow the payer to view this invoice. This action cannot be undone.
+                    This will allow the payer to view this invoice. This action
+                    cannot be undone.
                   </p>
                 </div>
                 <div>
-                  Do you wish to send a notification email to the payer as well? (tick to send)
+                  Do you wish to send a notification email to the payer as well?
+                  (tick to send)
                 </div>
 
                 <div class="row">
@@ -674,7 +745,11 @@
             </div>
           </div>
           <div align="right" class="mt-3">
-            <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
+            <button
+              type="button"
+              class="btn btn-danger btn-sm mr-3"
+              (click)="modal.dismiss()"
+            >
               Cancel
             </button>
             <button
@@ -749,11 +824,17 @@
                 <td>{{ s.numberOfHoursWorked }}</td>
                 <td>{{ s.worker }}</td>
                 <td>
-                  {{ s.startTime?.split(":")[0] }}:{{ s.startTime?.split(":")[1] }} |
+                  {{ s.startTime?.split(":")[0] }}:{{
+                    s.startTime?.split(":")[1]
+                  }}
+                  |
                   {{ s.startDate }}
                 </td>
                 <td>
-                  {{ s.endTime?.split(":")[0] }}:{{ s.endTime?.split(":")[1] }} | {{ s.endDate }}
+                  {{ s.endTime?.split(":")[0] }}:{{
+                    s.endTime?.split(":")[1]
+                  }}
+                  | {{ s.endDate }}
                 </td>
               </tr>
             </tbody>
@@ -800,11 +881,17 @@
                 <td>{{ s.trainingId }}</td>
                 <td>{{ s.worker }}</td>
                 <td>
-                  {{ s.startTime?.split(":")[0] }}:{{ s.startTime?.split(":")[1] }} |
+                  {{ s.startTime?.split(":")[0] }}:{{
+                    s.startTime?.split(":")[1]
+                  }}
+                  |
                   {{ s.startDate }}
                 </td>
                 <td>
-                  {{ s.endTime?.split(":")[0] }}:{{ s.endTime?.split(":")[1] }} : {{ s.endDate }}
+                  {{ s.endTime?.split(":")[0] }}:{{
+                    s.endTime?.split(":")[1]
+                  }}
+                  : {{ s.endDate }}
                 </td>
               </tr>
             </tbody>

@@ -167,21 +167,30 @@
 
                 <div *ngIf="!addForm.value.id" class="row col-12">
                   <div class="col-12 mt-4 mb-2">
-                    <h5>SubTotal Amount: {{ total() | currency }}</h5>
+                    <h5>SubTotal Amount: {{ total() | contextualCurrency }}</h5>
                   </div>
                   <div class="col-12 p-0 mb-2">
                     <div class="col-6">
                       <h5 class="mb-1">Discount:</h5>
-                      <input
-                        type="number"
-                        formControlName="discount"
-                        class="form-control"
-                        (input)="onDiscountChanged()"
-                      />
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span
+                            class="input-group-text"
+                            style="font-size: 0.85rem"
+                            >{{ baseCurrency }}</span
+                          >
+                        </div>
+                        <input
+                          type="number"
+                          formControlName="discount"
+                          class="form-control"
+                          (input)="onDiscountChanged()"
+                        />
+                      </div>
                     </div>
                   </div>
                   <div class="col-12 mb-2">
-                    <h5>Total Amount: {{ subTotal() | currency }}</h5>
+                    <h5>Total Amount: {{ subTotal() | contextualCurrency }}</h5>
                   </div>
                 </div>
 
@@ -210,7 +219,7 @@
                     <thead>
                       <tr>
                         <th class="col">Day</th>
-                        <th class="col">Rate</th>
+                        <th class="col">Rate {{ getHeaderCurrency() }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -224,7 +233,9 @@
                         } @case ("SAT") {
                         <td class="col">Saturday</td>
                         } }
-                        <td class="col">{{ formatter.format(rate.rate) }}</td>
+                        <td class="col">
+                          {{ rate.rate | contextualCurrency }}
+                        </td>
                       </tr>
                       }
                     </tbody>

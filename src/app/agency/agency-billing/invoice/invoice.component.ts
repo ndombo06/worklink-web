@@ -11,7 +11,7 @@ import { environment } from "src/environments/environment";
 import { AuthService } from "src/app/shared/services/auth.service";
 import { WorkerService } from "src/app/shared/services/worker.service";
 import { VehicleBookingService } from "src/app/shared/services/vehicle-booking.service";
-import { CurrencyService } from "src/app/shared/services/currency.service";
+import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
 @Component({
   selector: "app-invoice",
@@ -66,8 +66,6 @@ export class InvoiceComponent implements OnInit {
   isCarRental = environment.isCarRental;
   vehicleBooking: any;
   vehicleBookingDisplayData = signal(null);
-  baseCurrency: string | null;
-
   constructor(
     private router: Router,
     private toast: ToastrService,
@@ -80,10 +78,13 @@ export class InvoiceComponent implements OnInit {
     private bookingService: VehicleBookingService,
     public datePipe: DatePipe,
     private activateRoute: ActivatedRoute,
-    private currencyService: CurrencyService,
+    private currencyResolutionService: CurrencyResolutionService,
   ) {
     this.userType = authService.getUserType();
-    this.baseCurrency = this.currencyService.getBaseCurrency();
+  }
+
+  getHeaderCurrency(formatted: boolean, dataItem?: any): string {
+    return this.currencyResolutionService.getHeaderCurrency(formatted, dataItem);
   }
 
   ngOnInit(): void {
