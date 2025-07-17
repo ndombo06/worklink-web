@@ -60,13 +60,13 @@ export class ProfileCompletionModalComponent implements OnInit {
 
     this.profileForm = this.fb.group({
       baseCurrency: ["", Validators.required],
-      telephone: [""],
+      telephone: ["", [Validators.required, Validators.pattern(/^\+?[\d\s\-\(\)]+$/)]],
       address: this.fb.group({
-        street: [""],
-        city: [""],
-        state: [""],
+        street: ["", Validators.required],
+        city: ["", Validators.required],
+        state: ["", Validators.required],
         postalCode: [""],
-        country: [""],
+        country: ["", Validators.required],
       }),
       logo: [""],
     });
@@ -97,8 +97,26 @@ export class ProfileCompletionModalComponent implements OnInit {
   nextStep() {
     if (this.step === 1) {
       // Validate currency selection
-      if (!this.profileForm.value.baseCurrency) {
+      if (!this.profileForm.get('baseCurrency')?.valid) {
+        this.profileForm.get('baseCurrency')?.markAsTouched();
         this.toast.warning("Please select a base currency");
+        return;
+      }
+    }
+
+    if (this.step === 2) {
+      // Validate contact details
+      const telephoneControl = this.profileForm.get('telephone');
+      const addressGroup = this.profileForm.get('address') as UntypedFormGroup;
+      
+      if (!telephoneControl?.valid || !addressGroup?.valid) {
+        telephoneControl?.markAsTouched();
+        if (addressGroup) {
+          Object.keys(addressGroup.controls).forEach(key => {
+            addressGroup.get(key)?.markAsTouched();
+          });
+        }
+        this.toast.warning("Please fill in all required contact details");
         return;
       }
     }
@@ -123,18 +141,22 @@ export class ProfileCompletionModalComponent implements OnInit {
   }
 
   async completeProfile() {
-    if (!this.profileForm.value.baseCurrency) {
+    if (!this.profileForm.get('baseCurrency')?.valid) {
       this.toast.warning("Base currency is required");
+      return;
+    }
+
+    // Validate logo is required before completion
+    if (!this.agencyLogo) {
+      this.toast.warning("Please upload your agency logo before completing the profile");
       return;
     }
 
     this.loading = true;
 
     try {
-      // Upload logo first if provided
-      if (this.agencyLogo) {
-        await this.uploadLogo();
-      }
+      // Upload logo first
+      await this.uploadLogo();
 
       // Prepare profile data for comprehensive update
       const profileData = {
@@ -207,9 +229,9 @@ export class ProfileCompletionModalComponent implements OnInit {
       case 1:
         return "Choose your agency's base currency for vehicle pricing and invoicing.";
       case 2:
-        return "Add your contact details and address (optional).";
+        return "Add your contact details and address. All fields are required except postal code.";
       case 3:
-        return "Upload your agency logo to personalize your profile (optional).";
+        return "Upload your agency logo to personalize your profile. This is required to complete setup.";
       default:
         return "Finish setting up your profile.";
     }
@@ -217,6 +239,24 @@ export class ProfileCompletionModalComponent implements OnInit {
 
   getProgressPercentage(): number {
     return Math.round((this.step / this.totalSteps) * 100);
+  }
+
+  isStepValid(step: number): boolean {
+    switch (step) {
+      case 1:
+        return this.profileForm.get('baseCurrency')?.valid || false;
+      case 2:
+        return (this.profileForm.get('telephone')?.valid && 
+                this.profileForm.get('address')?.valid) || false;
+      case 3:
+        return this.agencyLogo !== null;
+      default:
+        return false;
+    }
+  }
+
+  canProceedToNextStep(): boolean {
+    return this.isStepValid(this.step);
   }
 
   onLogoChange(event: any) {
