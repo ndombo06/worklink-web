@@ -205,6 +205,161 @@
         </div>
       </div>
 
+      <!-- Address Details Section -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+          <h5 class="mb-0 text-dark font-weight-bold">Address Details</h5>
+          <small class="text-muted">Manage your company address information</small>
+        </div>
+        <div class="card-body">
+          
+          <div *ngIf="!isEditingAddress(); else editAddress">
+            <!-- Address Display Mode -->
+            <div class="row">
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label class="font-weight-semibold">Company Address</label>
+                  <div class="form-control-plaintext">
+                    {{ getFormattedAddress() }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 d-flex align-items-start">
+                <button 
+                  type="button" 
+                  class="btn btn-outline-primary btn-sm mt-4"
+                  (click)="toggleAddressEdit()"
+                >
+                  <i class="fas fa-edit mr-1"></i>
+                  {{ hasAddressData() ? 'Edit Address' : 'Add Address' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Edit Mode -->
+          <ng-template #editAddress>
+            <form>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="firstLine" class="font-weight-semibold">Street Address <span class="text-danger">*</span></label>
+                    <input 
+                      type="text" 
+                      id="firstLine"
+                      class="form-control"
+                      [formControl]="firstLineControl"
+                      placeholder="1234 Main St"
+                      [class.is-invalid]="firstLineControl.invalid && firstLineControl.touched"
+                    />
+                    <div *ngIf="firstLineControl.invalid && firstLineControl.touched" class="invalid-feedback">
+                      Street address is required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="secondLine" class="font-weight-semibold">Address Line 2</label>
+                    <input 
+                      type="text" 
+                      id="secondLine"
+                      class="form-control"
+                      [formControl]="secondLineControl"
+                      placeholder="Apartment, studio, or floor"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="town" class="font-weight-semibold">City / Town <span class="text-danger">*</span></label>
+                    <input 
+                      type="text" 
+                      id="town"
+                      class="form-control"
+                      [formControl]="townControl"
+                      placeholder="Enter city or town"
+                      [class.is-invalid]="townControl.invalid && townControl.touched"
+                    />
+                    <div *ngIf="townControl.invalid && townControl.touched" class="invalid-feedback">
+                      City/Town is required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="postalCode" class="font-weight-semibold">ZIP / Postal Code <span class="text-danger">*</span></label>
+                    <input 
+                      type="text" 
+                      id="postalCode"
+                      class="form-control"
+                      [formControl]="postalCodeControl"
+                      placeholder="Enter postal code"
+                      [class.is-invalid]="postalCodeControl.invalid && postalCodeControl.touched"
+                    />
+                    <div *ngIf="postalCodeControl.invalid && postalCodeControl.touched" class="invalid-feedback">
+                      Postal code is required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="country" class="font-weight-semibold">Country <span class="text-danger">*</span></label>
+                    <select 
+                      id="country"
+                      class="form-control"
+                      [formControl]="countryControl"
+                      [class.is-invalid]="countryControl.invalid && countryControl.touched"
+                    >
+                      <option value="">Choose...</option>
+                      <option value="Zimbabwe">Zimbabwe</option>
+                      <option value="South Africa">South Africa</option>
+                      <option value="Botswana">Botswana</option>
+                      <option value="Zambia">Zambia</option>
+                      <option value="Malawi">Malawi</option>
+                      <option value="Mozambique">Mozambique</option>
+                      <option value="United States">United States</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Australia">Australia</option>
+                    </select>
+                    <div *ngIf="countryControl.invalid && countryControl.touched" class="invalid-feedback">
+                      Please select a country
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-12">
+                  <div class="d-flex">
+                    <button 
+                      type="button" 
+                      class="btn btn-success mr-2"
+                      (click)="saveAddress()"
+                    >
+                      <i class="fas fa-check mr-1"></i>
+                      Save Address
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn btn-secondary"
+                      (click)="cancelAddressEdit()"
+                    >
+                      <i class="fas fa-times mr-1"></i>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </ng-template>
+
+        </div>
+      </div>
+
     </div>
   </div>
 </div>

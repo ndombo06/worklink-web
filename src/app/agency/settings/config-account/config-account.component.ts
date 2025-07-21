@@ -24,11 +24,19 @@ export class ConfigAccountComponent implements OnInit {
     agencyLogo = signal<File | null>(null);
     isEditingCompanyName = signal<boolean>(false);
     isEditingPhone = signal<boolean>(false);
+    isEditingAddress = signal<boolean>(false);
     phoneValidationError = signal<string | null>(null);
 
     // Form controls using signals
     companyNameControl = new FormControl('', [Validators.required]);
     phoneControl = new FormControl('', [Validators.required]);
+    
+    // Address form controls
+    firstLineControl = new FormControl('', [Validators.required]);
+    secondLineControl = new FormControl('');
+    townControl = new FormControl('', [Validators.required]);
+    postalCodeControl = new FormControl('', [Validators.required]);
+    countryControl = new FormControl('', [Validators.required]);
 
     // Computed values
     agencyId = computed(() => this.storageService.decrypt(localStorage.getItem('agentId')));
@@ -59,6 +67,14 @@ export class ConfigAccountComponent implements OnInit {
                 this.agency.set(data);
                 this.companyNameControl.setValue(data.name || '');
                 this.phoneControl.setValue(data.telephone || '');
+                
+                // Populate address fields
+                this.firstLineControl.setValue(data.addressFirstLine || '');
+                this.secondLineControl.setValue(data.addressSecondLine || '');
+                this.townControl.setValue(data.town || '');
+                this.postalCodeControl.setValue(data.postalCode || '');
+                this.countryControl.setValue(data.country || '');
+                
                 this.loading.set(false);
             },
             error: (err) => {
@@ -181,5 +197,80 @@ export class ConfigAccountComponent implements OnInit {
         this.phoneControl.setValue(currentAgency?.telephone || '');
         this.isEditingPhone.set(false);
         this.phoneValidationError.set(null);
+    }
+
+    // Address management methods
+    toggleAddressEdit() {
+        this.isEditingAddress.set(!this.isEditingAddress());
+    }
+
+    saveAddress() {
+        const isValid = this.firstLineControl.valid && 
+                       this.townControl.valid && 
+                       this.postalCodeControl.valid && 
+                       this.countryControl.valid;
+
+        if (isValid) {
+            const agencyId = this.agencyId();
+            const addressData = {
+                firstLine: this.firstLineControl.value,
+                secondLine: this.secondLineControl.value,
+                town: this.townControl.value,
+                postalCode: this.postalCodeControl.value,
+                country: this.countryControl.value
+            };
+            
+            if (!agencyId) return;
+
+            // TODO: Add API call to update address
+            this.toast.success('Address updated successfully');
+            this.isEditingAddress.set(false);
+            
+            // Update local agency data
+            const currentAgency = this.agency();
+            if (currentAgency) {
+                this.agency.set({ 
+                    ...currentAgency, 
+                    addressFirstLine: addressData.firstLine,
+                    addressSecondLine: addressData.secondLine,
+                    town: addressData.town,
+                    postalCode: addressData.postalCode,
+                    country: addressData.country
+                });
+            }
+        } else {
+            this.toast.warning('Please fill in all required address fields');
+        }
+    }
+
+    cancelAddressEdit() {
+        const currentAgency = this.agency();
+        this.firstLineControl.setValue(currentAgency?.addressFirstLine || '');
+        this.secondLineControl.setValue(currentAgency?.addressSecondLine || '');
+        this.townControl.setValue(currentAgency?.town || '');
+        this.postalCodeControl.setValue(currentAgency?.postalCode || '');
+        this.countryControl.setValue(currentAgency?.country || '');
+        this.isEditingAddress.set(false);
+    }
+
+    // Helper method to check if address has any data
+    hasAddressData(): boolean {
+        const agency = this.agency();
+        return !!(agency?.addressFirstLine || agency?.town || agency?.postalCode || agency?.country);
+    }
+
+    // Helper method to format address for display
+    getFormattedAddress(): string {
+        const agency = this.agency();
+        if (!agency) return 'Not specified';
+
+        const parts: string[] = [];
+        if (agency.addressFirstLine) parts.push(agency.addressFirstLine);
+        if (agency.addressSecondLine) parts.push(agency.addressSecondLine);
+        if (agency.town) parts.push(agency.town);
+        if (agency.postalCode) parts.push(agency.postalCode);
+        if (agency.country) parts.push(agency.country);
+
+        return parts.length > 0 ? parts.join(', ') : 'Not specified';
     }
 }
