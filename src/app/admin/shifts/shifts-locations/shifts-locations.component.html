@@ -21,11 +21,11 @@
           </div>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 text-md-right text-sm-left mt-2 mt-md-0">
+      <!-- <div class="col-12 col-sm-6 col-md-4 text-md-right text-sm-left mt-2 mt-md-0">
           <button *ngIf="userType == 'admin'&&'UPDATE_SHIFT_LOCATION'|permission" class="btn btn-success" (click)="formInit(add)">
               <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Add Location
           </button>
-      </div>
+      </div> -->
     </div>
   </div>
 
@@ -35,7 +35,7 @@
         <table class="table table-striped mb-0 styled-table text-left">
           <thead>
               <tr class="text-left">
-                  <th>LOCATION Name</th>
+                  <th>Location Name</th>
                   <!-- <th>Post Code</th> -->
                   <!--th>Phone</th-->
                   <!-- <th *ngIf="userType == 'client'">Actions</th> -->
@@ -43,7 +43,7 @@
           </thead>
           <tbody>
               <tr *ngFor="let l of locations;">
-                  <td>{{l.name}}</td>
+                  <td>{{l.name?? l.city}}</td>
                   <!-- <td>{{l.postcode}}</td> -->
                   <!--td>{{l.phoneNumber}}</td-->
                   <!-- <td *ngIf="userType == 'admin'">
