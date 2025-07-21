@@ -18,9 +18,9 @@
         </div>
         <div class="card-body">
           
-          <!-- Logo Upload Section -->
-          <div class="row mb-4">
-            <div class="col-md-6">
+          <div class="row">
+            <!-- Left Column: Logo Upload -->
+            <div class="col-md-6 mb-4 mb-md-0">
               <h6 class="font-weight-semibold mb-3">Company Logo</h6>
               <div class="border border-dashed rounded p-4 text-center" style="border-color: #dee2e6;">
                 <div class="mb-3">
@@ -70,12 +70,10 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Company Information -->
-          <div class="row">
+            <!-- Right Column: Company Information -->
             <div class="col-md-6">
-              <div class="form-group">
+              <div class="form-group mb-4">
                 <label for="companyName" class="font-weight-semibold">Company Name</label>
                 <div *ngIf="!isEditingCompanyName(); else editCompanyName" class="d-flex align-items-center">
                   <span class="form-control-plaintext">{{ agency()?.name || 'Not specified' }}</span>
@@ -115,8 +113,7 @@
                   </div>
                 </ng-template>
               </div>
-            </div>
-            <div class="col-md-6">
+
               <div class="form-group">
                 <label class="font-weight-semibold">Base Currency</label>
                 <input 
