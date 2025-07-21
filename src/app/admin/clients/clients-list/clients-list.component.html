@@ -69,14 +69,14 @@
             <th>Bookings</th>
                       @if (isCarRental) {<th>Verification</th>}
             @if (!isCarRental) {
-            <th (click)="sort('service')" class="pointer">
+            <!-- <th (click)="sort('service')" class="pointer">
               Service
               <app-sort-icon
                 [sortBy]="sortBy()"
                 column="service"
                 [directionAsc]="directionAsc()"
               ></app-sort-icon>
-            </th>
+            </th> -->
             }
             <th (click)="sort('telephone')" class="pointer">
               Phone
@@ -137,7 +137,7 @@
             </td>
           }
             @if (!isCarRental) {
-            <td>{{ c.service }}</td>
+            <!-- <td>{{ c.service }}</td> -->
             }
             <td>{{ c?.telephone || "-" }}</td>
             <td>{{ c?.email || "-" }}</td>
@@ -263,7 +263,7 @@
       </span>
     </div>
     <div class="modal-body">
-      <form [formGroup]="addClientForm" (ngSubmit)="newClient(addClientForm)" >
+      <form [formGroup]="addForm" (ngSubmit)="newClient(addForm)" >
         <div class="bg-modal card-body">
           <div class="container-fluid">
             <section>
@@ -304,7 +304,7 @@
                   <div class="form-group col-12 col-sm-12 col-md-6">
                     <input
                       type="text"
-                      formControlName="nameklo"
+                      formControlName="name"
                       placeholder="Client Name"
                       class="form-control"
                     />
@@ -314,11 +314,11 @@
                       <option value="" selected disabled>
                         Select Services
                       </option>
-                      <!-- @for (s of services(); track s.id) {
+                      @for (s of services(); track s.id) {
                       <option value="{{ s.id }}">
                         {{ s.name }}
                       </option>
-                      } -->
+                      }
                     </select>
                   </div>
                 </div>
@@ -479,7 +479,7 @@
             Cancel
           </button>
           <!-- @if (new) { -->
-          <button type="button" (click)="newClient(addClientForm)" class="btn btn-sm btn-success">
+          <button type="button" (click)="newClient(addForm)" class="btn btn-sm btn-success">
             Add Client
           </button>
           <!-- } @if (existing) {
@@ -526,7 +526,7 @@
                   <input
                     type="text"
                     formControlName="name"
-                    placeholder="Client Name"
+                    placeholder="Client's Name"
                     class="form-control"
                     disabled
                   />

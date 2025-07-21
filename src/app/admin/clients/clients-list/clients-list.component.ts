@@ -2,7 +2,7 @@ import { AuthService } from './../../../shared/services/auth.service';
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ServicesService } from './../../../shared/services/services.service';
 import { Component, OnInit, computed, effect, resource, signal } from '@angular/core';
-import { FormGroup, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { ClientService } from 'src/app/shared/services/client.service';
@@ -11,6 +11,13 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { SharedComponentsModule } from 'src/app/shared/components/shared-components.module';
+import { CommonModule } from '@angular/common';
+import { PipesModule } from 'src/app/shared/pipes.module';
+import { ClientsRoutingModule } from '../clients-routing.module';
 declare var $: any;
 
 interface Page<T> {
@@ -27,7 +34,16 @@ interface Page<T> {
     selector: 'app-clients-list',
     templateUrl: './clients-list.component.html',
     styleUrls: ['./clients-list.component.css'],
-    standalone: false
+    imports: [ReactiveFormsModule,
+       NgSelectModule,
+    FormsModule,
+            CommonModule,
+        // ClientsRoutingModule,
+        ReactiveFormsModule, 
+        // FormsModule,
+        // PipesModule,
+        SharedComponentsModule,
+    ],
 })
 export class ClientsListComponent implements OnInit {
 
@@ -53,8 +69,7 @@ export class ClientsListComponent implements OnInit {
     directionAsc = signal(true);
 
     // Forms
-    addForm: UntypedFormGroup;
-    addClientForm: FormGroup;
+    addForm: FormGroup; 
     editForm: UntypedFormGroup;
 
     // Computed resource parameters
@@ -92,11 +107,11 @@ export class ClientsListComponent implements OnInit {
         loader: async ({ request }) => {
 
             return await lastValueFrom(this.clientService.getPaginatedClients(
-                request.page,
-                request.size,
-                request.searchQuery,
-                request.sort,
-                request.direction,
+                request.page??0,
+                request.size??25,
+                request.searchQuery??null,
+                request.sort??null,
+                request.direction??null,
                 this.userType == 'admin' ? null : this.storageService.decrypt(localStorage.getItem('agentId'))
 
             ));
@@ -138,8 +153,7 @@ export class ClientsListComponent implements OnInit {
         private storageService: StorageService,
         private router: Router,
         private route: ActivatedRoute
-    ) {
-        this.initAddClientForm();
+    ) { 
         this.userType = authService.getUserType();
         this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
 
@@ -147,22 +161,44 @@ export class ClientsListComponent implements OnInit {
         this.sortBy.set('name');
 
         // Set up effect to update URL when any state changes
-        // effect(() => {
-        //     // This will run whenever pagination, sorting, or search query changes
-        //     // Note: searchQuery is included to update URL when search is applied/cleared
-        //     console.log('State changed, updating URL');
-        //     console.log('Page:', this.pageNumber());
-        //     console.log('Sort:', this.sortBy(), this.directionAsc());
-        //     console.log('Search:', this.searchQuery());
+        effect(() => {
+            // This will run whenever pagination, sorting, or search query changes
+            // Note: searchQuery is included to update URL when search is applied/cleared
+            console.log('State changed, updating URL');
+            console.log('Page:', this.pageNumber());
+            console.log('Sort:', this.sortBy(), this.directionAsc());
+            console.log('Search:', this.searchQuery());
 
-        //     // Update URL with current state
-        //     this.updateUrlWithState();
-        // });
+            // Update URL with current state
+            this.updateUrlWithState();
+        });
     }
 
     ngOnInit(): void {
-        // Initialize forms
-        this.formInit();
+        this.addForm = new FormGroup({
+        name: new FormControl('', Validators.required),
+        logo: new FormControl(''),
+        email: new FormControl('', Validators.required),
+        // status: new FormControl('ACTIVE', Validators.required),
+        serviceId: new FormControl(''),
+        agencyId: new FormControl(this.storageService.decrypt(localStorage.getItem('agentId'))),
+        address: new FormGroup({
+            firstLine: new FormControl(''),
+            postcode: new FormControl(''),
+            town: new FormControl('')
+        }),
+        telephone: new FormControl(''),
+        administratorCreateDto: new FormGroup({
+            adminEmail: new FormControl('', Validators.required),
+            firstname: new FormControl('', Validators.required),
+            lastname: new FormControl('', Validators.required)
+        }),
+        billingEmail: new FormControl('', Validators.required),
+        purchaseOrder: new FormControl(''),
+        sbsCode: new FormControl('')
+        });
+
+        
         this.editForm = this.fb.group({
             id: 0
         });
@@ -210,54 +246,11 @@ export class ClientsListComponent implements OnInit {
         });
     }
 
-    initAddClientForm(){
-                this.addClientForm = this.fb.group({
-            name: ['', Validators.required],
-            logo: [""],
-            email: ['', Validators.required], 
-            serviceId: [''],
-            agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
-            address: this.fb.group({
-                firstLine: [''],
-                postcode: [''],
-                town: [''],
-            }),
-            telephone: [''],
-            administratorCreateDto: this.fb.group({
-                adminEmail: ['', Validators.required],
-                firstname: ['', Validators.required],
-                lastname: ['', Validators.required],
-            }),
-            billingEmail: ['', Validators.required],
-            purchaseOrder: [''],
-            sbsCode: ['']
-        });
-    }
+ 
 
 
     formInit(modal?) {
-        this.addForm = this.fb.group({
-            name: ['', Validators.required],
-            logo: [""],
-            email: ['', Validators.required],
-            // status: ['ACTIVE', Validators.required],
-            serviceId: [''],
-            agencyId: [this.storageService.decrypt(localStorage.getItem('agentId'))],
-            address: this.fb.group({
-                firstLine: [''],
-                postcode: [''],
-                town: [''],
-            }),
-            telephone: [''],
-            administratorCreateDto: this.fb.group({
-                adminEmail: ['', Validators.required],
-                firstname: ['', Validators.required],
-                lastname: ['', Validators.required],
-            }),
-            billingEmail: ['', Validators.required],
-            purchaseOrder: [''],
-            sbsCode: ['']
-        });
+        
 
         if (modal) {
             this.openModal(modal);
@@ -375,7 +368,7 @@ export class ClientsListComponent implements OnInit {
             );
         }
         else {
-            console.log(this.addClientForm.value);
+            console.log(this.addForm.value);
             this.toast.warning('Missing Required Info.');
         }
     }
