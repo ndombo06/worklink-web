@@ -630,7 +630,9 @@ export class NewShiftComponent implements OnInit {
        'breaktime': '',
        'numberofshifts':'1',
        'minend':this.date1,
-       'breaktimemins': '0'
+       'breaktimemins': '0',
+       'worker': '',
+       'agency': ''
    }
    ];
 

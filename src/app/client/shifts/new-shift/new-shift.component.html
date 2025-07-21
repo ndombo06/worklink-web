@@ -607,6 +607,7 @@
                           id="worker{{ i }}"
                           (change)="updateShifts(i, 'worker')"
                           style="width: 200px;"
+                          [value]="shift.agency && shift.worker ? shift.agency + ',' + shift.worker : ''"
                           required
                         >
                           <option value="" selected disabled>Select A Worker</option>
@@ -616,7 +617,7 @@
                                 <option
                                   [value]="a.id + ',' + d.id"
                                   [hidden]="d.agencyId !== a.id"
-                                  [selected]="d.id === shift.workerId && a.id === shift.agencyId"
+                                  [selected]="d.id == shift.worker && a.id == shift.agency"
                                 >
                                   {{ d.firstname }} {{ d.lastname }}
                                 </option>
