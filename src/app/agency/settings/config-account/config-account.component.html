@@ -1,365 +1,398 @@
 <div class="container-fluid">
-  <!-- Loading Spinner -->
-  <div *ngIf="loading()" class="d-flex justify-content-center align-items-center" style="height: 200px;">
-    <div class="spinner-border text-primary" role="status">
-      <span class="sr-only">Loading...</span>
+    <!-- Loading Spinner -->
+    <div *ngIf="loading()" class="d-flex justify-content-center align-items-center" style="height: 200px;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
     </div>
-  </div>
 
-  <!-- Main Content -->
-  <div *ngIf="!loading()" class="row">
-    <div class="col-12">
-      
-      <!-- Company Profile Section -->
-      <div class="card shadow-sm mb-4">
-        <div class="card-header bg-white">
-          <h5 class="mb-0 text-dark font-weight-bold">Company Profile</h5>
-          <small class="text-muted">Manage your company branding and basic information</small>
-        </div>
-        <div class="card-body">
-          
-          <div class="row">
-            <!-- Left Column: Logo Upload -->
-            <div class="col-md-6 mb-4 mb-md-0">
-              <h6 class="font-weight-semibold mb-3">Company Logo</h6>
-              <div class="border border-dashed rounded p-4 text-center" style="border-color: #dee2e6;">
-                <div class="mb-3">
-                  <img 
-                    *ngIf="agency()?.logo; else placeholderLogo"
-                    [src]="agency()?.logo" 
-                    alt="Company Logo" 
-                    class="img-thumbnail"
-                    style="max-width: 150px; max-height: 100px;"
-                    onError="this.src='assets/images/Placeholder_500x500.jpg'"
-                  />
-                  <ng-template #placeholderLogo>
-                    <div class="bg-light rounded d-flex align-items-center justify-content-center" 
-                         style="width: 150px; height: 100px; margin: 0 auto;">
-                      <i class="fas fa-image text-muted fa-2x"></i>
+    <!-- Main Content -->
+    <div *ngIf="!loading()" class="row">
+        <div class="col-12">
+
+            <!-- Company Profile Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-dark font-weight-bold">Company Profile</h5>
+                    <small class="text-muted">Manage your company branding and basic information</small>
+                </div>
+                <div class="card-body">
+
+                    <div class="row">
+                        <!-- Left Column: Logo Upload -->
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h6 class="font-weight-semibold mb-3">Company Logo</h6>
+                            <div class="border border-dashed rounded p-4 text-center" style="border-color: #dee2e6;">
+                                <div class="mb-3">
+                                    <img *ngIf="agency()?.logo; else placeholderLogo" [src]="agency()?.logo"
+                                        alt="Company Logo" class="img-thumbnail"
+                                        style="max-width: 150px; max-height: 100px;"
+                                        onError="this.src='assets/images/Placeholder_500x500.jpg'" />
+                                    <ng-template #placeholderLogo>
+                                        <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                            style="width: 150px; height: 100px; margin: 0 auto;">
+                                            <i class="fas fa-image text-muted fa-2x"></i>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                                <div>
+                                    <p class="text-primary mb-2">
+                                        <i class="fas fa-upload mr-1"></i>
+                                        <strong>Upload a file or drag and drop</strong>
+                                    </p>
+                                    <p class="text-muted small mb-3">PNG, JPG, GIF up to 10MB</p>
+                                    <input type="file" id="logoInput" class="form-control-file d-none"
+                                        (change)="onLogoChange($event)"
+                                        accept="image/png, image/webp, image/svg, image/jpg, image/jpeg" />
+                                    <button type="button" class="btn btn-outline-primary btn-sm mr-2"
+                                        onclick="document.getElementById('logoInput').click()">
+                                        Choose File
+                                    </button>
+                                    <button *ngIf="agencyLogo()" type="button" class="btn btn-primary btn-sm"
+                                        (click)="uploadLogo()">
+                                        Upload Logo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Company Information -->
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label for="companyName" class="font-weight-semibold">Company Name</label>
+                                <div *ngIf="!isEditingCompanyName(); else editCompanyName"
+                                    class="d-flex align-items-center">
+                                    <span class="form-control-plaintext">{{ agency()?.name || 'Not specified' }}</span>
+                                    <button type="button" class="btn btn-link btn-sm ml-2 p-0"
+                                        (click)="toggleCompanyNameEdit()">
+                                        <i class="fas fa-edit text-primary"></i>
+                                    </button>
+                                </div>
+                                <ng-template #editCompanyName>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" [formControl]="companyNameControl"
+                                            placeholder="Enter company name" />
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-success btn-sm"
+                                                (click)="saveCompanyName()" [disabled]="!companyNameControl.valid">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                (click)="cancelCompanyNameEdit()">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="font-weight-semibold">Base Currency</label>
+                                <input type="text" class="form-control-plaintext bg-light"
+                                    [value]="agency()?.baseCurrency || 'USD'" readonly />
+                                <small class="text-muted">Base currency is set during initial setup and cannot be
+                                    changed</small>
+                            </div>
+                        </div>
                     </div>
-                  </ng-template>
+
                 </div>
-                <div>
-                  <p class="text-primary mb-2">
-                    <i class="fas fa-upload mr-1"></i>
-                    <strong>Upload a file or drag and drop</strong>
-                  </p>
-                  <p class="text-muted small mb-3">PNG, JPG, GIF up to 10MB</p>
-                  <input 
-                    type="file" 
-                    id="logoInput"
-                    class="form-control-file d-none"
-                    (change)="onLogoChange($event)"
-                    accept="image/png, image/webp, image/svg, image/jpg, image/jpeg"
-                  />
-                  <button 
-                    type="button" 
-                    class="btn btn-outline-primary btn-sm mr-2"
-                    onclick="document.getElementById('logoInput').click()"
-                  >
-                    Choose File
-                  </button>
-                  <button 
-                    *ngIf="agencyLogo()"
-                    type="button" 
-                    class="btn btn-primary btn-sm"
-                    (click)="uploadLogo()"
-                  >
-                    Upload Logo
-                  </button>
-                </div>
-              </div>
             </div>
 
-            <!-- Right Column: Company Information -->
-            <div class="col-md-6">
-              <div class="form-group mb-4">
-                <label for="companyName" class="font-weight-semibold">Company Name</label>
-                <div *ngIf="!isEditingCompanyName(); else editCompanyName" class="d-flex align-items-center">
-                  <span class="form-control-plaintext">{{ agency()?.name || 'Not specified' }}</span>
-                  <button 
-                    type="button" 
-                    class="btn btn-link btn-sm ml-2 p-0"
-                    (click)="toggleCompanyNameEdit()"
-                  >
-                    <i class="fas fa-edit text-primary"></i>
-                  </button>
+            <!-- Contact Information Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-dark font-weight-bold">Contact Information</h5>
+                    <small class="text-muted">Manage your company contact details</small>
                 </div>
-                <ng-template #editCompanyName>
-                  <div class="input-group">
-                    <input 
-                      type="text" 
-                      class="form-control"
-                      [formControl]="companyNameControl"
-                      placeholder="Enter company name"
-                    />
-                    <div class="input-group-append">
-                      <button 
-                        type="button" 
-                        class="btn btn-success btn-sm"
-                        (click)="saveCompanyName()"
-                        [disabled]="!companyNameControl.valid"
-                      >
-                        <i class="fas fa-check"></i>
-                      </button>
-                      <button 
-                        type="button" 
-                        class="btn btn-secondary btn-sm"
-                        (click)="cancelCompanyNameEdit()"
-                      >
-                        <i class="fas fa-times"></i>
-                      </button>
-                    </div>
-                  </div>
-                </ng-template>
-              </div>
+                <div class="card-body">
 
-              <div class="form-group">
-                <label class="font-weight-semibold">Base Currency</label>
-                <input 
-                  type="text" 
-                  class="form-control-plaintext bg-light" 
-                  [value]="agency()?.baseCurrency || 'USD'" 
-                  readonly
-                />
-                <small class="text-muted">Base currency is set during initial setup and cannot be changed</small>
-              </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="font-weight-semibold">Email Address</label>
+                                <input type="email" class="form-control-plaintext bg-light"
+                                    [value]="agency()?.email || 'Not specified'" readonly />
+                                <small class="text-muted">Email address is linked to your account and cannot be
+                                    changed</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="font-weight-semibold">Phone Number</label>
+                                <div *ngIf="!isEditingPhone(); else editPhone" class="d-flex align-items-center">
+                                    <span class="form-control-plaintext">{{ agency()?.telephone || 'Not specified'
+                                        }}</span>
+                                    <button type="button" class="btn btn-link btn-sm ml-2 p-0"
+                                        (click)="togglePhoneEdit()">
+                                        <i class="fas fa-edit text-primary"></i>
+                                    </button>
+                                </div>
+                                <ng-template #editPhone>
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-grow-1 mr-2">
+                                            <phone-input [formControl]="phoneControl" [defaultCountry]="'ZW'"
+                                                (validationStateChange)="onPhoneValidationChange($event)"></phone-input>
+                                            <div *ngIf="phoneValidationError() && phoneControl.touched"
+                                                class="invalid-feedback d-block">
+                                                {{ phoneValidationError() }}
+                                            </div>
+                                        </div>
+                                        <div class="btn-group-vertical">
+                                            <button type="button" class="btn btn-success btn-sm mb-1"
+                                                (click)="savePhone()"
+                                                [disabled]="!phoneControl.valid || phoneValidationError()">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                (click)="cancelPhoneEdit()">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-          </div>
 
-        </div>
-      </div>
+            <!-- Address Details Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-dark font-weight-bold">Address Details</h5>
+                    <small class="text-muted">Manage your company address information</small>
+                </div>
+                <div class="card-body">
 
-      <!-- Contact Information Section -->
-      <div class="card shadow-sm mb-4">
-        <div class="card-header bg-white">
-          <h5 class="mb-0 text-dark font-weight-bold">Contact Information</h5>
-          <small class="text-muted">Manage your company contact details</small>
-        </div>
-        <div class="card-body">
-          
-          <div class="row">
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="font-weight-semibold">Email Address</label>
-                <input 
-                  type="email" 
-                  class="form-control-plaintext bg-light" 
-                  [value]="agency()?.email || 'Not specified'" 
-                  readonly
-                />
-                <small class="text-muted">Email address is linked to your account and cannot be changed</small>
-              </div>
+                    <div *ngIf="!isEditingAddress(); else editAddress">
+                        <!-- Address Display Mode -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="font-weight-semibold">Company Address</label>
+                                    <div class="form-control-plaintext">
+                                        {{ getFormattedAddress() }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-start">
+                                <button type="button" class="btn btn-outline-primary btn-sm mt-4"
+                                    (click)="toggleAddressEdit()">
+                                    <i class="fas fa-edit mr-1"></i>
+                                    {{ hasAddressData() ? 'Edit Address' : 'Add Address' }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Edit Mode -->
+                    <ng-template #editAddress>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstLine" class="font-weight-semibold">Street Address <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="firstLine" class="form-control"
+                                            [formControl]="firstLineControl" placeholder="1234 Main St"
+                                            [class.is-invalid]="firstLineControl.invalid && firstLineControl.touched" />
+                                        <div *ngIf="firstLineControl.invalid && firstLineControl.touched"
+                                            class="invalid-feedback">
+                                            Street address is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="secondLine" class="font-weight-semibold">Address Line 2</label>
+                                        <input type="text" id="secondLine" class="form-control"
+                                            [formControl]="secondLineControl"
+                                            placeholder="Apartment, studio, or floor" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="town" class="font-weight-semibold">City / Town <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="town" class="form-control" [formControl]="townControl"
+                                            placeholder="Enter city or town"
+                                            [class.is-invalid]="townControl.invalid && townControl.touched" />
+                                        <div *ngIf="townControl.invalid && townControl.touched"
+                                            class="invalid-feedback">
+                                            City/Town is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="postalCode" class="font-weight-semibold">ZIP / Postal Code <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="postalCode" class="form-control"
+                                            [formControl]="postalCodeControl" placeholder="Enter postal code"
+                                            [class.is-invalid]="postalCodeControl.invalid && postalCodeControl.touched" />
+                                        <div *ngIf="postalCodeControl.invalid && postalCodeControl.touched"
+                                            class="invalid-feedback">
+                                            Postal code is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="country" class="font-weight-semibold">Country <span
+                                                class="text-danger">*</span></label>
+                                        <country-selector [formControl]="countryControl">
+                                        </country-selector>
+                                        <div *ngIf="countryControl.invalid && countryControl.touched"
+                                            class="invalid-feedback">
+                                            Country is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <button type="button" class="btn btn-success mr-2" (click)="saveAddress()">
+                                            <i class="fas fa-check mr-1"></i>
+                                            Save Address
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" (click)="cancelAddressEdit()">
+                                            <i class="fas fa-times mr-1"></i>
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </ng-template>
+
+                </div>
             </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="font-weight-semibold">Phone Number</label>
-                <div *ngIf="!isEditingPhone(); else editPhone" class="d-flex align-items-center">
-                  <span class="form-control-plaintext">{{ agency()?.telephone || 'Not specified' }}</span>
-                  <button 
-                    type="button" 
-                    class="btn btn-link btn-sm ml-2 p-0"
-                    (click)="togglePhoneEdit()"
-                  >
-                    <i class="fas fa-edit text-primary"></i>
-                  </button>
+
+            <!-- SMTP Configuration Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-dark font-weight-bold">
+                        SMTP Configuration
+                    </h5>
+                    <small class="text-muted">Configure email server settings for notifications</small>
                 </div>
-                <ng-template #editPhone>
-                  <div class="d-flex align-items-start">
-                    <div class="flex-grow-1 mr-2">
-                      <phone-input
-                        [formControl]="phoneControl"
-                        [defaultCountry]="'ZW'"
-                        (validationStateChange)="onPhoneValidationChange($event)"
-                      ></phone-input>
-                      <div 
-                        *ngIf="phoneValidationError() && phoneControl.touched"
-                        class="invalid-feedback d-block"
-                      >
-                        {{ phoneValidationError() }}
-                      </div>
+                <div class="card-body">
+
+                    <div *ngIf="!isEditingSMTP(); else editSMTP">
+                        <!-- SMTP Display Mode -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="font-weight-semibold">Email Server Settings</label>
+                                    <div class="form-control-plaintext">
+                                        {{ getFormattedSMTP() }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-start">
+                                <button type="button" class="btn btn-outline-primary btn-sm mt-4"
+                                    (click)="toggleSMTPEdit()">
+                                    <i class="fas fa-edit mr-1"></i>
+                                    {{ hasSMTPData() ? 'Edit SMTP' : 'Configure SMTP' }}
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="btn-group-vertical">
-                      <button 
-                        type="button" 
-                        class="btn btn-success btn-sm mb-1"
-                        (click)="savePhone()"
-                        [disabled]="!phoneControl.valid || phoneValidationError()"
-                      >
-                        <i class="fas fa-check"></i>
-                      </button>
-                      <button 
-                        type="button" 
-                        class="btn btn-secondary btn-sm"
-                        (click)="cancelPhoneEdit()"
-                      >
-                        <i class="fas fa-times"></i>
-                      </button>
-                    </div>
-                  </div>
-                </ng-template>
-              </div>
+
+                    <!-- SMTP Edit Mode -->
+                    <ng-template #editSMTP>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="smtpServer" class="font-weight-semibold">SMTP Server <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="smtpServer" class="form-control"
+                                            placeholder="e.g., smtp.gmail.com" [formControl]="smtpServerControl"
+                                            [class.is-invalid]="smtpServerControl.invalid && smtpServerControl.touched" />
+                                        <div *ngIf="smtpServerControl.invalid && smtpServerControl.touched"
+                                            class="invalid-feedback">
+                                            SMTP server is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="smtpPort" class="font-weight-semibold">Port <span
+                                                class="text-danger">*</span></label>
+                                        <input type="number" id="smtpPort" class="form-control" placeholder="e.g., 587"
+                                            [formControl]="smtpPortControl"
+                                            [class.is-invalid]="smtpPortControl.invalid && smtpPortControl.touched" />
+                                        <div *ngIf="smtpPortControl.invalid && smtpPortControl.touched"
+                                            class="invalid-feedback">
+                                            <span *ngIf="smtpPortControl.errors?.['required']">Port is required</span>
+                                            <span *ngIf="smtpPortControl.errors?.['pattern']">Port must be a
+                                                number</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="smtpUsername" class="font-weight-semibold">Username (Email) <span
+                                                class="text-danger">*</span></label>
+                                        <input type="email" id="smtpUsername" class="form-control"
+                                            placeholder="your-email@domain.com" [formControl]="smtpUsernameControl"
+                                            [class.is-invalid]="smtpUsernameControl.invalid && smtpUsernameControl.touched" />
+                                        <div *ngIf="smtpUsernameControl.invalid && smtpUsernameControl.touched"
+                                            class="invalid-feedback">
+                                            <span *ngIf="smtpUsernameControl.errors?.['required']">Username is
+                                                required</span>
+                                            <span *ngIf="smtpUsernameControl.errors?.['email']">Please enter a valid
+                                                email</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="smtpPassword" class="font-weight-semibold">Password <span
+                                                class="text-danger">*</span></label>
+                                        <input type="password" id="smtpPassword" class="form-control"
+                                            placeholder="Enter password" [formControl]="smtpPasswordControl"
+                                            [class.is-invalid]="smtpPasswordControl.invalid && smtpPasswordControl.touched" />
+                                        <div *ngIf="smtpPasswordControl.invalid && smtpPasswordControl.touched"
+                                            class="invalid-feedback">
+                                            Password is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <button type="button" class="btn btn-success mr-2" (click)="saveSMTP()"
+                                            [disabled]="smtpServerControl.invalid || smtpPortControl.invalid || smtpUsernameControl.invalid || smtpPasswordControl.invalid">
+                                            <i class="fas fa-check mr-1"></i>
+                                            Save SMTP Settings
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" (click)="cancelSMTPEdit()">
+                                            <i class="fas fa-times mr-1"></i>
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </ng-template>
+
+                </div>
             </div>
-          </div>
 
         </div>
-      </div>
-
-      <!-- Address Details Section -->
-      <div class="card shadow-sm mb-4">
-        <div class="card-header bg-white">
-          <h5 class="mb-0 text-dark font-weight-bold">Address Details</h5>
-          <small class="text-muted">Manage your company address information</small>
-        </div>
-        <div class="card-body">
-          
-          <div *ngIf="!isEditingAddress(); else editAddress">
-            <!-- Address Display Mode -->
-            <div class="row">
-              <div class="col-md-8">
-                <div class="form-group">
-                  <label class="font-weight-semibold">Company Address</label>
-                  <div class="form-control-plaintext">
-                    {{ getFormattedAddress() }}
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4 d-flex align-items-start">
-                <button 
-                  type="button" 
-                  class="btn btn-outline-primary btn-sm mt-4"
-                  (click)="toggleAddressEdit()"
-                >
-                  <i class="fas fa-edit mr-1"></i>
-                  {{ hasAddressData() ? 'Edit Address' : 'Add Address' }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Address Edit Mode -->
-          <ng-template #editAddress>
-            <form>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="firstLine" class="font-weight-semibold">Street Address <span class="text-danger">*</span></label>
-                    <input 
-                      type="text" 
-                      id="firstLine"
-                      class="form-control"
-                      [formControl]="firstLineControl"
-                      placeholder="1234 Main St"
-                      [class.is-invalid]="firstLineControl.invalid && firstLineControl.touched"
-                    />
-                    <div *ngIf="firstLineControl.invalid && firstLineControl.touched" class="invalid-feedback">
-                      Street address is required
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="secondLine" class="font-weight-semibold">Address Line 2</label>
-                    <input 
-                      type="text" 
-                      id="secondLine"
-                      class="form-control"
-                      [formControl]="secondLineControl"
-                      placeholder="Apartment, studio, or floor"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label for="town" class="font-weight-semibold">City / Town <span class="text-danger">*</span></label>
-                    <input 
-                      type="text" 
-                      id="town"
-                      class="form-control"
-                      [formControl]="townControl"
-                      placeholder="Enter city or town"
-                      [class.is-invalid]="townControl.invalid && townControl.touched"
-                    />
-                    <div *ngIf="townControl.invalid && townControl.touched" class="invalid-feedback">
-                      City/Town is required
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label for="postalCode" class="font-weight-semibold">ZIP / Postal Code <span class="text-danger">*</span></label>
-                    <input 
-                      type="text" 
-                      id="postalCode"
-                      class="form-control"
-                      [formControl]="postalCodeControl"
-                      placeholder="Enter postal code"
-                      [class.is-invalid]="postalCodeControl.invalid && postalCodeControl.touched"
-                    />
-                    <div *ngIf="postalCodeControl.invalid && postalCodeControl.touched" class="invalid-feedback">
-                      Postal code is required
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label for="country" class="font-weight-semibold">Country <span class="text-danger">*</span></label>
-                    <select 
-                      id="country"
-                      class="form-control"
-                      [formControl]="countryControl"
-                      [class.is-invalid]="countryControl.invalid && countryControl.touched"
-                    >
-                      <option value="">Choose...</option>
-                      <option value="Zimbabwe">Zimbabwe</option>
-                      <option value="South Africa">South Africa</option>
-                      <option value="Botswana">Botswana</option>
-                      <option value="Zambia">Zambia</option>
-                      <option value="Malawi">Malawi</option>
-                      <option value="Mozambique">Mozambique</option>
-                      <option value="United States">United States</option>
-                      <option value="United Kingdom">United Kingdom</option>
-                      <option value="Canada">Canada</option>
-                      <option value="Australia">Australia</option>
-                    </select>
-                    <div *ngIf="countryControl.invalid && countryControl.touched" class="invalid-feedback">
-                      Please select a country
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="col-12">
-                  <div class="d-flex">
-                    <button 
-                      type="button" 
-                      class="btn btn-success mr-2"
-                      (click)="saveAddress()"
-                    >
-                      <i class="fas fa-check mr-1"></i>
-                      Save Address
-                    </button>
-                    <button 
-                      type="button" 
-                      class="btn btn-secondary"
-                      (click)="cancelAddressEdit()"
-                    >
-                      <i class="fas fa-times mr-1"></i>
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </form>
-          </ng-template>
-
-        </div>
-      </div>
-
     </div>
-  </div>
 </div>
