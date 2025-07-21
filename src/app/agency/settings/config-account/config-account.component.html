@@ -74,11 +74,13 @@
                                             placeholder="Enter company name" />
                                         <div class="input-group-append">
                                             <button type="button" class="btn btn-success btn-sm"
-                                                (click)="saveCompanyName()" [disabled]="!companyNameControl.valid">
-                                                <i class="fas fa-check"></i>
+                                                (click)="saveCompanyName()" 
+                                                [disabled]="!companyNameControl.valid || savingCompanyName()">
+                                                <span *ngIf="savingCompanyName()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                                <i *ngIf="!savingCompanyName()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
-                                                (click)="cancelCompanyNameEdit()">
+                                                (click)="cancelCompanyNameEdit()" [disabled]="savingCompanyName()">
                                                 <i class="fas fa-times"></i>
                                             </button>
                                         </div>
@@ -141,11 +143,12 @@
                                         <div class="btn-group-vertical">
                                             <button type="button" class="btn btn-success btn-sm mb-1"
                                                 (click)="savePhone()"
-                                                [disabled]="!phoneControl.valid || phoneValidationError()">
-                                                <i class="fas fa-check"></i>
+                                                [disabled]="!phoneControl.valid || phoneValidationError() || savingPhone()">
+                                                <span *ngIf="savingPhone()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                                <i *ngIf="!savingPhone()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
-                                                (click)="cancelPhoneEdit()">
+                                                (click)="cancelPhoneEdit()" [disabled]="savingPhone()">
                                                 <i class="fas fa-times"></i>
                                             </button>
                                         </div>
@@ -252,11 +255,14 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="d-flex">
-                                        <button type="button" class="btn btn-success mr-2" (click)="saveAddress()">
-                                            <i class="fas fa-check mr-1"></i>
+                                        <button type="button" class="btn btn-success mr-2" (click)="saveAddress()"
+                                            [disabled]="savingAddress()">
+                                            <span *ngIf="savingAddress()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                            <i *ngIf="!savingAddress()" class="fas fa-check mr-1"></i>
                                             Save Address
                                         </button>
-                                        <button type="button" class="btn btn-secondary" (click)="cancelAddressEdit()">
+                                        <button type="button" class="btn btn-secondary" (click)="cancelAddressEdit()"
+                                            [disabled]="savingAddress()">
                                             <i class="fas fa-times mr-1"></i>
                                             Cancel
                                         </button>
@@ -370,11 +376,13 @@
                                 <div class="col-12">
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveSMTP()"
-                                            [disabled]="smtpForm.invalid">
-                                            <i class="fas fa-check mr-1"></i>
+                                            [disabled]="smtpForm.invalid || savingSMTP()">
+                                            <span *ngIf="savingSMTP()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                            <i *ngIf="!savingSMTP()" class="fas fa-check mr-1"></i>
                                             Save SMTP Settings
                                         </button>
-                                        <button type="button" class="btn btn-secondary" (click)="cancelSMTPEdit()">
+                                        <button type="button" class="btn btn-secondary" (click)="cancelSMTPEdit()"
+                                            [disabled]="savingSMTP()">
                                             <i class="fas fa-times mr-1"></i>
                                             Cancel
                                         </button>

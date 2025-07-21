@@ -27,6 +27,12 @@ export class ConfigAccountComponent implements OnInit {
     isEditingAddress = signal<boolean>(false);
     isEditingSMTP = signal<boolean>(false);
     phoneValidationError = signal<string | null>(null);
+    
+    // Loading states for save operations
+    savingCompanyName = signal<boolean>(false);
+    savingPhone = signal<boolean>(false);
+    savingAddress = signal<boolean>(false);
+    savingSMTP = signal<boolean>(false);
 
     // Main form group matching backend API structure
     agencyForm = new FormGroup({
@@ -193,6 +199,9 @@ export class ConfigAccountComponent implements OnInit {
 
             if (!newName) return;
 
+            // Set loading state
+            this.savingCompanyName.set(true);
+
             // Update the form with the new name
             this.agencyForm.patchValue({ name: newName });
             
@@ -210,6 +219,9 @@ export class ConfigAccountComponent implements OnInit {
                 error: (err) => {
                     this.toast.error('Failed to update company name');
                     console.error('Error updating company name:', err);
+                },
+                complete: () => {
+                    this.savingCompanyName.set(false);
                 }
             });
         } else {
@@ -237,6 +249,9 @@ export class ConfigAccountComponent implements OnInit {
 
             if (!newPhone) return;
 
+            // Set loading state
+            this.savingPhone.set(true);
+
             // Update the form with the new phone
             this.agencyForm.patchValue({ telephone: newPhone });
             
@@ -254,6 +269,9 @@ export class ConfigAccountComponent implements OnInit {
                 error: (err) => {
                     this.toast.error('Failed to update phone number');
                     console.error('Error updating phone number:', err);
+                },
+                complete: () => {
+                    this.savingPhone.set(false);
                 }
             });
         } else {
@@ -277,6 +295,9 @@ export class ConfigAccountComponent implements OnInit {
         if (this.addressForm.valid) {
             const addressData = this.addressForm.value;
             
+            // Set loading state
+            this.savingAddress.set(true);
+            
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
@@ -291,6 +312,9 @@ export class ConfigAccountComponent implements OnInit {
                 error: (err) => {
                     this.toast.error('Failed to update address');
                     console.error('Error updating address:', err);
+                },
+                complete: () => {
+                    this.savingAddress.set(false);
                 }
             });
         } else {
@@ -341,6 +365,9 @@ export class ConfigAccountComponent implements OnInit {
         if (this.smtpForm.valid) {
             const smtpData = this.smtpForm.value;
             
+            // Set loading state
+            this.savingSMTP.set(true);
+            
             // Get the complete form data for API call (includes SMTP data)
             const agencyData = this.getAgencyFormData();
 
@@ -355,6 +382,9 @@ export class ConfigAccountComponent implements OnInit {
                 error: (err) => {
                     this.toast.error('Failed to update SMTP settings');
                     console.error('Error updating SMTP settings:', err);
+                },
+                complete: () => {
+                    this.savingSMTP.set(false);
                 }
             });
         } else {
