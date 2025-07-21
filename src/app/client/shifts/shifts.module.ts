@@ -15,7 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 
 
 @NgModule({
-  declarations: [ShiftsListComponent, NewShiftComponent, EditShiftComponent, AppliedShiftComponent],
+  declarations: [ShiftsListComponent, EditShiftComponent, AppliedShiftComponent],
   imports: [
     CommonModule,
     ShiftsRoutingModule,

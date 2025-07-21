@@ -5,30 +5,38 @@ import { AgencyService } from './../../../shared/services/agency.service';
 import { ToastrService } from 'ngx-toastr';
 import { ShiftService } from './../../../shared/services/shift.service';
 import { Router } from '@angular/router';
-import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, FormControl, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import {Component, OnInit, ViewEncapsulation} from '@angular/core';
-import { MatCalendarCellClassFunction, MatCalendarCellCssClasses } from '@angular/material/datepicker';
-import { DatePipe } from '@angular/common';
+import { MatCalendarCellClassFunction, MatCalendarCellCssClasses, MatDatepickerModule } from '@angular/material/datepicker';
+import { CommonModule, DatePipe } from '@angular/common';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { ShiftsModule } from 'src/app/admin/shifts/shifts.module';
+import { ShiftsRoutingModule } from '../shifts-routing.module';
 
 declare var $: any;
 
 @Component({
     selector: 'app-new-shift',
     templateUrl: './new-shift.component.html',
-    styleUrls: ['./new-shift.component.css'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+    styleUrls: ['./new-shift.component.css'], 
+    imports: [ReactiveFormsModule,
+       NgSelectModule,
+    FormsModule,
+    MatDatepickerModule,
+    MatFormFieldModule
+    ],
 })
 export class NewShiftComponent implements OnInit {
 
-  addForm: UntypedFormGroup;
+  addForm: FormGroup;
   loader: boolean;
   bookingConflicts = [];
 
-  quest: boolean;
+  quest: boolean = false;
   workerids: Array<any> = [];
   agencies: any;
   locations: any;
@@ -77,6 +85,7 @@ export class NewShiftComponent implements OnInit {
   clientId: any;
   agencyId: any;
   clients: any;
+  locationName = '';
 
   constructor(
     private fb: UntypedFormBuilder,
@@ -95,34 +104,34 @@ export class NewShiftComponent implements OnInit {
     this.userType = authService.getUserType();
     this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
     this.clientId = this.storageService.decrypt(localStorage.getItem('clientId'));
-    this.addForm = this.fb.group({
-      notes: [" "],
-      agentIdList: [this.userType=="agency"?[this.agencyId]:[], Validators.required],
-      assignmentCodeId: ['', Validators.required],
-      breakTime: [''],
-      agency: [''],
-      workerId: [this.agencyId],
-      directBooking: [],
-      clientId: [this.clientId??"", Validators.required],
-      gender: ['', Validators.required],
-      hoursBeforeBroadcasting: ['1', Validators.required],
-      publishToAllWorkers: [false],
-      requireApplicationByWorkers: [false],
-      start: [''],
-      end: [''],
-      shiftDirectorateId: ['', Validators.required],
-      shiftEndTime: [''],
-      shiftLocationId: ['', Validators.required],
-      shiftStartTime: [''],
-      shiftStatus: ['NEW', Validators.required],
-      shiftType: ['', Validators.required],
-      showNoteToAgency: [true, Validators.required],
-      showNoteToFw: [true, Validators.required]
 
-    });
    }
 
   ngOnInit(): void {
+      this.addForm = new FormGroup({
+          notes: new FormControl(" "),
+          agentIdList: new FormControl(this.userType === "agency" ? [this.agencyId] : [], Validators.required),
+          assignmentCodeId: new FormControl('', Validators.required),
+          breakTime: new FormControl(''),
+          agency: new FormControl(''),
+          workerId: new FormControl(''),
+          directBooking: new FormControl(),
+          clientId: new FormControl(this.clientId ?? "", Validators.required),
+          gender: new FormControl(''),
+          hoursBeforeBroadcasting: new FormControl('1', Validators.required),
+          publishToAllWorkers: new FormControl(false),
+          requireApplicationByWorkers: new FormControl(false),
+          start: new FormControl(''),
+          end: new FormControl(''),
+          shiftDirectorateId: new FormControl('', Validators.required),
+          shiftEndTime: new FormControl(''),
+          shiftLocationId: new FormControl(''),
+          shiftStartTime: new FormControl(''),
+          shiftStatus: new FormControl('NEW', Validators.required),
+          shiftType: new FormControl('', Validators.required),
+          showNoteToAgency: new FormControl(true, Validators.required),
+          showNoteToFw: new FormControl(true, Validators.required)
+        });
 
     if(this.userType=='agency'){this.getClients();}
     if(this.userType=='client'){
@@ -200,7 +209,7 @@ export class NewShiftComponent implements OnInit {
       try{
         let arr = str.split(",");
         workerId = arr[1];
-        agencyId1 = arr[0];
+        agencyId1 = arr[0]??this.agencyId;
       }catch(e){
         // console.log(e);
       }
@@ -284,10 +293,11 @@ export class NewShiftComponent implements OnInit {
       if(this.shifts[i].selectedWorker !== undefined){
         if('shifts' in this.shifts[i].selectedWorker){
           this.shifts[i].selectedWorker.shifts.forEach(shift => {
-
+ 
+            // debugger;
             let shiftStartDate = new Date(shift.start);
-            var startTime = shift.shiftStartTime.split(":");
-            shiftStartDate.setHours(parseInt(startTime[0]),parseInt(startTime[1]));
+            // var startTime = shift.shiftStartTime?.split(":");
+            // shiftStartDate.setHours(parseInt(startTime[0]),parseInt(startTime[1]));
 
             let end = new Date(shift.end)
             let start = shiftStartDate ;
@@ -608,8 +618,7 @@ export class NewShiftComponent implements OnInit {
     if(this.userType=="agency")this.router.navigate(['/agency/shifts/list']);
   }
 
-  openModal(modal){
-    // console.log(this.addForm);
+  openModal(modal){ 
     this.bookingConflicts = [];
 
     this.shifts = [
@@ -634,6 +643,7 @@ export class NewShiftComponent implements OnInit {
         this.getWorkers(modal);
     else
       this.toast.warning('Enter All Shift Details');
+    console.log(this.addForm.value);
   };
 
   openDateModal(modal,i){
@@ -691,7 +701,7 @@ export class NewShiftComponent implements OnInit {
         }
       });
 
-      console.log(dir);
+      this.locationName = dir;
 
       if(dir){
         this.locations.forEach(l => {
@@ -761,8 +771,8 @@ export class NewShiftComponent implements OnInit {
     );
   };
 
-  clientSelected(){
-    this.clientId = this.addForm.value.clientId;
+  clientSelected($event){
+    this.clientId = $event.target.value;
     this.getAgencies();
     this.getCodes();
     this.getLocations();
