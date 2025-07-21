@@ -31,7 +31,7 @@ export class ConfigAccountComponent implements OnInit {
     // Form controls using signals
     companyNameControl = new FormControl('', [Validators.required]);
     phoneControl = new FormControl('', [Validators.required]);
-    
+
     // Address form controls
     firstLineControl = new FormControl('', [Validators.required]);
     secondLineControl = new FormControl('');
@@ -59,7 +59,7 @@ export class ConfigAccountComponent implements OnInit {
         private toast: ToastrService,
         private storageService: StorageService,
         private compressImage: CompressImageService
-    ) {}
+    ) { }
 
     ngOnInit(): void {
         this.getAgency();
@@ -74,20 +74,20 @@ export class ConfigAccountComponent implements OnInit {
                 this.agency.set(data);
                 this.companyNameControl.setValue(data.name || '');
                 this.phoneControl.setValue(data.telephone || '');
-                
+
                 // Populate address fields
                 this.firstLineControl.setValue(data.addressFirstLine || '');
                 this.secondLineControl.setValue(data.addressSecondLine || '');
                 this.townControl.setValue(data.town || '');
                 this.postalCodeControl.setValue(data.postalCode || '');
                 this.countryControl.setValue(data.country || '');
-                
+
                 // Populate SMTP fields
                 this.smtpServerControl.setValue(data.smtpServer || '');
                 this.smtpPortControl.setValue(data.smtpPort || '');
                 this.smtpUsernameControl.setValue(data.smtpUsername || '');
                 this.smtpPasswordControl.setValue(data.smtpPassword || '');
-                
+
                 this.loading.set(false);
             },
             error: (err) => {
@@ -122,7 +122,7 @@ export class ConfigAccountComponent implements OnInit {
     uploadLogo() {
         const logo = this.agencyLogo();
         const agencyId = this.agencyId();
-        
+
         if (!logo || !agencyId) {
             this.toast.warning('Please select a logo first');
             return;
@@ -153,13 +153,13 @@ export class ConfigAccountComponent implements OnInit {
         if (this.companyNameControl.valid) {
             const agencyId = this.agencyId();
             const newName = this.companyNameControl.value;
-            
+
             if (!agencyId || !newName) return;
 
             // TODO: Add API call to update company name
             this.toast.success('Company name updated successfully');
             this.isEditingCompanyName.set(false);
-            
+
             // Update local agency data
             const currentAgency = this.agency();
             if (currentAgency) {
@@ -188,13 +188,13 @@ export class ConfigAccountComponent implements OnInit {
         if (this.phoneControl.valid && !this.phoneValidationError()) {
             const agencyId = this.agencyId();
             const newPhone = this.phoneControl.value;
-            
+
             if (!agencyId || !newPhone) return;
 
             // TODO: Add API call to update phone number
             this.toast.success('Phone number updated successfully');
             this.isEditingPhone.set(false);
-            
+
             // Update local agency data
             const currentAgency = this.agency();
             if (currentAgency) {
@@ -218,10 +218,10 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     saveAddress() {
-        const isValid = this.firstLineControl.valid && 
-                       this.townControl.valid && 
-                       this.postalCodeControl.valid && 
-                       this.countryControl.valid;
+        const isValid = this.firstLineControl.valid &&
+            this.townControl.valid &&
+            this.postalCodeControl.valid &&
+            this.countryControl.valid;
 
         if (isValid) {
             const agencyId = this.agencyId();
@@ -232,18 +232,18 @@ export class ConfigAccountComponent implements OnInit {
                 postalCode: this.postalCodeControl.value,
                 country: this.countryControl.value
             };
-            
+
             if (!agencyId) return;
 
             // TODO: Add API call to update address
             this.toast.success('Address updated successfully');
             this.isEditingAddress.set(false);
-            
+
             // Update local agency data
             const currentAgency = this.agency();
             if (currentAgency) {
-                this.agency.set({ 
-                    ...currentAgency, 
+                this.agency.set({
+                    ...currentAgency,
                     addressFirstLine: addressData.firstLine,
                     addressSecondLine: addressData.secondLine,
                     town: addressData.town,
@@ -293,10 +293,10 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     saveSMTP() {
-        const isValid = this.smtpServerControl.valid && 
-                       this.smtpPortControl.valid && 
-                       this.smtpUsernameControl.valid && 
-                       this.smtpPasswordControl.valid;
+        const isValid = this.smtpServerControl.valid &&
+            this.smtpPortControl.valid &&
+            this.smtpUsernameControl.valid &&
+            this.smtpPasswordControl.valid;
 
         if (isValid) {
             const agencyId = this.agencyId();
@@ -306,18 +306,18 @@ export class ConfigAccountComponent implements OnInit {
                 username: this.smtpUsernameControl.value,
                 password: this.smtpPasswordControl.value
             };
-            
+
             if (!agencyId) return;
 
             // TODO: Add API call to update SMTP settings
             this.toast.success('SMTP settings updated successfully');
             this.isEditingSMTP.set(false);
-            
+
             // Update local agency data
             const currentAgency = this.agency();
             if (currentAgency) {
-                this.agency.set({ 
-                    ...currentAgency, 
+                this.agency.set({
+                    ...currentAgency,
                     smtpServer: smtpData.server,
                     smtpPort: smtpData.port,
                     smtpUsername: smtpData.username,
