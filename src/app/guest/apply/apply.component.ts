@@ -231,6 +231,20 @@ export class ApplyComponent  implements OnInit {
           // console.table(resp);
           this.modalService.dismissAll();
           this.toast.success('Applicant Added Successfully');
+        },
+        err => {
+          console.error(err);
+          if(err.status == 0){
+            this.toast.error('Network Connection Failure');
+          }
+          else if(err.error?.message){
+            this.toast.error(err.error.message);
+          }else if(err.status == 500){
+            this.toast.error('Internal Server Error')
+          }
+          else{
+            this.toast.error('Request Failed: ' + err.status);
+          }
         }
       );
     }
