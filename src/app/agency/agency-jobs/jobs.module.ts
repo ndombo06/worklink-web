@@ -105,6 +105,7 @@ import { PhoneInputComponent } from "../../shared/components/phone-input/phone-i
         DoorSelectorComponent,
         SeatSelectorComponent,
         WarningIconComponent,
+        LocationSelectorComponent,
     ],
     providers: [DatePipe, DecimalPipe],
 })

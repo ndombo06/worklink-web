@@ -23,6 +23,7 @@ export class CreateVehicleBookingComponent implements OnInit {
         email: ['', Validators.required],
         phone: ['', Validators.required],
         vehicleId: ['', Validators.required],
+        locationId: [''],
         dropoffTime: [this.formatDateToLocalISOString(new Date(new Date().setDate(new Date().getDate() + 1)))],
         pickupTime: [this.formatDateToLocalISOString(new Date())],
 
@@ -40,6 +41,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
     refreshBookings = input<Function>();
     selectedVehicle: Vehicle;
+    availableLocations: any[] = [];
     bookingSubmitted: boolean = false;
     bookingDetails: any = {};
     availableAddons: any[] = [];
@@ -176,6 +178,32 @@ export class CreateVehicleBookingComponent implements OnInit {
         // debugger;
         this.selectedVehicle = selected;
         this.addForm.patchValue({ vehicleId: selected.id });
+
+        // Populate available locations from the selected vehicle
+        if (selected.locations && selected.locations.length > 0) {
+            this.availableLocations = Array.from(selected.locations);
+
+            // Update location field validation based on number of locations
+            const locationControl = this.addForm.get('locationId');
+            if (this.availableLocations.length === 1) {
+                // Auto-select the only available location and remove required validation
+                this.addForm.patchValue({ locationId: this.availableLocations[0].id });
+                locationControl?.clearValidators();
+            } else {
+                // Multiple locations available, make selection required
+                this.addForm.patchValue({ locationId: '' });
+                locationControl?.setValidators([Validators.required]);
+            }
+            locationControl?.updateValueAndValidity();
+        } else {
+            this.availableLocations = [];
+            this.addForm.patchValue({ locationId: '' });
+            // Clear validators if no locations available
+            const locationControl = this.addForm.get('locationId');
+            locationControl?.clearValidators();
+            locationControl?.updateValueAndValidity();
+        }
+
         // If vehicle addons are available as a Set, convert them to an Array.
         if (selected.vehicleAddons) {
             this.availableAddons = Array.from(selected.vehicleAddons).map(addon => ({ ...addon, formattedPrice: this.currencyService.formatCurrencyIntl(addon.price, this.baseCurrency) }));
@@ -287,6 +315,12 @@ export class CreateVehicleBookingComponent implements OnInit {
 
 
     createBooking(form: FormGroup): void {
+        // Additional validation for location selection
+        if (this.selectedVehicle && this.availableLocations.length > 1 && !form.value.locationId) {
+            this.toast.warning('Please select a pickup location');
+            return;
+        }
+
         if (form.valid || form.value.id != null) {
             const formValue = form.value;
 
@@ -299,15 +333,22 @@ export class CreateVehicleBookingComponent implements OnInit {
                 .map((ctrl, i) => (ctrl.value ? Number(this.availableAddons[i].id) : null))
                 .filter((id): id is number => id !== null);
 
+            // Set source as null for internal bookings created by the agency
+            const source = null;
+
             const bookingData = {
                 ...formValue,
                 start: pickupTimeISO,
                 end: dropoffTimeISO,
                 vehicleAddonsIds: addonSelection,
                 vehicle: null,
+                locationId: formValue.locationId,
+                source: source
             };
 
             this.bookingDetails = bookingData;
+
+            console.log("++++ Booking Data: ", bookingData);
 
             // Create a booking
             if (form.value.id == null) this.bookingService.createBooking(bookingData).subscribe(
@@ -337,6 +378,7 @@ export class CreateVehicleBookingComponent implements OnInit {
             );
 
         } else {
+            console.log("++++ Errors: ", this.addForm.errors)
             this.toast.warning('Please fill in all required fields');
         }
     }
