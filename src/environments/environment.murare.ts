@@ -7,6 +7,7 @@ export const environment = {
   currency: '$',
   appName: 'Murare',
   companyName : "Murare",
+  logoPath: '/assets/images/Murare/logo.svg',
   primarycustom: '#005e91',
   dangercustom: '#ffcb01',
   dangerAccentCustom: '#FFCC0141',

@@ -19,6 +19,7 @@ export class NavBarComponent implements OnInit {
   myUser: string;
   @Input() public userType: string;
   appName = environment.appName;
+  logoPath = environment.logoPath;
 
 
   constructor(
