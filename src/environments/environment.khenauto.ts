@@ -1,0 +1,16 @@
+export const environment = {
+    production: true,
+    API_url: 'https://api.mykarlink.com',
+    baseUrl: 'https://admin.khenauto.co.zw',
+    coreService: '/karlink-service',
+    isCarRental: true,
+    currency: '$',
+    appName: 'Khenauto',
+    companyName: "Khenauto",
+    logoPath: '/assets/images/Khenauto/logo.png',
+    primarycustom: '#037500',
+    dangercustom: '#ffcb01',
+    dangerAccentCustom: '#FFCC0141',
+    primarymaincustom: '#DDAF2F',
+    primaryaccentcustom: '#005E9142',
+};
