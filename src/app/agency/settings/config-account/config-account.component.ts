@@ -2,7 +2,7 @@ import { Component, OnInit, signal, computed } from '@angular/core';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { ToastrService } from 'ngx-toastr';
-import { Validators, FormControl } from '@angular/forms';
+import { Validators, FormControl, FormGroup } from '@angular/forms';
 import { FileService } from '../../../shared/services/file.service';
 import { HttpResponse } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
@@ -28,22 +28,47 @@ export class ConfigAccountComponent implements OnInit {
     isEditingSMTP = signal<boolean>(false);
     phoneValidationError = signal<string | null>(null);
 
-    // Form controls using signals
-    companyNameControl = new FormControl('', [Validators.required]);
-    phoneControl = new FormControl('', [Validators.required]);
+    // Main form group matching backend API structure
+    agencyForm = new FormGroup({
+        agencyId: new FormControl(0),
+        name: new FormControl('', [Validators.required]),
+        email: new FormControl(''),
+        telephone: new FormControl('', [Validators.required]),
+        baseCurrency: new FormControl(''),
+        billingEmail: new FormControl(''),
+        logo: new FormControl(''),
+        serviceId: new FormControl(0),
+        address: new FormGroup({
+            firstLine: new FormControl('', [Validators.required]),
+            secondLine: new FormControl(''),
+            town: new FormControl('', [Validators.required]),
+            postcode: new FormControl(''), // Optional - not all countries use postal codes
+            country: new FormControl('', [Validators.required]),
+            county: new FormControl('')
+        })
+    });
 
-    // Address form controls
-    firstLineControl = new FormControl('', [Validators.required]);
-    secondLineControl = new FormControl('');
-    townControl = new FormControl('', [Validators.required]);
-    postalCodeControl = new FormControl('', [Validators.required]);
-    countryControl = new FormControl('', [Validators.required]);
+    // SMTP form controls (separate as they're not part of the main API structure)
+    smtpForm = new FormGroup({
+        server: new FormControl('', [Validators.required]),
+        port: new FormControl('', [Validators.required, Validators.pattern('^[0-9]+$')]),
+        username: new FormControl('', [Validators.required, Validators.email]),
+        password: new FormControl('', [Validators.required])
+    });
 
-    // SMTP form controls
-    smtpServerControl = new FormControl('', [Validators.required]);
-    smtpPortControl = new FormControl('', [Validators.required, Validators.pattern('^[0-9]+$')]);
-    smtpUsernameControl = new FormControl('', [Validators.required, Validators.email]);
-    smtpPasswordControl = new FormControl('', [Validators.required]);
+    // Convenience getters for form controls
+    get companyNameControl() { return this.agencyForm.get('name') as FormControl; }
+    get phoneControl() { return this.agencyForm.get('telephone') as FormControl; }
+    get addressForm() { return this.agencyForm.get('address') as FormGroup; }
+    get firstLineControl() { return this.addressForm.get('firstLine') as FormControl; }
+    get secondLineControl() { return this.addressForm.get('secondLine') as FormControl; }
+    get townControl() { return this.addressForm.get('town') as FormControl; }
+    get postalCodeControl() { return this.addressForm.get('postcode') as FormControl; }
+    get countryControl() { return this.addressForm.get('country') as FormControl; }
+    get smtpServerControl() { return this.smtpForm.get('server') as FormControl; }
+    get smtpPortControl() { return this.smtpForm.get('port') as FormControl; }
+    get smtpUsernameControl() { return this.smtpForm.get('username') as FormControl; }
+    get smtpPasswordControl() { return this.smtpForm.get('password') as FormControl; }
 
     // Computed values
     agencyId = computed(() => this.storageService.decrypt(localStorage.getItem('agentId')));
@@ -72,21 +97,34 @@ export class ConfigAccountComponent implements OnInit {
         this.agencyService.getAgencyById(agencyId).subscribe({
             next: (data) => {
                 this.agency.set(data);
-                this.companyNameControl.setValue(data.name || '');
-                this.phoneControl.setValue(data.telephone || '');
+                
+                // Populate main agency form
+                this.agencyForm.patchValue({
+                    agencyId: agencyId,
+                    name: data.name || '',
+                    email: data.email || '',
+                    telephone: data.telephone || '',
+                    baseCurrency: data.baseCurrency || '',
+                    billingEmail: data.billingEmail || '',
+                    logo: data.logo || '',
+                    serviceId: data.serviceId || 0,
+                    address: {
+                        firstLine: data.addressFirstLine || '',
+                        secondLine: data.addressSecondLine || '',
+                        town: data.town || '',
+                        postcode: data.postalCode || '',
+                        country: data.country || '',
+                        county: data.county || ''
+                    }
+                });
 
-                // Populate address fields
-                this.firstLineControl.setValue(data.addressFirstLine || '');
-                this.secondLineControl.setValue(data.addressSecondLine || '');
-                this.townControl.setValue(data.town || '');
-                this.postalCodeControl.setValue(data.postalCode || '');
-                this.countryControl.setValue(data.country || '');
-
-                // Populate SMTP fields
-                this.smtpServerControl.setValue(data.smtpServer || '');
-                this.smtpPortControl.setValue(data.smtpPort || '');
-                this.smtpUsernameControl.setValue(data.smtpUsername || '');
-                this.smtpPasswordControl.setValue(data.smtpPassword || '');
+                // Populate SMTP form
+                this.smtpForm.patchValue({
+                    server: data.smtpServer || '',
+                    port: data.smtpPort || '',
+                    username: data.smtpUsername || '',
+                    password: data.smtpPassword || ''
+                });
 
                 this.loading.set(false);
             },
@@ -151,20 +189,29 @@ export class ConfigAccountComponent implements OnInit {
 
     saveCompanyName() {
         if (this.companyNameControl.valid) {
-            const agencyId = this.agencyId();
             const newName = this.companyNameControl.value;
 
-            if (!agencyId || !newName) return;
+            if (!newName) return;
 
-            // TODO: Add API call to update company name
-            this.toast.success('Company name updated successfully');
-            this.isEditingCompanyName.set(false);
+            // Update the form with the new name
+            this.agencyForm.patchValue({ name: newName });
+            
+            // Get the complete form data for API call
+            const agencyData = this.getAgencyFormData();
 
-            // Update local agency data
-            const currentAgency = this.agency();
-            if (currentAgency) {
-                this.agency.set({ ...currentAgency, name: newName });
-            }
+            this.agencyService.updateAgency(agencyData).subscribe({
+                next: (response) => {
+                    this.toast.success('Company name updated successfully');
+                    this.isEditingCompanyName.set(false);
+                    
+                    // Refetch agency data to ensure UI has latest values
+                    this.getAgency();
+                },
+                error: (err) => {
+                    this.toast.error('Failed to update company name');
+                    console.error('Error updating company name:', err);
+                }
+            });
         } else {
             this.toast.warning('Please enter a valid company name');
         }
@@ -186,20 +233,29 @@ export class ConfigAccountComponent implements OnInit {
 
     savePhone() {
         if (this.phoneControl.valid && !this.phoneValidationError()) {
-            const agencyId = this.agencyId();
             const newPhone = this.phoneControl.value;
 
-            if (!agencyId || !newPhone) return;
+            if (!newPhone) return;
 
-            // TODO: Add API call to update phone number
-            this.toast.success('Phone number updated successfully');
-            this.isEditingPhone.set(false);
+            // Update the form with the new phone
+            this.agencyForm.patchValue({ telephone: newPhone });
+            
+            // Get the complete form data for API call
+            const agencyData = this.getAgencyFormData();
 
-            // Update local agency data
-            const currentAgency = this.agency();
-            if (currentAgency) {
-                this.agency.set({ ...currentAgency, telephone: newPhone });
-            }
+            this.agencyService.updateAgency(agencyData).subscribe({
+                next: (response) => {
+                    this.toast.success('Phone number updated successfully');
+                    this.isEditingPhone.set(false);
+                    
+                    // Refetch agency data to ensure UI has latest values
+                    this.getAgency();
+                },
+                error: (err) => {
+                    this.toast.error('Failed to update phone number');
+                    console.error('Error updating phone number:', err);
+                }
+            });
         } else {
             this.toast.warning('Please enter a valid phone number');
         }
@@ -218,39 +274,25 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     saveAddress() {
-        const isValid = this.firstLineControl.valid &&
-            this.townControl.valid &&
-            this.postalCodeControl.valid &&
-            this.countryControl.valid;
+        if (this.addressForm.valid) {
+            const addressData = this.addressForm.value;
+            
+            // Get the complete form data for API call
+            const agencyData = this.getAgencyFormData();
 
-        if (isValid) {
-            const agencyId = this.agencyId();
-            const addressData = {
-                firstLine: this.firstLineControl.value,
-                secondLine: this.secondLineControl.value,
-                town: this.townControl.value,
-                postalCode: this.postalCodeControl.value,
-                country: this.countryControl.value
-            };
-
-            if (!agencyId) return;
-
-            // TODO: Add API call to update address
-            this.toast.success('Address updated successfully');
-            this.isEditingAddress.set(false);
-
-            // Update local agency data
-            const currentAgency = this.agency();
-            if (currentAgency) {
-                this.agency.set({
-                    ...currentAgency,
-                    addressFirstLine: addressData.firstLine,
-                    addressSecondLine: addressData.secondLine,
-                    town: addressData.town,
-                    postalCode: addressData.postalCode,
-                    country: addressData.country
-                });
-            }
+            this.agencyService.updateAgency(agencyData).subscribe({
+                next: (response) => {
+                    this.toast.success('Address updated successfully');
+                    this.isEditingAddress.set(false);
+                    
+                    // Refetch agency data to ensure UI has latest values
+                    this.getAgency();
+                },
+                error: (err) => {
+                    this.toast.error('Failed to update address');
+                    console.error('Error updating address:', err);
+                }
+            });
         } else {
             this.toast.warning('Please fill in all required address fields');
         }
@@ -258,11 +300,14 @@ export class ConfigAccountComponent implements OnInit {
 
     cancelAddressEdit() {
         const currentAgency = this.agency();
-        this.firstLineControl.setValue(currentAgency?.addressFirstLine || '');
-        this.secondLineControl.setValue(currentAgency?.addressSecondLine || '');
-        this.townControl.setValue(currentAgency?.town || '');
-        this.postalCodeControl.setValue(currentAgency?.postalCode || '');
-        this.countryControl.setValue(currentAgency?.country || '');
+        this.addressForm.patchValue({
+            firstLine: currentAgency?.addressFirstLine || '',
+            secondLine: currentAgency?.addressSecondLine || '',
+            town: currentAgency?.town || '',
+            postcode: currentAgency?.postalCode || '',
+            country: currentAgency?.country || '',
+            county: currentAgency?.county || ''
+        });
         this.isEditingAddress.set(false);
     }
 
@@ -293,37 +338,25 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     saveSMTP() {
-        const isValid = this.smtpServerControl.valid &&
-            this.smtpPortControl.valid &&
-            this.smtpUsernameControl.valid &&
-            this.smtpPasswordControl.valid;
+        if (this.smtpForm.valid) {
+            const smtpData = this.smtpForm.value;
+            
+            // Get the complete form data for API call (includes SMTP data)
+            const agencyData = this.getAgencyFormData();
 
-        if (isValid) {
-            const agencyId = this.agencyId();
-            const smtpData = {
-                server: this.smtpServerControl.value,
-                port: this.smtpPortControl.value,
-                username: this.smtpUsernameControl.value,
-                password: this.smtpPasswordControl.value
-            };
-
-            if (!agencyId) return;
-
-            // TODO: Add API call to update SMTP settings
-            this.toast.success('SMTP settings updated successfully');
-            this.isEditingSMTP.set(false);
-
-            // Update local agency data
-            const currentAgency = this.agency();
-            if (currentAgency) {
-                this.agency.set({
-                    ...currentAgency,
-                    smtpServer: smtpData.server,
-                    smtpPort: smtpData.port,
-                    smtpUsername: smtpData.username,
-                    smtpPassword: smtpData.password
-                });
-            }
+            this.agencyService.updateAgency(agencyData).subscribe({
+                next: (response) => {
+                    this.toast.success('SMTP settings updated successfully');
+                    this.isEditingSMTP.set(false);
+                    
+                    // Refetch agency data to ensure UI has latest values
+                    this.getAgency();
+                },
+                error: (err) => {
+                    this.toast.error('Failed to update SMTP settings');
+                    console.error('Error updating SMTP settings:', err);
+                }
+            });
         } else {
             this.toast.warning('Please fill in all required SMTP fields correctly');
         }
@@ -331,10 +364,12 @@ export class ConfigAccountComponent implements OnInit {
 
     cancelSMTPEdit() {
         const currentAgency = this.agency();
-        this.smtpServerControl.setValue(currentAgency?.smtpServer || '');
-        this.smtpPortControl.setValue(currentAgency?.smtpPort || '');
-        this.smtpUsernameControl.setValue(currentAgency?.smtpUsername || '');
-        this.smtpPasswordControl.setValue(currentAgency?.smtpPassword || '');
+        this.smtpForm.patchValue({
+            server: currentAgency?.smtpServer || '',
+            port: currentAgency?.smtpPort || '',
+            username: currentAgency?.smtpUsername || '',
+            password: currentAgency?.smtpPassword || ''
+        });
         this.isEditingSMTP.set(false);
     }
 
@@ -355,5 +390,35 @@ export class ConfigAccountComponent implements OnInit {
         if (agency.smtpUsername) parts.push(`Username: ${agency.smtpUsername}`);
 
         return parts.length > 0 ? parts.join(', ') : 'Not configured';
+    }
+
+    // Method to get complete agency data for API submission
+    getAgencyFormData() {
+        const formValue = this.agencyForm.value;
+        const smtpValue = this.smtpForm.value;
+        
+        return {
+            agencyId: this.agencyId(),
+            name: formValue.name,
+            email: formValue.email,
+            telephone: formValue.telephone,
+            baseCurrency: formValue.baseCurrency,
+            billingEmail: formValue.billingEmail,
+            logo: formValue.logo,
+            serviceId: formValue.serviceId,
+            address: {
+                firstLine: formValue.address?.firstLine,
+                secondLine: formValue.address?.secondLine,
+                town: formValue.address?.town,
+                postcode: formValue.address?.postcode,
+                country: formValue.address?.country,
+                county: formValue.address?.county
+            },
+            // Include SMTP data if available
+            smtpServer: smtpValue.server,
+            smtpPort: smtpValue.port,
+            smtpUsername: smtpValue.username,
+            smtpPassword: smtpValue.password
+        };
     }
 }

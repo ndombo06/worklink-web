@@ -189,14 +189,14 @@
 
                     <!-- Address Edit Mode -->
                     <ng-template #editAddress>
-                        <form>
+                        <form [formGroup]="addressForm">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="firstLine" class="font-weight-semibold">Street Address <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" id="firstLine" class="form-control"
-                                            [formControl]="firstLineControl" placeholder="1234 Main St"
+                                            formControlName="firstLine" placeholder="1234 Main St"
                                             [class.is-invalid]="firstLineControl.invalid && firstLineControl.touched" />
                                         <div *ngIf="firstLineControl.invalid && firstLineControl.touched"
                                             class="invalid-feedback">
@@ -208,7 +208,7 @@
                                     <div class="form-group">
                                         <label for="secondLine" class="font-weight-semibold">Address Line 2</label>
                                         <input type="text" id="secondLine" class="form-control"
-                                            [formControl]="secondLineControl"
+                                            formControlName="secondLine"
                                             placeholder="Apartment, studio, or floor" />
                                     </div>
                                 </div>
@@ -219,7 +219,7 @@
                                     <div class="form-group">
                                         <label for="town" class="font-weight-semibold">City / Town <span
                                                 class="text-danger">*</span></label>
-                                        <input type="text" id="town" class="form-control" [formControl]="townControl"
+                                        <input type="text" id="town" class="form-control" formControlName="town"
                                             placeholder="Enter city or town"
                                             [class.is-invalid]="townControl.invalid && townControl.touched" />
                                         <div *ngIf="townControl.invalid && townControl.touched"
@@ -230,22 +230,16 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="postalCode" class="font-weight-semibold">ZIP / Postal Code <span
-                                                class="text-danger">*</span></label>
+                                        <label for="postalCode" class="font-weight-semibold">ZIP / Postal Code</label>
                                         <input type="text" id="postalCode" class="form-control"
-                                            [formControl]="postalCodeControl" placeholder="Enter postal code"
-                                            [class.is-invalid]="postalCodeControl.invalid && postalCodeControl.touched" />
-                                        <div *ngIf="postalCodeControl.invalid && postalCodeControl.touched"
-                                            class="invalid-feedback">
-                                            Postal code is required
-                                        </div>
+                                            formControlName="postcode" placeholder="Enter postal code (optional)" />
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="country" class="font-weight-semibold">Country <span
                                                 class="text-danger">*</span></label>
-                                        <country-selector [formControl]="countryControl">
+                                        <country-selector formControlName="country">
                                         </country-selector>
                                         <div *ngIf="countryControl.invalid && countryControl.touched"
                                             class="invalid-feedback">
@@ -308,14 +302,14 @@
 
                     <!-- SMTP Edit Mode -->
                     <ng-template #editSMTP>
-                        <form>
+                        <form [formGroup]="smtpForm">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="smtpServer" class="font-weight-semibold">SMTP Server <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" id="smtpServer" class="form-control"
-                                            placeholder="e.g., smtp.gmail.com" [formControl]="smtpServerControl"
+                                            placeholder="e.g., smtp.gmail.com" formControlName="server"
                                             [class.is-invalid]="smtpServerControl.invalid && smtpServerControl.touched" />
                                         <div *ngIf="smtpServerControl.invalid && smtpServerControl.touched"
                                             class="invalid-feedback">
@@ -328,7 +322,7 @@
                                         <label for="smtpPort" class="font-weight-semibold">Port <span
                                                 class="text-danger">*</span></label>
                                         <input type="number" id="smtpPort" class="form-control" placeholder="e.g., 587"
-                                            [formControl]="smtpPortControl"
+                                            formControlName="port"
                                             [class.is-invalid]="smtpPortControl.invalid && smtpPortControl.touched" />
                                         <div *ngIf="smtpPortControl.invalid && smtpPortControl.touched"
                                             class="invalid-feedback">
@@ -346,7 +340,7 @@
                                         <label for="smtpUsername" class="font-weight-semibold">Username (Email) <span
                                                 class="text-danger">*</span></label>
                                         <input type="email" id="smtpUsername" class="form-control"
-                                            placeholder="your-email@domain.com" [formControl]="smtpUsernameControl"
+                                            placeholder="your-email@domain.com" formControlName="username"
                                             [class.is-invalid]="smtpUsernameControl.invalid && smtpUsernameControl.touched" />
                                         <div *ngIf="smtpUsernameControl.invalid && smtpUsernameControl.touched"
                                             class="invalid-feedback">
@@ -362,7 +356,7 @@
                                         <label for="smtpPassword" class="font-weight-semibold">Password <span
                                                 class="text-danger">*</span></label>
                                         <input type="password" id="smtpPassword" class="form-control"
-                                            placeholder="Enter password" [formControl]="smtpPasswordControl"
+                                            placeholder="Enter password" formControlName="password"
                                             [class.is-invalid]="smtpPasswordControl.invalid && smtpPasswordControl.touched" />
                                         <div *ngIf="smtpPasswordControl.invalid && smtpPasswordControl.touched"
                                             class="invalid-feedback">
@@ -376,7 +370,7 @@
                                 <div class="col-12">
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveSMTP()"
-                                            [disabled]="smtpServerControl.invalid || smtpPortControl.invalid || smtpUsernameControl.invalid || smtpPasswordControl.invalid">
+                                            [disabled]="smtpForm.invalid">
                                             <i class="fas fa-check mr-1"></i>
                                             Save SMTP Settings
                                         </button>
