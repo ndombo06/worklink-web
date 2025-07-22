@@ -45,10 +45,20 @@ export class ConfigAccountComponent implements OnInit {
         },
     });
 
+    // SMTP configuration resource
+    smtpConfigResource = resource({
+        request: this.agencyId,
+        loader: ({ request: agencyId }) => {
+            if (!agencyId) return Promise.reject(new Error('No agency ID found'));
+            return lastValueFrom(this.agencyService.getConfigurationByAgencyId(agencyId));
+        },
+    });
+
     // Convenient getters for resource states
     agency = this.agencyResource.value;
-    loading = this.agencyResource.isLoading;
-    error = this.agencyResource.error;
+    smtpConfig = this.smtpConfigResource.value;
+    loading = computed(() => this.agencyResource.isLoading() || this.smtpConfigResource.isLoading());
+    error = computed(() => this.agencyResource.error() || this.smtpConfigResource.error());
 
     // Main form group with nested FormGroups for logical organization
     agencyForm = new FormGroup({
@@ -81,12 +91,20 @@ export class ConfigAccountComponent implements OnInit {
         })
     });
 
-    // SMTP form controls (separate as they're not part of the main API structure)
+    // SMTP form controls (mapped to email config API structure)
     smtpForm = new FormGroup({
-        server: new FormControl('', [Validators.required]),
-        port: new FormControl('', [Validators.required, Validators.pattern('^[0-9]+$')]),
-        username: new FormControl('', [Validators.required, Validators.email]),
-        password: new FormControl('', [Validators.required])
+        fromEmail: new FormControl('', [Validators.required, Validators.email]),
+        fromName: new FormControl('', [Validators.required]),
+        replyToEmail: new FormControl('', [Validators.email]),
+        smtpHost: new FormControl('', [Validators.required]),
+        smtpPort: new FormControl('', [Validators.required, Validators.pattern('^[0-9]+$')]),
+        smtpUsername: new FormControl('', [Validators.required, Validators.email]),
+        smtpPassword: new FormControl('', [Validators.required]),
+        smtpStarttlsEnable: new FormControl(true),
+        smtpStarttlsRequired: new FormControl(true),
+        supportEmail: new FormControl('', [Validators.email]),
+        websiteUrl: new FormControl(''),
+        notes: new FormControl('')
     });
 
     // Convenience getters for nested form groups
@@ -121,6 +139,14 @@ export class ConfigAccountComponent implements OnInit {
             const agencyData = this.agency();
             if (agencyData) {
                 this.populateForms(agencyData);
+            }
+        });
+
+        // Auto-populate SMTP form when email config loads
+        effect(() => {
+            const smtpData = this.smtpConfig();
+            if (smtpData) {
+                this.populateSMTPForm(smtpData);
             }
         });
     }
@@ -168,18 +194,29 @@ export class ConfigAccountComponent implements OnInit {
                 county: data.county || ''
             }
         });
+    }
 
-        // Populate SMTP form
+    private populateSMTPForm(data: any) {
+        // Populate SMTP form with email config data
         this.smtpForm.patchValue({
-            server: data.smtpServer || '',
-            port: data.smtpPort || '',
-            username: data.smtpUsername || '',
-            password: data.smtpPassword || ''
+            fromEmail: data.fromEmail || '',
+            fromName: data.fromName || '',
+            replyToEmail: data.replyToEmail || '',
+            smtpHost: data.smtpHost || '',
+            smtpPort: data.smtpPort || '',
+            smtpUsername: data.smtpUsername || '',
+            smtpPassword: data.smtpPassword || '',
+            smtpStarttlsEnable: data.smtpStarttlsEnable ?? true,
+            smtpStarttlsRequired: data.smtpStarttlsRequired ?? true,
+            supportEmail: data.supportEmail || '',
+            websiteUrl: data.websiteUrl || '',
+            notes: data.notes || ''
         });
     }
 
     refreshAgencyData() {
         this.agencyResource.reload();
+        this.smtpConfigResource.reload();
     }
 
     onLogoChange(event: Event) {
@@ -396,18 +433,40 @@ export class ConfigAccountComponent implements OnInit {
 
     saveSMTP() {
         if (this.smtpForm.valid) {
+            const agencyId = this.agencyId();
+            if (!agencyId) {
+                this.toast.error('Agency ID not found');
+                return;
+            }
+
             // Set loading state
             this.savingSMTP.set(true);
 
-            // Get the complete form data for API call (includes SMTP data)
-            const agencyData = this.getAgencyFormData();
+            // Get SMTP form data and create email config object
+            const smtpFormValue = this.smtpForm.value;
+            const emailConfigData = {
+                agencyId: agencyId,
+                fromEmail: smtpFormValue.fromEmail,
+                fromName: smtpFormValue.fromName,
+                replyToEmail: smtpFormValue.replyToEmail,
+                smtpHost: smtpFormValue.smtpHost,
+                smtpPort: parseInt(smtpFormValue.smtpPort),
+                smtpUsername: smtpFormValue.smtpUsername,
+                smtpPassword: smtpFormValue.smtpPassword,
+                smtpStarttlsEnable: smtpFormValue.smtpStarttlsEnable,
+                smtpStarttlsRequired: smtpFormValue.smtpStarttlsRequired,
+                supportEmail: smtpFormValue.supportEmail,
+                websiteUrl: smtpFormValue.websiteUrl,
+                notes: smtpFormValue.notes,
+                id: this.smtpConfig()?.id || 0
+            };
 
-            this.agencyService.updateAgency(agencyData).subscribe({
+            this.agencyService.updateAgencyEmailConfig(agencyId, emailConfigData).subscribe({
                 next: () => {
                     this.toast.success('SMTP settings updated successfully');
                     this.isEditingSMTP.set(false);
 
-                    // Refetch agency data to ensure UI has latest values
+                    // Refetch email config to ensure UI has latest values
                     this.refreshAgencyData();
                 },
                 error: (err) => {
@@ -424,31 +483,43 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     cancelSMTPEdit() {
-        const currentAgency = this.agency();
-        this.smtpForm.patchValue({
-            server: currentAgency?.smtpServer || '',
-            port: currentAgency?.smtpPort || '',
-            username: currentAgency?.smtpUsername || '',
-            password: currentAgency?.smtpPassword || ''
-        });
+        const currentSMTPConfig = this.smtpConfig();
+        if (currentSMTPConfig) {
+            this.populateSMTPForm(currentSMTPConfig);
+        } else {
+            this.smtpForm.reset({
+                fromEmail: '',
+                fromName: '',
+                replyToEmail: '',
+                smtpHost: '',
+                smtpPort: '',
+                smtpUsername: '',
+                smtpPassword: '',
+                smtpStarttlsEnable: true,
+                smtpStarttlsRequired: true,
+                supportEmail: '',
+                websiteUrl: '',
+                notes: ''
+            });
+        }
         this.isEditingSMTP.set(false);
     }
 
     // Helper method to check if SMTP has any data
     hasSMTPData(): boolean {
-        const agency = this.agency();
-        return !!(agency?.smtpServer || agency?.smtpPort || agency?.smtpUsername);
+        const smtpConfig = this.smtpConfig();
+        return !!(smtpConfig?.smtpHost || smtpConfig?.smtpPort || smtpConfig?.smtpUsername);
     }
 
     // Helper method to format SMTP for display
     getFormattedSMTP(): string {
-        const agency = this.agency();
-        if (!agency || !this.hasSMTPData()) return 'Not configured';
+        const smtpConfig = this.smtpConfig();
+        if (!smtpConfig || !this.hasSMTPData()) return 'Not configured';
 
         const parts: string[] = [];
-        if (agency.smtpServer) parts.push(`Server: ${agency.smtpServer}`);
-        if (agency.smtpPort) parts.push(`Port: ${agency.smtpPort}`);
-        if (agency.smtpUsername) parts.push(`Username: ${agency.smtpUsername}`);
+        if (smtpConfig.smtpHost) parts.push(`Server: ${smtpConfig.smtpHost}`);
+        if (smtpConfig.smtpPort) parts.push(`Port: ${smtpConfig.smtpPort}`);
+        if (smtpConfig.smtpUsername) parts.push(`Username: ${smtpConfig.smtpUsername}`);
 
         return parts.length > 0 ? parts.join(', ') : 'Not configured';
     }
@@ -456,7 +527,6 @@ export class ConfigAccountComponent implements OnInit {
     // Method to get complete agency data for API submission
     getAgencyFormData() {
         const formValue = this.agencyForm.value;
-        const smtpValue = this.smtpForm.value;
 
         // Flatten the nested structure for API compatibility
         return {
@@ -475,12 +545,7 @@ export class ConfigAccountComponent implements OnInit {
                 postcode: formValue.address?.postcode,
                 country: formValue.address?.country,
                 county: formValue.address?.county
-            },
-            // Include SMTP data if available
-            smtpServer: smtpValue.server,
-            smtpPort: smtpValue.port,
-            smtpUsername: smtpValue.username,
-            smtpPassword: smtpValue.password
+            }
         };
     }
 }

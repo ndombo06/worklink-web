@@ -326,15 +326,16 @@
                     <!-- SMTP Edit Mode -->
                     <ng-template #editSMTP>
                         <form [formGroup]="smtpForm">
+                            <!-- Basic SMTP Settings -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="smtpServer" class="font-weight-semibold">SMTP Server <span
+                                        <label for="smtpHost" class="font-weight-semibold">SMTP Server <span
                                                 class="text-danger">*</span></label>
-                                        <input type="text" id="smtpServer" class="form-control"
-                                            placeholder="e.g., smtp.gmail.com" formControlName="server"
-                                            [class.is-invalid]="smtpForm.get('server').invalid && smtpForm.get('server').touched" />
-                                        <div *ngIf="smtpForm.get('server').invalid && smtpForm.get('server').touched"
+                                        <input type="text" id="smtpHost" class="form-control"
+                                            placeholder="e.g., smtp.gmail.com" formControlName="smtpHost"
+                                            [class.is-invalid]="smtpForm.get('smtpHost').invalid && smtpForm.get('smtpHost').touched" />
+                                        <div *ngIf="smtpForm.get('smtpHost').invalid && smtpForm.get('smtpHost').touched"
                                             class="invalid-feedback">
                                             SMTP server is required
                                         </div>
@@ -345,32 +346,33 @@
                                         <label for="smtpPort" class="font-weight-semibold">Port <span
                                                 class="text-danger">*</span></label>
                                         <input type="number" id="smtpPort" class="form-control" placeholder="e.g., 587"
-                                            formControlName="port"
-                                            [class.is-invalid]="smtpForm.get('port').invalid && smtpForm.get('port').touched" />
-                                        <div *ngIf="smtpForm.get('port').invalid && smtpForm.get('port').touched"
+                                            formControlName="smtpPort"
+                                            [class.is-invalid]="smtpForm.get('smtpPort').invalid && smtpForm.get('smtpPort').touched" />
+                                        <div *ngIf="smtpForm.get('smtpPort').invalid && smtpForm.get('smtpPort').touched"
                                             class="invalid-feedback">
-                                            <span *ngIf="smtpForm.get('port').errors?.['required']">Port is
+                                            <span *ngIf="smtpForm.get('smtpPort').errors?.['required']">Port is
                                                 required</span>
-                                            <span *ngIf="smtpForm.get('port').errors?.['pattern']">Port must be a
+                                            <span *ngIf="smtpForm.get('smtpPort').errors?.['pattern']">Port must be a
                                                 number</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
+                            <!-- Authentication -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="smtpUsername" class="font-weight-semibold">Username (Email) <span
                                                 class="text-danger">*</span></label>
                                         <input type="email" id="smtpUsername" class="form-control"
-                                            placeholder="your-email@domain.com" formControlName="username"
-                                            [class.is-invalid]="smtpForm.get('username').invalid && smtpForm.get('username').touched" />
-                                        <div *ngIf="smtpForm.get('username').invalid && smtpForm.get('username').touched"
+                                            placeholder="your-email@domain.com" formControlName="smtpUsername"
+                                            [class.is-invalid]="smtpForm.get('smtpUsername').invalid && smtpForm.get('smtpUsername').touched" />
+                                        <div *ngIf="smtpForm.get('smtpUsername').invalid && smtpForm.get('smtpUsername').touched"
                                             class="invalid-feedback">
-                                            <span *ngIf="smtpForm.get('username').errors?.['required']">Username is
+                                            <span *ngIf="smtpForm.get('smtpUsername').errors?.['required']">Username is
                                                 required</span>
-                                            <span *ngIf="smtpForm.get('username').errors?.['email']">Please enter a
+                                            <span *ngIf="smtpForm.get('smtpUsername').errors?.['email']">Please enter a
                                                 valid
                                                 email</span>
                                         </div>
@@ -381,11 +383,73 @@
                                         <label for="smtpPassword" class="font-weight-semibold">Password <span
                                                 class="text-danger">*</span></label>
                                         <input type="password" id="smtpPassword" class="form-control"
-                                            placeholder="Enter password" formControlName="password"
-                                            [class.is-invalid]="smtpForm.get('password').invalid && smtpForm.get('password').touched" />
-                                        <div *ngIf="smtpForm.get('password').invalid && smtpForm.get('password').touched"
+                                            placeholder="Enter password" formControlName="smtpPassword"
+                                            [class.is-invalid]="smtpForm.get('smtpPassword').invalid && smtpForm.get('smtpPassword').touched" />
+                                        <div *ngIf="smtpForm.get('smtpPassword').invalid && smtpForm.get('smtpPassword').touched"
                                             class="invalid-feedback">
                                             Password is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Configuration -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="fromEmail" class="font-weight-semibold">From Email <span
+                                                class="text-danger">*</span></label>
+                                        <input type="email" id="fromEmail" class="form-control"
+                                            placeholder="no-reply@yourcompany.com" formControlName="fromEmail"
+                                            [class.is-invalid]="smtpForm.get('fromEmail').invalid && smtpForm.get('fromEmail').touched" />
+                                        <div *ngIf="smtpForm.get('fromEmail').invalid && smtpForm.get('fromEmail').touched"
+                                            class="invalid-feedback">
+                                            <span *ngIf="smtpForm.get('fromEmail').errors?.['required']">From email is
+                                                required</span>
+                                            <span *ngIf="smtpForm.get('fromEmail').errors?.['email']">Please enter a
+                                                valid
+                                                email</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="fromName" class="font-weight-semibold">From Name <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="fromName" class="form-control"
+                                            placeholder="Your Company Name" formControlName="fromName"
+                                            [class.is-invalid]="smtpForm.get('fromName').invalid && smtpForm.get('fromName').touched" />
+                                        <div *ngIf="smtpForm.get('fromName').invalid && smtpForm.get('fromName').touched"
+                                            class="invalid-feedback">
+                                            From name is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Fields -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="replyToEmail" class="font-weight-semibold">Reply-To Email</label>
+                                        <input type="email" id="replyToEmail" class="form-control"
+                                            placeholder="support@yourcompany.com" formControlName="replyToEmail"
+                                            [class.is-invalid]="smtpForm.get('replyToEmail').invalid && smtpForm.get('replyToEmail').touched" />
+                                        <div *ngIf="smtpForm.get('replyToEmail').invalid && smtpForm.get('replyToEmail').touched"
+                                            class="invalid-feedback">
+                                            Please enter a valid email
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="supportEmail" class="font-weight-semibold">Support Email</label>
+                                        <input type="email" id="supportEmail" class="form-control"
+                                            placeholder="support@yourcompany.com" formControlName="supportEmail"
+                                            [class.is-invalid]="smtpForm.get('supportEmail').invalid && smtpForm.get('supportEmail').touched" />
+                                        <div *ngIf="smtpForm.get('supportEmail').invalid && smtpForm.get('supportEmail').touched"
+                                            class="invalid-feedback">
+                                            Please enter a valid email
                                         </div>
                                     </div>
                                 </div>
