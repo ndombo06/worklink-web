@@ -73,6 +73,10 @@ export class AgencyService {
         return this.http.put(`${this.base_url}/agency`, data);
     }
 
+    updateAgencyEmailConfig(id, data): Observable<any> {
+        return this.http.put(`${this.base_url}/api/v1/agency-email-config/agency/${id}`, data);
+    }
+
     deactivateAgency(ref): Observable<any> {
         return this.http.put(`${this.base_url}/agency-deactivate/${ref}`, null);
     }

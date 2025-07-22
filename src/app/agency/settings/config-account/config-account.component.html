@@ -1,13 +1,25 @@
 <div class="container-fluid">
     <!-- Loading Spinner -->
-    <div *ngIf="loading()" class="d-flex justify-content-center align-items-center" style="height: 200px;">
+    @if (loading()) {
+    <div class="d-flex justify-content-center align-items-center" style="height: 200px;">
         <div class="spinner-border text-primary" role="status">
             <span class="sr-only">Loading...</span>
         </div>
     </div>
-
+    } @else if (error()) {
+    <!-- Error State -->
+    <div class="alert alert-danger" role="alert">
+        <h5 class="alert-heading">
+            <i class="fas fa-exclamation-triangle me-2"></i>Error Loading Agency Data
+        </h5>
+        <p class="mb-2">There was a problem loading your agency information. Please check your connection and try again.</p>
+        <button class="btn btn-outline-danger btn-sm" (click)="refreshAgencyData()">
+            <i class="fas fa-redo me-1"></i>Retry
+        </button>
+    </div>
+    } @else {
     <!-- Main Content -->
-    <div *ngIf="!loading()" class="row">
+    <div class="row">
         <div class="col-12">
 
             <!-- Company Profile Section -->
@@ -397,4 +409,5 @@
 
         </div>
     </div>
+    }
 </div>

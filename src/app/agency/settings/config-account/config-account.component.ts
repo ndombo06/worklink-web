@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, resource, effect } from '@angular/core';
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { ToastrService } from 'ngx-toastr';
@@ -8,6 +8,7 @@ import { HttpResponse } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { CompressImageService } from 'src/app/shared/utilities/compress-image';
 import { take } from 'rxjs/operators';
+import { lastValueFrom } from 'rxjs';
 
 @Component({
     selector: 'app-config-account',
@@ -19,8 +20,6 @@ import { take } from 'rxjs/operators';
 export class ConfigAccountComponent implements OnInit {
 
     // Angular Signals for reactive state
-    loading = signal<boolean>(true);
-    agency = signal<any>(null);
     agencyLogo = signal<File | null>(null);
     isEditingCompanyName = signal<boolean>(false);
     isEditingPhone = signal<boolean>(false);
@@ -33,6 +32,23 @@ export class ConfigAccountComponent implements OnInit {
     savingPhone = signal<boolean>(false);
     savingAddress = signal<boolean>(false);
     savingSMTP = signal<boolean>(false);
+
+    // Agency ID as a signal for resource dependency
+    agencyId = computed(() => this.storageService.decrypt(localStorage.getItem('agentId')));
+
+    // Agency data resource using Angular resource API
+    agencyResource = resource({
+        request: this.agencyId,
+        loader: ({ request: agencyId }) => {
+            if (!agencyId) return Promise.reject(new Error('No agency ID found'));
+            return lastValueFrom(this.agencyService.getAgencyById(agencyId));
+        },
+    });
+
+    // Convenient getters for resource states
+    agency = this.agencyResource.value;
+    loading = this.agencyResource.isLoading;
+    error = this.agencyResource.error;
 
     // Main form group with nested FormGroups for logical organization
     agencyForm = new FormGroup({
@@ -92,7 +108,6 @@ export class ConfigAccountComponent implements OnInit {
     get smtpPasswordControl() { return this.smtpForm.get('password') as FormControl; }
 
     // Computed values
-    agencyId = computed(() => this.storageService.decrypt(localStorage.getItem('agentId')));
     profilePicUrl = computed(() => {
         const id = this.agencyId();
         return id ? `${environment.API_url}${environment.coreService}/tina/worklink/agency/${id}/profile.png` : '';
@@ -105,67 +120,80 @@ export class ConfigAccountComponent implements OnInit {
         private toast: ToastrService,
         private storageService: StorageService,
         private compressImage: CompressImageService
-    ) { }
-
-    ngOnInit(): void {
-        this.getAgency();
-    }
-
-    getAgency() {
-        const agencyId = this.agencyId();
-        if (!agencyId) return;
-
-        this.agencyService.getAgencyById(agencyId).subscribe({
-            next: (data) => {
-                this.agency.set(data);
-                
-                // Populate nested FormGroups
-                this.agencyForm.patchValue({
-                    agencyId: agencyId,
-                    serviceId: data.serviceId || 0,
-                    companyProfile: {
-                        name: data.name || '',
-                        logo: data.logo || '',
-                        baseCurrency: data.baseCurrency || ''
-                    },
-                    contactInfo: {
-                        email: data.email || '',
-                        telephone: data.telephone || '',
-                        billingEmail: data.billingEmail || ''
-                    },
-                    address: {
-                        firstLine: data.addressFirstLine || '',
-                        secondLine: data.addressSecondLine || '',
-                        town: data.town || '',
-                        postcode: data.postalCode || '',
-                        country: data.country || '',
-                        county: data.county || ''
-                    }
-                });
-
-                // Populate SMTP form
-                this.smtpForm.patchValue({
-                    server: data.smtpServer || '',
-                    port: data.smtpPort || '',
-                    username: data.smtpUsername || '',
-                    password: data.smtpPassword || ''
-                });
-
-                this.loading.set(false);
-            },
-            error: (err) => {
-                this.loading.set(false);
-                if (err.status == 0) {
-                    this.toast.error('Network Connection Failure');
-                } else if (err.error?.message) {
-                    this.toast.error(err.error.message);
-                } else if (err.error?.error?.message) {
-                    this.toast.error(err.error.error.message);
-                } else if (err.status == 500) {
-                    this.toast.error('Internal Server Error');
-                }
+    ) {
+        // Handle resource errors using effect
+        effect(() => {
+            const resourceError = this.error();
+            if (resourceError) {
+                this.handleResourceError(resourceError);
             }
         });
+
+        // Auto-populate forms when agency data loads
+        effect(() => {
+            const agencyData = this.agency();
+            if (agencyData) {
+                this.populateForms(agencyData);
+            }
+        });
+    }
+
+    ngOnInit(): void {
+        // Resource will automatically load when agencyId changes
+    }
+
+    private handleResourceError(err: any) {
+        if (err.status == 0) {
+            this.toast.error('Network Connection Failure');
+        } else if (err.error?.message) {
+            this.toast.error(err.error.message);
+        } else if (err.error?.error?.message) {
+            this.toast.error(err.error.error.message);
+        } else if (err.status == 500) {
+            this.toast.error('Internal Server Error');
+        } else {
+            this.toast.error('An error occurred while loading agency data');
+        }
+    }
+
+    private populateForms(data: any) {
+        const agencyId = this.agencyId();
+        
+        // Populate nested FormGroups
+        this.agencyForm.patchValue({
+            agencyId: agencyId,
+            serviceId: data.serviceId || 0,
+            companyProfile: {
+                name: data.name || '',
+                logo: data.logo || '',
+                baseCurrency: data.baseCurrency || ''
+            },
+            contactInfo: {
+                email: data.email || '',
+                telephone: data.telephone || '',
+                billingEmail: data.billingEmail || ''
+            },
+            address: {
+                firstLine: data.addressFirstLine || '',
+                secondLine: data.addressSecondLine || '',
+                town: data.town || '',
+                postcode: data.postalCode || '',
+                country: data.country || '',
+                county: data.county || ''
+            }
+        });
+
+        // Populate SMTP form
+        this.smtpForm.patchValue({
+            server: data.smtpServer || '',
+            port: data.smtpPort || '',
+            username: data.smtpUsername || '',
+            password: data.smtpPassword || ''
+        });
+    }
+
+    refreshAgencyData() {
+        this.agencyResource.reload();
     }
 
     onLogoChange(event: Event) {
@@ -199,7 +227,7 @@ export class ConfigAccountComponent implements OnInit {
                     // Reset file input
                     const fileInput = document.getElementById('logoInput') as HTMLInputElement;
                     if (fileInput) fileInput.value = '';
-                    this.getAgency(); // Refresh data
+                    this.refreshAgencyData();
                 }
             },
             error: () => {
@@ -233,7 +261,7 @@ export class ConfigAccountComponent implements OnInit {
                     this.isEditingCompanyName.set(false);
                     
                     // Refetch agency data to ensure UI has latest values
-                    this.getAgency();
+                    this.refreshAgencyData();
                 },
                 error: (err) => {
                     this.toast.error('Failed to update company name');
@@ -283,7 +311,7 @@ export class ConfigAccountComponent implements OnInit {
                     this.isEditingPhone.set(false);
                     
                     // Refetch agency data to ensure UI has latest values
-                    this.getAgency();
+                    this.refreshAgencyData();
                 },
                 error: (err) => {
                     this.toast.error('Failed to update phone number');
@@ -324,7 +352,7 @@ export class ConfigAccountComponent implements OnInit {
                     this.isEditingAddress.set(false);
                     
                     // Refetch agency data to ensure UI has latest values
-                    this.getAgency();
+                    this.refreshAgencyData();
                 },
                 error: (err) => {
                     this.toast.error('Failed to update address');
@@ -392,7 +420,7 @@ export class ConfigAccountComponent implements OnInit {
                     this.isEditingSMTP.set(false);
                     
                     // Refetch agency data to ensure UI has latest values
-                    this.getAgency();
+                    this.refreshAgencyData();
                 },
                 error: (err) => {
                     this.toast.error('Failed to update SMTP settings');
