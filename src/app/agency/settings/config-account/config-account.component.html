@@ -73,10 +73,10 @@
                                         <input type="text" class="form-control" [formControl]="companyNameControl"
                                             placeholder="Enter company name" />
                                         <div class="input-group-append">
-                                            <button type="button" class="btn btn-success btn-sm"
+                                             <button type="button" class="btn btn-success btn-sm"
                                                 (click)="saveCompanyName()" 
                                                 [disabled]="!companyNameControl.valid || savingCompanyName()">
-                                                <span *ngIf="savingCompanyName()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                                <span *ngIf="savingCompanyName()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
                                                 <i *ngIf="!savingCompanyName()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
@@ -144,7 +144,7 @@
                                             <button type="button" class="btn btn-success btn-sm mb-1"
                                                 (click)="savePhone()"
                                                 [disabled]="!phoneControl.valid || phoneValidationError() || savingPhone()">
-                                                <span *ngIf="savingPhone()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                                <span *ngIf="savingPhone()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
                                                 <i *ngIf="!savingPhone()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
@@ -257,7 +257,7 @@
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveAddress()"
                                             [disabled]="savingAddress()">
-                                            <span *ngIf="savingAddress()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                            <span *ngIf="savingAddress()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
                                             <i *ngIf="!savingAddress()" class="fas fa-check mr-1"></i>
                                             Save Address
                                         </button>
@@ -377,7 +377,7 @@
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveSMTP()"
                                             [disabled]="smtpForm.invalid || savingSMTP()">
-                                            <span *ngIf="savingSMTP()" class="spinner-border spinner-border-sm mr-1" role="status"></span>
+                                            <span *ngIf="savingSMTP()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
                                             <i *ngIf="!savingSMTP()" class="fas fa-check mr-1"></i>
                                             Save SMTP Settings
                                         </button>
