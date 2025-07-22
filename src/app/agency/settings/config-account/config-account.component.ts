@@ -26,7 +26,7 @@ export class ConfigAccountComponent implements OnInit {
     isEditingAddress = signal<boolean>(false);
     isEditingSMTP = signal<boolean>(false);
     phoneValidationError = signal<string | null>(null);
-    
+
     // Loading states for save operations
     savingCompanyName = signal<boolean>(false);
     savingPhone = signal<boolean>(false);
@@ -55,21 +55,21 @@ export class ConfigAccountComponent implements OnInit {
         // Core agency identification
         agencyId: new FormControl(0),
         serviceId: new FormControl(0),
-        
+
         // Company Profile group
         companyProfile: new FormGroup({
             name: new FormControl('', [Validators.required]),
             logo: new FormControl(''),
             baseCurrency: new FormControl('')
         }),
-        
-        // Contact Information group  
+
+        // Contact Information group
         contactInfo: new FormGroup({
             email: new FormControl(''),
             telephone: new FormControl('', [Validators.required]),
             billingEmail: new FormControl('')
         }),
-        
+
         // Address group
         address: new FormGroup({
             firstLine: new FormControl('', [Validators.required]),
@@ -93,19 +93,6 @@ export class ConfigAccountComponent implements OnInit {
     get companyProfileForm() { return this.agencyForm.get('companyProfile') as FormGroup; }
     get contactInfoForm() { return this.agencyForm.get('contactInfo') as FormGroup; }
     get addressForm() { return this.agencyForm.get('address') as FormGroup; }
-    
-    // Convenience getters for individual form controls
-    get companyNameControl() { return this.companyProfileForm.get('name') as FormControl; }
-    get phoneControl() { return this.contactInfoForm.get('telephone') as FormControl; }
-    get firstLineControl() { return this.addressForm.get('firstLine') as FormControl; }
-    get secondLineControl() { return this.addressForm.get('secondLine') as FormControl; }
-    get townControl() { return this.addressForm.get('town') as FormControl; }
-    get postalCodeControl() { return this.addressForm.get('postcode') as FormControl; }
-    get countryControl() { return this.addressForm.get('country') as FormControl; }
-    get smtpServerControl() { return this.smtpForm.get('server') as FormControl; }
-    get smtpPortControl() { return this.smtpForm.get('port') as FormControl; }
-    get smtpUsernameControl() { return this.smtpForm.get('username') as FormControl; }
-    get smtpPasswordControl() { return this.smtpForm.get('password') as FormControl; }
 
     // Computed values
     profilePicUrl = computed(() => {
@@ -139,7 +126,6 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        // Resource will automatically load when agencyId changes
     }
 
     private handleResourceError(err: any) {
@@ -158,7 +144,7 @@ export class ConfigAccountComponent implements OnInit {
 
     private populateForms(data: any) {
         const agencyId = this.agencyId();
-        
+
         // Populate nested FormGroups
         this.agencyForm.patchValue({
             agencyId: agencyId,
@@ -241,8 +227,9 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     saveCompanyName() {
-        if (this.companyNameControl.valid) {
-            const newName = this.companyNameControl.value;
+        const companyNameControl = this.companyProfileForm.get('name') as FormControl;
+        if (companyNameControl.valid) {
+            const newName = companyNameControl.value;
 
             if (!newName) return;
 
@@ -251,7 +238,7 @@ export class ConfigAccountComponent implements OnInit {
 
             // Update the nested FormGroup with the new name
             this.companyProfileForm.patchValue({ name: newName });
-            
+
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
@@ -259,7 +246,7 @@ export class ConfigAccountComponent implements OnInit {
                 next: () => {
                     this.toast.success('Company name updated successfully');
                     this.isEditingCompanyName.set(false);
-                    
+
                     // Refetch agency data to ensure UI has latest values
                     this.refreshAgencyData();
                 },
@@ -291,8 +278,9 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     savePhone() {
-        if (this.phoneControl.valid && !this.phoneValidationError()) {
-            const newPhone = this.phoneControl.value;
+        const phoneControl = this.contactInfoForm.get('telephone') as FormControl;
+        if (phoneControl.valid && !this.phoneValidationError()) {
+            const newPhone = phoneControl.value;
 
             if (!newPhone) return;
 
@@ -301,7 +289,7 @@ export class ConfigAccountComponent implements OnInit {
 
             // Update the nested FormGroup with the new phone
             this.contactInfoForm.patchValue({ telephone: newPhone });
-            
+
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
@@ -309,7 +297,7 @@ export class ConfigAccountComponent implements OnInit {
                 next: () => {
                     this.toast.success('Phone number updated successfully');
                     this.isEditingPhone.set(false);
-                    
+
                     // Refetch agency data to ensure UI has latest values
                     this.refreshAgencyData();
                 },
@@ -342,7 +330,7 @@ export class ConfigAccountComponent implements OnInit {
         if (this.addressForm.valid) {
             // Set loading state
             this.savingAddress.set(true);
-            
+
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
@@ -350,7 +338,7 @@ export class ConfigAccountComponent implements OnInit {
                 next: () => {
                     this.toast.success('Address updated successfully');
                     this.isEditingAddress.set(false);
-                    
+
                     // Refetch agency data to ensure UI has latest values
                     this.refreshAgencyData();
                 },
@@ -410,7 +398,7 @@ export class ConfigAccountComponent implements OnInit {
         if (this.smtpForm.valid) {
             // Set loading state
             this.savingSMTP.set(true);
-            
+
             // Get the complete form data for API call (includes SMTP data)
             const agencyData = this.getAgencyFormData();
 
@@ -418,7 +406,7 @@ export class ConfigAccountComponent implements OnInit {
                 next: () => {
                     this.toast.success('SMTP settings updated successfully');
                     this.isEditingSMTP.set(false);
-                    
+
                     // Refetch agency data to ensure UI has latest values
                     this.refreshAgencyData();
                 },
@@ -469,7 +457,7 @@ export class ConfigAccountComponent implements OnInit {
     getAgencyFormData() {
         const formValue = this.agencyForm.value;
         const smtpValue = this.smtpForm.value;
-        
+
         // Flatten the nested structure for API compatibility
         return {
             agencyId: this.agencyId(),

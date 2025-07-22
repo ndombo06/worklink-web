@@ -12,7 +12,8 @@
         <h5 class="alert-heading">
             <i class="fas fa-exclamation-triangle me-2"></i>Error Loading Agency Data
         </h5>
-        <p class="mb-2">There was a problem loading your agency information. Please check your connection and try again.</p>
+        <p class="mb-2">There was a problem loading your agency information. Please check your connection and try again.
+        </p>
         <button class="btn btn-outline-danger btn-sm" (click)="refreshAgencyData()">
             <i class="fas fa-redo me-1"></i>Retry
         </button>
@@ -82,13 +83,15 @@
                                 </div>
                                 <ng-template #editCompanyName>
                                     <div class="input-group">
-                                        <input type="text" class="form-control" [formControl]="companyNameControl"
+                                        <input type="text" class="form-control"
+                                            [formControl]="companyProfileForm.get('name')"
                                             placeholder="Enter company name" />
                                         <div class="input-group-append">
-                                             <button type="button" class="btn btn-success btn-sm"
-                                                (click)="saveCompanyName()" 
-                                                [disabled]="!companyNameControl.valid || savingCompanyName()">
-                                                <span *ngIf="savingCompanyName()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
+                                            <button type="button" class="btn btn-success btn-sm"
+                                                (click)="saveCompanyName()"
+                                                [disabled]="!companyProfileForm.get('name')?.valid || savingCompanyName()">
+                                                <span *ngIf="savingCompanyName()" class="spinner-border mr-1"
+                                                    role="status" style="width: 0.8rem; height: 0.8rem;"></span>
                                                 <i *ngIf="!savingCompanyName()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
@@ -145,9 +148,10 @@
                                 <ng-template #editPhone>
                                     <div class="d-flex align-items-start">
                                         <div class="flex-grow-1 mr-2">
-                                            <phone-input [formControl]="phoneControl" [defaultCountry]="'ZW'"
+                                            <phone-input [formControl]="contactInfoForm.get('telephone')"
+                                                [defaultCountry]="'ZW'"
                                                 (validationStateChange)="onPhoneValidationChange($event)"></phone-input>
-                                            <div *ngIf="phoneValidationError() && phoneControl.touched"
+                                            <div *ngIf="phoneValidationError() && contactInfoForm.get('telephone').touched"
                                                 class="invalid-feedback d-block">
                                                 {{ phoneValidationError() }}
                                             </div>
@@ -155,8 +159,9 @@
                                         <div class="btn-group-vertical">
                                             <button type="button" class="btn btn-success btn-sm mb-1"
                                                 (click)="savePhone()"
-                                                [disabled]="!phoneControl.valid || phoneValidationError() || savingPhone()">
-                                                <span *ngIf="savingPhone()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
+                                                [disabled]="!contactInfoForm.get('telephone').valid || phoneValidationError() || savingPhone()">
+                                                <span *ngIf="savingPhone()" class="spinner-border mr-1" role="status"
+                                                    style="width: 0.8rem; height: 0.8rem;"></span>
                                                 <i *ngIf="!savingPhone()" class="fas fa-check"></i>
                                             </button>
                                             <button type="button" class="btn btn-secondary btn-sm"
@@ -212,8 +217,8 @@
                                                 class="text-danger">*</span></label>
                                         <input type="text" id="firstLine" class="form-control"
                                             formControlName="firstLine" placeholder="1234 Main St"
-                                            [class.is-invalid]="firstLineControl.invalid && firstLineControl.touched" />
-                                        <div *ngIf="firstLineControl.invalid && firstLineControl.touched"
+                                            [class.is-invalid]="addressForm.get('firstLine').invalid && addressForm.get('firstLine').touched" />
+                                        <div *ngIf="addressForm.get('firstLine').invalid && addressForm.get('firstLine').touched"
                                             class="invalid-feedback">
                                             Street address is required
                                         </div>
@@ -223,8 +228,7 @@
                                     <div class="form-group">
                                         <label for="secondLine" class="font-weight-semibold">Address Line 2</label>
                                         <input type="text" id="secondLine" class="form-control"
-                                            formControlName="secondLine"
-                                            placeholder="Apartment, studio, or floor" />
+                                            formControlName="secondLine" placeholder="Apartment, studio, or floor" />
                                     </div>
                                 </div>
                             </div>
@@ -236,8 +240,8 @@
                                                 class="text-danger">*</span></label>
                                         <input type="text" id="town" class="form-control" formControlName="town"
                                             placeholder="Enter city or town"
-                                            [class.is-invalid]="townControl.invalid && townControl.touched" />
-                                        <div *ngIf="townControl.invalid && townControl.touched"
+                                            [class.is-invalid]="addressForm.get('town').invalid && addressForm.get('town').touched" />
+                                        <div *ngIf="addressForm.get('town').invalid && addressForm.get('town').touched"
                                             class="invalid-feedback">
                                             City/Town is required
                                         </div>
@@ -256,7 +260,7 @@
                                                 class="text-danger">*</span></label>
                                         <country-selector formControlName="country">
                                         </country-selector>
-                                        <div *ngIf="countryControl.invalid && countryControl.touched"
+                                        <div *ngIf="addressForm.get('country').invalid && addressForm.get('country').touched"
                                             class="invalid-feedback">
                                             Country is required
                                         </div>
@@ -269,7 +273,8 @@
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveAddress()"
                                             [disabled]="savingAddress()">
-                                            <span *ngIf="savingAddress()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
+                                            <span *ngIf="savingAddress()" class="spinner-border mr-1" role="status"
+                                                style="width: 0.8rem; height: 0.8rem;"></span>
                                             <i *ngIf="!savingAddress()" class="fas fa-check mr-1"></i>
                                             Save Address
                                         </button>
@@ -328,8 +333,8 @@
                                                 class="text-danger">*</span></label>
                                         <input type="text" id="smtpServer" class="form-control"
                                             placeholder="e.g., smtp.gmail.com" formControlName="server"
-                                            [class.is-invalid]="smtpServerControl.invalid && smtpServerControl.touched" />
-                                        <div *ngIf="smtpServerControl.invalid && smtpServerControl.touched"
+                                            [class.is-invalid]="smtpForm.get('server').invalid && smtpForm.get('server').touched" />
+                                        <div *ngIf="smtpForm.get('server').invalid && smtpForm.get('server').touched"
                                             class="invalid-feedback">
                                             SMTP server is required
                                         </div>
@@ -341,11 +346,12 @@
                                                 class="text-danger">*</span></label>
                                         <input type="number" id="smtpPort" class="form-control" placeholder="e.g., 587"
                                             formControlName="port"
-                                            [class.is-invalid]="smtpPortControl.invalid && smtpPortControl.touched" />
-                                        <div *ngIf="smtpPortControl.invalid && smtpPortControl.touched"
+                                            [class.is-invalid]="smtpForm.get('port').invalid && smtpForm.get('port').touched" />
+                                        <div *ngIf="smtpForm.get('port').invalid && smtpForm.get('port').touched"
                                             class="invalid-feedback">
-                                            <span *ngIf="smtpPortControl.errors?.['required']">Port is required</span>
-                                            <span *ngIf="smtpPortControl.errors?.['pattern']">Port must be a
+                                            <span *ngIf="smtpForm.get('port').errors?.['required']">Port is
+                                                required</span>
+                                            <span *ngIf="smtpForm.get('port').errors?.['pattern']">Port must be a
                                                 number</span>
                                         </div>
                                     </div>
@@ -359,12 +365,13 @@
                                                 class="text-danger">*</span></label>
                                         <input type="email" id="smtpUsername" class="form-control"
                                             placeholder="your-email@domain.com" formControlName="username"
-                                            [class.is-invalid]="smtpUsernameControl.invalid && smtpUsernameControl.touched" />
-                                        <div *ngIf="smtpUsernameControl.invalid && smtpUsernameControl.touched"
+                                            [class.is-invalid]="smtpForm.get('username').invalid && smtpForm.get('username').touched" />
+                                        <div *ngIf="smtpForm.get('username').invalid && smtpForm.get('username').touched"
                                             class="invalid-feedback">
-                                            <span *ngIf="smtpUsernameControl.errors?.['required']">Username is
+                                            <span *ngIf="smtpForm.get('username').errors?.['required']">Username is
                                                 required</span>
-                                            <span *ngIf="smtpUsernameControl.errors?.['email']">Please enter a valid
+                                            <span *ngIf="smtpForm.get('username').errors?.['email']">Please enter a
+                                                valid
                                                 email</span>
                                         </div>
                                     </div>
@@ -375,8 +382,8 @@
                                                 class="text-danger">*</span></label>
                                         <input type="password" id="smtpPassword" class="form-control"
                                             placeholder="Enter password" formControlName="password"
-                                            [class.is-invalid]="smtpPasswordControl.invalid && smtpPasswordControl.touched" />
-                                        <div *ngIf="smtpPasswordControl.invalid && smtpPasswordControl.touched"
+                                            [class.is-invalid]="smtpForm.get('password').invalid && smtpForm.get('password').touched" />
+                                        <div *ngIf="smtpForm.get('password').invalid && smtpForm.get('password').touched"
                                             class="invalid-feedback">
                                             Password is required
                                         </div>
@@ -389,7 +396,8 @@
                                     <div class="d-flex">
                                         <button type="button" class="btn btn-success mr-2" (click)="saveSMTP()"
                                             [disabled]="smtpForm.invalid || savingSMTP()">
-                                            <span *ngIf="savingSMTP()" class="spinner-border mr-1" role="status" style="width: 0.8rem; height: 0.8rem;"></span>
+                                            <span *ngIf="savingSMTP()" class="spinner-border mr-1" role="status"
+                                                style="width: 0.8rem; height: 0.8rem;"></span>
                                             <i *ngIf="!savingSMTP()" class="fas fa-check mr-1"></i>
                                             Save SMTP Settings
                                         </button>
