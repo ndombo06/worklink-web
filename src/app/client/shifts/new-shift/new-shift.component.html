@@ -16,7 +16,7 @@
     <form [formGroup]="addForm" (ngSubmit)="(false)">
       <div class="container-fluid">
         <div class="row">
-          <div *ngIf="userType=='client'" class="col-12 col-sm-12 col-md-6 col-lg-4">
+           @if(userType=='client'){<div  class="col-12 col-sm-12 col-md-6 col-lg-4">
             <div class="form-group">
               Select Agency
               <ng-select
@@ -29,42 +29,65 @@
                 formControlName="agentIdList"
             ></ng-select>
             </div>
-          </div>
-          <div *ngIf="userType=='agency'" class="col-12 col-sm-12 col-md-6 col-lg-4 text-left mt-2 mt-md-0">
+          </div>}
+          @if(userType=='agency'){<div class="col-12 col-sm-12 col-md-6 col-lg-4 text-left mt-2 mt-md-0">
             Select Client
-            <select formControlName="clientId" id="myClient" class="form-control" (change)="clientSelected(); checkClient()">
+   
+
+            <select formControlName="clientId" id="myClient" class="form-control" (change)="clientSelected($event); checkClient()">
               <option value="" selected disabled>Select Client</option>
-              <option *ngFor="let c of clients;" value="{{c.id}}">{{c.name}}</option>
+              @for (c of clients; track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }
             </select>
-          </div>
+
+
+
+          </div>}
           <div class="col-12 col-sm-12 col-md-6 col-lg-4">
             <div class="form-group">
               Shift Directorate
+  
+
               <select formControlName="shiftDirectorateId" (change)="validateLocation($event)" class="form-control" required>
                 <option value="" selected disabled>select Directorate</option>
-                <option *ngFor="let d of directorates" value="{{ d.id }}">
-                  {{ d.name }}
-                </option>
+                @for (d of directorates; track d.id) {
+                  <option [value]="d.id">{{ d.name }}</option>
+                }
+                @empty {
+                  <option disabled>No directorates found</option>
+                }
               </select>
+
+
             </div>
           </div>
           <div class="col-12 col-sm-12 col-md-6 col-lg-4">
             <div class="form-group">
               Location Name
-              <input type="text" maxlength="255" readonly placeholder="Location" id="locationId" class="form-control" required>
+              <input type="text" maxlength="255" readonly placeholder="Location" [value]="locationName" class="form-control" required>
             </div>
           </div>
           <div class="col-12 col-sm-12 col-md-6 col-lg-4">
             <div class="form-group">
               Flexi-Worker Assignment Code
+
               <select formControlName="assignmentCodeId" class="form-control" required>
                 <option value="" selected disabled>
                   select Assignment Code
                 </option>
-                <option *ngFor="let a of assCodes" value="{{ a.id }}">
-                  {{ a.name }}, {{a.code}}
-                </option>
+                @for (a of assCodes; track a.id) {
+                  <option [value]="a.id">
+                    {{ a.name }}, {{ a.code }}
+                  </option>
+                }
+                @empty {
+                  <option disabled>No assignment codes available</option>
+                }
               </select>
+
+
+
             </div>
           </div>
           <div class="col-12 col-sm-12 col-md-6 col-lg-4">
@@ -81,12 +104,19 @@
           <div class="col-12 col-sm-12 col-md-6 col-lg-4">
             <div class="form-group">
               Shift Type
+
               <select formControlName="shiftType" class="form-control" required>
                 <option value="" selected disabled>select Type</option>
-                <option *ngFor="let t of types" value="{{ t.id }}">
-                  {{ t.name }}
-                </option>
+                @for (t of types; track t.id) {
+                  <option [value]="t.id">{{ t.name }}</option>
+                }
+                @empty {
+                  <option disabled>No shift types available</option>
+                }
               </select>
+
+
+
             </div>
           </div>
           <div class="col-12 col-sm-12 col-md-12">
@@ -166,7 +196,7 @@
     </div>
     <div class="modal-body">
       <div class="bg-white card-body p-5" id="addContainer">
-        <div class="container-fluid" id="12proceed" *ngIf="!quest" >
+       @if(!quest){<div class="container-fluid" id="12proceed"  >
           <div class="row text-center">
             <div class="col-12">
               <button
@@ -197,6 +227,7 @@
             </div>
           </div>
         </div>
+      }
       </div>
     </div>
   </div>
@@ -515,120 +546,135 @@
                           <th style="border-radius: 0; width: 80px;">Add Row</th>
                       </tr>
                   </thead>
-                  <tbody id="multipleShifts" *ngFor="let shift of shifts; let i = index" id="{{ i }}">
-                      <tr >
-                          <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="shiftStartDate{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.start }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="end{{ i }}"
-                                  min=" {{ shift.minend }}"
-                                  class="form-control"
-                                  value="{{ shift.end }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                <div class="input-group">
-                                  <input
-                                  type="number"
-                                  id="breaktime{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.breaktime}}"
-                                />
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td class="d-flex">
-                            <button
-                              type="button"
-                              class="m-auto btn"
-                              (click)="addShift()"
-                            >
-                              <i class="bi bi-plus-lg"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="m-auto btn"
-                              (click)="removeShift(i)"
-                            >
-                              <i class="fa fa-minus" aria-hidden="true"></i>
-                            </button>
-                          </td>
-                      </tr>
-                      <tr (mouseenter)="setActiveShift(i)">
-                        <td>
-                          <label for="">Book Worker</label>
-                        </td>
-                        <td>
-                                <input class="form-control" id="numberOfShifts{{ i }}" value="1" type="hidden">
-                                <select class="form-control" id="worker{{ i }}"  (change)="updateShifts(i, 'worker')"  style="width: 200px;" required>
-                                  <option value="" selected disabled >Select A Worker</option>
-                                  <optgroup *ngFor="let a of agencies"   label="{{a.name}}">
-                                    <option *ngFor="let d of workers"  value="{{a.id}},{{d.id}}" [hidden]="d.agencyId!=a.id" [selected]="d.id==shift.worker && a.id==shift.agency">
-                                      {{ d.firstname}} {{ d.lastname }}
-                                    </option>
-                                  </optgroup>
-
-                                </select>
-                        </td>
-                        <td>Check Worker Availability</td>
-                        <td >
-                          <!-- <input matInput [matDatepicker]="dp3" style="width:0; visibility: hidden" disabled> -->
-                          <mat-datepicker-toggle matSuffix (click)="openDateModal(availability,i)" ></mat-datepicker-toggle>
-                          <!-- <mat-datepicker [dateClass]="dateClass"  #dp3 disabled="false" ></mat-datepicker> -->
-                        </td>
-                        <td>
-                          <p class="text-danger-custom" *ngIf="checkConflict(i)==true"><small>Conflict detected on shift</small></p>
-                          <p class="text-danger-custom" *ngIf="checkBookingConflict(i)==true"><small>You already booked this worker on this date.</small></p>
-                         </td>
-                        <td>
-
-                        </td>
-                      </tr>
-                      <tr *ngIf="toggleDate==i">
-                        <td></td>
-                        <td></td>
-                        <td>
-                          <button type="button" class="ml-4 btn">
-                            <i class="bi bi-circle-fill " style="color: rgb(69, 71, 233);"></i>&nbsp;&nbsp;
-                            <br>Booked
-                          </button>
-                        </td>
-                        <td>
-                          <button type="button" class="ml-4 btn">
-                            <i class="bi bi-circle-fill " style="color: rgb(233, 74, 69);"></i>&nbsp;&nbsp;
-                            <br>UNAVAILABLE
-                          </button>
-                        </td>
-                        <td>
-                           <button type="button" class="ml-4 btn">
-                            <i class="bi bi-circle-fill border rounded-1" style="color: rgb(255, 255, 255);"></i>&nbsp;&nbsp;
-                            <br>AVAILABLE
-                          </button>
-                        </td>
 
 
-                      </tr>
-                  </tbody>
+
+                  <tbody id="multipleShifts">
+                  @for (shift of shifts; track shift; let i = $index) {
+                    <tr id="{{ i }}">
+                      <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="shiftStartDate{{ i }}"
+                            class="form-control"
+                            [value]="shift.start"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="end{{ i }}"
+                            [min]="shift.minend"
+                            class="form-control"
+                            [value]="shift.end"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group input-group">
+                          <input
+                            type="number"
+                            id="breaktime{{ i }}"
+                            class="form-control"
+                            [value]="shift.breaktime"
+                          />
+                        </div>
+                      </td>
+                      <td class="d-flex">
+                        <button type="button" class="m-auto btn" (click)="addShift()">
+                          <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="m-auto btn" (click)="removeShift(i)">
+                          <i class="fa fa-minus" aria-hidden="true"></i>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <tr (mouseenter)="setActiveShift(i)">
+                      <td><label>Book Worker</label></td>
+                      <td>
+                        <input
+                          class="form-control"
+                          id="numberOfShifts{{ i }}"
+                          value="1"
+                          type="hidden"
+                        />
+                        <select
+                          class="form-control"
+                          id="worker{{ i }}"
+                          (change)="updateShifts(i, 'worker')"
+                          style="width: 200px;"
+                          [value]="shift.agency && shift.worker ? shift.agency + ',' + shift.worker : ''"
+                          required
+                        >
+                          <option value="" selected disabled>Select A Worker</option>
+                          @for (a of agencies; track a) {
+                            <optgroup label="{{ a.name }}">
+                              @for (d of workers; track d) {
+                                <option
+                                  [value]="a.id + ',' + d.id"
+                                  [hidden]="d.agencyId !== a.id"
+                                  [selected]="d.id == shift.worker && a.id == shift.agency"
+                                >
+                                  {{ d.firstname }} {{ d.lastname }}
+                                </option>
+                              }
+                            </optgroup>
+                          }
+                        </select>
+                      </td>
+                      <td>Check Worker Availability</td>
+                      <td>
+                        <mat-datepicker-toggle
+                          matSuffix
+                          (click)="openDateModal(availability, i)"
+                        ></mat-datepicker-toggle>
+                      </td>
+                      <td>
+                        <p class="text-danger-custom" *ngIf="checkConflict(i)">
+                          <small>Conflict detected on shift</small>
+                        </p>
+                        <p class="text-danger-custom" *ngIf="checkBookingConflict(i)">
+                          <small>You already booked this worker on this date.</small>
+                        </p>
+                      </td>
+                      <td></td>
+                    </tr>
+
+                    <tr *ngIf="toggleDate === i">
+                      <td></td>
+                      <td></td>
+                      <td>
+                        <button type="button" class="ml-4 btn">
+                          <i class="bi bi-circle-fill" style="color: rgb(69, 71, 233);"></i>
+                          <br />Booked
+                        </button>
+                      </td>
+                      <td>
+                        <button type="button" class="ml-4 btn">
+                          <i class="bi bi-circle-fill" style="color: rgb(233, 74, 69);"></i>
+                          <br />UNAVAILABLE
+                        </button>
+                      </td>
+                      <td>
+                        <button type="button" class="ml-4 btn">
+                          <i
+                            class="bi bi-circle-fill border rounded-1"
+                            style="color: rgb(255, 255, 255);"
+                          ></i>
+                          <br />AVAILABLE
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+
+
+
+
                 </table>
               </form>
 

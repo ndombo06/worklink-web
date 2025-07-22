@@ -12,7 +12,7 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
 
 
 @NgModule({
-    declarations: [ClientsListComponent, ClientUsersComponent, ClientsServicesComponent],
+    declarations: [ ClientUsersComponent, ClientsServicesComponent],
     imports: [
         CommonModule,
         ClientsRoutingModule,
