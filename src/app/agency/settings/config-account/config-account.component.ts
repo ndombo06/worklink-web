@@ -34,16 +34,27 @@ export class ConfigAccountComponent implements OnInit {
     savingAddress = signal<boolean>(false);
     savingSMTP = signal<boolean>(false);
 
-    // Main form group matching backend API structure
+    // Main form group with nested FormGroups for logical organization
     agencyForm = new FormGroup({
+        // Core agency identification
         agencyId: new FormControl(0),
-        name: new FormControl('', [Validators.required]),
-        email: new FormControl(''),
-        telephone: new FormControl('', [Validators.required]),
-        baseCurrency: new FormControl(''),
-        billingEmail: new FormControl(''),
-        logo: new FormControl(''),
         serviceId: new FormControl(0),
+        
+        // Company Profile group
+        companyProfile: new FormGroup({
+            name: new FormControl('', [Validators.required]),
+            logo: new FormControl(''),
+            baseCurrency: new FormControl('')
+        }),
+        
+        // Contact Information group  
+        contactInfo: new FormGroup({
+            email: new FormControl(''),
+            telephone: new FormControl('', [Validators.required]),
+            billingEmail: new FormControl('')
+        }),
+        
+        // Address group
         address: new FormGroup({
             firstLine: new FormControl('', [Validators.required]),
             secondLine: new FormControl(''),
@@ -62,10 +73,14 @@ export class ConfigAccountComponent implements OnInit {
         password: new FormControl('', [Validators.required])
     });
 
-    // Convenience getters for form controls
-    get companyNameControl() { return this.agencyForm.get('name') as FormControl; }
-    get phoneControl() { return this.agencyForm.get('telephone') as FormControl; }
+    // Convenience getters for nested form groups
+    get companyProfileForm() { return this.agencyForm.get('companyProfile') as FormGroup; }
+    get contactInfoForm() { return this.agencyForm.get('contactInfo') as FormGroup; }
     get addressForm() { return this.agencyForm.get('address') as FormGroup; }
+    
+    // Convenience getters for individual form controls
+    get companyNameControl() { return this.companyProfileForm.get('name') as FormControl; }
+    get phoneControl() { return this.contactInfoForm.get('telephone') as FormControl; }
     get firstLineControl() { return this.addressForm.get('firstLine') as FormControl; }
     get secondLineControl() { return this.addressForm.get('secondLine') as FormControl; }
     get townControl() { return this.addressForm.get('town') as FormControl; }
@@ -104,16 +119,20 @@ export class ConfigAccountComponent implements OnInit {
             next: (data) => {
                 this.agency.set(data);
                 
-                // Populate main agency form
+                // Populate nested FormGroups
                 this.agencyForm.patchValue({
                     agencyId: agencyId,
-                    name: data.name || '',
-                    email: data.email || '',
-                    telephone: data.telephone || '',
-                    baseCurrency: data.baseCurrency || '',
-                    billingEmail: data.billingEmail || '',
-                    logo: data.logo || '',
                     serviceId: data.serviceId || 0,
+                    companyProfile: {
+                        name: data.name || '',
+                        logo: data.logo || '',
+                        baseCurrency: data.baseCurrency || ''
+                    },
+                    contactInfo: {
+                        email: data.email || '',
+                        telephone: data.telephone || '',
+                        billingEmail: data.billingEmail || ''
+                    },
                     address: {
                         firstLine: data.addressFirstLine || '',
                         secondLine: data.addressSecondLine || '',
@@ -202,14 +221,14 @@ export class ConfigAccountComponent implements OnInit {
             // Set loading state
             this.savingCompanyName.set(true);
 
-            // Update the form with the new name
-            this.agencyForm.patchValue({ name: newName });
+            // Update the nested FormGroup with the new name
+            this.companyProfileForm.patchValue({ name: newName });
             
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
             this.agencyService.updateAgency(agencyData).subscribe({
-                next: (response) => {
+                next: () => {
                     this.toast.success('Company name updated successfully');
                     this.isEditingCompanyName.set(false);
                     
@@ -231,7 +250,7 @@ export class ConfigAccountComponent implements OnInit {
 
     cancelCompanyNameEdit() {
         const currentAgency = this.agency();
-        this.companyNameControl.setValue(currentAgency?.name || '');
+        this.companyProfileForm.patchValue({ name: currentAgency?.name || '' });
         this.isEditingCompanyName.set(false);
     }
 
@@ -252,14 +271,14 @@ export class ConfigAccountComponent implements OnInit {
             // Set loading state
             this.savingPhone.set(true);
 
-            // Update the form with the new phone
-            this.agencyForm.patchValue({ telephone: newPhone });
+            // Update the nested FormGroup with the new phone
+            this.contactInfoForm.patchValue({ telephone: newPhone });
             
             // Get the complete form data for API call
             const agencyData = this.getAgencyFormData();
 
             this.agencyService.updateAgency(agencyData).subscribe({
-                next: (response) => {
+                next: () => {
                     this.toast.success('Phone number updated successfully');
                     this.isEditingPhone.set(false);
                     
@@ -281,7 +300,7 @@ export class ConfigAccountComponent implements OnInit {
 
     cancelPhoneEdit() {
         const currentAgency = this.agency();
-        this.phoneControl.setValue(currentAgency?.telephone || '');
+        this.contactInfoForm.patchValue({ telephone: currentAgency?.telephone || '' });
         this.isEditingPhone.set(false);
         this.phoneValidationError.set(null);
     }
@@ -293,8 +312,6 @@ export class ConfigAccountComponent implements OnInit {
 
     saveAddress() {
         if (this.addressForm.valid) {
-            const addressData = this.addressForm.value;
-            
             // Set loading state
             this.savingAddress.set(true);
             
@@ -302,7 +319,7 @@ export class ConfigAccountComponent implements OnInit {
             const agencyData = this.getAgencyFormData();
 
             this.agencyService.updateAgency(agencyData).subscribe({
-                next: (response) => {
+                next: () => {
                     this.toast.success('Address updated successfully');
                     this.isEditingAddress.set(false);
                     
@@ -363,8 +380,6 @@ export class ConfigAccountComponent implements OnInit {
 
     saveSMTP() {
         if (this.smtpForm.valid) {
-            const smtpData = this.smtpForm.value;
-            
             // Set loading state
             this.savingSMTP.set(true);
             
@@ -372,7 +387,7 @@ export class ConfigAccountComponent implements OnInit {
             const agencyData = this.getAgencyFormData();
 
             this.agencyService.updateAgency(agencyData).subscribe({
-                next: (response) => {
+                next: () => {
                     this.toast.success('SMTP settings updated successfully');
                     this.isEditingSMTP.set(false);
                     
@@ -427,14 +442,15 @@ export class ConfigAccountComponent implements OnInit {
         const formValue = this.agencyForm.value;
         const smtpValue = this.smtpForm.value;
         
+        // Flatten the nested structure for API compatibility
         return {
             agencyId: this.agencyId(),
-            name: formValue.name,
-            email: formValue.email,
-            telephone: formValue.telephone,
-            baseCurrency: formValue.baseCurrency,
-            billingEmail: formValue.billingEmail,
-            logo: formValue.logo,
+            name: formValue.companyProfile?.name,
+            email: formValue.contactInfo?.email,
+            telephone: formValue.contactInfo?.telephone,
+            baseCurrency: formValue.companyProfile?.baseCurrency,
+            billingEmail: formValue.contactInfo?.billingEmail,
+            logo: formValue.companyProfile?.logo,
             serviceId: formValue.serviceId,
             address: {
                 firstLine: formValue.address?.firstLine,
