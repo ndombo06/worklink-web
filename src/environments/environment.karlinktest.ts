@@ -7,6 +7,7 @@ export const environment = {
   currency: '$',
   appName: 'Karlink',
   companyName : "Karlink",
+  logoPath: '/assets/images/Karlink/logo.svg',
   primarycustom: '#082255',
   dangercustom: '#e76c1b',
   dangerAccentCustom: '#ff6d612e',

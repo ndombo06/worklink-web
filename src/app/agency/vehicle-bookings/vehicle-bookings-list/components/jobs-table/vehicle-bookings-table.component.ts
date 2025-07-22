@@ -153,6 +153,31 @@ export class VehicleBookingsTableComponent implements OnChanges {
     return this.currencyResolutionService.getHeaderCurrency(formatted, dataItem);
   }
 
+  /**
+   * Determine the booking source display text based on source and byAgency fields
+   * @param booking The booking object
+   * @returns The display text for the booking source
+   */
+  getBookingSource(booking: any): string {
+    // MyKarLink booking: source='KARLINK'
+    if (booking.source === 'KARLINK') {
+      return 'MyKarLink';
+    }
+    
+    // Internal booking: source=null and byAgency=true
+    if (!booking.source && booking.byAgency === true) {
+      return 'Internal Booking';
+    }
+    
+    // Website booking: source=null and byAgency=false
+    if (!booking.source && booking.byAgency === false) {
+      return 'Website Booking';
+    }
+    
+    // Fallback for any other cases
+    return 'Unknown Source';
+  }
+
   ngOnChanges(_changes: SimpleChanges): void {
     this.page = null;
     this.refreshResource();

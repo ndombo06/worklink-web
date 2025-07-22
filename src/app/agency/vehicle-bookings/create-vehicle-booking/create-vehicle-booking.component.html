@@ -141,6 +141,26 @@
                   }
                 </div>
 
+                <!-- Pickup Location Selection -->
+                <div class="col-6 mb-3" *ngIf="selectedVehicle && availableLocations.length > 0">
+                  <label class="form-label mb-1">Pickup Location</label>
+                  @if (availableLocations.length === 1) {
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      [value]="availableLocations[0].city + ', ' + availableLocations[0].country"
+                      readonly
+                    />
+                  } @else {
+                    <app-location-selector
+                      formControlName="locationId"
+                      [locations]="availableLocations"
+                      [placeholder]="'Select pickup location'"
+                      [searchPlaceholder]="'Search locations...'"
+                    ></app-location-selector>
+                  }
+                </div>
+
                 <div *ngIf="this.availableAddons.length" class="col-12 mt-4">
                   <h5 class="form-label">Vehicle Addons</h5>
                   <div formArrayName="addons">

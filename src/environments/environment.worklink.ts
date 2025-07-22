@@ -6,6 +6,7 @@ export const environment = {
   primarycustom : "#04459C",
   appName : "Worklink",
   companyName : "Worklink",
+  logoPath: '/assets/images/Worklink/logo.svg',
   dangercustom : "#FF008C",
   primarymaincustom : "#032755",
   primaryaccentcustom : "#04469c2e",

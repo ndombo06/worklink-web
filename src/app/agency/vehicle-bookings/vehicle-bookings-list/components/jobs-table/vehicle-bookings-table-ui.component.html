@@ -29,6 +29,7 @@
           [directionAsc]="directionAsc"
         ></app-sort-icon>
       </th>
+      <th>Source</th>
       <!-- <th *ngIf="userType == 'admin'"  >
         Payment Type
       </th> -->
@@ -94,6 +95,9 @@
       <td>{{ booking?.start ? (booking?.start | date: "dd/MM/yyyy") : "N/A" }}</td>
       <td>{{ booking?.vehicle.name + " " + booking?.vehicle.model }}</td>
       <td>{{ booking?.vehicle.regno }}</td>
+      <td>
+        {{ getBookingSource(booking) }}
+      </td>
       <!-- <td *ngIf="userType == 'admin'" >{{ booking?.invoices[0]?.payments[0]?.paymentType }}</td> -->
       <td *ngIf="userType == 'admin'">{{ booking?.vehicle.agency.name }}</td>
       <td>{{ daysHired(booking) }}</td>
