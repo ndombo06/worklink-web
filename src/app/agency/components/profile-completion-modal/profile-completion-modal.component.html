@@ -1,4 +1,6 @@
-<div class="modal-header bg-main text-white border-0 complete-profile-modal-width">
+<div
+  class="modal-header bg-main text-white border-0 complete-profile-modal-width"
+>
   <h5 class="modal-title text-center w-100">Complete Your Profile</h5>
 </div>
 
@@ -7,7 +9,9 @@
   <div class="mb-4">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <span class="text-muted small">Step {{ step }} of {{ totalSteps }}</span>
-      <span class="text-muted small">{{ getProgressPercentage() }}% Complete</span>
+      <span class="text-muted small"
+        >{{ getProgressPercentage() }}% Complete</span
+      >
     </div>
     <div class="progress" style="height: 4px">
       <div
@@ -31,35 +35,51 @@
         <h6 class="mb-3">Select Your Base Currency</h6>
         <p class="text-muted small mb-3">
           <i class="fas fa-info-circle"></i>
-          This will be used for pricing and invoicing. You cannot change this later.
+          This will be used for pricing and invoicing. You cannot change this
+          later.
         </p>
 
         <!-- Current selection display -->
-        <div class="alert alert-light border mb-3" *ngIf="profileForm.value.baseCurrency">
+        <div
+          class="alert alert-light border mb-3"
+          *ngIf="profileForm.value.baseCurrency"
+        >
           <div class="d-flex align-items-center">
             <i class="fas fa-check-circle text-success me-2 mr-2"></i>
-            <strong>Selected: {{ getCurrentCurrencyInfo().code }}</strong>&nbsp;-
+            <strong>Selected: {{ getCurrentCurrencyInfo().code }}</strong
+            >&nbsp;-
             {{ getCurrentCurrencyInfo().name }}
           </div>
         </div>
 
         <!-- Currency selection grid -->
         <div class="row g-2" *ngIf="!loadingCurrencies()">
-          <div class="col-6 col-md-4" *ngFor="let currency of getDisplayCurrencies()">
+          <div
+            class="col-6 col-md-4"
+            *ngFor="let currency of getDisplayCurrencies()"
+          >
             <button
               type="button"
               class="btn w-100 text-start mb-2"
-              [class.btn-primary]="profileForm.value.baseCurrency === currency.code"
-              [class.btn-outline-secondary]="profileForm.value.baseCurrency !== currency.code"
+              [class.btn-primary]="
+                profileForm.value.baseCurrency === currency.code
+              "
+              [class.btn-outline-secondary]="
+                profileForm.value.baseCurrency !== currency.code
+              "
               (click)="selectCurrency(currency.code)"
             >
               <div class="d-flex justify-content-between align-items-center">
                 <div class="text-left">
                   <strong>{{ currency.code }}</strong>
                   <br />
-                  <small class="badge bg-light text-dark">{{ currency.name }}</small>
+                  <small class="badge bg-light text-dark">{{
+                    currency.name
+                  }}</small>
                 </div>
-                <span class="badge bg-light text-dark">{{ currency.symbol }}</span>
+                <span class="badge bg-light text-dark">{{
+                  currency.symbol
+                }}</span>
               </div>
             </button>
           </div>
@@ -77,7 +97,8 @@
         >
           <i class="fas fa-exclamation-triangle me-2"></i>
           <strong>No currencies available:</strong>
-          Unable to load supported currencies. Please contact support or try again later.
+          Unable to load supported currencies. Please contact support or try
+          again later.
         </div>
       </div>
     </div>
@@ -92,14 +113,25 @@
         </p>
 
         <div class="mb-3">
-          <label for="telephone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+          <label for="telephone" class="form-label"
+            >Phone Number <span class="text-danger">*</span></label
+          >
           <phone-input
             id="telephone"
             formControlName="telephone"
             placeholder="Enter your phone number"
-            [class.is-invalid]="profileForm.get('telephone')?.invalid && profileForm.get('telephone')?.touched"
+            [class.is-invalid]="
+              profileForm.get('telephone')?.invalid &&
+              profileForm.get('telephone')?.touched
+            "
           />
-          <div class="invalid-feedback" *ngIf="profileForm.get('telephone')?.invalid && profileForm.get('telephone')?.touched">
+          <div
+            class="invalid-feedback"
+            *ngIf="
+              profileForm.get('telephone')?.invalid &&
+              profileForm.get('telephone')?.touched
+            "
+          >
             Please enter a valid phone number
           </div>
         </div>
@@ -113,9 +145,18 @@
                 class="form-control"
                 formControlName="street"
                 placeholder="Street Address *"
-                [class.is-invalid]="profileForm.get('address.street')?.invalid && profileForm.get('address.street')?.touched"
+                [class.is-invalid]="
+                  profileForm.get('address.street')?.invalid &&
+                  profileForm.get('address.street')?.touched
+                "
               />
-              <div class="invalid-feedback" *ngIf="profileForm.get('address.street')?.invalid && profileForm.get('address.street')?.touched">
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  profileForm.get('address.street')?.invalid &&
+                  profileForm.get('address.street')?.touched
+                "
+              >
                 Street address is required
               </div>
             </div>
@@ -125,9 +166,18 @@
                 class="form-control"
                 formControlName="city"
                 placeholder="City *"
-                [class.is-invalid]="profileForm.get('address.city')?.invalid && profileForm.get('address.city')?.touched"
+                [class.is-invalid]="
+                  profileForm.get('address.city')?.invalid &&
+                  profileForm.get('address.city')?.touched
+                "
               />
-              <div class="invalid-feedback" *ngIf="profileForm.get('address.city')?.invalid && profileForm.get('address.city')?.touched">
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  profileForm.get('address.city')?.invalid &&
+                  profileForm.get('address.city')?.touched
+                "
+              >
                 City is required
               </div>
             </div>
@@ -137,9 +187,18 @@
                 class="form-control"
                 formControlName="state"
                 placeholder="State/Province *"
-                [class.is-invalid]="profileForm.get('address.state')?.invalid && profileForm.get('address.state')?.touched"
+                [class.is-invalid]="
+                  profileForm.get('address.state')?.invalid &&
+                  profileForm.get('address.state')?.touched
+                "
               />
-              <div class="invalid-feedback" *ngIf="profileForm.get('address.state')?.invalid && profileForm.get('address.state')?.touched">
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  profileForm.get('address.state')?.invalid &&
+                  profileForm.get('address.state')?.touched
+                "
+              >
                 State/Province is required
               </div>
             </div>
@@ -155,9 +214,18 @@
               <country-selector
                 formControlName="country"
                 placeholder="Select country *"
-                [class.is-invalid]="profileForm.get('address.country')?.invalid && profileForm.get('address.country')?.touched"
+                [class.is-invalid]="
+                  profileForm.get('address.country')?.invalid &&
+                  profileForm.get('address.country')?.touched
+                "
               />
-              <div class="invalid-feedback" *ngIf="profileForm.get('address.country')?.invalid && profileForm.get('address.country')?.touched">
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  profileForm.get('address.country')?.invalid &&
+                  profileForm.get('address.country')?.touched
+                "
+              >
                 Country is required
               </div>
             </div>
@@ -172,7 +240,8 @@
         <h6 class="mb-3">Company Logo</h6>
         <p class="text-muted small mb-3">
           <i class="fas fa-info-circle"></i>
-          Upload your logo to personalize your profile. This is required to complete setup.
+          Upload your logo to personalize your profile. This is required to
+          complete setup.
         </p>
 
         <div class="text-center">
@@ -217,13 +286,13 @@
             type="file"
             id="logoFile"
             (change)="onLogoChange($event)"
-            accept="image/png, image/webp, image/svg, image/jpg, image/jpeg"
+            accept="image/png, image/jpg, image/jpeg"
             style="display: none"
           />
 
           <!-- Upload instructions -->
           <small class="text-muted">
-            Supported formats: PNG, JPG, JPEG, WebP, SVG. Max size: 5MB
+            Supported formats: PNG, JPG, JPEG. Max size: 5MB
           </small>
         </div>
       </div>
@@ -253,9 +322,18 @@
           [disabled]="loading || !canProceedToNextStep()"
           (click)="step === totalSteps ? completeProfile() : nextStep()"
         >
-          <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
-          <i *ngIf="!loading && step < totalSteps" class="fas fa-arrow-right me-1"></i>
-          <i *ngIf="!loading && step === totalSteps" class="fas fa-check me-1"></i>
+          <span
+            *ngIf="loading"
+            class="spinner-border spinner-border-sm me-1"
+          ></span>
+          <i
+            *ngIf="!loading && step < totalSteps"
+            class="fas fa-arrow-right me-1"
+          ></i>
+          <i
+            *ngIf="!loading && step === totalSteps"
+            class="fas fa-check me-1"
+          ></i>
           {{ step === totalSteps ? "Complete Setup" : "Next" }}
         </button>
       </div>

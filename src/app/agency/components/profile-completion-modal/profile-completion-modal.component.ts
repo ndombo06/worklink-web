@@ -263,12 +263,10 @@ export class ProfileCompletionModalComponent implements OnInit {
     onLogoChange(event: any) {
         const file: File = event.target.files[0];
         if (file) {
-            console.log(`Image size before compressed: ${file.size} bytes.`);
             this.compressImage
                 .compress(file)
                 .pipe(take(1))
                 .subscribe((compressedImage) => {
-                    console.log(`Image size after compressed: ${compressedImage.size} bytes.`);
                     this.agencyLogo = compressedImage;
 
                     // Create preview URL
