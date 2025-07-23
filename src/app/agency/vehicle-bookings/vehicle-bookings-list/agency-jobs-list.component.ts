@@ -1,7 +1,7 @@
 import { AgencyService } from './../../../shared/services/agency.service';
 import { ClientService } from './../../../shared/services/client.service';
 import { ToastrService } from 'ngx-toastr';
-import { Component, OnInit, signal, OnDestroy } from '@angular/core';
+import { Component, OnInit, signal, OnDestroy, computed, resource, inject } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Router } from '@angular/router';
@@ -10,9 +10,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
 import { VehicleBookingService } from 'src/app/shared/services/vehicle-booking.service';
 import { HttpClient } from '@angular/common/http';
-import { Subject } from 'rxjs';
+import { Subject, lastValueFrom } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
-import { CurrencyService } from 'src/app/shared/services/currency.service';
 
 @Component({
     selector: 'app-agency-jobs-list',
@@ -26,6 +25,24 @@ export class VehicleBookingsListComponent implements OnInit, OnDestroy {
 
     updateBookings = signal(false)
     executeRefreshBookings = this.refreshBookings.bind(this)
+
+    // Agency filter signal (only for admin users)
+    searchAgencyId = signal<number | null>(null);
+
+    // Resource for agencies (only for admin users)
+    agenciesResource = resource<any[], {}>({
+        request: () => ({}),
+        loader: async () => {
+            if (this.userType !== 'admin') return [];
+            const result = await lastValueFrom(this.agencyService.getAllAgencies());
+            return Array.isArray(result) ? result : [];
+        },
+    });
+
+    // Computed property for agencies
+    agencies = computed(() => {
+        return this.agenciesResource.value() || [];
+    });
 
     agencyFilter: string = "";
     clientFilter: string = "";
@@ -93,10 +110,16 @@ export class VehicleBookingsListComponent implements OnInit, OnDestroy {
     }
 
     resetFilters() {
-
         this.start = null;
         this.end = null;
         this.searchCriteria = null;
+        this.searchAgencyId.set(null);
+    }
+
+    // Handle agency filter change
+    onAgencyChange(agencyId: number | null): void {
+        this.searchAgencyId.set(agencyId);
+        this.updateBookings.set(true);
     }
 
 

@@ -20,6 +20,16 @@
         />
       </div>
 
+      <!-- Agency Filter (Admin Only) -->
+      <div *ngIf="userType == 'admin'" class="col-3 text-left">
+        <app-agency-selector
+          [agencies]="agencies()"
+          [ngModel]="searchAgencyId()"
+          (ngModelChange)="onAgencyChange($event)"
+          placeholder="All Agencies"
+          searchPlaceholder="Search agencies..."
+        ></app-agency-selector>
+      </div>
 
       <div class="col-3 text-left">
         <input
@@ -117,6 +127,7 @@
           [end]="end"
           [selectedTab]="selectedTab"
           [transportStatus]="selectedTab"
+          [agencyId]="searchAgencyId()"
           (updated)="refreshPage($event)"
           [updatedBookings]="updateBookings()"
         >
