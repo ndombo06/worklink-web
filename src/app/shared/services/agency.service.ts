@@ -31,6 +31,10 @@ export class AgencyService {
         return this.http.get(`${this.base_url}/agencies/${page}/${size}`, { params });
     }
 
+    getAllAgencies() {
+        return this.http.get(`${this.base_url}/agencies`);
+    }
+
     getPaginatedDefaultAgencies(page, size): Observable<any> {
         return this.http.get(`${this.base_url}/agencies/default/${page}/${size}`);
     }
@@ -57,6 +61,7 @@ export class AgencyService {
     getClientNotifications(id): Observable<any> {
         return this.http.get(`${this.base_url}/sent-notifications/client/${id}`);
     }
+
     getAdminNotifications(): Observable<any> {
         return this.http.get(`${this.base_url}/sent-notifications/admin`);
     }
@@ -71,6 +76,14 @@ export class AgencyService {
 
     updateAgency(data): Observable<any> {
         return this.http.put(`${this.base_url}/agency`, data);
+    }
+
+    updateAgencyEmailConfig(id, data): Observable<any> {
+        return this.http.put(`${this.base_url}/agency-email-config/agency/${id}`, data);
+    }
+
+    getConfigurationByAgencyId(agencyId): Observable<any> {
+        return this.http.get(`${this.base_url}/agency-email-config/agency/${agencyId}`);
     }
 
     deactivateAgency(ref): Observable<any> {

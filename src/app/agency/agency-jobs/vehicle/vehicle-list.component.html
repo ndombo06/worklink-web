@@ -56,12 +56,12 @@
         </div> -->
 
         <div class="col-md-3" *ngIf="userType == 'admin'">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Provider"
-            [ngModel]="searchProvider()"
-            (ngModelChange)="searchProvider.set($event)"
+          <app-agency-selector
+            [agencies]="agencies()"
+            [ngModel]="searchAgencyId()"
+            (ngModelChange)="searchAgencyId.set($event); resetPageNumber()"
+            placeholder="Select Provider"
+            searchPlaceholder="Search providers..."
           />
         </div>
 

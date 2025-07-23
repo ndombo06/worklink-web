@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
+import { CountrySelectorComponent } from 'src/app/shared/components/country-selector/country-selector.component';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone
         ReactiveFormsModule,
         FormsModule,
         PipesModule,
-        PhoneInputComponent
+        PhoneInputComponent,
+        CountrySelectorComponent
     ]
 })
 export class SettingsModule { }
