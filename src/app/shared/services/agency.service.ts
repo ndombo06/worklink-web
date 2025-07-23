@@ -79,7 +79,7 @@ export class AgencyService {
     }
 
     updateAgencyEmailConfig(id, data): Observable<any> {
-        return this.http.put(`${this.base_url}/agency-email-config/agency/${id}`, data);
+        return this.http.post(`${this.base_url}/agency-email-config/agency/${id}`, data);
     }
 
     getConfigurationByAgencyId(agencyId): Observable<any> {
