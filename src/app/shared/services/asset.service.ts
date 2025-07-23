@@ -44,6 +44,10 @@ export class AssetService {
       url = `${this.base_url}/vehicle/agency/type/${agencyId}/${page}/${size}`;
     } else if (this.userType == "admin") {
       url = `${this.base_url}/vehicle/admin/${page}/${size}`;
+      // Add agencyId as query parameter for admin filtering
+      if (agencyId) {
+        params = params.set('agencyId', agencyId.toString());
+      }
     }
 
     return this.http.get(url, { params });

@@ -33,6 +33,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { RejectPopupComponent } from './vehicle/view-vehicle/reject-popup/reject-popup.component';
 import { VehicleMakeSelectorComponent } from './vehicle/vehicle-make-selector/vehicle-make-selector.component';
 import { LocationSelectorComponent } from './vehicle/location-selector/location-selector.component';
+import { AgencySelectorComponent } from './vehicle/agency-selector/agency-selector.component';
 import { DoorSelectorComponent } from './vehicle/doors-selector/doors-selector.component';
 import { SeatSelectorComponent } from './vehicle/seats-selector/seats-selector.component';
 import { WarningIconComponent } from './vehicle/warning-icon/warning-icon.component';
@@ -70,6 +71,7 @@ import { PhoneInputComponent } from "../../shared/components/phone-input/phone-i
         RejectPopupComponent,
         VehicleMakeSelectorComponent,
         LocationSelectorComponent,
+        AgencySelectorComponent,
         MultiLocationSelectorComponent,
         DoorSelectorComponent,
         SeatSelectorComponent,
@@ -106,6 +108,7 @@ import { PhoneInputComponent } from "../../shared/components/phone-input/phone-i
         SeatSelectorComponent,
         WarningIconComponent,
         LocationSelectorComponent,
+        AgencySelectorComponent,
     ],
     providers: [DatePipe, DecimalPipe],
 })

@@ -31,6 +31,10 @@ export class AgencyService {
         return this.http.get(`${this.base_url}/agencies/${page}/${size}`, { params });
     }
 
+    getAllAgencies() {
+        return this.http.get(`${this.base_url}/agencies`);
+    }
+
     getPaginatedDefaultAgencies(page, size): Observable<any> {
         return this.http.get(`${this.base_url}/agencies/default/${page}/${size}`);
     }
