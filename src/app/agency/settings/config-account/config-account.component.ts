@@ -50,6 +50,7 @@ export class ConfigAccountComponent implements OnInit {
         request: this.agencyId,
         loader: ({ request: agencyId }) => {
             if (!agencyId) return Promise.reject(new Error('No agency ID found'));
+            if (!environment.isCarRental || environment.appName === 'Karlink') return Promise.resolve(null);
             return lastValueFrom(this.agencyService.getConfigurationByAgencyId(agencyId));
         },
     });
@@ -216,7 +217,9 @@ export class ConfigAccountComponent implements OnInit {
 
     refreshAgencyData() {
         this.agencyResource.reload();
-        this.smtpConfigResource.reload();
+        if (this.isSMTPConfigurationAllowed()) {
+            this.smtpConfigResource.reload();
+        }
     }
 
     onLogoChange(event: Event) {
@@ -428,10 +431,19 @@ export class ConfigAccountComponent implements OnInit {
 
     // SMTP management methods
     toggleSMTPEdit() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
         this.isEditingSMTP.set(!this.isEditingSMTP());
     }
 
     saveSMTP() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
+
         if (this.smtpForm.valid) {
             const agencyId = this.agencyId();
             if (!agencyId) {
@@ -483,6 +495,11 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     cancelSMTPEdit() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
+
         const currentSMTPConfig = this.smtpConfig();
         if (currentSMTPConfig) {
             this.populateSMTPForm(currentSMTPConfig);
@@ -522,6 +539,13 @@ export class ConfigAccountComponent implements OnInit {
         if (smtpConfig.smtpUsername) parts.push(`Username: ${smtpConfig.smtpUsername}`);
 
         return parts.length > 0 ? parts.join(', ') : 'Not configured';
+    }
+
+    // Helper method to check if SMTP settings should be available
+    // SMTP configuration is only allowed for car rental applications that are not the main Karlink brand
+    // This enables white-labeled car rental clients to configure their own SMTP settings
+    isSMTPConfigurationAllowed(): boolean {
+        return environment.isCarRental && environment.appName !== 'Karlink';
     }
 
     // Method to get complete agency data for API submission
