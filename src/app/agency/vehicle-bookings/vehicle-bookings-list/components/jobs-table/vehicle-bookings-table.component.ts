@@ -53,6 +53,7 @@ export class VehicleBookingsTableComponent implements OnChanges {
   startDateFilter = input<string>("");
   endDateFilter = input<string>("");
   transportStatus = input<string>("");
+  agencyId = input<number | null>(null); // Agency ID filter for admin users
   log = input<any[]>([]); // Receives filtered bookings
   selectedTab = input<string>(""); // Receives selectedTab from Parent
   // searchTerm = input<string>(''); // Receives search term from Parent
@@ -97,16 +98,22 @@ export class VehicleBookingsTableComponent implements OnChanges {
     searchCriteria: this.searchCriteria(),
     sortBy: this.sortBy(),
     directionAsc: this.directionAsc(),
+    agencyId: this.agencyId(), // Include agencyId filter
   }));
 
   // Create resource for vehicle booking status
   bookingsResource = resource({
     request: this.resourceParams,
-    loader: ({ request }) =>
-      lastValueFrom(
+    loader: ({ request }) => {
+      // For admin users, use the selected agency ID if provided, otherwise use their agent ID
+      const targetAgentId = this.userType === 'admin' && request.agencyId 
+        ? request.agencyId.toString() 
+        : request.agentId;
+      
+      return lastValueFrom(
         this.bookingService.getBookings(
           request.selectedTab,
-          request.agentId,
+          targetAgentId,
           request.pageNumber,
           request.pageSize,
           request.start,
@@ -115,7 +122,8 @@ export class VehicleBookingsTableComponent implements OnChanges {
           request.sortBy,
           request.directionAsc,
         ),
-      ),
+      );
+    }
   });
 
   // Method to refresh the resource
