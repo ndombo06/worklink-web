@@ -751,7 +751,24 @@
                       class="form-control"
                       placeholder="https://yourcompany.com"
                       formControlName="websiteUrl"
+                      [class.is-invalid]="
+                        smtpForm.get('websiteUrl')?.invalid &&
+                        smtpForm.get('websiteUrl')?.touched
+                      "
                     />
+                    <div
+                      class="invalid-feedback"
+                      *ngIf="
+                        smtpForm.get('websiteUrl')?.invalid &&
+                        smtpForm.get('websiteUrl')?.touched
+                      "
+                    >
+                      <div
+                        *ngIf="smtpForm.get('websiteUrl')?.errors?.['invalidUrl']"
+                      >
+                        {{ smtpForm.get('websiteUrl')?.errors?.['invalidUrl']?.message }}
+                      </div>
+                    </div>
                     <small class="form-text text-muted"
                       >Your company website URL</small
                     >
