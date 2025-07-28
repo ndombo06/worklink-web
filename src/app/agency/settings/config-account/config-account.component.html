@@ -450,7 +450,7 @@
       </div>
 
       <!-- SMTP Configuration Section -->
-      <div class="card shadow-sm mb-4" *ngIf="isSMTPConfigurationAllowed()">
+      <!-- <div class="card shadow-sm mb-4" *ngIf="isSMTPConfigurationAllowed()">
         <div class="card-header bg-white">
           <h5 class="mb-0 text-dark font-weight-bold">SMTP Configuration</h5>
           <small class="text-muted"
@@ -459,7 +459,6 @@
         </div>
         <div class="card-body">
           <div *ngIf="!isEditingSMTP(); else editSMTP">
-            <!-- SMTP Display Mode -->
             <div class="row">
               <div class="col-md-8">
                 <div class="form-group">
@@ -484,10 +483,8 @@
             </div>
           </div>
 
-          <!-- SMTP Edit Mode -->
           <ng-template #editSMTP>
             <form [formGroup]="smtpForm">
-              <!-- Basic SMTP Settings -->
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -551,7 +548,6 @@
                 </div>
               </div>
 
-              <!-- Authentication -->
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -617,7 +613,6 @@
                 </div>
               </div>
 
-              <!-- Email Configuration -->
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -681,7 +676,6 @@
                 </div>
               </div>
 
-              <!-- Optional Fields -->
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -847,7 +841,7 @@
             </form>
           </ng-template>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
   }
