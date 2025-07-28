@@ -26,8 +26,8 @@
           [agencies]="agencies()"
           [ngModel]="searchAgencyId()"
           (ngModelChange)="onAgencyChange($event)"
-          placeholder="All Agencies"
-          searchPlaceholder="Search agencies..."
+          placeholder="All providers"
+          searchPlaceholder="Search providers..."
         ></app-agency-selector>
       </div>
 
@@ -47,7 +47,6 @@
           placeholder="End Date"
         />
       </div>
-
 
       <div *ngIf="userType == 'agency'" class="col-3 text-left">
         <button class="btn btn-primary" (click)="openModal(addModal)">

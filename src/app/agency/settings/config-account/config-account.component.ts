@@ -2,7 +2,7 @@ import { Component, OnInit, signal, computed, resource, effect } from '@angular/
 import { AgencyService } from 'src/app/shared/services/agency.service';
 import { StorageService } from './../../../shared/services/storage.service';
 import { ToastrService } from 'ngx-toastr';
-import { Validators, FormControl, FormGroup } from '@angular/forms';
+import { Validators, FormControl, FormGroup, AbstractControl, ValidationErrors } from '@angular/forms';
 import { FileService } from '../../../shared/services/file.service';
 import { HttpResponse } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
@@ -50,6 +50,7 @@ export class ConfigAccountComponent implements OnInit {
         request: this.agencyId,
         loader: ({ request: agencyId }) => {
             if (!agencyId) return Promise.reject(new Error('No agency ID found'));
+            if (!environment.isCarRental || environment.appName === 'Karlink') return Promise.resolve(null);
             return lastValueFrom(this.agencyService.getConfigurationByAgencyId(agencyId));
         },
     });
@@ -103,7 +104,7 @@ export class ConfigAccountComponent implements OnInit {
         smtpStarttlsEnable: new FormControl(true),
         smtpStarttlsRequired: new FormControl(true),
         supportEmail: new FormControl('', [Validators.email]),
-        websiteUrl: new FormControl(''),
+        websiteUrl: new FormControl('', [this.urlValidator]),
         notes: new FormControl('')
     });
 
@@ -216,7 +217,9 @@ export class ConfigAccountComponent implements OnInit {
 
     refreshAgencyData() {
         this.agencyResource.reload();
-        this.smtpConfigResource.reload();
+        if (this.isSMTPConfigurationAllowed()) {
+            this.smtpConfigResource.reload();
+        }
     }
 
     onLogoChange(event: Event) {
@@ -428,10 +431,19 @@ export class ConfigAccountComponent implements OnInit {
 
     // SMTP management methods
     toggleSMTPEdit() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
         this.isEditingSMTP.set(!this.isEditingSMTP());
     }
 
     saveSMTP() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
+
         if (this.smtpForm.valid) {
             const agencyId = this.agencyId();
             if (!agencyId) {
@@ -483,6 +495,11 @@ export class ConfigAccountComponent implements OnInit {
     }
 
     cancelSMTPEdit() {
+        if (!this.isSMTPConfigurationAllowed()) {
+            this.toast.error('SMTP configuration is not available for this application');
+            return;
+        }
+
         const currentSMTPConfig = this.smtpConfig();
         if (currentSMTPConfig) {
             this.populateSMTPForm(currentSMTPConfig);
@@ -522,6 +539,29 @@ export class ConfigAccountComponent implements OnInit {
         if (smtpConfig.smtpUsername) parts.push(`Username: ${smtpConfig.smtpUsername}`);
 
         return parts.length > 0 ? parts.join(', ') : 'Not configured';
+    }
+
+    // Helper method to check if SMTP settings should be available
+    // SMTP configuration is only allowed for car rental applications that are not the main Karlink brand
+    // This enables white-labeled car rental clients to configure their own SMTP settings
+    isSMTPConfigurationAllowed(): boolean {
+        return environment.isCarRental && environment.appName !== 'Karlink';
+    }
+
+    // Custom validator for URL fields - ensures URL starts with http:// or https://
+    urlValidator(control: AbstractControl): ValidationErrors | null {
+        if (!control.value || control.value.trim() === '') {
+            return null; // Allow empty values (field is optional)
+        }
+
+        const urlValue = control.value.trim();
+        const urlPattern = /^https?:\/\/.+/i;
+
+        if (!urlPattern.test(urlValue)) {
+            return { invalidUrl: { message: 'URL must start with http:// or https://' } };
+        }
+
+        return null;
     }
 
     // Method to get complete agency data for API submission
