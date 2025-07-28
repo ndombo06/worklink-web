@@ -796,6 +796,64 @@
           </div>
         </div> -->
 
+        <!-- Tax Configuration Section -->
+        <div class="bg-modal card-body">
+          <div class="container-fluid">
+            <div class="">
+              <div class="">
+                <i class="bi bi-receipt"></i>
+                <span class="ml-2">Tax Configuration</span>
+                <hr class="bg-black mt-0" />
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="taxExempt" id="taxExempt">
+                      <label class="form-check-label" for="taxExempt">
+                        Tax Exempt
+                      </label>
+                    </div>
+                    <small class="form-text text-muted">
+                      Check this if the vehicle should not have tax applied
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-md-4" *ngIf="!addForm.get('taxExempt')?.value">
+                  <div class="form-group">
+                    <label>Tax Pricing Type</label>
+                    <select class="form-control" formControlName="taxInclusive">
+                      <option [ngValue]="null">Use Agency Default</option>
+                      <option [ngValue]="true">Tax Inclusive (price includes tax)</option>
+                      <option [ngValue]="false">Tax Exclusive (tax added to price)</option>
+                    </select>
+                    <small class="form-text text-muted">
+                      Choose how tax is handled for this vehicle's pricing
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-md-4" *ngIf="!addForm.get('taxExempt')?.value">
+                  <div class="form-group">
+                    <label>Custom Tax Rate</label>
+                    <select class="form-control" formControlName="customTaxRateId">
+                      <option value="">Use Default Rate</option>
+                      <option *ngFor="let rate of availableTaxRates" [value]="rate.id">
+                        {{ rate.name }} ({{ rate.percentage }}%)
+                      </option>
+                    </select>
+                    <small class="form-text text-muted">
+                      Select a custom tax rate or leave blank to use default
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div align="right" class="mt-3">
           <button type="button" class="btn btn-danger btn-sm mr-3" (click)="modal.dismiss()">
             Cancel

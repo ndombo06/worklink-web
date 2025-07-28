@@ -6,6 +6,7 @@ import { LandingComponent } from './landing/landing.component';
 import { ConfigAccountComponent } from './config-account/config-account.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { VatComponent } from './vat/vat.component';
+import { TaxRateModalComponent } from './vat/tax-rate-modal/tax-rate-modal.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HmrcSettingsComponent } from './hmrc-settings/hmrc-settings.component';
 import { PipesModule } from 'src/app/shared/pipes.module';
@@ -19,7 +20,7 @@ import { CountrySelectorComponent } from 'src/app/shared/components/country-sele
 
 @NgModule({
     declarations: [LandingComponent, ConfigAccountComponent, TrainingSettingsComponent,
-        HmrcSettingsComponent, PrivacyPolicyComponent, VatComponent],
+        HmrcSettingsComponent, PrivacyPolicyComponent, VatComponent, TaxRateModalComponent],
     imports: [
         CommonModule,
         SettingsRoutingModule,

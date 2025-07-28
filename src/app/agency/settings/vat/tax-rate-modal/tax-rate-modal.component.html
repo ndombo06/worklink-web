@@ -1,0 +1,136 @@
+<div class="modal-header bg-main text-white">
+  <h5 class="modal-title text-center w-100">
+    {{ isEditMode ? 'Edit Tax Rate' : 'Add Tax Rate' }}
+  </h5>
+  <span
+    type="button"
+    class="close text-white shadow-none"
+    (click)="onCancel()"
+    aria-hidden="true"
+  >
+    <span>&times;</span>
+  </span>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="taxRateForm" (ngSubmit)="onSubmit()">
+    <div class="bg-modal card-body">
+      <div class="container-fluid">
+        
+        <!-- Tax Rate Name -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="name" class="form-label">
+              Tax Rate Name <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              formControlName="name"
+              placeholder="e.g., Standard VAT, Reduced Rate, Zero Rate"
+              [class.is-invalid]="isFieldInvalid('name')"
+            >
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('name')">
+              {{ getFieldError('name') }}
+            </div>
+            <small class="form-text text-muted">
+              Enter a descriptive name for this tax rate
+            </small>
+          </div>
+        </div>
+
+        <!-- Tax Percentage -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="percentage" class="form-label">
+              Tax Percentage <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <input
+                type="number"
+                id="percentage"
+                class="form-control"
+                formControlName="percentage"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+                max="100"
+                [class.is-invalid]="isFieldInvalid('percentage')"
+              >
+              <span class="input-group-text">%</span>
+            </div>
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('percentage')">
+              {{ getFieldError('percentage') }}
+            </div>
+            <small class="form-text text-muted">
+              Enter the tax percentage (0-100)
+            </small>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              id="description"
+              class="form-control"
+              formControlName="description"
+              rows="3"
+              placeholder="Optional description for this tax rate"
+              [class.is-invalid]="isFieldInvalid('description')"
+            ></textarea>
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('description')">
+              {{ getFieldError('description') }}
+            </div>
+            <small class="form-text text-muted">
+              Optional: Provide additional details about when this tax rate should be used
+            </small>
+          </div>
+        </div>
+
+        <!-- Active Status -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <div class="form-check">
+              <input
+                type="checkbox"
+                id="active"
+                class="form-check-input"
+                formControlName="active"
+              >
+              <label for="active" class="form-check-label">
+                Active
+              </label>
+            </div>
+            <small class="form-text text-muted">
+              Only active tax rates can be selected when creating invoices
+            </small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="loading"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="taxRateForm.invalid || loading"
+      >
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isEditMode ? 'Update' : 'Create' }} Tax Rate
+      </button>
+    </div>
+  </form>
+</div>

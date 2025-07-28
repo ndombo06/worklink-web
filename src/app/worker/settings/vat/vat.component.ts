@@ -40,8 +40,11 @@ export class VatComponent implements OnInit {
 
     this.vatForm = this.fb.group({
       agencyId: ['', Validators.required],
-      chargeVat: ['' , Validators.required],
-      vatPercentage: ['', Validators.required]
+      chargeVat: ['', Validators.required],
+      vatPercentage: ['', Validators.required],
+      defaultTaxInclusive: [true],
+      vehiclesTaxableByDefault: [true],
+      addonsTaxableByDefault: [true]
     });
     // this.getVatRate();
     this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'))
@@ -105,10 +108,18 @@ export class VatComponent implements OnInit {
         if(data){
           this.settings = data;
           this.newToogleValue = this.settings.chargeVat;
-          this.currentRate= this.settings.vatPercentage;
+          this.currentRate = this.settings.vatPercentage;
+
+          // Set form values for new fields with defaults
+          this.vatForm.patchValue({
+            defaultTaxInclusive: data.defaultTaxInclusive !== undefined ? data.defaultTaxInclusive : true,
+            vehiclesTaxableByDefault: data.vehiclesTaxableByDefault !== undefined ? data.vehiclesTaxableByDefault : true,
+            addonsTaxableByDefault: data.addonsTaxableByDefault !== undefined ? data.addonsTaxableByDefault : true
+          });
+
           this.loading = false;
         }else{
-          this.currentRate= 0;
+          this.currentRate = 0;
           this.loading = false;
         }
       },

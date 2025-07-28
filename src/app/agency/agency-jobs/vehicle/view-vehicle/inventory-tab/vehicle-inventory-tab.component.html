@@ -52,6 +52,7 @@
         <th>Item</th>
         <th>Description</th>
         <th>Price {{ getHeaderCurrency() }}</th>
+        <th>Tax Status</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -61,6 +62,21 @@
         <td>{{ d.description }}</td>
         <td>{{ d.price | contextualCurrency : job }}</td>
         <td>
+          <span class="badge" [ngClass]="d.taxExempt ? 'bg-warning' : 'bg-success'">
+            {{ d.taxExempt ? 'Tax Exempt' : 'Taxable' }}
+          </span>
+          <small class="d-block text-muted" *ngIf="d.customTaxRate">
+            Custom Rate: {{ d.customTaxRate.percentage }}%
+          </small>
+        </td>
+        <td>
+          <span
+            class="text-primary-custom pointer me-2"
+            (click)="editAddonTaxSettings(d)"
+            title="Edit Tax Settings"
+          >
+            <i class="fa fa-cog"></i>
+          </span>
           <span
             class="text-primary-custom pointer"
             (click)="deleteInventoryItem(d.id)"
@@ -72,6 +88,72 @@
     </tbody>
   </table>
 </section>
+
+<!-- Tax Settings Modal -->
+<ng-template #taxSettingsModal let-modal>
+  <div class="modal-header bg-main text-white">
+    <h5 class="modal-title">Tax Settings - {{ selectedAddon?.name }}</h5>
+    <button type="button" class="btn-close btn-close-white" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="taxSettingsForm" (ngSubmit)="saveTaxSettings(modal)">
+      <div class="mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" formControlName="taxExempt" id="taxExempt">
+          <label class="form-check-label" for="taxExempt">
+            Tax Exempt
+          </label>
+        </div>
+        <small class="form-text text-muted">
+          Check this if the addon should not have tax applied
+        </small>
+      </div>
+
+      <div class="mb-3" *ngIf="!taxSettingsForm.get('taxExempt')?.value">
+        <label class="form-label">Tax Pricing Type</label>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="taxInclusive" [value]="true" id="taxInclusive">
+          <label class="form-check-label" for="taxInclusive">
+            Tax Inclusive (price includes tax)
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="taxInclusive" [value]="false" id="taxExclusive">
+          <label class="form-check-label" for="taxExclusive">
+            Tax Exclusive (tax added to price)
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="taxInclusive" [value]="null" id="useDefault">
+          <label class="form-check-label" for="useDefault">
+            Use Default
+          </label>
+        </div>
+      </div>
+
+      <div class="mb-3" *ngIf="!taxSettingsForm.get('taxExempt')?.value">
+        <label for="customTaxRate" class="form-label">Custom Tax Rate</label>
+        <select class="form-select" formControlName="customTaxRateId" id="customTaxRate">
+          <option value="">Use Default Rate</option>
+          <option *ngFor="let rate of availableTaxRates" [value]="rate.id">
+            {{ rate.name }} ({{ rate.percentage }}%)
+          </option>
+        </select>
+        <small class="form-text text-muted">
+          Select a custom tax rate or leave blank to use the agency default
+        </small>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="taxSettingsForm.invalid || savingTaxSettings">
+          <span *ngIf="savingTaxSettings" class="spinner-border spinner-border-sm me-2"></span>
+          Save Tax Settings
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>
 
 <div class="d-flex mt-2">
   <div class="ml-auto btn-group">

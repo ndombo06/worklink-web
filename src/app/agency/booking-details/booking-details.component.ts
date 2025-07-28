@@ -6,7 +6,7 @@ import { AgencyBookingsModule } from "../vehicle-bookings/jobs.module";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { lastValueFrom, map } from "rxjs";
 import { VehicleBookingService } from "src/app/shared/services/vehicle-booking.service";
-import { DatePipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import { PipesModule } from "src/app/shared/pipes.module";
 import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
@@ -14,7 +14,7 @@ import { CurrencyResolutionService } from "src/app/shared/services/currency-reso
     selector: "app-view-booking",
     templateUrl: "./booking-details.component.html",
     styleUrls: ["./booking-details.component.css"],
-    imports: [RouterModule, RentalCardComponent, AgencyBookingsModule, DatePipe, PipesModule],
+    imports: [RouterModule, PipesModule, CurrencyPipe, RentalCardComponent, AgencyBookingsModule, DatePipe, PipesModule],
 })
 export class BookingDetailsComponent {
     route = inject(ActivatedRoute);

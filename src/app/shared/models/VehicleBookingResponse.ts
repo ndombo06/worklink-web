@@ -86,8 +86,13 @@ export interface InvoiceItemResult {
   assignmentCode: string | null;
   client: any | null;
   clientId: number | null;
+  netAmount?: number;
   numberOfHoursWorked: number;
   rate: number;
+  taxAmount?: number;
+  taxExempt?: boolean;
+  taxInclusive?: boolean;
+  taxRate?: number;
   total: number;
   directorate: any | null;
   worker: any | null;

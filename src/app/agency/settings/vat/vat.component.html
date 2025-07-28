@@ -3,24 +3,137 @@
   <form [formGroup]="vatForm" (ngSubmit)="sendSettings(vatForm)" class="example-form">
 
     <div class="card text-left">
-      <!-- <img class="card-img-top" src="holder.js/100px180/" alt=""> -->
       <div class="card-body">
-        <div class="mt-4">
-          <mat-slide-toggle [formControl]="toogle" [checked]="newToogleValue" >Apply VAT?</mat-slide-toggle>
-        </div>
-        <div class="mt-4">
-          <mat-form-field class="example-full-width" appearance="fill">
-            <mat-label>VAT Charge % </mat-label>
-            <input matInput formControlName="vatPercentage"  placeholder="VAT %" step='0.01' min="0" type="number" [value]="currentRate">
-          </mat-form-field>
-          <input  formControlName="agencyId" type="hidden" [ngModel]="agencyId">
-          <input  formControlName="chargeVat" type="hidden" [ngModel]="newToogleValue">
+        <h5 class="card-title">Tax Configuration</h5>
 
+        <!-- Enable VAT Toggle -->
+        <div class="mt-4">
+          <mat-slide-toggle [formControl]="toogle" [checked]="newToogleValue">Apply VAT?</mat-slide-toggle>
+        </div>
+
+        <!-- VAT Percentage -->
+        <div class="mt-4" *ngIf="newToogleValue">
+          <mat-form-field class="example-full-width" appearance="fill">
+            <mat-label>Default VAT Rate %</mat-label>
+            <input matInput formControlName="vatPercentage" placeholder="VAT %" step='0.01' min="0" max="100" type="number" [value]="currentRate" [(ngModel)]="currentRate">
+          </mat-form-field>
+        </div>
+
+        <!-- Tax Pricing Defaults -->
+        <div class="mt-4" *ngIf="newToogleValue">
+          <h6>Default Tax Behavior</h6>
+
+          <div class="mt-3">
+            <mat-slide-toggle formControlName="defaultTaxInclusive">
+              Prices are tax-inclusive by default
+            </mat-slide-toggle>
+            <small class="form-text text-muted d-block mt-1">
+              When enabled, entered prices include tax. When disabled, tax is added to entered prices.
+            </small>
+          </div>
+
+          <div class="mt-3">
+            <mat-slide-toggle formControlName="vehiclesTaxableByDefault">
+              Vehicles are taxable by default
+            </mat-slide-toggle>
+            <small class="form-text text-muted d-block mt-1">
+              New vehicles will be taxable unless explicitly marked as tax-exempt.
+            </small>
+          </div>
+
+          <div class="mt-3">
+            <mat-slide-toggle formControlName="addonsTaxableByDefault">
+              Add-ons are taxable by default
+            </mat-slide-toggle>
+            <small class="form-text text-muted d-block mt-1">
+              New vehicle add-ons will be taxable unless explicitly marked as tax-exempt.
+            </small>
+          </div>
+        </div>
+
+        <!-- Hidden fields -->
+        <input formControlName="agencyId" type="hidden" [ngModel]="agencyId">
+        <input formControlName="chargeVat" type="hidden" [ngModel]="newToogleValue">
+
+        <!-- Submit Button -->
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="vatForm.invalid || loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            Save Tax Settings
+          </button>
         </div>
       </div>
     </div>
 
-    <button type="submit" *ngIf="!loading" class="btn btn-success mt-4">Save Settings</button>
+    <!-- Tax Rates Management -->
+    <div class="card text-left mt-4" *ngIf="newToogleValue">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="card-title mb-0">Custom Tax Rates</h5>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="openTaxRateModal()">
+            <i class="bi bi-plus-circle me-1"></i>Add Tax Rate
+          </button>
+        </div>
+
+        <div *ngIf="taxRatesLoading" class="text-center py-3">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+
+        <div *ngIf="!taxRatesLoading && taxRates.length === 0" class="text-center py-3 text-muted">
+          No custom tax rates configured. The default VAT rate will be used for all items.
+        </div>
+
+        <div *ngIf="!taxRatesLoading && taxRates.length > 0" class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Rate (%)</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rate of taxRates">
+                <td>{{ rate.name }}</td>
+                <td>{{ rate.percentage }}%</td>
+                <td>{{ rate.description || '-' }}</td>
+                <td>
+                  <span class="badge" [ngClass]="rate.active ? 'bg-success' : 'bg-secondary'">
+                    {{ rate.active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="btn-group" role="group">
+                    <button class="btn btn-sm btn-outline-primary"
+                            (click)="editTaxRate(rate)"
+                            title="Edit tax rate">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm"
+                            [ngClass]="rate.active ? 'btn-outline-warning' : 'btn-outline-success'"
+                            (click)="toggleTaxRateStatus(rate)"
+                            [title]="rate.active ? 'Deactivate tax rate' : 'Activate tax rate'">
+                      <i class="bi" [ngClass]="rate.active ? 'bi-pause-circle' : 'bi-play-circle'"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger"
+                            (click)="deleteTaxRate(rate)"
+                            title="Delete tax rate">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- <button type="submit" *ngIf="!loading" class="btn btn-success mt-4">Save Settings</button> -->
 
     <div class="spinner-grow mr-3" *ngIf="loading" role="status" style="width: 1rem;height: 1rem;">
       <span class="sr-only">Loading...</span>

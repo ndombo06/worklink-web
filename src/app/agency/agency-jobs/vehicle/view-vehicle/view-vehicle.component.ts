@@ -107,6 +107,10 @@ export class ViewVehicleComponent implements OnInit {
                         desc: ['Sun'],
                     }),
                 ]),
+                // Tax-related form controls
+                taxExempt: [false],
+                taxInclusive: [''],
+                customTaxRateId: ['']
             });
 
             // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0

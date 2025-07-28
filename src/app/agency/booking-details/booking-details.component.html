@@ -251,6 +251,14 @@
         <p>{{ data.invoice.client.email }}</p>
       </div>
 
+      <!-- Tax Information Notice -->
+      <div class="alert alert-info" *ngIf="data.invoice.vatAmount > 0">
+        <small>
+          <i class="fas fa-info-circle"></i>
+          This invoice includes {{ data.invoice.vatPercentage }}% tax totaling {{ data.invoice.vatAmount | currency }}
+        </small>
+      </div> 
+
       <table class="invoice-table items-table">
         <thead>
           <tr>

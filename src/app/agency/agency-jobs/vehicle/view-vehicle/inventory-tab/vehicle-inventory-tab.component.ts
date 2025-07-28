@@ -1,6 +1,6 @@
 import { HttpClient, HttpResponse } from "@angular/common/http"; // Add HttpClient import
-import { Component, EventEmitter, Input, OnChanges, Output } from "@angular/core";
-import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
+import { Component, EventEmitter, Input, OnChanges, Output, ViewChild, TemplateRef } from "@angular/core";
+import { UntypedFormBuilder, UntypedFormGroup, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ToastrService } from "ngx-toastr";
@@ -13,6 +13,7 @@ import { InventoryService } from "src/app/shared/services/inventory.service";
 import { StorageService } from "src/app/shared/services/storage.service";
 import { TransportService } from "src/app/shared/services/transport.service";
 import { CompressImageService } from "src/app/shared/utilities/compress-image";
+import { TaxRateService, TaxRate } from "src/app/shared/services/tax-rate.service";
 import { environment } from "src/environments/environment";
 
 @Component({
@@ -27,6 +28,7 @@ export class VehicleInventoryTabComponent implements OnChanges {
     @Input("tabindex") tabindex: string;
     @Output() formO = new EventEmitter<UntypedFormGroup>();
     @Output() tabindexO = new EventEmitter<string>();
+    @ViewChild('taxSettingsModal') taxSettingsModal: TemplateRef<any>;
 
     directorates: any;
 
@@ -47,6 +49,12 @@ export class VehicleInventoryTabComponent implements OnChanges {
     description;
     isAddon = false;
     price;
+
+    // Tax settings properties
+    taxSettingsForm: FormGroup;
+    selectedAddon: any;
+    availableTaxRates: TaxRate[] = [];
+    savingTaxSettings = false;
     nextCheckDate;
     Actions;
     selectedFile: File = null;
@@ -62,16 +70,19 @@ export class VehicleInventoryTabComponent implements OnChanges {
         private agencyService: AgencyService,
         private currencyService: CurrencyService,
         private fb: UntypedFormBuilder,
+        private formBuilder: FormBuilder,
         private router: Router,
         private modalService: NgbModal,
         private inventoryService: InventoryService,
         private compressImage: CompressImageService,
         private authService: AuthService,
         private http: HttpClient,
-        private currencyResolutionService: CurrencyResolutionService
+        private currencyResolutionService: CurrencyResolutionService,
+        private taxRateService: TaxRateService
     ) {
         this.userType = authService.getUserType();
         this.loadAgencyInfo();
+        this.initializeTaxSettingsForm();
     }
 
 
@@ -301,5 +312,83 @@ export class VehicleInventoryTabComponent implements OnChanges {
             PLN: "zł",
         };
         return symbolMap[currencyCode] || currencyCode;
+    }
+
+    // Tax settings methods
+    initializeTaxSettingsForm() {
+        this.taxSettingsForm = this.formBuilder.group({
+            taxExempt: [false],
+            taxInclusive: [null],
+            customTaxRateId: ['']
+        });
+    }
+
+    editAddonTaxSettings(addon: any) {
+        this.selectedAddon = addon;
+
+        // Load available tax rates
+        this.loadAvailableTaxRates();
+
+        // Set form values
+        this.taxSettingsForm.patchValue({
+            taxExempt: addon.taxExempt || false,
+            taxInclusive: addon.taxInclusive,
+            customTaxRateId: addon.customTaxRate?.id || ''
+        });
+
+        this.modalService.open(this.taxSettingsModal, { centered: true });
+    }
+
+    loadAvailableTaxRates() {
+        const agencyId = parseInt(this.storageService.decrypt(localStorage.getItem('agentId')));
+        this.taxRateService.getActiveTaxRatesByAgency(agencyId).subscribe(
+            (rates: TaxRate[]) => {
+                this.availableTaxRates = rates;
+            },
+            (error) => {
+                console.error('Error loading tax rates:', error);
+                this.toast.error('Failed to load tax rates');
+            }
+        );
+    }
+
+    saveTaxSettings(modal: any) {
+        if (this.taxSettingsForm.invalid) {
+            return;
+        }
+
+        this.savingTaxSettings = true;
+        const formValue = this.taxSettingsForm.value;
+
+        const updateData = {
+            id: this.selectedAddon.id,
+            taxExempt: formValue.taxExempt,
+            taxInclusive: formValue.taxExempt ? null : formValue.taxInclusive,
+            customTaxRateId: formValue.taxExempt || !formValue.customTaxRateId ? null : formValue.customTaxRateId
+        };
+
+        // Update the addon via API
+        this.http.put(`${environment.API_url}${environment.coreService}/api/v1/vehicle-inventory/${this.selectedAddon.id}/tax-settings`, updateData)
+            .subscribe(
+                (response: any) => {
+                    // Update local data
+                    this.selectedAddon.taxExempt = updateData.taxExempt;
+                    this.selectedAddon.taxInclusive = updateData.taxInclusive;
+                    if (updateData.customTaxRateId) {
+                        this.selectedAddon.customTaxRate = this.availableTaxRates.find(rate => rate.id == updateData.customTaxRateId);
+                    } else {
+                        this.selectedAddon.customTaxRate = null;
+                    }
+
+                    this.toast.success('Tax settings updated successfully');
+                    modal.dismiss();
+                    this.savingTaxSettings = false;
+                },
+                (error) => {
+                    console.error('Error updating tax settings:', error);
+                    this.toast.error('Failed to update tax settings');
+                    this.savingTaxSettings = false;
+                }
+            );
     }
 }

@@ -28,6 +28,7 @@ import { AssetService } from "src/app/shared/services/asset.service";
 import { ShiftService } from "src/app/shared/services/shift.service";
 import { StorageService } from "src/app/shared/services/storage.service";
 import { VehicleAvailabilityModalComponent } from "src/app/shared/components/vehicle-availability-modal/vehicle-availability-modal.component";
+import { TaxRateService, TaxRate } from "src/app/shared/services/tax-rate.service";
 import { environment } from "src/environments/environment";
 import { Page } from "src/app/shared/models/page.model";
 import { ActivatedRoute, Router } from "@angular/router";
@@ -48,6 +49,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     private assetService = inject(AssetService);
     private storageService = inject(StorageService);
     private fb = inject(UntypedFormBuilder);
+    private taxRateService = inject(TaxRateService);
     private authService = inject(AuthService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
@@ -103,6 +105,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
 
     warningThreshold = 30;
     baseCurrency: string | null;
+    availableTaxRates: TaxRate[] = [];
 
     // Pagination state as signals
     pageNumber = signal(0);
@@ -290,6 +293,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         // Initial load of vehicles will happen automatically through the resource
         // because we're using signals that trigger the resource to reload
         this.getLocations();
+        this.loadAvailableTaxRates();
 
         this.addAddOn(); // Add initial input field
 
@@ -302,6 +306,20 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         // Clean up subscriptions
         this.destroy$.next();
         this.destroy$.complete();
+    }
+
+    loadAvailableTaxRates() {
+        const agencyId = parseInt(this.storageService.decrypt(localStorage.getItem('agentId')));
+        if (agencyId) {
+            this.taxRateService.getActiveTaxRatesByAgency(agencyId).subscribe({
+                next: (rates: TaxRate[]) => {
+                    this.availableTaxRates = rates;
+                },
+                error: (error) => {
+                    console.error('Error loading tax rates:', error);
+                }
+            });
+        }
     }
 
     onRateInput(event: any, index: number) {
@@ -419,6 +437,10 @@ export class VehicleListComponent implements OnInit, OnDestroy {
                     desc: ["Sat"],
                 }),
             ]),
+            // Tax-related form controls
+            taxExempt: [false],
+            taxInclusive: [null], // null means use agency default
+            customTaxRateId: ['']
         });
 
         // If maxDailyMileage changes to '' (value for Unlimited), set the excess charge to 0

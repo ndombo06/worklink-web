@@ -34,6 +34,7 @@ import { CountrySelectorComponent } from "../shared/components/country-selector/
     CommonModule,
     AgencyRoutingModule,
     SharedModule,
+    PipesModule,
     SharedComponentsModule,
     FormsModule,
     NgSelectModule,

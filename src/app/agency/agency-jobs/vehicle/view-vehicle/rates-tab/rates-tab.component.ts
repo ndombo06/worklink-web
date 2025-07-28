@@ -10,6 +10,7 @@ import { UntypedFormArray, Validators } from "@angular/forms";
 import { AssetService } from "src/app/shared/services/asset.service";
 import { ShiftService } from "src/app/shared/services/shift.service";
 import { AuthService } from "src/app/shared/services/auth.service";
+import { TaxRateService, TaxRate } from "src/app/shared/services/tax-rate.service";
 import { environment } from "src/environments/environment";
 import { CurrencyResolutionService } from "src/app/shared/services/currency-resolution.service";
 
@@ -46,6 +47,8 @@ export class RatesTabComponent implements OnInit {
     clients: any;
     searchCriteria: string = null;
     rateType = "D";
+    availableTaxRates: TaxRate[] = [];
+
     constructor(
         private shiftsService: ShiftService,
         private toast: ToastrService,
@@ -57,6 +60,7 @@ export class RatesTabComponent implements OnInit {
         private fb: UntypedFormBuilder,
         private authService: AuthService,
         private currencyResolutionService: CurrencyResolutionService,
+        private taxRateService: TaxRateService
     ) {
         this.userType = authService.getUserType();
     }
@@ -73,6 +77,9 @@ export class RatesTabComponent implements OnInit {
         this.editForm = this.fb.group({
             id: 0,
         });
+
+        // Load available tax rates
+        this.loadAvailableTaxRates();
     }
 
     enableEdit() {
@@ -217,5 +224,17 @@ export class RatesTabComponent implements OnInit {
         }
 
         return lid;
+    }
+
+    loadAvailableTaxRates() {
+        const agencyId = parseInt(this.storageService.decrypt(localStorage.getItem('agentId')));
+        this.taxRateService.getActiveTaxRatesByAgency(agencyId).subscribe(
+            (rates: TaxRate[]) => {
+                this.availableTaxRates = rates;
+            },
+            (error) => {
+                console.error('Error loading tax rates:', error);
+            }
+        );
     }
 }

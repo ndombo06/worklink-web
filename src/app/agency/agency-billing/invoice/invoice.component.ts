@@ -134,6 +134,7 @@ export class InvoiceComponent implements OnInit {
     const vehicleBookingItems = allItems.filter((item) =>
       item.description.includes("Car rental for"),
     );
+    
     const totalDaysHired = vehicleBookingItems.length;
     const vehicleAddOnItems = allItems
       .filter((item) => !item.description.includes("Car rental for"))
@@ -142,6 +143,9 @@ export class InvoiceComponent implements OnInit {
           description: item.description.trim(),
           units: `x${totalDaysHired} days`,
           rate: item.rate,
+          taxAmount: item.taxAmount,
+          netAmount: item.netAmount,
+          taxExempt: item.taxExempt,
           total: item.total,
         };
       });
