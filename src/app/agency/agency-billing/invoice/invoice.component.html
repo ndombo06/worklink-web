@@ -97,9 +97,7 @@
           <tr class="">
             <th>Description</th>
             <th>Units</th>
-            <th class="text-right">Net Amount</th>
-            <th class="text-right">Tax</th>
-            <th class="text-right">
+            <th class="text-right" colspan="2">
               Total {{ getHeaderCurrency(true, data.invoice) }}
             </th>
           </tr>
@@ -110,27 +108,11 @@
           <tr>
             <td class="p-2">
               {{ item.description }}
-              @if (item.taxExempt) {
-                <span class="badge badge-warning ml-2">Tax Exempt</span>
-              }
             </td>
             <td class="p-2">
               {{ item.units ?? "-" }}
             </td>
-            <td class="p-2 text-right">
-              {{ item.netAmount | contextualCurrency : invoice }}
-            </td>
-            <td class="p-2 text-right">
-              @if (item.taxExempt) {
-                <span class="text-muted">-</span>
-              } @else {
-                {{ item.taxAmount | contextualCurrency : invoice }}
-                @if (item.taxRate > 0) {
-                  <small class="d-block text-muted">({{ item.taxRate }}%)</small>
-                }
-              }
-            </td>
-            <td class="p-2 text-right">
+            <td class="p-2 text-right" colspan="2">
               {{ item.total | contextualCurrency : invoice }}
             </td>
           </tr>
@@ -151,24 +133,21 @@
 
           <tr>
             <td class="p-2"></td>
-            <td class="p-2"></td>
             <td class="p-2">Sub Total</td>
             <td class="p-2"></td>
             <td class="p-2 text-right">
               {{ data.totals.subtotal | contextualCurrency : invoice }}
             </td>
           </tr>
-                    <tr>
+          <tr>
             <td class="p-2"></td>
-            <td class="p-2"></td>
-            <td class="p-2">Total Tax</td>
+            <td class="p-2">VAT Total</td>
             <td class="p-2"></td>
             <td class="p-2 text-right">
               {{ data.invoice.vatAmount | contextualCurrency : invoice }}
             </td>
           </tr>
           <tr>
-            <td class="p-2"></td>
             <td class="p-2 text-right">
               <div class="form-check" *ngIf="invoiceItems?.published != true">
                 <input
@@ -220,7 +199,6 @@
           </tr>
           <tr>
             <td class="p-2"></td>
-            <td class="p-2"></td>
             <td class="p-2">Total Amount</td>
             <td class="p-2"></td>
             <td class="p-2 text-right">
@@ -228,7 +206,6 @@
             </td>
           </tr>
           <tr>
-            <td class="p-2"></td>
             <td class="p-2"></td>
             <td class="p-2">Amount Due</td>
             <td class="p-2"></td>
@@ -417,23 +394,31 @@
           <tr *ngFor="let u of invoiceShifts">
             <td class="p-2" *ngIf="u.description != null">
               {{ u.description }}
-              <span *ngIf="u.taxExempt" class="badge badge-warning ml-2">Tax Exempt</span>
+              <span *ngIf="u.taxExempt" class="badge badge-warning ml-2"
+                >Tax Exempt</span
+              >
             </td>
             <td class="p-2" *ngIf="u.description == null">
               {{ u.shiftType }} shift:{{ u.shiftId }} for {{ u.client }}, code:
               {{ u.assignmentCode }}
-              <span *ngIf="u.taxExempt" class="badge badge-warning ml-2">Tax Exempt</span>
+              <span *ngIf="u.taxExempt" class="badge badge-warning ml-2"
+                >Tax Exempt</span
+              >
             </td>
             <td class="p-2 text-center">
               {{ u.numberOfHoursWorked?.toFixed(2) }}
             </td>
             <td class="p-2">{{ u.rate?.toFixed(2) }}</td>
-            <td class="p-2 text-right">{{ u.netAmount?.toFixed(2) || u.total?.toFixed(2) }}</td>
+            <td class="p-2 text-right">
+              {{ u.netAmount?.toFixed(2) || u.total?.toFixed(2) }}
+            </td>
             <td class="p-2 text-right">
               <span *ngIf="u.taxExempt; else showTax">-</span>
               <ng-template #showTax>
-                {{ u.taxAmount?.toFixed(2) || '0.00' }}
-                <small *ngIf="u.taxRate > 0" class="d-block text-muted">({{ u.taxRate }}%)</small>
+                {{ u.taxAmount?.toFixed(2) || "0.00" }}
+                <small *ngIf="u.taxRate > 0" class="d-block text-muted"
+                  >({{ u.taxRate }}%)</small
+                >
               </ng-template>
             </td>
             <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
@@ -457,12 +442,16 @@
               {{ u?.numberOfHoursWorked?.toFixed(2) }}
             </td>
             <td class="p-2 text-center">{{ u?.rate }}</td>
-            <td class="p-2 text-right">{{ u.netAmount?.toFixed(2) || u.total?.toFixed(2) }}</td>
+            <td class="p-2 text-right">
+              {{ u.netAmount?.toFixed(2) || u.total?.toFixed(2) }}
+            </td>
             <td class="p-2 text-right">
               <span *ngIf="u.taxExempt; else showGroupTax">-</span>
               <ng-template #showGroupTax>
-                {{ u.taxAmount?.toFixed(2) || '0.00' }}
-                <small *ngIf="u.taxRate > 0" class="d-block text-muted">({{ u.taxRate }}%)</small>
+                {{ u.taxAmount?.toFixed(2) || "0.00" }}
+                <small *ngIf="u.taxRate > 0" class="d-block text-muted"
+                  >({{ u.taxRate }}%)</small
+                >
               </ng-template>
             </td>
             <td class="p-2 text-right">{{ u.total?.toFixed(2) }}</td>
