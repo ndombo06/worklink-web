@@ -1578,6 +1578,7 @@
                       class="d-none"
                       accept="image/png,image/jpeg,image/jpg,image/webp"
                       (change)="onFileChange($event, 'LICENCE')"
+                      [disabled]="isUploadingDocument"
                     />
                     <div class="upload-icon">
                       <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
@@ -1592,13 +1593,17 @@
                       type="button"
                       class="btn btn-outline-primary me-2"
                       (click)="licenseInput.click()"
+                      [disabled]="isUploadingDocument"
                     >
-                      <i class="fas fa-folder-open me-1"></i>Select File
+                      <span *ngIf="isUploadingDocument" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                      <i *ngIf="!isUploadingDocument" class="fas fa-folder-open me-1"></i>
+                      {{ isUploadingDocument ? 'Uploading...' : 'Select File' }}
                     </button>
                     <button
                       type="button"
                       class="btn btn-outline-secondary"
                       (click)="openCameraModal('LICENCE')"
+                      [disabled]="isUploadingDocument"
                     >
                       <i class="fas fa-camera me-1"></i>Take Picture
                     </button>
@@ -1654,6 +1659,7 @@
                       class="d-none"
                       accept="image/png,image/jpeg,image/jpg,image/webp"
                       (change)="onFileChange($event, 'PROOF_OF_RESIDENCE')"
+                      [disabled]="isUploadingDocument"
                     />
                     <div class="upload-icon">
                       <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
@@ -1668,13 +1674,17 @@
                       type="button"
                       class="btn btn-outline-primary me-2"
                       (click)="residenceInput.click()"
+                      [disabled]="isUploadingDocument"
                     >
-                      <i class="fas fa-folder-open me-1"></i>Select File
+                      <span *ngIf="isUploadingDocument" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                      <i *ngIf="!isUploadingDocument" class="fas fa-folder-open me-1"></i>
+                      {{ isUploadingDocument ? 'Uploading...' : 'Select File' }}
                     </button>
                     <button
                       type="button"
                       class="btn btn-outline-secondary"
                       (click)="openCameraModal('PROOF_OF_RESIDENCE')"
+                      [disabled]="isUploadingDocument"
                     >
                       <i class="fas fa-camera me-1"></i>Take Picture
                     </button>

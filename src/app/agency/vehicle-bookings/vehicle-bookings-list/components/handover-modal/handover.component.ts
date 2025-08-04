@@ -1161,6 +1161,12 @@ export class HandOverComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Prevent multiple simultaneous uploads
+    if (this.isUploadingDocument) {
+      this.toast.warning("Please wait for the current upload to complete.");
+      return;
+    }
+
     if (documentType === "LICENCE") {
       this.selectedLicenseFile = file;
       this.uploadLicense(file);
@@ -1172,11 +1178,13 @@ export class HandOverComponent implements OnInit, OnDestroy {
 
   // Add this property to track document uploads
   private documentUploaded = false;
+  isUploadingDocument = false;
 
   async uploadClientDocument(
     file: File,
     documentType: "DRIVER" | "PROOF_RESIDENCE",
   ): Promise<void> {
+    this.isUploadingDocument = true;
     try {
       let fileToUpload = file;
 
@@ -1214,6 +1222,8 @@ export class HandOverComponent implements OnInit, OnDestroy {
     } catch (error) {
       this.toast.error("Failed to upload document");
       console.error("License upload error:", error);
+    } finally {
+      this.isUploadingDocument = false;
     }
   }
 

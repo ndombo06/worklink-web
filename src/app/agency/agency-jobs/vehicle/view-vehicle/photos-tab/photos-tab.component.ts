@@ -46,6 +46,7 @@ export class PhotosTabComponent implements OnChanges {
   uploadProgress: number = 0;
   totalUploads: number = 0;
   currentUpload: number = 0;
+  isUploading: boolean = false;
 
   constructor(
     private toast: ToastrService,
@@ -143,6 +144,12 @@ export class PhotosTabComponent implements OnChanges {
       return;
     }
 
+    // Prevent multiple simultaneous uploads
+    if (this.isUploading) {
+      return;
+    }
+
+    this.isUploading = true;
     const uploadedUrls: string[] = [];
 
     // First step: Upload all images and collect their URLs
@@ -180,6 +187,7 @@ export class PhotosTabComponent implements OnChanges {
       } catch (error) {
         console.error('Error uploading image:', error);
         this.toast.error('Error uploading image');
+        this.isUploading = false;
         return;
       }
     }
@@ -201,6 +209,8 @@ export class PhotosTabComponent implements OnChanges {
       } catch (error) {
         console.error('Error linking images to vehicle:', error);
         this.toast.error('Error linking images to vehicle');
+      } finally {
+        this.isUploading = false;
       }
     }
   }
