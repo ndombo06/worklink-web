@@ -126,6 +126,10 @@ viewFullDetails: boolean = false;
 
   toggleView(){
     this.viewFullDetails = !this.viewFullDetails;
+    // Repopulate the form when showing full details to ensure all data is displayed
+    if (this.viewFullDetails) {
+      this.formFromJson();
+    }
   }
 
   getBookingsArrayzz(r){
