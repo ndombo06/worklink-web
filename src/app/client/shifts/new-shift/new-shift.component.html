@@ -266,82 +266,68 @@
                       </tr>
                   </thead>
                   <tbody id="multipleShifts">
-                      <tr *ngFor="let shift of shifts; let i = index" id="{{ i }}">
-                          <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="shiftStartDate{{ i }}"
-                                  min ="{{ this.date1 }}"
-                                  class="form-control"
-                                  value="{{ shift.start }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)" >
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="end{{ i }}"
-                                  min ="{{ shift.minend}}"
-                                  class="form-control"
-                                  value="{{ shift.end }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                <div class="input-group">
-                                  <input
-                                  type="number"
-                                  id="breaktime{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.breaktime}}"
-                                />
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                  <select class="form-control" id="numberOfShifts{{ i }}"  value="{{ shift.numberofshifts }}" required>
-                                    <option value="1" selected>1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                  </select>
-                              </div>
-                            </div>
-                          </td>
-                        <td class="d-flex">
-                          <button
-                            type="button"
-                            class="m-auto btn"
-                            (click)="addShift()"
-                          >
-                            <i class="bi bi-plus-lg"></i>
-                          </button>
-                          <button
-                            type="button"
-                            class="m-auto btn"
-                            (click)="removeShift(i)"
-                          >
-                            <i class="fa fa-minus" aria-hidden="true"></i>
-                          </button>
-                        </td>
-                      </tr>
+                  @for (shift of shifts; track shift; let i = $index) {
+                    <tr id="{{ i }}">
+                      <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="shiftStartDate{{ i }}"
+                            min="{{ this.date1 }}"
+                            class="form-control"
+                            [value]="shift.start"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="end{{ i }}"
+                            [min]="shift.minend"
+                            class="form-control"
+                            [value]="shift.end"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <div class="input-group">
+                            <input
+                              type="number"
+                              id="breaktime{{ i }}"
+                              class="form-control"
+                              [value]="shift.breaktime"
+                            />
+                          </div>
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <select class="form-control" id="numberOfShifts{{ i }}" [value]="shift.numberofshifts" required>
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                          </select>
+                        </div>
+                      </td>
+                      <td class="d-flex">
+                        <button type="button" class="m-auto btn" (click)="addShift()">
+                          <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="m-auto btn" (click)="removeShift(i)">
+                          <i class="fa fa-minus" aria-hidden="true"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
                   </tbody>
                 </table>
               </form>
@@ -407,82 +393,68 @@
                       </tr>
                   </thead>
                   <tbody id="multipleShifts">
-                      <tr *ngFor="let shift of shifts; let i = index" id="{{ i }}">
-                          <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="shiftStartDate{{ i }}"
-                                  min ="{{ this.date1 }}"
-                                  class="form-control"
-                                  value="{{ shift.start }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                <input
-                                  type="datetime-local"
-                                  id="end{{ i }}"
-                                  min ="{{ shift.minend}}"
-                                  class="form-control"
-                                  value="{{ shift.end }}"
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                <div class="input-group">
-                                  <input
-                                  type="number"
-                                  id="breaktime{{ i }}"
-                                  class="form-control"
-                                  value="{{ shift.breaktime}}"
-                                />
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td (mouseleave)="updateShifts(i)">
-                            <div class="">
-                              <div class="form-group">
-                                  <select class="form-control" id="numberOfShifts{{ i }}"  value="{{ shift.numberofshifts }}" required>
-                                    <option value="1" selected>1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                  </select>
-                              </div>
-                            </div>
-                          </td>
-                        <td class="d-flex">
-                          <button
-                            type="button"
-                            class="m-auto btn"
-                            (click)="addShift()"
-                          >
-                            <i class="bi bi-plus-lg"></i>
-                          </button>
-                          <button
-                            type="button"
-                            class="m-auto btn"
-                            (click)="removeShift(i)"
-                          >
-                            <i class="fa fa-minus" aria-hidden="true"></i>
-                          </button>
-                        </td>
-                      </tr>
+                  @for (shift of shifts; track shift; let i = $index) {
+                    <tr id="{{ i }}">
+                      <td (mouseleave)="updateShifts(i, 'shiftStartDate')">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="shiftStartDate{{ i }}"
+                            min="{{ this.date1 }}"
+                            class="form-control"
+                            [value]="shift.start"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <input
+                            type="datetime-local"
+                            id="end{{ i }}"
+                            [min]="shift.minend"
+                            class="form-control"
+                            [value]="shift.end"
+                          />
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <div class="input-group">
+                            <input
+                              type="number"
+                              id="breaktime{{ i }}"
+                              class="form-control"
+                              [value]="shift.breaktime"
+                            />
+                          </div>
+                        </div>
+                      </td>
+                      <td (mouseleave)="updateShifts(i)">
+                        <div class="form-group">
+                          <select class="form-control" id="numberOfShifts{{ i }}" [value]="shift.numberofshifts" required>
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                          </select>
+                        </div>
+                      </td>
+                      <td class="d-flex">
+                        <button type="button" class="m-auto btn" (click)="addShift()">
+                          <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="m-auto btn" (click)="removeShift(i)">
+                          <i class="fa fa-minus" aria-hidden="true"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
                   </tbody>
                 </table>
               </form>
