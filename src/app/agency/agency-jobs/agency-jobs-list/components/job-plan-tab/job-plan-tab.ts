@@ -2,6 +2,7 @@ import { W } from '@angular/cdk/keycodes';
 import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { AgencyService } from 'src/app/shared/services/agency.service';
@@ -44,6 +45,7 @@ viewFullDetails: boolean = false;
     private transportService: TransportService,
     private toast: ToastrService,
     private modalService: NgbModal,
+        private router: Router,
     private fb: UntypedFormBuilder,
     private authService: AuthService,
     private workerService: WorkerService,
@@ -83,6 +85,8 @@ viewFullDetails: boolean = false;
     this.transportService.uploadWorkerTimes(data).subscribe(
       data => {
         this.toast.success("Shift times updated")
+        this.router.navigate([`/`]);
+ 
       }
     );
   }
