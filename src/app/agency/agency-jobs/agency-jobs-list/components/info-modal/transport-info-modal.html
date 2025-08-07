@@ -181,11 +181,13 @@
                         </div>
                         <div class="mt-1 col-sm-12 col-md-4">
                           <Label>Reason For Transport</Label>
-                          <select class="form-control" disabled value="{{selectedJob?.reasonForTransport}}">
+                          <input type="text"  maxlength="255" disabled value="{{selectedJob?.reasonForTransport??'None'}}" class="form-control" placeholder="Contact Number" >
+
+                          <!-- <select class="form-control" disabled value="{{selectedJob?.reasonForTransport}}">
                             <option value="MENTAL_HEALTH_ACT">Mental Health ACT</option>
                             <option value="CHILDREN_ACT">Children ACT</option>
                             <option value="INFORMAL_PATIENT">Informal Patient</option>
-                          </select>
+                          </select> -->
                         </div>
                         <div class="mt-1 col-12 col-md-4">
                           <Label>Has patient been administered medication within 4 hours to transfer?</Label>
