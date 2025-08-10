@@ -47,8 +47,9 @@ export default class AdminStatsService {
 
   upcomingBookingsParams = signal<GetUpcomingBookingsRequest>({
     page: 0,
-    size: 10,
+    size: 2,
     statuses: 'BOOKED',
+    searchCriteria: '',
   });
   getUpcomingBookings = httpResource<GetUpcomingBookingsResponse>(() => {
     const { page, size, ...rest } = this.upcomingBookingsParams();

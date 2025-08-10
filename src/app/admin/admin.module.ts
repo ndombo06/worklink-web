@@ -10,6 +10,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { BackButtonComponent } from '../shared/components/back-button/back-button.component';
 import StatsOverviewComponent from '../shared/components/stats-overview/stats-overview.component';
 import BookingsStats from '../shared/components/bookings-stats/bookings-stats.component';
+import UpcomingBookingsTableComponent from '../shared/components/upcoming-bookings-table/upcoming-bookings-table.component';
 
 @NgModule({
   declarations: [AdminContainerComponent, AdminHomeComponent],
@@ -23,6 +24,7 @@ import BookingsStats from '../shared/components/bookings-stats/bookings-stats.co
     BackButtonComponent,
     StatsOverviewComponent,
     BookingsStats,
+    UpcomingBookingsTableComponent,
   ],
 })
 export class AdminModule {}

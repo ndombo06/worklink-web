@@ -2,6 +2,7 @@ import { definitions } from './api-schema';
 
 export * from './admin-stats';
 export * from './stats';
+export * from './vehicle-bookings';
 
 export type Page<T> = {
   content?: T[];
