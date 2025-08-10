@@ -1,0 +1,145 @@
+<div [ngClass]="statsOverviewClasses">
+    @if(loading()) {
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4" *ngFor="let item of [1,2,3,4]">
+            <div class="card card-overview-skeleton shadow-sm p-0">
+                <div class="card-body p-0">
+                    <app-skeleton />
+                </div>
+            </div>
+        </div>
+    </div>
+    } @else if(error()) {
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                <strong>Error loading dashboard data:</strong> {{ error()?.message || 'Unable to load statistics' }}
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div class="row">
+        <!-- Total Bookings Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-sm font-weight-bold text-success text-uppercase mb-1">
+                                Total Bookings
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                {{ data().bookings.total | number }}
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-info">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    Upcoming: {{ data().bookings.byCurrentStatus.upcoming | number }}
+                                </span>
+                                <br>
+                                <span class="text-warning">
+                                    <i class="fas fa-spinner mr-1"></i>
+                                    In Progress: {{ data().bookings.byCurrentStatus.inProgress | number }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-success">
+                                <i class="fas fa-calendar-check text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Vehicles Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-sm font-weight-bold text-info text-uppercase mb-1">
+                                Total Vehicles
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                {{ data().vehicles.total | number }}
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-warning">
+                                    <i class="fas fa-hourglass-half mr-1"></i>
+                                    Awaiting Approval: {{ data().vehicles.byStatus.awaitingApproval | number }}
+                                </span>
+                                <br>
+                                <span class="text-success">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Active: {{ data().vehicles.byStatus.active | number }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-info">
+                                <i class="fas fa-car text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Clients Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-sm font-weight-bold text-warning text-uppercase mb-1">
+                                Total Clients
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                {{ data().clients.total | number }}
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-primary">
+                                    <i class="fas fa-user-plus mr-1"></i>
+                                    New this month: {{ data().clients.newThisMonth | number }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-warning">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Providers Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-sm font-weight-bold text-primary text-uppercase mb-1">
+                                Total Providers
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                {{ data().providers.total | number }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-primary">
+                                <i class="fas fa-user-tie text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    }
+</div>
