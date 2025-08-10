@@ -11,6 +11,7 @@ import { BackButtonComponent } from '../shared/components/back-button/back-butto
 import StatsOverviewComponent from '../shared/components/stats-overview/stats-overview.component';
 import BookingsStats from '../shared/components/bookings-stats/bookings-stats.component';
 import UpcomingBookingsTableComponent from '../shared/components/upcoming-bookings-table/upcoming-bookings-table.component';
+import VehicleStatsComponent from '../shared/components/vehicle-stats/vehicle-stats.component';
 
 @NgModule({
   declarations: [AdminContainerComponent, AdminHomeComponent],
@@ -25,6 +26,7 @@ import UpcomingBookingsTableComponent from '../shared/components/upcoming-bookin
     StatsOverviewComponent,
     BookingsStats,
     UpcomingBookingsTableComponent,
+    VehicleStatsComponent,
   ],
 })
 export class AdminModule {}

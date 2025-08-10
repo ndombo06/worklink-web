@@ -1,7 +1,3 @@
-.bookings-stats-container {
-  margin-bottom: 2rem;
-}
-
 .card {
   border: 1px solid #e3e6f0;
   border-radius: 0.35rem;
@@ -79,7 +75,6 @@
   display: flex;
   flex-direction: column;
 }
-
 /* Status and payment method items */
 .payment-method-item,
 .status-item,

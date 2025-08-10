@@ -41,13 +41,13 @@ export default class AdminStatsService {
     params: this.bookingsSummaryParams(),
   });
 
-  getVehiclesOverview = httpResource<GetVehiclesOverviewResponse>({
-    url: `${this.adminStatsUrl}/vehicles/overview`,
+  getVehiclesSummary = httpResource<GetVehiclesOverviewResponse>({
+    url: `${this.adminStatsUrl}/vehicles/summary`,
   });
 
   upcomingBookingsParams = signal<GetUpcomingBookingsRequest>({
     page: 0,
-    size: 2,
+    size: 10,
     statuses: 'BOOKED',
     searchCriteria: '',
   });
