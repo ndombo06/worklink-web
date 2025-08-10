@@ -51,14 +51,6 @@
   display: inline-block;
 }
 
-.payment-indicator.stripe {
-  background-color: #4e73df;
-}
-
-.payment-indicator.paynow {
-  background-color: #8e44ad;
-}
-
 /* Status Indicators */
 .status-indicator {
   width: 12px;
@@ -67,36 +59,12 @@
   display: inline-block;
 }
 
-.status-indicator.completed {
-  background-color: #28a745;
-}
-
-.status-indicator.in-progress {
-  background-color: #17a2b8;
-}
-
-.status-indicator.booked {
-  background-color: #fd7e14;
-}
-
-.status-indicator.cancelled {
-  background-color: #dc3545;
-}
-
 /* Source Indicators */
 .source-indicator {
   width: 12px;
   height: 12px;
   border-radius: 2px;
   display: inline-block;
-}
-
-.source-indicator.karlink {
-  background-color: #28a745;
-}
-
-.source-indicator.external {
-  background-color: #6c757d;
 }
 
 /* Progress bars */
