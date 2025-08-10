@@ -10,6 +10,7 @@
         "build-worklink": "ng build --configuration worklink",
         "build-murare": "ng build --configuration murare",
         "build-prod": "ng build --configuration production",
+        "generate:api-schema": "npx openapi-typescript@5.4.1 http://localhost:8300/v2/api-docs --output ./src/app/shared/types/api/api-schema.ts",
         "test": "ng test",
         "lint": "ng lint",
         "e2e": "ng e2e"
