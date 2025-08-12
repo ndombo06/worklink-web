@@ -68,7 +68,7 @@ export class StackedBarChatComponent<T> {
       xaxis: {
         categories: data.categories,
         title: {
-          text: 'Percentage of Total Bookings',
+          text: 'Percentage Total',
         },
       },
       tooltip: {

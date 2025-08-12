@@ -13,157 +13,49 @@
     } @else {
     <div class="row">
         <!-- Top Agencies Card -->
-        <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Top Vehicle Providers</h5>
+                </div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title mb-0 font-weight-bold">Top Agencies</h5>
-                        <i class="fas fa-info-circle text-muted" data-toggle="tooltip"
-                            title="Leading agencies by vehicle count"></i>
-                    </div>
-                    <p class="card-subtitle text-muted mb-3">Leading agencies by vehicle count</p>
-
-                    <!-- Multi-colored Progress Bar -->
-                    <div class="vehicle-progress-container mb-3">
-                        <div class="vehicle-progress-bar">
-                            @for (item of vehiclesByTopAgency(); track $index) {
-                            <div class="progress-segment agency-{{$index}}"
-                                [style.flex-basis.%]="getPercentage(item.count, getTotalTopAgency())"
-                                data-toggle="tooltip" [title]="item.group + ': ' + item.count">
-                            </div>
-                            }
-                        </div>
-                    </div>
-
-                    <!-- Legend -->
-                    <div class="vehicle-legend">
-                        @for (item of vehiclesByTopAgency(); track $index) {
-                        <div class="legend-item d-flex justify-content-between align-items-center mb-1">
-                            <div class="d-flex align-items-center">
-                                <div class="legend-color agency-{{$index}}"></div>
-                                <span class="legend-label">{{item.group}}</span>
-                            </div>
-                            <span class="legend-value font-weight-bold">{{item.count}}</span>
-                        </div>
-                        }
-                    </div>
+                    <app-donut-chart [data]="vehiclesByTopAgency()" />
                 </div>
             </div>
         </div>
 
         <!-- Most Booked Vehicles Card -->
-        <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Most Rented Vehicles</h5>
+                </div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title mb-0 font-weight-bold">Most Booked Vehicles</h5>
-                        <i class="fas fa-info-circle text-muted" data-toggle="tooltip"
-                            title="Vehicles with highest booking frequency"></i>
-                    </div>
-                    <p class="card-subtitle text-muted mb-3">Vehicles with highest booking frequency</p>
-
-                    <!-- Multi-colored Progress Bar -->
-                    <div class="vehicle-progress-container mb-3">
-                        <div class="vehicle-progress-bar">
-                            @for (item of vehiclesByMostBooked(); track $index) {
-                            <div class="progress-segment booking-{{$index}}"
-                                [style.flex-basis.%]="getPercentage(item.count, getTotalMostBooked())"
-                                data-toggle="tooltip" [title]="item.group + ': ' + item.count">
-                            </div>
-                            }
-                        </div>
-                    </div>
-
-                    <!-- Legend -->
-                    <div class="vehicle-legend">
-                        @for (item of vehiclesByMostBooked(); track $index) {
-                        <div class="legend-item d-flex justify-content-between align-items-center mb-1">
-                            <div class="d-flex align-items-center">
-                                <div class="legend-color booking-{{$index}}"></div>
-                                <span class="legend-label">{{item.group}}</span>
-                            </div>
-                            <span class="legend-value font-weight-bold">{{item.count}}</span>
-                        </div>
-                        }
-                    </div>
+                    <app-stacked-bar-chart [data]="vehiclesByMostBooked()" />
                 </div>
             </div>
         </div>
 
         <!-- Vehicle Body Shape Card -->
-        <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Total Vehicles By Body Shape</h5>
+                </div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title mb-0 font-weight-bold">Vehicle Body Shape</h5>
-                        <i class="fas fa-info-circle text-muted" data-toggle="tooltip"
-                            title="Fleet composition by body type"></i>
-                    </div>
-                    <p class="card-subtitle text-muted mb-3">Fleet composition by body type</p>
-
-                    <!-- Multi-colored Progress Bar -->
-                    <div class="vehicle-progress-container mb-3">
-                        <div class="vehicle-progress-bar">
-                            @for (item of vehiclesByBodyShape(); track $index) {
-                            <div class="progress-segment body-shape-{{$index}}"
-                                [style.flex-basis.%]="getPercentage(item.count, getTotalBodyShape())"
-                                data-toggle="tooltip" [title]="item.group + ': ' + item.count">
-                            </div>
-                            }
-                        </div>
-                    </div>
-
-                    <!-- Legend -->
-                    <div class="vehicle-legend">
-                        @for (item of vehiclesByBodyShape(); track $index) {
-                        <div class="legend-item d-flex justify-content-between align-items-center mb-1">
-                            <div class="d-flex align-items-center">
-                                <div class="legend-color body-shape-{{$index}}"></div>
-                                <span class="legend-label">{{item.group}}</span>
-                            </div>
-                            <span class="legend-value font-weight-bold">{{item.count}}</span>
-                        </div>
-                        }
-                    </div>
+                    <app-donut-chart [data]="vehiclesByBodyShape()" />
                 </div>
             </div>
         </div>
 
         <!-- Vehicle Status Card -->
-        <div class="col-xl-3 col-lg-6 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Total Vehicles By Status</h5>
+                </div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title mb-0 font-weight-bold">Vehicle Status</h5>
-                        <i class="fas fa-info-circle text-muted" data-toggle="tooltip"
-                            title="Fleet availability status"></i>
-                    </div>
-                    <p class="card-subtitle text-muted mb-3">Fleet availability status</p>
-
-                    <!-- Multi-colored Progress Bar -->
-                    <div class="vehicle-progress-container mb-3">
-                        <div class="vehicle-progress-bar">
-                            @for (item of vehiclesByStatus(); track $index) {
-                            <div class="progress-segment status-{{$index}}"
-                                [style.flex-basis.%]="getPercentage(item.count, getTotalStatus())" data-toggle="tooltip"
-                                [title]="item.group + ': ' + item.count">
-                            </div>
-                            }
-                        </div>
-                    </div>
-
-                    <!-- Legend -->
-                    <div class="vehicle-legend">
-                        @for (item of vehiclesByStatus(); track $index) {
-                        <div class="legend-item d-flex justify-content-between align-items-center mb-1">
-                            <div class="d-flex align-items-center">
-                                <div class="legend-color status-{{$index}}"></div>
-                                <span class="legend-label">{{item.group}}</span>
-                            </div>
-                            <span class="legend-value font-weight-bold">{{item.count}}</span>
-                        </div>
-                        }
-                    </div>
+                    <app-stacked-bar-chart [data]="vehiclesByStatus()" />
                 </div>
             </div>
         </div>
