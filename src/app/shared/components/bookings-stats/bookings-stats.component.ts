@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import AdminStatsService from '../../services/admin-stats.service';
 import { STATS_TIMEFRAMES, STATS_METRICS } from '../../util/stats-utils';
 import { StatsTimeframe, StatsMetric } from '../../types/api';
-import { BarChartComponent } from '../chats/bar-cha/bar-chart.component';
+import { BarChartComponent } from '../chats/bar-chat/bar-chart.component';
 
 @Component({
   selector: 'app-bookings-stats',
@@ -43,12 +43,6 @@ export default class BookingsStats {
   bookingsStatsClasses = input('', {
     alias: 'class',
   });
-
-  constructor() {
-    effect(() => {
-      console.log('++++ Graph Data: ', this.getBookingsGraph.value());
-    });
-  }
 
   onTimeframeChange() {
     this.adminStatsService.bookingsGraphParams.update((params) => ({
