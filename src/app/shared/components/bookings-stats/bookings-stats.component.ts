@@ -13,6 +13,7 @@ import { STATS_TIMEFRAMES, STATS_METRICS } from '../../util/stats-utils';
 import { StatsTimeframe, StatsMetric } from '../../types/api';
 import { BarChartComponent } from '../chats/bar-chat/bar-chart.component';
 import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-chart.component';
+import { DonutChartComponent } from '../chats/donut-chart/donut-chart.component';
 
 @Component({
   selector: 'app-bookings-stats',
@@ -23,6 +24,7 @@ import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-
     FormsModule,
     BarChartComponent,
     StackedBarChatComponent,
+    DonutChartComponent,
   ],
 })
 export default class BookingsStats {
@@ -42,7 +44,18 @@ export default class BookingsStats {
   bookingsGraphError = computed(() => this.getBookingsGraph.error());
 
   getBookingsSummary = this.adminStatsService.getBookingsSummary;
-  bookingsSummaryData = computed(() => this.getBookingsSummary.value());
+  bookingsSummaryData = computed(() => ({
+    ...this.getBookingsSummary.value(),
+    byStatus: this.getBookingsSummary
+      .value()
+      .byStatus.filter(
+        (item) => !['AUTHORIZED', 'RESERVED'].includes(item.group)
+      )
+      .map((item) => ({
+        ...item,
+        group: item.group === 'WAITINGAUTH' ? 'IN_PROGESSS' : item.group,
+      })), // Normalize group names
+  }));
   bookingsSummaryLoading = computed(() => this.getBookingsSummary.isLoading());
   bookingsSummaryError = computed(() => this.getBookingsSummary.error());
 
@@ -69,57 +82,6 @@ export default class BookingsStats {
     return Object.keys(obj);
   }
 
-  // Color palette for dynamic color assignment
-  private colorPalette = [
-    '#4e73df', // Primary blue
-    '#1cc88a', // Success green
-    '#36b9cc', // Info cyan
-    '#f6c23e', // Warning yellow
-    '#e74a3b', // Danger red
-    '#858796', // Secondary gray
-    '#5a5c69', // Dark gray
-    '#8e44ad', // Purple
-    '#e67e22', // Orange
-    '#2ecc71', // Emerald
-    '#3498db', // Blue
-    '#9b59b6', // Amethyst
-    '#f39c12', // Orange
-    '#d35400', // Pumpkin
-    '#c0392b', // Alizarin
-    '#27ae60', // Nephritis
-    '#8e44ad', // Wisteria
-    '#2980b9', // Belize hole
-    '#e74c3c', // Pomegranate
-    '#f1c40f', // Sunflower
-  ];
-
-  // Generate colors for categories
-  generateColors(categories: string[]): { [key: string]: string } {
-    const colorMap: { [key: string]: string } = {};
-    categories.forEach((category, index) => {
-      colorMap[category] = this.colorPalette[index % this.colorPalette.length];
-    });
-    return colorMap;
-  }
-
-  // Generate Bootstrap color classes for progress bars
-  generateBootstrapClasses(categories: string[]): { [key: string]: string } {
-    const bootstrapClasses = [
-      'bg-primary',
-      'bg-success',
-      'bg-info',
-      'bg-warning',
-      'bg-danger',
-      'bg-secondary',
-      'bg-dark',
-    ];
-    const classMap: { [key: string]: string } = {};
-    categories.forEach((category, index) => {
-      classMap[category] = bootstrapClasses[index % bootstrapClasses.length];
-    });
-    return classMap;
-  }
-
   // Calculate percentage for progress bars
   calculatePercentage(value: number, total: number): number {
     return total > 0 ? Math.round((value / total) * 100) : 0;
@@ -139,48 +101,6 @@ export default class BookingsStats {
   get bookingSourceData() {
     const data = this.bookingsSummaryData()?.bySource || [];
     return data.map((item) => ({ name: item.group, value: item.count }));
-  }
-
-  // Get colors for each section
-  get paymentMethodColors() {
-    return this.generateColors(
-      this.paymentMethodsData.map((item) => item.name)
-    );
-  }
-
-  get paymentMethodBootstrapClasses() {
-    return this.generateBootstrapClasses(
-      this.paymentMethodsData.map((item) => item.name)
-    );
-  }
-
-  get bookingStatusColors() {
-    return this.generateColors(this.bookingStatusData.map((item) => item.name));
-  }
-
-  get bookingStatusBootstrapClasses() {
-    return this.generateBootstrapClasses(
-      this.bookingStatusData.map((item) => item.name)
-    );
-  }
-
-  get bookingSourceColors() {
-    return this.generateColors(this.bookingSourceData.map((item) => item.name));
-  }
-
-  get bookingSourceBootstrapClasses() {
-    return this.generateBootstrapClasses(
-      this.bookingSourceData.map((item) => item.name)
-    );
-  }
-
-  // Calculate totals
-  get paymentMethodsTotal() {
-    return this.paymentMethodsData.reduce((sum, item) => sum + item.value, 0);
-  }
-
-  get bookingStatusTotal() {
-    return this.bookingStatusData.reduce((sum, item) => sum + item.value, 0);
   }
 
   get bookingSourceTotal() {
