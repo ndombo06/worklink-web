@@ -9,18 +9,15 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import AdminStatsService from '../../services/admin-stats.service';
-import {
-  STATS_TIMEFRAMES,
-  STATS_METRICS,
-  formatTimestampForGraph,
-} from '../../util/stats-utils';
+import { STATS_TIMEFRAMES, STATS_METRICS } from '../../util/stats-utils';
 import { StatsTimeframe, StatsMetric } from '../../types/api';
+import { BarChartComponent } from '../chats/bar-cha/bar-chart.component';
 
 @Component({
   selector: 'app-bookings-stats',
   styleUrl: './bookings-stats.component.css',
   templateUrl: './bookings-stats.component.html',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BarChartComponent],
 })
 export default class BookingsStats {
   adminStatsService = inject(AdminStatsService);
@@ -34,15 +31,7 @@ export default class BookingsStats {
   selectedMetric = signal<StatsMetric>('count');
 
   getBookingsGraph = this.adminStatsService.getBookingsGraph;
-  bookingsGraphData = computed(() => {
-    if (this.getBookingsGraph.hasValue()) {
-      const data = formatTimestampForGraph(
-        this.getBookingsGraph.value(),
-        this.selectedTimeframe()
-      );
-      return data;
-    }
-  });
+  bookingsGraphData = computed(() => this.getBookingsGraph.value());
   bookingsGraphLoading = computed(() => this.getBookingsGraph.isLoading());
   bookingsGraphError = computed(() => this.getBookingsGraph.error());
 

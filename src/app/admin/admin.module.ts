@@ -12,6 +12,7 @@ import StatsOverviewComponent from '../shared/components/stats-overview/stats-ov
 import BookingsStats from '../shared/components/bookings-stats/bookings-stats.component';
 import UpcomingBookingsTableComponent from '../shared/components/upcoming-bookings-table/upcoming-bookings-table.component';
 import VehicleStatsComponent from '../shared/components/vehicle-stats/vehicle-stats.component';
+import { BarChartComponent } from '../shared/components/chats/bar-cha/bar-chart.component';
 
 @NgModule({
   declarations: [AdminContainerComponent, AdminHomeComponent],
@@ -27,6 +28,7 @@ import VehicleStatsComponent from '../shared/components/vehicle-stats/vehicle-st
     BookingsStats,
     UpcomingBookingsTableComponent,
     VehicleStatsComponent,
+    BarChartComponent,
   ],
 })
 export class AdminModule {}

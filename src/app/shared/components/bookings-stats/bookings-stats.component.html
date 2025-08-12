@@ -30,27 +30,30 @@
                         </div>
                     </div>
 
-                    <!-- Graph Placeholder -->
+                    <!-- Graph -->
                     <div class="graph-container">
-                        <div *ngIf="bookingsGraphLoading()" class="text-center py-5">
-                            <div class="spinner-border text-primary" role="status">
-                                <span class="sr-only">Loading...</span>
-                            </div>
-                            <p class="mt-2 text-muted">Loading graph data...</p>
-                        </div>
-
-                        <div *ngIf="bookingsGraphError()" class="alert alert-danger" role="alert">
-                            <i class="fas fa-exclamation-triangle mr-2"></i>
-                            Error loading graph data: {{ bookingsGraphError() }}
-                        </div>
-
-                        <div *ngIf="!bookingsGraphLoading() && !bookingsGraphError()" class="graph-placeholder">
-                            <div class="text-center py-5">
-                                <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
-                                <h4 class="text-muted">Graph goes here.</h4>
-                                <p class="text-muted">Chart visualization will be implemented here</p>
+                        @if(bookingsGraphLoading()) {
+                        <div class="text-center h-100 d-flex justify-content-center align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                                <p class="text-muted mb-0 mt-0 ml-2">Loading graph data...</p>
                             </div>
                         </div>
+                        } @else if(bookingsGraphError()) {
+                        <div class="h-100 d-flex justify-content-center align-items-center">
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Error loading graph data: {{ bookingsGraphError() }}
+                            </div>
+                        </div>
+                        } @else {
+                        <div>
+                            <app-bar-chart [data]="bookingsGraphData()" [selectedTimeframe]="selectedTimeframe()"
+                                [selectedMetric]="selectedMetric()" />
+                        </div>
+                        }
                     </div>
                 </div>
             </div>
