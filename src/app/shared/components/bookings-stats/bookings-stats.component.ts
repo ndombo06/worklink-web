@@ -1,8 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import AdminStatsService from '../../services/admin-stats.service';
-import { STATS_TIMEFRAMES, STATS_METRICS } from '../../util/stats-utils';
+import {
+  STATS_TIMEFRAMES,
+  STATS_METRICS,
+  formatTimestampForGraph,
+} from '../../util/stats-utils';
 import { StatsTimeframe, StatsMetric } from '../../types/api';
 
 @Component({
@@ -19,11 +30,19 @@ export default class BookingsStats {
   statsMetrics = STATS_METRICS;
 
   // Selected values for filters
-  selectedTimeframe: StatsTimeframe = 'last_30_days';
-  selectedMetric: StatsMetric = 'count';
+  selectedTimeframe = signal<StatsTimeframe>('last_30_days');
+  selectedMetric = signal<StatsMetric>('count');
 
   getBookingsGraph = this.adminStatsService.getBookingsGraph;
-  bookingsGraphData = computed(() => this.getBookingsGraph.value());
+  bookingsGraphData = computed(() => {
+    if (this.getBookingsGraph.hasValue()) {
+      const data = formatTimestampForGraph(
+        this.getBookingsGraph.value(),
+        this.selectedTimeframe()
+      );
+      return data;
+    }
+  });
   bookingsGraphLoading = computed(() => this.getBookingsGraph.isLoading());
   bookingsGraphError = computed(() => this.getBookingsGraph.error());
 
