@@ -44,16 +44,24 @@ export default class BookingsStats {
     alias: 'class',
   });
 
-  // Method to handle timeframe change
-  onTimeframeChange() {
-    // This will trigger the service to fetch new data
-    // Implementation depends on how the service handles parameters
+  constructor() {
+    effect(() => {
+      console.log('++++ Graph Data: ', this.getBookingsGraph.value());
+    });
   }
 
-  // Method to handle metric change
+  onTimeframeChange() {
+    this.adminStatsService.bookingsGraphParams.update((params) => ({
+      ...params,
+      timeframe: this.selectedTimeframe(),
+    }));
+  }
+
   onMetricChange() {
-    // This will trigger the service to fetch new data
-    // Implementation depends on how the service handles parameters
+    this.adminStatsService.bookingsGraphParams.update((params) => ({
+      ...params,
+      metric: this.selectedMetric(),
+    }));
   }
 
   // Get object keys for iteration

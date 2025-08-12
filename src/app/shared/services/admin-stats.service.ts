@@ -28,9 +28,9 @@ export default class AdminStatsService {
     metric: 'count',
     timeframe: 'last_30_days',
   });
-  getBookingsGraph = httpResource<GetBookingsGraphResponse>({
-    url: `${this.adminStatsUrl}/bookings/graph`,
-    params: this.bookingsGraphParams(),
+  getBookingsGraph = httpResource<GetBookingsGraphResponse>(() => {
+    const params = new URLSearchParams(this.bookingsGraphParams());
+    return `${this.adminStatsUrl}/bookings/graph?${params}`;
   });
 
   bookingsSummaryParams = signal<GetBookingsSummaryRequest>({
