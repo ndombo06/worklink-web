@@ -34,7 +34,7 @@ export default class AdminStatsService {
   });
 
   bookingsSummaryParams = signal<GetBookingsSummaryRequest>({
-    timeframe: 'last_30_days',
+    timeframe: 'all_time',
   });
   getBookingsSummary = httpResource<GetBookingsSummaryResponse>({
     url: `${this.adminStatsUrl}/bookings/summary`,

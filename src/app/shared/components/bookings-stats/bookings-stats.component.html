@@ -86,24 +86,7 @@
 
                             <!-- Data State -->
                             <div *ngIf="!bookingsSummaryLoading() && !bookingsSummaryError()">
-                                <div class="payment-method-item d-flex justify-content-between align-items-center mb-3"
-                                    *ngFor="let item of paymentMethodsData; let last = last"
-                                    [ngClass]="{'mb-3': !last}">
-                                    <div class="d-flex align-items-center">
-                                        <div class="payment-indicator mr-2"
-                                            [style.background-color]="paymentMethodColors[item.name]"></div>
-                                        <span>{{ item.name }}</span>
-                                    </div>
-                                    <strong>{{ item.value | number }}</strong>
-                                </div>
-                                <div class="progress mt-3" style="height: 8px;" *ngIf="paymentMethodsData.length > 0">
-                                    <div *ngFor="let item of paymentMethodsData" class="progress-bar"
-                                        [ngClass]="paymentMethodBootstrapClasses[item.name]" role="progressbar"
-                                        [style.width.%]="calculatePercentage(item.value, paymentMethodsTotal)"
-                                        [attr.aria-valuenow]="calculatePercentage(item.value, paymentMethodsTotal)"
-                                        aria-valuemin="0" aria-valuemax="100">
-                                    </div>
-                                </div>
+                                <app-stacked-bar-chart [data]="bookingsSummaryData().byPaymentMethod" />
                             </div>
                         </div>
                     </div>
@@ -214,3 +197,24 @@
         </div>
     </div>
 </div>
+
+
+<!-- Bookings by payment method -->
+<template>
+    <div class="payment-method-item d-flex justify-content-between align-items-center mb-3"
+        *ngFor="let item of paymentMethodsData; let last = last" [ngClass]="{'mb-3': !last}">
+        <div class="d-flex align-items-center">
+            <div class="payment-indicator mr-2" [style.background-color]="paymentMethodColors[item.name]"></div>
+            <span>{{ item.name }}</span>
+        </div>
+        <strong>{{ item.value | number }}</strong>
+    </div>
+    <div class="progress mt-3" style="height: 8px;" *ngIf="paymentMethodsData.length > 0">
+        <div *ngFor="let item of paymentMethodsData" class="progress-bar"
+            [ngClass]="paymentMethodBootstrapClasses[item.name]" role="progressbar"
+            [style.width.%]="calculatePercentage(item.value, paymentMethodsTotal)"
+            [attr.aria-valuenow]="calculatePercentage(item.value, paymentMethodsTotal)" aria-valuemin="0"
+            aria-valuemax="100">
+        </div>
+    </div>
+</template>

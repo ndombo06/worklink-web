@@ -12,12 +12,18 @@ import AdminStatsService from '../../services/admin-stats.service';
 import { STATS_TIMEFRAMES, STATS_METRICS } from '../../util/stats-utils';
 import { StatsTimeframe, StatsMetric } from '../../types/api';
 import { BarChartComponent } from '../chats/bar-chat/bar-chart.component';
+import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-chart.component';
 
 @Component({
   selector: 'app-bookings-stats',
   styleUrl: './bookings-stats.component.css',
   templateUrl: './bookings-stats.component.html',
-  imports: [CommonModule, FormsModule, BarChartComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    BarChartComponent,
+    StackedBarChatComponent,
+  ],
 })
 export default class BookingsStats {
   adminStatsService = inject(AdminStatsService);

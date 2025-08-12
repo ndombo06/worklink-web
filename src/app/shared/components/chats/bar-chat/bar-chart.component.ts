@@ -34,7 +34,7 @@ export type ChartOptions = {
   legend: ApexLegend;
 };
 
-type BarChartData = {
+type ChartData = {
   categories: string[];
   series: { name: string; data: number[] }[];
 };
@@ -51,7 +51,7 @@ export class BarChartComponent {
   data = input<GraphDataPoint[]>();
   selectedMetric = input<StatsMetric>('count');
   selectedTimeframe = input<StatsTimeframe>('last_30_days');
-  barChartData = computed<BarChartData>(() => this.prepareDataForChat());
+  barChartData = computed<ChartData>(() => this.prepareDataForChat());
 
   public chartOptions = computed<Partial<ChartOptions>>(() => {
     const chartData = this.barChartData();
@@ -98,7 +98,7 @@ export class BarChartComponent {
     };
   });
 
-  prepareDataForChat(): BarChartData {
+  prepareDataForChat(): ChartData {
     let name =
       this.selectedMetric() === 'count' ? 'Total Bookings' : 'Revenue($)';
 
