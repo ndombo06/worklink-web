@@ -3,6 +3,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import StatsService from '../../services/stats.service';
 import { DonutChartComponent } from '../chats/donut-chart/donut-chart.component';
 import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-chart.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-vehicle-stats',
@@ -11,6 +12,7 @@ import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-
     imports: [CommonModule, DonutChartComponent, StackedBarChatComponent],
 })
 export default class VehicleStatsComponent {
+    authService = inject(AuthService)
     statsService = inject(StatsService);
 
     getVehiclesSummary = this.statsService.getVehiclesSummary;

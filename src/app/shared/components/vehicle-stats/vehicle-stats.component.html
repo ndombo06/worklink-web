@@ -13,7 +13,8 @@
     } @else {
     <div class="row">
         <!-- Top Agencies Card -->
-        <div class="col-lg-4 col-md-6 mb-4">
+        @if(authService.isAdmin()) {
+            <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-header">
                     <h5 class="card-title mb-1">Top Vehicle Providers</h5>
@@ -23,6 +24,7 @@
                 </div>
             </div>
         </div>
+        }
 
         <!-- Most Booked Vehicles Card -->
         <div class="col-lg-4 col-md-6 mb-4">
