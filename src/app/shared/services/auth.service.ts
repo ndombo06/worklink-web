@@ -63,6 +63,10 @@ export class AuthService {
         return this.storageService.decrypt(localStorage.getItem('userType'));
     }
 
+    isAdmin(): boolean {
+        return this.storageService.decrypt(localStorage.getItem('userType')) === 'admin'
+    }
+
     doLogout() {
         localStorage.clear();
         window.location.href = '/login';

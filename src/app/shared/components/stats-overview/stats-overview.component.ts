@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import StatsService from '../../services/stats.service';
 import { CommonModule } from '@angular/common';
 import SkeletonComponent from '../skeleton.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-stats-overview',
@@ -10,6 +11,8 @@ import SkeletonComponent from '../skeleton.component';
     imports: [CommonModule, SkeletonComponent],
 })
 export default class StatsOverviewComponent {
+    authService = inject(AuthService);
+
     statsService = inject(StatsService);
     statsOverview = this.statsService.getOverview;
 
