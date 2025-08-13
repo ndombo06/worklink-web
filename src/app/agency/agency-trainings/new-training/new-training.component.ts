@@ -311,8 +311,8 @@ export class NewTrainingComponent implements OnInit {
   createTraining(form: UntypedFormGroup, publishToAllWorkers, modal?){
     console.log(form.value);
     this.createdTraining = null;
-    let startDate =  form.value.startDate + " "+ form.value.startTime
-    let endDate =  form.value.endDate + " "+ form.value.endTime
+    let startDate =  form.value.startDate + "T"+ form.value.startTime
+    let endDate =  form.value.endDate + "T"+ form.value.endTime
     form.patchValue({
       directBooking: false,
       trainingLocationId : this.location,
