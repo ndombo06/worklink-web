@@ -22,9 +22,18 @@
                             <label for="metric-select" class="form-label">Metric</label>
                             <select id="metric-select" class="form-control" [(ngModel)]="selectedMetric"
                                 (change)="onMetricChange()">
-                                <option *ngFor="let key of getObjectKeys(statsMetrics)" [value]="key">
-                                    {{ statsMetrics[key] }}
-                                </option>
+
+                                @for (key of getObjectKeys(statsMetrics); track key) {
+                                    @if(key === 'revenue' && authService.isAdmin()) {
+                                       <option [value]="key" disabled>
+                                        {{ statsMetrics[key] }}
+                                       </option>
+                                    } @else {
+                                        <option [value]="key">
+                                            {{ statsMetrics[key] }}
+                                        </option>
+                                    }
+                                }
                             </select>
                         </div>
                     </div>

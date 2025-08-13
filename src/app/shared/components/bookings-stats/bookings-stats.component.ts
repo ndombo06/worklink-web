@@ -14,6 +14,7 @@ import { StatsTimeframe, StatsMetric } from '../../types/api';
 import { BarChartComponent } from '../chats/bar-chat/bar-chart.component';
 import { StackedBarChatComponent } from '../chats/stacked-bar-chart/stacked-bar-chart.component';
 import { DonutChartComponent } from '../chats/donut-chart/donut-chart.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-bookings-stats',
@@ -28,6 +29,7 @@ import { DonutChartComponent } from '../chats/donut-chart/donut-chart.component'
     ],
 })
 export default class BookingsStats {
+    authService = inject(AuthService)
     statsService = inject(StatsService);
 
     // Constants for selectors
