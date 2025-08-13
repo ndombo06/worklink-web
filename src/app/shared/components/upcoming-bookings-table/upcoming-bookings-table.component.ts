@@ -15,15 +15,18 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import StatsService from '../../services/stats.service';
 import { VehicleBooking } from '../../types/api';
+import { CurrencyResolutionService } from '../../services/currency-resolution.service';
+import { PipesModule } from '../../pipes.module';
 
 @Component({
     selector: 'app-upcoming-bookings-table',
     templateUrl: './upcoming-bookings-table.component.html',
     styleUrl: './upcoming-bookings-table.component.css',
-    imports: [CommonModule, FormsModule, NgxPaginationModule],
+    imports: [CommonModule, FormsModule, NgxPaginationModule, PipesModule],
     standalone: true,
 })
 export default class UpcomingBookingsTableComponent implements OnInit {
+    currencyResolutionService = inject(CurrencyResolutionService)
     statsService = inject(StatsService);
     private destroyRef = inject(DestroyRef);
 

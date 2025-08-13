@@ -31,7 +31,7 @@
                             <th scope="col">Provider</th>
                             <th scope="col">Start Date</th>
                             <th scope="col">Location</th>
-                            <th scope="col">Amount</th>
+                            <th scope="col">Amount{{ currencyResolutionService.getHeaderCurrency()}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -78,8 +78,7 @@
                             <td class="align-middle">{{ item.start | date:'medium' }}</td>
                             <td class="align-middle">{{ item.location?.city }}, {{ item.location?.country }}</td>
                             <td class="align-middle">
-                                <span class="font-weight-bold">$ {{ getAmountFromInvoice(item) | number:'1.0-0'
-                                    }}</span>
+                                <span class="font-weight-bold">{{ getAmountFromInvoice(item) | contextualCurrency: item }}</span>
                             </td>
                         </tr>
                         }

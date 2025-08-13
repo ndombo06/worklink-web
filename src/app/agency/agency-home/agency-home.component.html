@@ -1,45 +1,12 @@
-<main class="mt-5">
-
-    <!-- Header part -->
-    <div class="container-fluid">
-      <section>
-        <div class="co-sm-12 col-md-6 col-lg-4 mt-lg-5 mt-md-0 w-100 text-center pl-0">
-          <div class=" text-left">
-              <h3>Quick links</h3>
-          </div>
-      </div>
-        <div class="row text-white">
-            <div  class="co-sm-12 col-md-6  col-lg-4 mt-3 mt-md-0 w-100 text-center">
-                <a routerLink="/agency/bookings/agency-list">
-                  <div class ="border rounded-1 bg-link-card text-center text-white">
-                    <h4 class="font-weight-bold">Vehicle Bookings</h4>
-                  </div>
-                </a>
-            </div>
-            <div  class="co-sm-12 col-md-6   col-lg-4 mt-3 mt-md-0 w-100 text-center">
-              <a routerLink="/agency/jobs/agency-vehicles">
-                <div class=" border rounded-1 bg-link-card text-center text-white">
-                    <h4 class="font-weight-bold">Fleet Manager</h4>
-                </div>
-              </a>
-            </div>
-            <div *ngIf="'DEPUTY_USER'| permission" class="co-sm-12 col-md-6   col-lg-4 mt-3 mt-md-0 w-100 text-center">
-              <a href="https://deputy.com" target="_blank">
-                <div class=" border rounded-1 bg-link-card text-center text-white">
-                    <h4 class="font-weight-bold">Deputy</h4>
-                    <p>Connect to your deputy account</p>
-                </div>
-              </a>
-            </div>
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3 mb-2 text-gray-800">Dashboard Overview</h1>
+            <p class="mb-4 text-muted">Monitor your car rental platform performance and key metrics</p>
         </div>
-      </section>
-
-
     </div>
-
-    <!-- Content -->
-    <section>
-      <!-- <app-worker-compliance></app-worker-compliance> -->
-    </section>
-
-</main>
+    <app-stats-overview />
+    <app-bookings-stats />
+    <app-upcoming-bookings-table />
+    <app-vehicle-stats />
+</div>
