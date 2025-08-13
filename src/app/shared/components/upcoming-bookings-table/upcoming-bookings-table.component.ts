@@ -17,6 +17,7 @@ import StatsService from '../../services/stats.service';
 import { VehicleBooking } from '../../types/api';
 import { CurrencyResolutionService } from '../../services/currency-resolution.service';
 import { PipesModule } from '../../pipes.module';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-upcoming-bookings-table',
@@ -27,6 +28,7 @@ import { PipesModule } from '../../pipes.module';
 })
 export default class UpcomingBookingsTableComponent implements OnInit {
     currencyResolutionService = inject(CurrencyResolutionService)
+    authService = inject(AuthService)
     statsService = inject(StatsService);
     private destroyRef = inject(DestroyRef);
 
