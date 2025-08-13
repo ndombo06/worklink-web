@@ -1,4 +1,4 @@
-import { Component, computed, input, ViewChild } from '@angular/core';
+import { Component, computed, inject, input, ViewChild } from '@angular/core';
 import {
     ApexAxisChartSeries,
     ApexChart,
@@ -13,6 +13,7 @@ import {
     ApexTooltip,
     NgApexchartsModule,
 } from 'ng-apexcharts';
+import { CurrencyService } from 'src/app/shared/services/currency.service';
 import {
     FormattedGraphDataPoint,
     GraphDataPoint,
@@ -46,6 +47,13 @@ type ChartData = {
     imports: [NgApexchartsModule],
 })
 export class BarChartComponent {
+    currencyService = inject(CurrencyService);
+    baseCurrency = this.currencyService.getBaseCurrency()
+
+    constructor() {
+        console.log("Base Currency: ", this.baseCurrency)
+    }
+
     @ViewChild('bar-chart') chart: ChartComponent;
 
     data = input<GraphDataPoint[]>();
@@ -56,6 +64,7 @@ export class BarChartComponent {
     public chartOptions = computed<Partial<ChartOptions>>(() => {
         const chartData = this.barChartData();
         const isRevenue = this.selectedMetric() === 'revenue';
+        const baseCurrency = this.baseCurrency
 
         return {
             series: chartData.series,
@@ -82,7 +91,7 @@ export class BarChartComponent {
             },
             yaxis: {
                 title: {
-                    text: isRevenue ? 'Total Revenue ($)' : 'Total Bookings',
+                    text: isRevenue ? `Total Revenue (${baseCurrency})` : 'Total Bookings',
                 },
             },
             fill: {
@@ -90,8 +99,8 @@ export class BarChartComponent {
             },
             tooltip: {
                 y: {
-                    formatter: function (val) {
-                        return isRevenue ? '$' + val.toLocaleString() : val.toString();
+                    formatter: (val) => {
+                        return isRevenue ? this.currencyService.formatCurrencyIntl(val, this.baseCurrency) : val.toString();
                     },
                 },
             },
