@@ -146,7 +146,7 @@ export class VatComponent implements OnInit {
         }
       },
       err => {
-        console.error('Error loading agency settings:', err);
+        console.error('Error loading profile settings:', err);
         this.loading = false;
       }
     );
