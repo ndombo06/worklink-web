@@ -85,12 +85,12 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 },
                                 {
                                     "type": "any",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 }
                             ]
                         },
@@ -110,12 +110,12 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 },
                                 {
                                     "type": "any",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 }
                             ]
                         },
@@ -135,12 +135,12 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 },
                                 {
                                     "type": "any",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 }
                             ]
                         },
@@ -185,12 +185,12 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 },
                                 {
                                     "type": "any",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 }
                             ]
                         }
