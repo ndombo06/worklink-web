@@ -43,7 +43,30 @@
                         "sourceMap": true,
                         "optimization": false,
                         "namedChunks": true,
-                        "browser": "src/main.ts"
+                        "browser": "src/main.ts",
+                        "allowedCommonJsDependencies": [
+                            "canvg",
+                            "html2canvas",
+                            "file-saver",
+                            "crypto-js",
+                            "dompurify",
+                            "rgbcolor",
+                            "raf",
+                            "core-js/modules/es.promise.js",
+                            "core-js/modules/es.string.match.js",
+                            "core-js/modules/es.string.replace.js",
+                            "core-js/modules/es.string.starts-with.js",
+                            "core-js/modules/es.array.iterator.js",
+                            "core-js/modules/web.dom-collections.iterator.js",
+                            "core-js/modules/es.array.reduce.js",
+                            "core-js/modules/es.string.ends-with.js",
+                            "core-js/modules/es.string.split.js",
+                            "core-js/modules/es.string.trim.js",
+                            "core-js/modules/es.array.index-of.js",
+                            "core-js/modules/es.string.includes.js",
+                            "core-js/modules/es.array.reverse.js",
+                            "core-js/modules/es.regexp.to-string.js"
+                        ]
                     },
                     "configurations": {
                         "production": {
@@ -137,12 +160,12 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 },
                                 {
                                     "type": "any",
                                     "maximumWarning": "2mb",
-                                    "maximumError": "5mb"
+                                    "maximumError": "6mb"
                                 }
                             ]
                         },
