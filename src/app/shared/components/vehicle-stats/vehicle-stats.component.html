@@ -1,0 +1,66 @@
+<div [ngClass]="vehicleStatsClasses">
+    @if(loading()) {
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 200px;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Loading vehicle stats...</span>
+        </div>
+    </div>
+    } @else if (error()) {
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle mr-2"></i>
+        Error loading vehicle stats: {{ error()?.message }}
+    </div>
+    } @else {
+    <div class="row">
+        <!-- Top Agencies Card -->
+        @if(authService.isAdmin()) {
+            <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Top Vehicle Providers</h5>
+                </div>
+                <div class="card-body">
+                    <app-donut-chart [data]="vehiclesByTopAgency()" />
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Most Booked Vehicles Card -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Most Rented Vehicles</h5>
+                </div>
+                <div class="card-body">
+                    <app-stacked-bar-chart [data]="vehiclesByMostBooked()" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Body Shape Card -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Total Vehicles By Body Shape</h5>
+                </div>
+                <div class="card-body">
+                    <app-donut-chart [data]="vehiclesByBodyShape()" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Status Card -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header">
+                    <h5 class="card-title mb-1">Total Vehicles By Status</h5>
+                </div>
+                <div class="card-body">
+                    <app-stacked-bar-chart [data]="vehiclesByStatus()" />
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

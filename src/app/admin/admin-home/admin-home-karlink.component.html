@@ -1,40 +1,12 @@
-<main class="mt-5">
-
-    <!-- Header part -->
-    <div class="container-fluid">
-        <div class="row text-white">
-            <div class="co-sm-12 col-md-6 col-lg-4 text-center">
-              <a routerLink="/admin/vehicles">
-                <div class="bg-agency-card w-100 text-center">
-                    <h4 class="">{{stats?.vehiclesPending}}</h4>
-                    <h3 class="font-weight-bold">Vehicles</h3>
-                    <h3 class="font-weight-bold">Awaiting Approval</h3>
-                </div>
-              </a>
-            </div>
-
-          
-            <div class="co-sm-12 col-md-12 col-lg-4 mt-3 mt-lg-0 w-100 text-center">
-          <a routerLink="/admin/agencies/list">
-              <div class="bg-worker-card text-center">
-                <h4 class="">{{stats?.numberOfAgencies}}</h4>
-                <h3 class="font-weight-bold">Vehicle Providers</h3>
-                <h3 class="font-weight-bold" style="opacity: .0;">.</h3>
-              </div>
-          </a>
-            </div>
-          
-            <div class="co-sm-12 col-md-6 col-lg-4 mt-3 mt-md-0 w-100 text-center">
-              <a routerLink="/admin/vehicle-bookings">
-                <div class="bg-client-card text-center">
-                  <h4 class="">{{stats?.vehicles}}</h4>
-                  <h3 class="font-weight-bold">Online Vehicles</h3>
-                  <h3 class="font-weight-bold" style="opacity: .0;">.</h3>
-                </div>
-              </a>
-            </div>
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3 mb-2 text-gray-800">Dashboard Overview</h1>
+            <p class="mb-4 text-muted">Monitor your car rental platform performance and key metrics</p>
         </div>
     </div>
-
-
-</main>
+    <app-stats-overview />
+    <app-bookings-stats />
+    <app-upcoming-bookings-table />
+    <app-vehicle-stats />
+</div>

@@ -21,33 +21,41 @@ import { BackButtonComponent } from "../shared/components/back-button/back-butto
 import { ProfileCompletionModalComponent } from "./components/profile-completion-modal/profile-completion-modal.component";
 import { PhoneInputComponent } from "../shared/components/phone-input/phone-input.component";
 import { CountrySelectorComponent } from "../shared/components/country-selector/country-selector.component";
+import StatsOverviewComponent from "../shared/components/stats-overview/stats-overview.component";
+import BookingsStats from "../shared/components/bookings-stats/bookings-stats.component";
+import VehicleStatsComponent from "../shared/components/vehicle-stats/vehicle-stats.component";
+import UpcomingBookingsTableComponent from "../shared/components/upcoming-bookings-table/upcoming-bookings-table.component";
 
 @NgModule({
-  declarations: [
-    AgencyContainerComponent,
-    PromoCodeListComponent,
-    AgencyHomeComponent,
-    WorkerComplianceComponent,
-    ProfileCompletionModalComponent,
-  ],
-  imports: [
-    CommonModule,
-    AgencyRoutingModule,
-    SharedModule,
-    PipesModule,
-    SharedComponentsModule,
-    FormsModule,
-    NgSelectModule,
-    CommonModule,
-    MatProgressBarModule,
-    ReactiveFormsModule,
-    MatDialogModule,
-    AgencyJobsModule,
-    PipesModule,
-    MultiInputComponent,
-    BackButtonComponent,
-    PhoneInputComponent,
-    CountrySelectorComponent,
-  ],
+    declarations: [
+        AgencyContainerComponent,
+        PromoCodeListComponent,
+        AgencyHomeComponent,
+        WorkerComplianceComponent,
+        ProfileCompletionModalComponent,
+    ],
+    imports: [
+        CommonModule,
+        AgencyRoutingModule,
+        SharedModule,
+        PipesModule,
+        SharedComponentsModule,
+        FormsModule,
+        NgSelectModule,
+        CommonModule,
+        MatProgressBarModule,
+        ReactiveFormsModule,
+        MatDialogModule,
+        AgencyJobsModule,
+        PipesModule,
+        MultiInputComponent,
+        BackButtonComponent,
+        PhoneInputComponent,
+        CountrySelectorComponent,
+        StatsOverviewComponent,
+        BookingsStats,
+        VehicleStatsComponent,
+        UpcomingBookingsTableComponent
+    ],
 })
-export class AgencyModule {}
+export class AgencyModule { }

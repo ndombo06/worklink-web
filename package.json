@@ -10,6 +10,7 @@
         "build-worklink": "ng build --configuration worklink",
         "build-murare": "ng build --configuration murare",
         "build-prod": "ng build --configuration production",
+        "generate:api-schema": "npx openapi-typescript@5.4.1 http://localhost:8300/v2/api-docs --output ./src/app/shared/types/api/api-schema.ts",
         "test": "ng test",
         "lint": "ng lint",
         "e2e": "ng e2e"
@@ -35,6 +36,7 @@
         "@ngx-loading-bar/http-client": "^7.0.0",
         "@ngx-loading-bar/router": "^7.0.0",
         "@types/crypto-js": "^4.1.0",
+        "apexcharts": "^5.3.3",
         "axios": "^1.7.9",
         "bootstrap": "^4.6.0",
         "bootstrap-icons": "^1.5.0",
@@ -46,6 +48,7 @@
         "js-cookie": "^3.0.5",
         "jspdf": "^2.5.2",
         "libphonenumber-js": "^1.12.8",
+        "ng-apexcharts": "^2.0.0",
         "ng2-charts": "^8.0.0",
         "ngx-image-compress": "^18.1.5",
         "ngx-image-cropper": "^6.3.2",
