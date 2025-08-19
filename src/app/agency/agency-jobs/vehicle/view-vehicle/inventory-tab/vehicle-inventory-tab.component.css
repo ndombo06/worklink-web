@@ -1,0 +1,16 @@
+select.form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+label.form-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+small.form-text {
+  font-size: 12px;
+  color: #6c757d;
+}
+select.form-select {
+  border-radius: 8px;
+}

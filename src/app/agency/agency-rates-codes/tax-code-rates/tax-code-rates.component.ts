@@ -133,5 +133,23 @@ export class TaxCodeRatesComponent implements OnInit {
   openModal(modal){
     this.modalService.open(modal, {centered: true});
   }
+deleteRate(rate: any): void {
+  console.log('Deleting rate:', rate);
+
+  
+}
+toggleRate(id: number): void {
+  const rate = this.rates.find(r => r.id === id);
+  if (rate) {
+    rate.active = !rate.active; 
+    console.log('Toggled rate:', rate);
+  }
+}
+
 
 }
+
+
+  
+
+

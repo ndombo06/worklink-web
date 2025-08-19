@@ -34,6 +34,7 @@
         "@ngx-loading-bar/core": "^7.0.0",
         "@ngx-loading-bar/http-client": "^7.0.0",
         "@ngx-loading-bar/router": "^7.0.0",
+        "@rollup/rollup-win32-x64-msvc": "^4.46.2",
         "@types/crypto-js": "^4.1.0",
         "axios": "^1.7.9",
         "bootstrap": "^4.6.0",
