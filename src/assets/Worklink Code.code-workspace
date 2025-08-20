@@ -4,7 +4,10 @@
 			"path": "../.."
 		},
 		{
-			"path": "../../../worklink-backend"
+			"path": "../../../worklink-backend/worklink-service"
+		},
+		{
+			"path": "../../../karlink-webapp"
 		}
 	],
 	"settings": {}
