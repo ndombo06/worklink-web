@@ -1,19 +1,19 @@
-import { Component, ViewChild, input, computed } from '@angular/core';
+import { Component, computed, input, ViewChild } from '@angular/core';
 import {
-  ApexNonAxisChartSeries,
-  ApexChart,
-  ChartComponent,
-  ApexDataLabels,
-  ApexPlotOptions,
-  ApexStroke,
-  ApexTitleSubtitle,
-  ApexTooltip,
-  ApexFill,
-  ApexLegend,
+  type ApexChart,
+  type ApexDataLabels,
+  type ApexFill,
+  type ApexLegend,
+  type ApexNonAxisChartSeries,
+  type ApexPlotOptions,
+  type ApexResponsive,
+  type ApexStroke,
+  type ApexTitleSubtitle,
+  type ApexTooltip,
+  type ChartComponent,
   NgApexchartsModule,
-  ApexResponsive,
 } from 'ng-apexcharts';
-import { GroupCount } from 'src/app/shared/types/api';
+import type { GroupCount } from 'src/app/shared/types/api';
 
 export type ChartOptions = {
   series: ApexNonAxisChartSeries;
@@ -49,8 +49,6 @@ export class DonutChartComponent<T> {
   public chartOptions = computed<Partial<ChartOptions>>(() => {
     const data = this.chartData();
 
-    console.log('+++ Chart Data inside chart options: ', this.chartData());
-
     return {
       series: data.series,
       chart: {
@@ -74,9 +72,7 @@ export class DonutChartComponent<T> {
       },
       tooltip: {
         y: {
-          formatter: function (val) {
-            return val.toString();
-          },
+          formatter: (val) => val.toString(),
         },
       },
       responsive: [
