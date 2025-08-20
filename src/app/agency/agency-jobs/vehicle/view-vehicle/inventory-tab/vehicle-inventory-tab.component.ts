@@ -62,6 +62,12 @@ export class VehicleInventoryTabComponent implements OnChanges {
     currency = environment.currency; // Default fallback
     agency: any;
     agencyId: string;
+  defaultTaxRate: number | null = 10;
+
+
+    
+
+
 
     constructor(
         private toast: ToastrService,
@@ -366,7 +372,8 @@ export class VehicleInventoryTabComponent implements OnChanges {
             taxInclusive: formValue.taxExempt ? null : formValue.taxInclusive,
             customTaxRateId: formValue.taxExempt || !formValue.customTaxRateId ? null : formValue.customTaxRateId
         };
-
+        
+        
         // Update the addon via API
         this.http.put(`${environment.API_url}${environment.coreService}/api/v1/vehicle-inventory/${this.selectedAddon.id}/tax-settings`, updateData)
             .subscribe(

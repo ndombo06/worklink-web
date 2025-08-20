@@ -6,9 +6,9 @@
           <div class="col-12 col-sm-12 col-md-4 text-left">
             <h3>Tax Codes & Rates</h3>
           </div>
-          <div class="col-12 col-sm-12 col-md-8 text-left">
-            <button class="btn btn-success" (click)="openModal(add)" title="Add rates">
-                <i class="fa fa-plus-circle"></i>&nbsp;&nbsp;Add Rate
+          <div class="col-12 col-sm-12 col-md-8 d-flex justify-content-end align-items-center">
+            <button class="btn btn-success d-flex align-items-center" (click)="openModal(add)" title="Add rates">
+                <i class="fa fa-plus-circle me-2"></i> Add Rate
             </button>
           </div>
         </div>
@@ -17,7 +17,7 @@
     <!-- Content -->
     <section class="content mt-4">
         <div class="container-fluid">
-            <div class="col-12 col-md-8 col-lg-5">
+            <div class="col-12 col-md-10 col-lg-8">
                 <table class="table table-bordered styled-table">
                     <thead>
                         <tr>
@@ -31,9 +31,17 @@
                             <td class="bg-custom-pink">{{t.code}}</td>
                             <td class="text-center">{{t.deduction}}</td>
                             <td>
+                              <div class="d-flex gap-2">
                                 <span class="text-success pointer" (click)="loadRate(t.id, edit)">
-                                    <i class="fa fa-pencil-alt" title="edit"></i>
+                                    <i class="fa fa-pencil-alt me-2" title="edit"></i>
                                 </span>
+                                <span class="text-danger pointer" (click)="deleteRate(t.id)">
+                                   <i class="fa fa-trash-alt me-2" title="Delete"></i>
+                                   </span>
+                                    <span class="text-warning pointer" (click)="toggleRate(t.id)">
+                                      <i class="fa fa-toggle-on me-2" title="Toggle"></i>
+                                     </span>
+                                     </div>
                             </td>
                         </tr>
                     </tbody>

@@ -70,8 +70,8 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h5 class="card-title mb-0">Custom Tax Rates</h5>
-          <button type="button" class="btn btn-outline-primary btn-sm" (click)="openTaxRateModal()">
-            <i class="bi bi-plus-circle me-1"></i>Add Tax Rate
+          <button type="button" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1" (click)="openTaxRateModal()">
+            <i class="bi bi-plus-circle "></i><span>Add Tax Rate</span>
           </button>
         </div>
 
@@ -107,13 +107,13 @@
                   </span>
                 </td>
                 <td>
-                  <div class="btn-group" role="group">
-                    <button class="btn btn-sm btn-outline-primary"
+                  <div class="d-flex gap-2" role="group">
+                    <button class="btn btn-sm btn-outline-primary me-1"
                             (click)="editTaxRate(rate)"
                             title="Edit tax rate">
                       <i class="bi bi-pencil"></i>
                     </button>
-                    <button class="btn btn-sm"
+                    <button class="btn btn-sm me-1"
                             [ngClass]="rate.active ? 'btn-outline-warning' : 'btn-outline-success'"
                             (click)="toggleTaxRateStatus(rate)"
                             [title]="rate.active ? 'Deactivate tax rate' : 'Activate tax rate'">
