@@ -55,7 +55,7 @@ export class AuthService {
     }
 
     getAgencyId() {
-        return this.storageService.decrypt(localStorage.getItem('agentId')) ?? '';
+        return this.storageService.decrypt(localStorage.getItem('agentId'));
     }
 
     // get current logged user
