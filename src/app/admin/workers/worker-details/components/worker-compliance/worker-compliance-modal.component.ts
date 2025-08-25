@@ -172,8 +172,14 @@ export class WorkerComplianceModalComponent implements OnInit {
 
 
   addTraining(form: UntypedFormGroup){
-    if(this.complianceDoc.size>=1048576){
-      this.toast.warning("Maximum upload file size is 1mb")
+    // Ensure a file is selected and within size limit
+    if(!this.complianceDoc){
+      this.toast.warning('Please select a file before submitting.');
+      return;
+    }
+    if(this.complianceDoc && this.complianceDoc.size>=1048576){
+      this.toast.warning("Maximum upload file size is 1mb");
+      return;
     }
 
     if(form.valid){
@@ -262,7 +268,12 @@ export class WorkerComplianceModalComponent implements OnInit {
 
 
   onChange(event) {
-    this.complianceDoc = event.target.files[0];
+    const files = event?.target?.files;
+    this.complianceDoc = files && files.length > 0 ? files[0] : null;
+    if(!this.complianceDoc){
+      this.toast.warning('No file selected.');
+      return;
+    }
     console.log(this.complianceDoc);
     console.log(this.complianceDoc.size);
   }
@@ -270,6 +281,10 @@ export class WorkerComplianceModalComponent implements OnInit {
 
   uploadCompliance(compliance){
     console.log(this.complianceDoc);
+    if(!this.complianceDoc){
+      this.toast.warning('Please select a file to upload.');
+      return;
+    }
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
     }
@@ -295,8 +310,14 @@ export class WorkerComplianceModalComponent implements OnInit {
 
 
   addWorkerCompliance(form: UntypedFormGroup){
+    // Validate file selection and size before proceeding
+    if(!this.complianceDoc){
+      this.toast.warning('Please select a file before submitting.');
+      return;
+    }
     if(this.complianceDoc.size>=1048576){
       this.toast.warning("Maximum upload file size is 1mb")
+      return;
     }
 
     form.value.serviceId = 1;
