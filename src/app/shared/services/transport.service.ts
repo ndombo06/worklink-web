@@ -58,7 +58,7 @@ export class TransportService {
   }
 
   createTransport(data): Observable<any> {
-    return this.http.post(`${this.base_url}/transport/`, data);
+    return this.http.post(`${this.base_url}/transport`, data);
   }
 
   updateTransport(data): Observable<any> {
