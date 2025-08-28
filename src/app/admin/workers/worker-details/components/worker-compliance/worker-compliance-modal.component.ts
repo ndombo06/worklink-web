@@ -136,7 +136,7 @@ export class WorkerComplianceModalComponent implements OnInit {
     this.agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
 
     if(localStorage.getItem('workerId') != null){
-      this.workerId = +localStorage.getItem('workerId');
+      this.workerId = this.storageService.decrypt(localStorage.getItem('workerId'));
     }else{
       this.activateRoute.params.subscribe((params) => {
         this.workerId = params["id"]

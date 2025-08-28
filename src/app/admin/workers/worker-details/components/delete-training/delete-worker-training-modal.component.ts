@@ -134,7 +134,7 @@ export class DeleteWorkerTrainingModalComponent implements OnInit {
   ngOnInit(): void {
 
     if(localStorage.getItem('workerId') != null){
-      this.workerId = +localStorage.getItem('workerId');
+      this.workerId = this.storageService.decrypt(localStorage.getItem('workerId'));
     }else{
       this.activateRoute.params.subscribe((params) => {
         this.workerId = params["id"]
