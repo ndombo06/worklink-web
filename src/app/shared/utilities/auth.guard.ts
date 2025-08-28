@@ -91,6 +91,10 @@ export class AuthGuard {
             'agentId',
             this.storageService.encrypt(cookies.agentId)
         );
+        localStorage.setItem(
+            'agencyBaseCurrency',
+            this.storageService.encrypt(cookies.agencyBaseCurrency)
+        );
 
         // Fetch permissions from API instead of cookies
         const user: any = await lastValueFrom(
@@ -114,6 +118,7 @@ export class AuthGuard {
             permissions: JSON.parse(/*Cookies.get('x_permissions') ||*/ '[]'),
             agentId: Cookies.get('x_agent_id'),
             displayName: Cookies.get('x_display_name'),
+            agencyBaseCurrency: Cookies.get('x_agency_base_currency')
         };
     }
 
@@ -124,5 +129,6 @@ export class AuthGuard {
         Cookies.remove('x_permissions');
         Cookies.remove('x_agent_id');
         Cookies.remove('x_display_name');
+        Cookies.remove('x_agency_base_currency');
     }
 }
