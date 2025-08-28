@@ -9,6 +9,7 @@
         "build-karlinktest": "ng build --configuration karlinktest",
         "build-worklink": "ng build --configuration worklink",
         "build-murare": "ng build --configuration murare",
+        "build-khenauto": "ng build --configuration khenauto",
         "build-prod": "ng build --configuration production",
         "generate:api-schema": "npx openapi-typescript@5.4.1 http://localhost:8300/v2/api-docs --output ./src/app/shared/types/api/api-schema.ts",
         "test": "ng test",
