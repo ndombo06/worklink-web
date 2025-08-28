@@ -147,7 +147,7 @@ export class WorkerTrainingModalComponent implements OnInit {
     }
 
     if(localStorage.getItem('workerId') != null){
-      this.workerId = +localStorage.getItem('workerId');
+      this.workerId = this.storageService.decrypt(localStorage.getItem('workerId'));
     }else{
       this.activateRoute.params.subscribe((params) => {
         this.workerId = params["id"]
