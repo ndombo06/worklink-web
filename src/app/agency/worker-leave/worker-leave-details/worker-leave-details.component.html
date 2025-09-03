@@ -1,0 +1,173 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h4 class="card-title mb-0">Leave Application Details</h4>
+          <button class="btn btn-outline-secondary" (click)="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to List
+          </button>
+        </div>
+        <div class="card-body">
+          
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+
+          <div *ngIf="!loading && application">
+            <div class="row">
+              <div class="col-md-8">
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Application ID:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    {{ application.id }}
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Worker:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    {{ application.workerName || 'Worker ID: ' + application.workerId }}
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Leave Period:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    {{ formatDate(application.startDate) }} - {{ formatDate(application.endDate) }}
+                    <span class="badge badge-info ms-2">
+                      {{ getDaysCount(application.startDate, application.endDate) }} days
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Status:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    <span class="badge" [ngClass]="getStatusBadgeClass(application.status)">
+                      {{ application.status }}
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Applied Date:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    {{ formatDateTime(application.appliedDate!) }}
+                  </div>
+                </div>
+                
+                <div class="row mb-3" *ngIf="application.approvedDate">
+                  <div class="col-sm-3">
+                    <strong>{{ application.status === 'APPROVED' ? 'Approved' : 'Processed' }} Date:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    {{ formatDateTime(application.approvedDate) }}
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <strong>Reason:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="border rounded p-3 bg-light">
+                      {{ application.reason }}
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="row mb-3" *ngIf="application.approverComments">
+                  <div class="col-sm-3">
+                    <strong>{{ application.status === 'APPROVED' ? 'Approval' : 'Rejection' }} Comments:</strong>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="border rounded p-3 bg-light">
+                      {{ application.approverComments }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="card bg-light">
+                  <div class="card-header">
+                    <h6 class="card-title mb-0">Quick Actions</h6>
+                  </div>
+                  <div class="card-body">
+                    <div *ngIf="application.status === 'PENDING'" class="d-grid gap-2">
+                      <button class="btn btn-success" (click)="openApprovalModal(application, approvalModal)">
+                        <i class="fas fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger" (click)="openRejectionModal(application, rejectionModal)">
+                        <i class="fas fa-times"></i> Reject
+                      </button>
+                    </div>
+                    <div *ngIf="application.status !== 'PENDING'" class="text-center">
+                      <i class="fas fa-info-circle text-muted"></i>
+                      <p class="text-muted mb-0">This application has been processed</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!loading && !application" class="text-center py-5">
+            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+            <p class="text-muted">Leave application not found</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Approval Modal -->
+<ng-template #approvalModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Approve Leave Application</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('cancel')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label">Comments (optional)</label>
+      <textarea class="form-control" [(ngModel)]="approvalComments" rows="3" placeholder="Add approval comments"></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">Cancel</button>
+    <button type="button" class="btn btn-success" (click)="approveApplication()">Approve</button>
+  </div>
+</ng-template>
+
+<!-- Rejection Modal -->
+<ng-template #rejectionModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Reject Leave Application</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('cancel')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label">Reason for rejection</label>
+      <textarea class="form-control" [(ngModel)]="rejectionReason" rows="3" placeholder="Provide a reason" required></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">Cancel</button>
+    <button type="button" class="btn btn-danger" (click)="rejectApplication()">Reject</button>
+  </div>
+</ng-template>

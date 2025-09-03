@@ -1323,6 +1323,14 @@
         >
         <a
           class="collapse-item text-white"
+          *ngIf="'VIEW_WORKER' | permission"
+          routerLink="/agency/worker-leave"
+          routerLinkActive="active"
+          #workers2="routerLinkActive"
+          >Leave Management</a
+        >
+        <a
+          class="collapse-item text-white"
           routerLink="/agency/workers/info/"
           routerLinkActive="active"
           #workers2="routerLinkActive"

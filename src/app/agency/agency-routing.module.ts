@@ -55,6 +55,8 @@ const routes: Routes = [
             { path: 'payslips', loadChildren: () => import('./agency-payroll/agency-payroll.module').then(m => m.AgencyPayrollModule) },
             { path: 'communications', loadChildren: () => import('../admin/communications/communications.module').then(m => m.CommunicationsModule) },
             { path: 'settings', loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule) },
+            { path: 'worker-leave', loadChildren: () => import('./worker-leave/worker-leave.module').then(m => m.WorkerLeaveModule) },
+            { path: 'worker-availability', loadChildren: () => import('./worker-availability/worker-availability.module').then(m => m.WorkerAvailabilityModule) },
 
             { path: 'reporting', loadChildren: () => import('./agency-reporting/agency-reporting.module').then(m => m.AgencyReportingModule) },
             { path: 'certificate/:id', component: CertificateComponent },

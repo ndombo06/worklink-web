@@ -1,0 +1,127 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title mb-0">Worker Availability Calendar</h4>
+          <p class="text-muted mb-0">View worker leave days and availability</p>
+        </div>
+        <div class="card-body">
+          <!-- Worker Selection -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <form [formGroup]="filterForm">
+                <div class="form-group">
+                  <label for="workerId" class="form-label">Select Worker</label>
+                  <select 
+                    id="workerId" 
+                    class="form-select" 
+                    formControlName="workerId"
+                    (change)="onWorkerSelect()">
+                    <option value="">-- Select a worker --</option>
+                    <option *ngFor="let worker of workers" [value]="worker.id">
+                      {{worker.firstName}} {{worker.lastName}}
+                    </option>
+                  </select>
+                </div>
+              </form>
+            </div>
+            <div class="col-md-6" *ngIf="selectedWorker">
+              <div class="worker-info">
+                <h6>Selected Worker</h6>
+                <p class="mb-1"><strong>{{selectedWorker.firstName}} {{selectedWorker.lastName}}</strong></p>
+                <p class="text-muted mb-0">{{selectedWorker.email}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Indicator -->
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div *ngIf="!isLoading && selectedWorker" class="calendar-container">
+            <!-- Calendar Header -->
+            <div class="calendar-header d-flex justify-content-between align-items-center mb-3">
+              <button class="btn btn-outline-primary" (click)="previousMonth()">
+                <i class="fas fa-chevron-left"></i> Previous
+              </button>
+              <h5 class="mb-0">{{getMonthYearString()}}</h5>
+              <button class="btn btn-outline-primary" (click)="nextMonth()">
+                Next <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+              <!-- Day Headers -->
+              <div class="calendar-row calendar-header-row">
+                <div 
+                  *ngFor="let dayName of getDayNames()" 
+                  class="calendar-day-header">
+                  {{dayName}}
+                </div>
+              </div>
+
+              <!-- Calendar Days -->
+              <div class="calendar-body">
+                <div 
+                  *ngFor="let day of calendarDays; let i = index"
+                  class="calendar-day"
+                  [class.other-month]="!isCurrentMonth(day.date)"
+                  [class.weekend]="day.isWeekend"
+                  [class.today]="day.isToday"
+                  [class.leave-day]="day.isLeaveDay"
+                  [class.new-row]="i % 7 === 0">
+                  
+                  <div class="day-number">{{day.date.getDate()}}</div>
+                  
+                  <!-- Leave Indicator -->
+                  <div *ngIf="day.isLeaveDay" class="leave-indicator">
+                    <i class="fas fa-calendar-times text-danger"></i>
+                  </div>
+
+                  <!-- Leave Applications Tooltip -->
+                  <div 
+                    *ngIf="day.leaveApplications.length > 0"
+                    class="leave-tooltip"
+                    [attr.title]="getLeaveTooltip(day.leaveApplications)">
+                    <small class="text-muted">{{day.leaveApplications.length}} leave(s)</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="calendar-legend mt-4">
+              <h6>Legend</h6>
+              <div class="legend-items">
+                <div class="legend-item">
+                  <span class="legend-color today-color"></span>
+                  <span>Today</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color weekend-color"></span>
+                  <span>Weekend</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color leave-color"></span>
+                  <span>Leave Day</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Worker Selected -->
+          <div *ngIf="!isLoading && !selectedWorker" class="text-center py-5">
+            <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">Select a worker to view their availability calendar</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
