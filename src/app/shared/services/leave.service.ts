@@ -48,7 +48,7 @@ export interface LeaveApplicationSearch {
   providedIn: 'root'
 })
 export class LeaveService {
-  private apiUrl = `${environment.API_url}/api/v1/leave-applications`;
+  private apiUrl = `${environment.API_url}${environment.coreService}/api/v1/leave-applications`;
 
   constructor(private http: HttpClient) { }
 
