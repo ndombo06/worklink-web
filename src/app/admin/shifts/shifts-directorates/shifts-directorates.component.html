@@ -166,7 +166,7 @@
                 <div class="form-group">
                   <select formControlName="shiftLocationId" class="form-control">
                     <option value="" selected disabled>Select Location</option>
-                    <option *ngFor="let l of locations;" value="{{l.id}}">{{l.name}}</option>
+                    <option *ngFor="let l of locations;" value="{{l.id}}">{{l.name??l.city??l.country??l.postCode??l.id}}</option>
                   </select>
                 </div>
               </div>

@@ -66,12 +66,12 @@
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                    <label>Collection Address</label>
-                   <input type="text"  maxlength="255" placeholder="" formControlName="pcaddress" class="form-control" placeholder="First Line of Address"  >
+                   <input type="text"  maxlength="50" placeholder="" formControlName="pcaddress" class="form-control" placeholder="First Line of Address"  >
 
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Post Code</label>
-                    <input type="text"  maxlength="255" placeholder="" formControlName="pickupPostCode" class="form-control" placeholder="Post Code"  >
+                    <input type="text"  maxlength="15" placeholder="" formControlName="pickupPostCode" class="form-control" placeholder="Post Code"  >
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Collection Contact Name</label>
@@ -87,7 +87,7 @@
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Collection Contact</label>
-                    <input type="text"  maxlength="255" placeholder="" formControlName="pickupLocationContactNumber" class="form-control" placeholder="Contact Number" >
+                    <input type="text" maxlength="20" placeholder="" formControlName="pickupLocationContactNumber" class="form-control" placeholder="Contact Number" >
                   </div>
 
                   <div class="col-12">
@@ -97,15 +97,15 @@
 
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Destination Address</label>
-                    <input type="text" maxlength="255" placeholder="" formControlName="destination" class="form-control" placeholder="First Line of Address"  >
+                    <input type="text" maxlength="100" placeholder="" formControlName="destination" class="form-control" placeholder="First Line of Address"  >
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Post Code</label>
-                    <input type="text" maxlength="255" placeholder="" formControlName="destinationPostCode" class="form-control" placeholder="Post Code" >
+                    <input type="text" maxlength="15" placeholder="" formControlName="destinationPostCode" class="form-control" placeholder="Post Code" >
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Destination Contact Person</label>
-                    <input type="text"  maxlength="255"  placeholder="" formControlName="dname" class="form-control" placeholder="Destination Contact Person" >
+                    <input type="text"  maxlength="30"  placeholder="" formControlName="dname" class="form-control" placeholder="Destination Contact Person" >
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Destination Contact Number</label>
@@ -113,11 +113,11 @@
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Destination Ward</label>
-                    <input type="text"  maxlength="255"  placeholder="" formControlName="dward" class="form-control" placeholder="Destination Ward" >
+                    <input type="text"  maxlength="30"  placeholder="" formControlName="dward" class="form-control" placeholder="Destination Ward" >
                   </div>
                   <div class="form-group col-6 col-sm-12 col-md-4">
                     <label>Destination Email</label>
-                    <input type="text"  maxlength="255"  placeholder="" formControlName="demail" class="form-control" placeholder="Destination Email" >
+                    <input type="text"  maxlength="50"  placeholder="" formControlName="demail" class="form-control" placeholder="Destination Email" >
                   </div>
 
 
@@ -155,32 +155,17 @@
                     </div>
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any known allergies</Label>
-                      <!-- &nbsp;<input   type="radio" name="allergies" (click)="toggleTrue('allergies')"  [value]="true"/>
-                      <label  (click)="allergies=true"> &nbsp;Yes</label>&nbsp;
-                      <input  type="radio" name="allergies" (click)="toggleFalse('allergies')" [value]="false"/>
-                      <label  (click)="allergies=false"> &nbsp;No</label> -->
-                      <input type="text" formControlName="allergies"   placeholder="Allergies" class="form-control date">
+                      <input type="text" formControlName="allergies" maxlength="10" placeholder="Allergies" class="form-control date">
                     </div>
 
 
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any medication administered to the patient within 4 hours to transfer</Label>
-                      <!-- <br>
-                      <input   type="radio"  name="meds" (click)="toggleTrue('meds')"  />
-                      <label for="meds" > &nbsp;Yes</label>&nbsp;
-                      <input  type="radio" name="meds" (click)="toggleFalse('meds')"/>
-                      <label for="meds" > &nbsp;No</label> -->
-                      <textarea  type="text" formControlName="medication"   placeholder="" class="form-control date" placeholder="Medication description">
-                        </textarea>
+                      <textarea  type="text" formControlName="medication" maxlength="40" placeholder="" class="form-control date"></textarea>
                     </div>
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any physical health issues or concerns</Label>
-                      <!-- <br><input   type="radio" (click)="toggleTrue('phealth')" name="phealth" [value]="true"/>
-                      <label  (click)="phealth=true"> &nbsp;Yes</label>&nbsp;
-                      <input  type="radio" name="phealth" (click)="toggleFalse('phealth')" [value]="false"/>
-                      <label  (click)="phealth=false"> &nbsp;No</label> -->
-                      <textarea type="text" formControlName="physicalHealth"   placeholder="Physical Health Issues" class="form-control date">
-                      </textarea>
+                      <textarea type="text" formControlName="physicalHealth" maxlength="40" placeholder="Physical Health Issues" class="form-control date"></textarea>
                     </div>
 
 
@@ -188,11 +173,7 @@
 
                     <div class="mt-1 col-12 col-md-4">
                       <Label>List any specific infection control concerns</Label>
-                      <!-- <br><input   type="radio" name="infection" (click)="toggleTrue('infection')"  [value]="true"/>
-                      <label  (click)="infection=true"> &nbsp;Yes</label>&nbsp;
-                      <input  type="radio" name="infection" (click)="toggleFalse('infection')" [value]="false"/>
-                      <label  (click)="infection=false"> &nbsp;No</label> -->
-                      <textarea  type="text" formControlName="infectionControl"   placeholder="Infection Control Concerns" class="form-control date">
+                      <textarea  type="text" formControlName="infectionControl" maxlength="30" placeholder="Infection Control Concerns" class="form-control date">
                       </textarea>
                     </div>
 
@@ -229,16 +210,12 @@
                       <label   (click)="rapid=false"> &nbsp;No</label>&nbsp;
                       <input  type="radio"  formControlName="rapidStatus" [value]="'NA'"/>
                       <label   (click)="rapid=false"> &nbsp;Not Applicable</label>
-                      <textarea *ngIf="addForm.value.rapidStatus=='YES'" type="text" formControlName="rapidTranq"   placeholder="Rapid Tranquillisation/Sedation medication" class="form-control date"></textarea>
+                      <textarea *ngIf="addForm.value.rapidStatus=='YES'" type="text" formControlName="rapidTranq" maxlength="30" placeholder="Rapid Tranquillisation/Sedation medication" class="form-control date"></textarea>
                     </div>
 
                     <div class="mt-1 col-12 col-md-12">
                       <Label>List any known present medication</Label>
-                      <!-- &nbsp;<input   type="radio"  (click)="toggleTrue('pmeds')"  formControlName="patientMedication"  [value]="true"/>
-                      <label   (click)="pmeds=true"> &nbsp;Yes</label>&nbsp;
-                      <input  type="radio"  (click)="toggleFalse('pmeds')"  formControlName="patientMedication"  [value]="false"/>
-                      <label   (click)="pmeds=false"> &nbsp;No</label> -->
-                      <textarea  type="text" formControlName="pmeds"   placeholder="Present medication" class="form-control date">
+                      <textarea  type="text" formControlName="pmeds" maxlength="50" placeholder="Present medication" class="form-control date">
                         </textarea>
                     </div>
 
@@ -518,7 +495,7 @@
                             <input  type="radio"   formControlName="walk" [value]="false"/>
                             <label  > &nbsp;No</label>
                             <br>
-                            <input *ngIf="!addForm.value.walk" type="text" maxlength="255"   formControlName="walkInfo" class="form-control" placeholder="Elaborate on mobility issues">
+                            <input *ngIf="!addForm.value.walk" type="text" maxlength="50" formControlName="walkInfo" class="form-control" placeholder="Elaborate on mobility issues">
                           </div>
                           <div class="">
                             <label>Do you require the use of mechanical restraint/soft cuffs?</label><br>
@@ -527,7 +504,7 @@
                             <input  type="radio" formControlName="passengerRequiresRestraints" [value]="false"/>
                            <label for="passengerRequiresRestraints"> &nbsp;No</label>
                            <label *ngIf="addForm.value.passengerRequiresRestraints">State Reason for Mechanical Restraint</label><br>
-                           <textarea *ngIf="addForm.value.passengerRequiresRestraints" type="text" formControlName="reasonsForRestrains" class="form-control" cols="70"></textarea>
+                           <textarea *ngIf="addForm.value.passengerRequiresRestraints" type="text" formControlName="reasonsForRestrains" class="form-control" cols="70" maxlength="50"></textarea>
                           </div>
                           <div class="">
                             <label>Is patient aware of the transport?&nbsp;<br>
@@ -537,7 +514,7 @@
                                <label for="isPassengerAwareOfTransport"> &nbsp;No</label>
                             </label>
                           </div>
-                          <textarea type="text" maxlength="255"   formControlName="otherRisks" class="w-100" style="height:199px" placeholder="Historic Risks & Other risks"></textarea>
+                          <textarea type="text" maxlength="50" formControlName="otherRisks" class="w-100" style="height:199px" placeholder="Historic Risks & Other risks"></textarea>
                         </div>
                       </div>
                     </div>
@@ -571,7 +548,7 @@
 
 
             <label>Any Special Request/Instructions</label><br>
-              <textarea type="text" formControlName="specialRequests" class="form-control" rows="2" cols="70" placeholder="Enter any special requests or instructions"></textarea>
+              <textarea type="text" maxlength="50" formControlName="specialRequests" class="form-control" rows="2" cols="70" placeholder="Enter any special requests or instructions"></textarea>
             <br>
 
             <hr>
@@ -644,7 +621,7 @@
 
               <div class="mt-1 col-12 col-md-4">
                 <Label>Purchase Order Number</Label>
-                <input type="text" formControlName="porderNum"   placeholder="" class="form-control date">
+                <input type="text" maxlength="10" formControlName="porderNum"   placeholder="" class="form-control date">
               </div>
 
               <div class="mt-1 col-12 col-md-4">
@@ -695,15 +672,15 @@
             <div class="row">
               <div class="mt-1 col-12 col-md-4">
                 <Label>Form submitted by</Label>
-                <input type="text" formControlName="submittedBy"   placeholder="" class="form-control date">
+                <input type="text" formControlName="submittedBy" maxlength="20" placeholder="" class="form-control date">
               </div>
               <div class="mt-1 col-12 col-md-4">
                 <Label>Submitter Email</Label>
-                <input type="text" formControlName="semail"   placeholder="" class="form-control date">
+                <input type="text" formControlName="semail" maxlength="50" placeholder="" class="form-control date">
               </div>
               <div class="mt-1 col-12 col-md-4">
                 <Label>Submitter Phone</Label>
-                <input type="text" formControlName="sphone"   placeholder="" class="form-control date">
+                <input type="text" formControlName="sphone" maxlength="20" placeholder="" class="form-control date">
               </div>
               <div class="mt-1 col-12 col-md-">
                 <Label>By ticking the box below, I have full authority to place this booking and once this service is booked an invoice will be raised for the full amount.
