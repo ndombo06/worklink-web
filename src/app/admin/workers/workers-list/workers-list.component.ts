@@ -17,7 +17,7 @@ import { AgencyService } from 'src/app/shared/services/agency.service';
 import { UsersService } from 'src/app/shared/services/users.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
-import { MatCalendarCellClassFunction, MatCalendarCellCssClasses } from '@angular/material/datepicker';
+import { MatCalendar, MatCalendarCellClassFunction, MatCalendarCellCssClasses } from '@angular/material/datepicker';
 import { DatePipe } from '@angular/common';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -50,10 +50,13 @@ export class WorkersListComponent implements OnInit {
 
   bookedDates = [];
   unavailableDates = [];
+  private bookedSet: Set<string> = new Set();
+  private unavailableSet: Set<string> = new Set();
   animal: string;
   name: string;
 
 
+  @ViewChild('dp3') calendar: MatCalendar<Date>;
   visible = true;
   selectable = true;
   removable = true;
@@ -567,7 +570,8 @@ export class WorkersListComponent implements OnInit {
         console.table(data);
 
         this.bookedShifts = data;
-
+        // reset caches for fresh computation
+        this.bookedSet.clear();
         this.currentBookings = [];
         this.bookedShifts.forEach(shift => {
           let bookDate = new Date(shift.start)
@@ -580,11 +584,11 @@ export class WorkersListComponent implements OnInit {
 
           dates?.forEach( e => {
             this.currentBookings.push(e.toString());
+            this.bookedSet.add(this.dateKey(e));
           });
 
 
-          let strDate = bookDate.toString();
-          this.currentBookings.push(strDate);
+          // No need to push duplicate start date; dates already include it
         });
         console.log('this.currentBookings',this.currentBookings)
 
@@ -607,42 +611,45 @@ export class WorkersListComponent implements OnInit {
         const datepipe: DatePipe = new DatePipe('en-US')
 
         console.log(data)
-        let unavailableDates = [];
-        let unavailableDatesLiteral = [];
+        let unavailableDates: string[] = [];
+        let unavailableDatesLiteral: string[] = [];
+        this.unavailableSet.clear();
         data.content.map(item => {
           unavailableDatesLiteral.push(item.date);
-          var d = new Date(item.date);
-          d.setHours(0);
-          console.log(d);
+          const d = new Date(item.date);
+          // normalize to local date key
+          const key = this.dateKey(d);
+          this.unavailableSet.add(key);
+          // keep previous array structure for any other usages
+          d.setHours(0, 0, 0, 0);
           unavailableDates.push(d.toString());
 
         })
-        this.workers.find(i => i.id == workerId).unavailableDates = unavailableDatesLiteral;
+        const w = this.workers?.find(i => i.id == workerId);
+        if (w) { w.unavailableDates = unavailableDatesLiteral; }
         this.unavailableDates = unavailableDates ;
+        if (this.calendar) {
+          this.calendar.updateTodaysDate();
+        }
       }
     );
   };
 
   dateClass() {
     return (date: Date): MatCalendarCellCssClasses => {
-      date = new Date(date);
-      const booked = this.currentBookings
-        .map(strDate => new Date(strDate))
-        .some(d => {
-          return d.getDate() === date.getDate() && d.getMonth() === date.getMonth() && d.getFullYear() === date.getFullYear()
-        });
-
-
-      const unavailable = this.unavailableDates
-        .map(strDate => new Date(strDate))
-        .some(d => {
-          return d.getDate() === date.getDate() && d.getMonth() === date.getMonth() && d.getFullYear() === date.getFullYear()
-        });
-
-
-      return booked ? 'booked-class' : unavailable ? 'unavailable-class' : "available-class";
+      const key = this.dateKey(date);
+      const booked = this.bookedSet.has(key);
+      const unavailable = this.unavailableSet.has(key);
+      return booked ? 'booked-class' : unavailable ? 'unavailable-class' : 'available-class';
     };
   };
+
+  private dateKey(d: Date): string {
+    const yr = d.getFullYear();
+    const mo = (d.getMonth() + 1).toString().padStart(2, '0');
+    const da = d.getDate().toString().padStart(2, '0');
+    return `${yr}-${mo}-${da}`;
+  }
 
 }
 
