@@ -1127,7 +1127,6 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         savedSignature: this.savedSignature,
       });
 
-      // Get damage info from the FormArray
       const damageInfoData = this.damageInfoIn.value.map((damage: any) => ({
         area: damage.area,
         description: damage.description,
@@ -1147,10 +1146,11 @@ export class ReturnComponent implements OnInit, OnDestroy, OnChanges {
         damageInfoIn: damageInfoData,
         extraCharges: extraData,
         damagePhotos,
+        agencyId: this.log?.vehicle?.agency?.id ?? this.log?.agencyId ?? null,
       };
 
       this.bookingService.returnVehicle(payload).subscribe({
-        next: (response) => {
+        next: (_response) => {
           this.toast.success("Vehicle return details submitted successfully!");
           this.modalService.dismissAll();
           this.resetForm();

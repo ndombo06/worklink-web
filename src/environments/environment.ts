@@ -4,7 +4,7 @@ export const environment = {
   API_url: 'http://localhost:8765',
   baseUrl: 'https://mykarlink.com',
   coreService: '/karlink-service',
-  isCarRental: false,
+  isCarRental: true,
   currency: '$',
   appName: 'Karlink',
   companyName : "Karlink",

@@ -23,7 +23,7 @@ export class CreateVehicleBookingComponent implements OnInit {
         email: ['', Validators.required],
         phone: ['', Validators.required],
         vehicleId: ['', Validators.required],
-        locationId: [''],
+        locationId: [null],
         dropoffTime: [this.formatDateToLocalISOString(new Date(new Date().setDate(new Date().getDate() + 1)))],
         pickupTime: [this.formatDateToLocalISOString(new Date())],
 
@@ -131,6 +131,8 @@ export class CreateVehicleBookingComponent implements OnInit {
             if (this.bookingLocationId !== newLocationId) {
                 this.bookingLocationId = newLocationId;
                 console.log('Extracted location ID from booking:', this.bookingLocationId);
+                // Ensure the reactive form carries the locationId so it is sent to the API
+                this.addForm.patchValue({ locationId: newLocationId });
                 // Reload vehicles when location changes
                 this.vehicles.reload();
             }
@@ -191,13 +193,13 @@ export class CreateVehicleBookingComponent implements OnInit {
                 locationControl?.clearValidators();
             } else {
                 // Multiple locations available, make selection required
-                this.addForm.patchValue({ locationId: '' });
+                this.addForm.patchValue({ locationId: null });
                 locationControl?.setValidators([Validators.required]);
             }
             locationControl?.updateValueAndValidity();
         } else {
             this.availableLocations = [];
-            this.addForm.patchValue({ locationId: '' });
+            this.addForm.patchValue({ locationId: null });
             // Clear validators if no locations available
             const locationControl = this.addForm.get('locationId');
             locationControl?.clearValidators();
@@ -316,7 +318,7 @@ export class CreateVehicleBookingComponent implements OnInit {
 
     createBooking(form: FormGroup): void {
         // Additional validation for location selection
-        if (this.selectedVehicle && this.availableLocations.length > 1 && !form.value.locationId) {
+        if (!form.value.locationId) {
             this.toast.warning('Please select a pickup location');
             return;
         }

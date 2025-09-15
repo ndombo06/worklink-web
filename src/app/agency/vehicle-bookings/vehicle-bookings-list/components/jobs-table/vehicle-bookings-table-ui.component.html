@@ -454,7 +454,7 @@
 
               <!-- Return Action -->
               <button
-                *ngIf="selectedVehicle?.status === 'WAITINGAUTH' && userType == 'agency'"
+                *ngIf="selectedVehicle?.status === 'WAITINGAUTH' && (userType == 'agency' || userType == 'admin')"
                 class="list-group-item list-group-item-action d-flex align-items-center"
                 (click)="viewDetails(selectedVehicle, vehicleReturn); modal.dismiss()"
               >
