@@ -258,9 +258,6 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        // Initialize one-time toast effect for missing rates (car rental only)
-        this.initRatesToastEffect();
-
         // Setup debounced search for make
         this.searchMakeSubject
             .pipe(
@@ -291,6 +288,9 @@ export class VehicleListComponent implements OnInit, OnDestroy {
             if (params["location"] !== undefined) this.searchLocation.set(params["location"]);
             if (params["provider"] !== undefined) this.searchProvider.set(params["provider"]);
             if (params["agencyId"] !== undefined) this.searchAgencyId.set(Number(params["agencyId"]));
+
+            // After initial state is restored from URL, trigger the missing-rates toast once
+            this.fetchMissingRatesAndToast();
         });
 
         // Initial load of vehicles will happen automatically through the resource
@@ -552,40 +552,37 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         return hasDaily || hasHourly || hasMileage;
     }
 
-    // Effect to show a one-time toast listing vehicles without rates
-    private initRatesToastEffect(): void {
-        effect(() => {
-            if (!this.isCarRental) return;
-            if (this.ratesToastShown) return;
+    // Fire a one-time toast listing vehicles without rates (explicit call to avoid timing issues)
+    private fetchMissingRatesAndToast(): void {
+        if (!this.isCarRental) return;
+        if (this.ratesToastShown) return;
 
-            // Determine scope: for admin, if a provider is selected, use that; otherwise all
-            // for agency users, use their agencyId
-            let targetAgencyId: number | undefined;
-            if (this.userType === 'admin') {
-                targetAgencyId = this.searchAgencyId() ?? undefined;
-            } else {
-                targetAgencyId = Number(this.agencyId);
-            }
+        // Determine scope: for admin, if a provider is selected, use that; otherwise all
+        // for agency users, use their agencyId
+        let targetAgencyId: number | undefined;
+        if (this.userType === 'admin') {
+            const selected = this.searchAgencyId();
+            targetAgencyId = selected != null ? Number(selected) : undefined;
+        } else {
+            targetAgencyId = Number(this.agencyId);
+        }
 
-            // Call backend to get vehicles missing rates
-            this.assetService.getVehiclesWithoutRates(targetAgencyId).subscribe({
-                next: (missing: any[]) => {
-                    if (Array.isArray(missing) && missing.length > 0) {
-                        const names = missing
-                            .map((v) => this.getVehicleDisplayName(v))
-                            .join(', ');
-                        this.toast.warning(
-                            `The following vehicles need rates set to appear in search: ${names}`,
-                            'Rates missing'
-                        );
-                    }
-                    this.ratesToastShown = true;
-                },
-                error: (_err) => {
-                    // Fail silently for this non-critical UX enhancement
-                    this.ratesToastShown = true;
-                },
-            });
+        // Set the guard BEFORE starting the request to avoid parallel duplicates
+        this.ratesToastShown = true;
+
+        this.assetService.getVehiclesWithoutRates(targetAgencyId).subscribe({
+            next: (missing: any[]) => {
+                if (Array.isArray(missing) && missing.length > 0) {
+                    const names = missing.map((v) => this.getVehicleDisplayName(v)).join(', ');
+                    this.toast.warning(
+                        `The following vehicles need rates set to appear in search: ${names}`,
+                        'Rates missing'
+                    );
+                }
+            },
+            error: (_err) => {
+                // Fail silently for this non-critical UX enhancement
+            },
         });
     }
 
