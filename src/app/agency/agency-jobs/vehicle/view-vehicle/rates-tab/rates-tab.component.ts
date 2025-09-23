@@ -166,10 +166,38 @@ export class RatesTabComponent implements OnInit {
     }
 
     updateVehicle() {
-        this.form.patchValue({
-            agency: { id: this.form.value.agency.id },
-        });
-        this.transportService.updateVehicleRates(this.form.value).subscribe((data) => {
+        // Build a minimal payload for rates update to avoid sending unrelated fields (e.g., stock)
+        const v = this.form.value;
+        const payload: any = {
+            id: v.id,
+            // Only include agency id if present
+            agency: v.agency?.id ? { id: v.agency.id } : undefined,
+            depositAmt: v.depositAmt,
+            minHireDays: v.minHireDays,
+            maxDailyMileage: v.maxDailyMileage,
+            excessMileageRate: v.excessMileageRate,
+            hourlyRate: v.hourlyRate,
+            mileageRate: v.mileageRate,
+            taxExempt: v.taxExempt,
+            taxInclusive: v.taxInclusive,
+            customTaxRateId: v.customTaxRateId,
+        };
+
+        // For daily rates, send the vehicleRates array (rate + weekDay only)
+        if (this.rateType === 'D' && this.ratesArray?.controls?.length) {
+            payload.vehicleRates = this.ratesArray.value.map((r: any) => ({
+                rate: r.rate,
+                weekDay: r.weekDay,
+            }));
+        } else {
+            // For hourly rate type, vehicleRates can be empty
+            payload.vehicleRates = [];
+        }
+
+        // Remove undefined keys
+        Object.keys(payload).forEach((k) => (payload[k] === undefined ? delete payload[k] : null));
+
+        this.transportService.updateVehicleRates(payload).subscribe(() => {
             this.toast.success("Info updated");
             this.disableForm();
         });
