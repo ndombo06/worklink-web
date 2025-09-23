@@ -61,6 +61,62 @@
                 </div>
             </div>
         </div>
+
+        <!-- Vehicles Missing Rates (Car Rental only) -->
+        @if(isCarRental) {
+        <div class="col-lg-8 col-md-12 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-1">Vehicles Missing Rates</h5>
+                    <span class="badge badge-warning" *ngIf="missingRates?.length">{{ missingRates.length }}</span>
+                </div>
+                <div class="card-body">
+                    @if(loadingMissingRates) {
+                        <div class="d-flex justify-content-center align-items-center" style="min-height: 120px;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    } @else if (missingRatesError) {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Error loading vehicles without rates
+                        </div>
+                    } @else if (missingRates?.length === 0) {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            All vehicles have rates configured.
+                        </div>
+                    } @else {
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Reg No</th>
+                                        <th>Provider</th>
+                                        <th class="text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let v of missingRates">
+                                        <td>{{ v.name }} {{ v.model }}</td>
+                                        <td>{{ v.regno }}</td>
+                                        <td>{{ v.agency?.name }}</td>
+                                        <td class="text-right">
+                                            <a [routerLink]="['/', authService.getUserType(), 'jobs', 'vehicle', 'view', v.id]" class="btn btn-link btn-sm">
+                                                Edit Rates
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        }
     </div>
     }
 </div>

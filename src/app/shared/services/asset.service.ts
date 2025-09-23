@@ -75,5 +75,14 @@ export class AssetService {
     return this.http.get(`${this.base_url}/vehicle/${id}}`);
   }
 
+  // Vehicles without rates (daily and hourly/mileage)
+  getVehiclesWithoutRates(agencyId?: number | string): Observable<any[]> {
+    let params = new HttpParams();
+    if (agencyId) {
+      params = params.set('agencyId', String(agencyId));
+    }
+    return this.http.get<any[]>(`${this.base_url}/vehicle/without-rates`, { params });
+  }
+
 
 }

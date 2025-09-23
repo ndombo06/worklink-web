@@ -258,6 +258,9 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        // Initialize one-time toast effect for missing rates (car rental only)
+        this.initRatesToastEffect();
+
         // Setup debounced search for make
         this.searchMakeSubject
             .pipe(
@@ -515,6 +518,75 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         if (this.vehicles()) {
             this.calculateExpiryWarnings();
         }
+    }
+
+    // --- Rates warning helpers (Car Rental) ---
+    private ratesToastShown = false;
+
+    private getVehicleDisplayName(v: any): string {
+        const make = v?.name || "";
+        const model = v?.model ? ` ${v.model}` : "";
+        const reg = v?.regno ? ` (${v.regno})` : "";
+        return `${make}${model}${reg}`.trim();
+    }
+
+    // Determine if a vehicle has any usable rates defined
+    hasRequiredRates(v: any): boolean {
+        if (!this.isCarRental) return true; // Only applicable for car rental
+
+        // Daily rates via vehicleRates
+        const rates: any[] = v?.vehicleRates || [];
+        const hasDaily = Array.isArray(rates) && rates.some((r) => {
+            const rate = r?.rate;
+            if (rate === null || rate === undefined) return false;
+            const n = typeof rate === 'string' ? parseFloat(rate) : Number(rate);
+            return !isNaN(n) && n > 0;
+        });
+
+        // Fallbacks (in case hourly/mileage rates are in use)
+        const hourly = v?.hourlyRate;
+        const mileage = v?.mileageRate;
+        const hasHourly = hourly !== undefined && hourly !== null && Number(hourly) > 0;
+        const hasMileage = mileage !== undefined && mileage !== null && Number(mileage) > 0;
+
+        return hasDaily || hasHourly || hasMileage;
+    }
+
+    // Effect to show a one-time toast listing vehicles without rates
+    private initRatesToastEffect(): void {
+        effect(() => {
+            if (!this.isCarRental) return;
+            if (this.ratesToastShown) return;
+
+            // Determine scope: for admin, if a provider is selected, use that; otherwise all
+            // for agency users, use their agencyId
+            let targetAgencyId: number | undefined;
+            if (this.userType === 'admin') {
+                targetAgencyId = this.searchAgencyId() ?? undefined;
+            } else {
+                targetAgencyId = Number(this.agencyId);
+            }
+
+            // Call backend to get vehicles missing rates
+            this.assetService.getVehiclesWithoutRates(targetAgencyId).subscribe({
+                next: (missing: any[]) => {
+                    if (Array.isArray(missing) && missing.length > 0) {
+                        const names = missing
+                            .map((v) => this.getVehicleDisplayName(v))
+                            .join(', ');
+                        this.toast.warning(
+                            `The following vehicles need rates set to appear in search: ${names}`,
+                            'Rates missing'
+                        );
+                    }
+                    this.ratesToastShown = true;
+                },
+                error: (_err) => {
+                    // Fail silently for this non-critical UX enhancement
+                    this.ratesToastShown = true;
+                },
+            });
+        });
     }
 
     isInventoryExpiringSoon(inventory: any[]): boolean {

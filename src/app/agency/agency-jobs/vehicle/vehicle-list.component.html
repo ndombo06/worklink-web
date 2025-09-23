@@ -205,6 +205,15 @@
 
               <app-warning-icon [job]="d"></app-warning-icon>
 
+              <!-- Rates missing indicator (car rental mode) -->
+              <span
+                *ngIf="isCarRental && !hasRequiredRates(d)"
+                class="mr-3 text-warning pointer"
+                title="Vehicle needs rates set to appear in search"
+              >
+                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+              </span>
+
               <!-- <span class="text-danger-custom pointer" (click)="loadDirectorate(d.id, delete, false)">
                     <i class="fa fa-trash-alt" title="delete"></i>
                 </span> -->
