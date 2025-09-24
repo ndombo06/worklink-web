@@ -456,13 +456,17 @@ export class HandOverComponent implements OnInit, OnDestroy {
   }
 
   populateVehicleInventories(): void {
-    this.vehicleInventories =
-      this.log.vehicle.inventory
-        .filter((inventory) => !inventory.price)
-        .map((inventory) => ({
-          ...inventory,
-          selected: false,
-        })) ?? [];
+    if (this.log?.vehicle?.inventory) {
+      this.vehicleInventories =
+        this.log.vehicle.inventory
+          .filter((inventory) => !inventory.price)
+          .map((inventory) => ({
+            ...inventory,
+            selected: false,
+          })) ?? [];
+    } else {
+      this.vehicleInventories = [];
+    }
   }
 
   toggleInventorySelection(index: number): void {

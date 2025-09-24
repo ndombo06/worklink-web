@@ -13,12 +13,12 @@ import { TransportService } from 'src/app/shared/services/transport.service';
 import { WorkerService } from 'src/app/shared/services/worker.service';
 
 @Component({
-    selector: 'app-delete-transport-modal',
+    selector: 'app-vehicle-booking-delete-transport-modal',
     templateUrl: './delete-transport-modal.html',
     styleUrls: ['./delete-transport-modal.css'],
     standalone: false
 })
-export class DeleteTransportModalComponent implements OnInit {
+export class VehicleBookingDeleteTransportModalComponent implements OnInit {
   @Input('selectedJob') selectedJob : any;
   @Output() updated = new EventEmitter<boolean>();
 

@@ -144,6 +144,14 @@ export class CreateVehicleBookingComponent implements OnInit {
             newLocationId = vehicle.locations[0]?.id ?? null;
         }
 
+        // If still not found, fall back to any existing locationId already present on the form (from prefilled booking)
+        if (!newLocationId) {
+            const existing = this.addForm.get('locationId')?.value ?? (this.addForm.value as any)?.locationId;
+            if (existing) {
+                newLocationId = existing;
+            }
+        }
+
         if (newLocationId) {
             // Only update if location has changed to avoid unnecessary reloads
             if (this.bookingLocationId !== newLocationId) {
@@ -152,6 +160,8 @@ export class CreateVehicleBookingComponent implements OnInit {
 
                 // Ensure the reactive form carries the locationId so it is sent to the API
                 this.addForm.patchValue({ locationId: newLocationId });
+                // Ensure validators recalc so submit guard sees it
+                this.addForm.get('locationId')?.updateValueAndValidity();
 
                 // When editing, ensure vehicle search uses the booking's actual dates
                 const pickup = this.addForm.get('pickupTime')?.value;
@@ -348,7 +358,9 @@ export class CreateVehicleBookingComponent implements OnInit {
 
     createBooking(form: FormGroup): void {
         // Additional validation for location selection
-        if (!form.value.locationId) {
+        // Allow edit submissions to use the extracted bookingLocationId fallback
+        const effectiveLocationId = form.value.locationId ?? this.bookingLocationId;
+        if (!effectiveLocationId) {
             this.toast.warning('Please select a pickup location');
             return;
         }
@@ -374,7 +386,8 @@ export class CreateVehicleBookingComponent implements OnInit {
                 end: dropoffTimeISO,
                 vehicleAddonsIds: addonSelection,
                 vehicle: null,
-                locationId: formValue.locationId,
+                // Ensure we send a locationId even if not reselected during edit
+                locationId: effectiveLocationId,
                 source: source
             };
 

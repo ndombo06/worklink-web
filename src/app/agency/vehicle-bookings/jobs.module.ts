@@ -14,7 +14,7 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { VehicleBookingsListComponent } from './vehicle-bookings-list/agency-jobs-list.component';
 import { CompleteComponent } from './vehicle-bookings-list/components/complete-modal/complete.component';
-import { DeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
+// import { DeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
 import { HandOverComponent } from './vehicle-bookings-list/components/handover-modal/handover.component';
 import { TransportInfoModalComponent } from './vehicle-bookings-list/components/info-modal/transport-info-modal';
 import { ReportFormComponent } from './vehicle-bookings-list/components/report-form/report-form.component';
@@ -29,8 +29,9 @@ import { SharedComponentsModule } from 'src/app/shared/components/shared-compone
 import { PhoneInputComponent } from 'src/app/shared/components/phone-input/phone-input.component';
 import { CountrySelectorComponent } from 'src/app/shared/components/country-selector/country-selector.component';
 import { WebcamModule } from 'ngx-webcam';
+import { VehicleBookingDeleteTransportModalComponent } from './vehicle-bookings-list/components/delete-transport/delete-transport-modal';
 @NgModule({
-    declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, DeleteTransportModalComponent,
+    declarations: [VehicleBookingsListComponent, TransportInfoModalComponent, VehicleBookingDeleteTransportModalComponent,
         VehicleBookingsTableComponent, JobsFilterPipe, CreateVehicleBookingComponent, ReportFormComponent, VehicleCompletedComponent, VehicleHandOverComponent, VehicleReturnComponent, HandOverComponent, ReturnComponent, CompleteComponent],
     imports: [
         CommonModule,
@@ -55,7 +56,7 @@ import { WebcamModule } from 'ngx-webcam';
         VehicleCompletedComponent,
         VehicleHandOverComponent,
         VehicleReturnComponent,
-        DeleteTransportModalComponent,
+        VehicleBookingDeleteTransportModalComponent,
         VehicleBookingsTableComponent,
         CompleteComponent
     ],
