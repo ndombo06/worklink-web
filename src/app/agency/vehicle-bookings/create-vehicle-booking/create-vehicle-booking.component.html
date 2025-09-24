@@ -91,7 +91,7 @@
                                     } @if ( (vehicles.hasValue() && (vehicles.value().length>0 ||
                                     addForm.value.vehicle!=null)) ) {
                                     <app-vehicle-selector (vehicleSelected)="onVehicleSelect($event)"
-                                        formControlName="vehicleId" [vehicles]="vehicles.value()" [placeholder]="
+                                        formControlName="vehicleId" [vehicles]="vehicles.value()" [start]="addForm.value.pickupTime" [end]="addForm.value.dropoffTime" [placeholder]="
                       addForm.value.vehicle?.name
                         ? addForm.value.vehicle?.name +
                           ', ' +

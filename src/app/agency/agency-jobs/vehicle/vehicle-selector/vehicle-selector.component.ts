@@ -9,6 +9,11 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { Vehicle } from 'src/app/shared/models/VehicleResponse';
+import { AssetService } from 'src/app/shared/services/asset.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { StorageService } from 'src/app/shared/services/storage.service';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-vehicle-selector',
@@ -43,7 +48,7 @@ import { Vehicle } from 'src/app/shared/models/VehicleResponse';
             type="text"
             class="form-control"
             [(ngModel)]="searchText"
-            (input)="onSearch()"
+            (input)="onSearchInput(searchText)"
             [placeholder]="searchPlaceholder"
             #searchInput
           />
@@ -56,6 +61,12 @@ import { Vehicle } from 'src/app/shared/models/VehicleResponse';
           >
             {{ formatVehicle(location) }}
           </a>
+          <div class="dropdown-item text-muted" *ngIf="isLoading && filteredVehicles.length === 0">
+            Searching...
+          </div>
+          <div class="dropdown-item text-muted" *ngIf="!isLoading && filteredVehicles.length === 0 && searchText">
+            No vehicles found
+          </div>
         </div>
       </div>
     </div>
@@ -96,6 +107,10 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
   @Input() id: string = 'location-combobox-' + Math.random().toString(36).substring(2);
   @Input() searchPlaceholder: string = 'Search vehicle...';
   @Input() placeholder: string = '';
+  // Optional inputs to enable server-side availability search
+  @Input() start?: string; // ISO or datetime-local string
+  @Input() end?: string;   // ISO or datetime-local string
+  @Input() locationId?: number | null; // For admin context if needed
 
   @Output() vehicleSelected: EventEmitter<Vehicle> = new EventEmitter();
 
@@ -105,14 +120,27 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
   selectedLocationId: number | null = null;
   isSearching: boolean = false;
   @Input() disabled = false;
+  isLoading = false;
+
+  private search$ = new Subject<string>();
 
   private onChange: (value: number | null) => void = () => {};
   private onTouched: () => void = () => {};
 
-  constructor(private elementRef: ElementRef) {}
+  constructor(
+    private elementRef: ElementRef,
+    private assetService: AssetService,
+    private authService: AuthService,
+    private storageService: StorageService,
+  ) {}
 
   ngOnInit() {
-    this.filteredVehicles = this.vehicles;
+    // Debounce user input before searching server
+    this.search$
+      .pipe(debounceTime(400), distinctUntilChanged())
+      .subscribe((term) => {
+        this.performServerSearch(term);
+      });
   }
 
   @HostListener('document:click', ['$event'])
@@ -126,13 +154,53 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
     return `${location.name}, ${location.model},  ${location.regno}`;
   }
 
-  onSearch() {
-    const searchTerm = this.searchText.toLowerCase();
-    this.filteredVehicles = this.vehicles.filter(
-      (location) =>
-        location.name.toLowerCase().includes(searchTerm) ||
-        location.model.toLowerCase().includes(searchTerm)
-    );
+  onSearchInput(term: string) {
+    // Only trigger server search when at least 2 characters are entered
+    if (!term || term.trim().length < 2) {
+      this.filteredVehicles = [];
+      this.isLoading = false;
+      return;
+    }
+    this.isLoading = true;
+    this.search$.next(term.trim());
+  }
+
+  private performServerSearch(term: string) {
+    const userType = this.authService.getUserType();
+    const start = this.start ?? '';
+    const end = this.end ?? '';
+    const page = 0;
+    const size = 50;
+
+    if (userType === 'admin') {
+      // For admin, locationId is optional; service will default to 1 if not provided
+      this.assetService
+        .getAdminAvailableVehicles(start, end, term, page, size, this.locationId ?? undefined)
+        .subscribe({
+          next: (data: any) => {
+            this.filteredVehicles = Array.isArray(data?.content) ? data.content : [];
+            this.isLoading = false;
+          },
+          error: () => {
+            this.filteredVehicles = [];
+            this.isLoading = false;
+          },
+        });
+    } else {
+      const agencyId = this.storageService.decrypt(localStorage.getItem('agentId'));
+      this.assetService
+        .getAgencyAvailableVehicles(agencyId, start, end, term, page, size)
+        .subscribe({
+          next: (data: any) => {
+            this.filteredVehicles = Array.isArray(data?.content) ? data.content : [];
+            this.isLoading = false;
+          },
+          error: () => {
+            this.filteredVehicles = [];
+            this.isLoading = false;
+          },
+        });
+    }
   }
 
   selectVehicle(vehicle: Vehicle) {
@@ -151,7 +219,7 @@ export class VehicleSelectorComponent implements ControlValueAccessor {
 
     this.isSearching = !this.isSearching;
     if (this.isSearching) {
-      this.filteredVehicles = this.vehicles;
+      // Do not preload with local list; wait for user to type to query server
       setTimeout(() => {
         document
           .querySelector<HTMLInputElement>(

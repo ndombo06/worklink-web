@@ -123,17 +123,47 @@ export class CreateVehicleBookingComponent implements OnInit {
     private extractBookingLocationId(): void {
         // Check if we're editing a booking (has an ID) and extract location
         const bookingId = this.addForm.get('id')?.value;
-        const vehicle = this.addForm.get('vehicle')?.value;
 
-        if (bookingId && vehicle?.location?.id) {
-            const newLocationId = vehicle.location.id;
+        if (!bookingId) return;
+
+        // Vehicle can come from several places during edit:
+        // 1) selectedVehicle (if user selected earlier)
+        // 2) a loose value assigned into the form's value (without a FormControl)
+        // 3) a control named 'vehicle' (if it exists on some flows)
+        const formValue: any = this.addForm.value as any;
+        const vehicleFromLooseValue = formValue?.vehicle;
+        const vehicleFromControl = this.addForm.get('vehicle')?.value;
+        const vehicle: any = this.selectedVehicle || vehicleFromControl || vehicleFromLooseValue;
+
+        // Try to determine a locationId from the available vehicle info
+        let newLocationId: number | null = null;
+        if (vehicle?.location?.id) {
+            newLocationId = vehicle.location.id;
+        } else if (Array.isArray(vehicle?.locations) && vehicle.locations.length === 1) {
+            // If vehicle has exactly one location, use it
+            newLocationId = vehicle.locations[0]?.id ?? null;
+        }
+
+        if (newLocationId) {
             // Only update if location has changed to avoid unnecessary reloads
             if (this.bookingLocationId !== newLocationId) {
                 this.bookingLocationId = newLocationId;
                 console.log('Extracted location ID from booking:', this.bookingLocationId);
+
                 // Ensure the reactive form carries the locationId so it is sent to the API
                 this.addForm.patchValue({ locationId: newLocationId });
-                // Reload vehicles when location changes
+
+                // When editing, ensure vehicle search uses the booking's actual dates
+                const pickup = this.addForm.get('pickupTime')?.value;
+                const dropoff = this.addForm.get('dropoffTime')?.value;
+                if (pickup) {
+                    this.queryPickup.set(new Date(pickup).toISOString());
+                }
+                if (dropoff) {
+                    this.queryDropOff.set(new Date(dropoff).toISOString());
+                }
+
+                // Reload vehicles when location or relevant dates change
                 this.vehicles.reload();
             }
         }
