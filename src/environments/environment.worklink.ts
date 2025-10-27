@@ -1,8 +1,8 @@
 export const environment = {
-  production: true,
-  API_url: 'https://api.myworklink.uk',
-  baseUrl:'https://online.myworklink.uk',
-  coreService: '/worklink-service',
+  production: false,
+  API_url: 'http://localhost:8765',
+  baseUrl:'http://localhost:4200',
+  coreService: '/api/v1/worklink-service',
   primarycustom : "#04459C",
   appName : "Worklink",
   companyName : "Worklink",

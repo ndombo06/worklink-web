@@ -231,6 +231,9 @@
                     "configurations": {
                         "production": {
                             "buildTarget": "worklinkangular:build:production"
+                        },
+                        "worklink": {
+                            "buildTarget": "worklinkangular:build:worklink"
                         }
                     }
                 },
